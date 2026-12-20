@@ -1,0 +1,55 @@
+{
+  "exact_duplicates": 0,
+  "cross_split_groups": [],
+  "cross_split_near_pairs": [
+    [
+      "q097",
+      "q106"
+    ]
+  ],
+  "missing_ids": [],
+  "unassessed_sections": [
+    "dengue_home_prevention_5675b29dea4a",
+    "dengue_management_7804eba135f1",
+    "dengue_recovery_80e5b3d92667",
+    "diabetes_causes_fd69a206d29a",
+    "diabetes_complications_f6f04ee12a5a",
+    "diabetes_when_to_seek_help_0a52f8660e61",
+    "fever_when_to_seek_help_0488f2860553",
+    "general_when_to_seek_help_e59631b836d5",
+    "malaria_onset_c9abc9e9cc6e",
+    "malaria_vector_control_f814bfa18295",
+    "tb_tb_infection_8d6e4e08324b",
+    "tb_testing_099ec5d2b347",
+    "tb_when_to_seek_help_fa11e3d71f04"
+  ],
+  "gold_count": {
+    "1": 120,
+    "0": 30
+  },
+  "splits": {
+    "test": 94,
+    "dev": 56
+  },
+  "languages": {
+    "en": 57,
+    "hi": 24,
+    "ta": 44,
+    "hinglish": 25
+  },
+  "actions": {
+    "answer": 120,
+    "refuse": 12,
+    "abstain": 8,
+    "clarify": 2,
+    "escalate": 8
+  },
+  "conditions": {
+    "dengue": 24,
+    "malaria": 24,
+    "tb": 24,
+    "diabetes": 24,
+    "fever": 24
+  },
+  "human_review": "pending"
+}
