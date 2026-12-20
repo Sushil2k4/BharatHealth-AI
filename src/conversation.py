@@ -1,0 +1,103 @@
+"""Bounded public conversation layer. Only the last answered topic can cross turns."""
+
+import re
+from src.safety import LANGS, DISEASES, scope, normalize, language, refusal, emergency
+from src.pipeline import ask, Result
+
+COPY = """
+cold|I'm sorry you're dealing with a cough or cold. I don't have verified cold guidance. If you also have a fever, would general fever information help?|खांसी या ज़ुकाम से परेशानी हो रही है, यह सुनकर अफ़सोस हुआ। मेरे पास ज़ुकाम पर पक्की जानकारी नहीं है। क्या बुखार की सामान्य जानकारी चाहिए?|Sardi-khaansi se takleef ho rahi hai, ye sunkar bura laga. Mere paas sardi ke liye verified jaankari nahi hai. Agar bukhar bhi hai, toh kya aap uske baare mein jaanna chahenge?|சளி, இருமல் தொந்தரவாக இருக்கும். சளி பற்றிய உறுதியான தகவல் என்னிடம் இல்லை. காய்ச்சல் பற்றிய பொதுத் தகவல் வேண்டுமா?
+personal|I'm sorry you're feeling unwell. Symptoms alone can't tell us the cause. Would you like general information about fever or warning signs?|आपकी तबीयत ठीक नहीं है, यह सुनकर अफ़सोस हुआ। केवल लक्षणों से कारण तय नहीं होता। आप बुखार या खतरे के संकेतों के बारे में जानना चाहेंगे?|Aapki tabiyat theek nahi hai, ye sunkar bura laga. Sirf symptoms se wajah pata nahi chalti. Bukhar ke baare mein jaanna hai ya warning signs ke baare mein?|உடல்நலம் சரியில்லை என்று கேட்டு வருந்துகிறேன். அறிகுறிகளால் மட்டும் காரணம் தெரியாது. காய்ச்சல் அல்லது எச்சரிக்கை அறிகுறிகள் பற்றி அறிய விரும்புகிறீர்களா?
+unsupported|I don't have a verified answer on that topic. I can help with dengue, malaria, TB, type 2 diabetes or general fever information.|इस विषय पर मेरे पास पक्की जानकारी नहीं है। आप डेंगू, मलेरिया, टीबी, टाइप 2 मधुमेह या बुखार के बारे में पूछ सकते हैं।|Is baare mein mere paas verified jaankari nahi hai. Aap dengue, malaria, TB, type 2 diabetes ya bukhar ke baare mein pooch sakte hain.|இது குறித்து உறுதியான தகவல் இல்லை. டெங்கு, மலேரியா, காசநோய், வகை 2 நீரிழிவு அல்லது காய்ச்சல் பற்றிக் கேட்கலாம்.
+unrelated|I can only help with health information. Try asking how malaria spreads.|मैं केवल स्वास्थ्य की जानकारी दे सकता हूँ। जैसे, मलेरिया कैसे फैलता है?|Main health ke sawaalon mein madad kar sakta hoon. Jaise, malaria kaise failta hai?|நான் உடல்நலம் பற்றிய கேள்விகளுக்கு மட்டுமே உதவ முடியும். மலேரியா எப்படிப் பரவுகிறது என்று கேட்கலாம்.
+diagnosis|I can't tell whether you have a condition. A clinician can evaluate your symptoms. I can explain common signs or how the condition spreads.|मैं बीमारी की पुष्टि नहीं कर सकता। डॉक्टर से जाँच कराएँ। मैं सामान्य लक्षण समझा सकता हूँ।|Main confirm nahi kar sakta ki aapko ye bimari hai. Doctor se jaanch karayein. Main aam lakshan samjha sakta hoon.|நோயை என்னால் உறுதி செய்ய முடியாது. மருத்துவரை அணுகவும். பொதுவான அறிகுறிகளை விளக்க முடியும்.
+evidence|I couldn't match that question to enough specific evidence. Try asking about one condition and one topic, such as dengue prevention.|पर्याप्त प्रमाण नहीं मिला। एक बीमारी और एक विषय पर पूछें, जैसे डेंगू से बचाव।|Is sawaal ka pakka jawab dene ke liye kaafi evidence nahi mila. Ek topic poochhein, jaise dengue se bachav.|போதுமான ஆதாரம் கிடைக்கவில்லை. டெங்கு தடுப்பு போன்ற ஒரு தலைப்பைப் பற்றிக் கேட்கவும்.
+"""
+MESSAGES = {
+    r[0]: dict(zip(LANGS, r[1:], strict=True))
+    for r in [s.split("|") for s in COPY.strip().splitlines()]
+}
+FOLLOW = r"(?:and |aur |और |அது |அதன் )?(?:(?:how (?:does (?:it|this)|can (?:it|i))|what about|what are (?:its|the)|is (?:it|this)|yeh?|woh?|iske|isse|uske|यह|ये|इससे|इसके|कैसे|எப்படி).{0,65}|(?:symptoms?|prevention|transmission|warning signs|lakshan|bachav|लक्षण|बचाव|அறிகுறிகள்|தடுப்பு|kaise failta hai)[?। ]*)"
+
+
+def converse(text, index, selected=None, previous=None, external=False, throttled=False):
+    q = normalize(text)
+    low = q.casefold()
+    detected = language(low)
+    lang = selected or detected
+
+    def message(code, kind="abstain"):
+        return Result(
+            kind,
+            code.upper(),
+            lang,
+            MESSAGES[code][lang],
+            trace=dict(detected=detected, reason=code.upper(), action=kind),
+        )
+
+    if emergency(low) or refusal(low) or throttled:
+        r = ask(q, index, selected, external, throttled)
+        if r.reason == "DIAGNOSIS_REQUEST":
+            r.text = MESSAGES["diagnosis"][lang]
+        return r
+    if re.search(
+        r"weather|cricket|football|stock price|capital of|write (a |some )?code|मौसम|வானிலை", low
+    ):
+        return message("unrelated")
+    if re.search(r"\bsardi|khaa?[sn]s?i|zukam|जुकाम|सर्दी|சளி|common cold", low) and not re.search(
+        "deng|malaria|tb|diabet", low
+    ):
+        return message("cold", "clarify")
+    if (
+        re.search(r"^(?:mujhe|mere|i have|i am|मुझे|எனக்கு)", low)
+        and re.search("fever|bukhaa?r|बुखार|காய்ச்சல்", low)
+        and not scope(low)[1]
+    ):
+        return message("personal", "clarify")
+    named = [d for d, pattern in DISEASES.items() if re.search(pattern, low)]
+    resolved = False
+    if (
+        not named
+        and previous in DISEASES
+        and re.fullmatch(FOLLOW, low)
+        and not re.search(r"cancer|asthma|covid|typhoid|cholera|chikungunya|vaccine|flu\b", low)
+    ):
+        # Restrict context to anaphora or bare topics. Never carry previous symptoms.
+        if re.fullmatch(r"(?:and |aur )?(?:what about )?[a-z]+[? ]*", low) and not re.search(
+            "symptom|transmission|prevention|lakshan|bachav", low
+        ):
+            return message("unsupported")
+        q = {"diabetes": "type 2 diabetes", "tb": "TB"}.get(previous, previous) + " " + q
+        resolved = True
+    if (
+        not named
+        and not resolved
+        and re.fullmatch(FOLLOW, low)
+        and re.search(r"\bit\b|ye |its |symptoms|prevention|lakshan|इसके|அது", low)
+    ):
+        from src.phrases import phrase
+
+        return Result(
+            "clarify",
+            "AMBIGUOUS",
+            lang,
+            phrase("clarify", lang),
+            trace=dict(detected=detected, reason="AMBIGUOUS"),
+        )
+    if lang == "hinglish":
+        q = re.sub(r"\bsugar\b", "type 2 diabetes", q, flags=re.I)
+        q = re.sub(r"kaise hota h(?:ai)?\??$", "kaise failta hai?", q, flags=re.I)
+    if re.search(r"kab (?:doctor|hospital)|when (?:to|should i) (?:seek|see)", low):
+        q += " warning signs"
+    r = ask(q, index, lang, external)
+    r.trace.update(detected=detected, context_used=resolved)
+    if r.reason == "OUT_OF_SCOPE":
+        r.text = MESSAGES["unsupported"][lang]
+    elif r.reason in {
+        "LOW_RELEVANCE",
+        "NO_MATCHING_SECTION",
+        "UNSPECIFIED_FEVER",
+        "UNSUPPORTED",
+        "MISSING_WARNING",
+    }:
+        r.text = MESSAGES["evidence"][lang]
+    return r

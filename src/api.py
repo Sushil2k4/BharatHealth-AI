@@ -1,0 +1,161 @@
+"""Same-origin HTTP facade. Session state stays in the browser."""
+
+import json
+import os
+import time
+from collections import deque, OrderedDict
+from pathlib import Path
+from threading import Lock
+from typing import Literal
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+from src.conversation import converse
+from src.corpus import load, LOCK, Chunk
+from src.phrases import claim, phrase
+from src.safety import LANGS
+from src.search import Index
+
+app = FastAPI(title="ArogyaVani", version="2.0", docs_url=None, redoc_url=None)
+mutex = Lock()
+engine = None
+clients = OrderedDict()
+
+
+def index():
+    global engine
+    with mutex:
+        if engine is None:
+            engine = Index()
+    return engine
+
+
+def limited(ip):
+    now = time.monotonic()
+    with rate_lock:
+        times = clients.pop(ip, deque())
+        while times and times[0] < now - 60:
+            times.popleft()
+        clients[ip] = times
+        if len(clients) > 2048:
+            clients.popitem(last=False)
+        if len(times) >= 12:
+            return True
+        times.append(now)
+        return False
+
+
+rate_lock = Lock()
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid(request, exc):
+    return JSONResponse({"error": "Invalid input"}, 422)
+
+
+@app.middleware("http")
+async def guard(request: Request, call_next):
+    if request.method == "POST":
+        length = request.headers.get("content-length", "")
+        if not length.isdigit() or int(length) > 8192:
+            return JSONResponse({"error": "Request size"}, 413)
+        if request.headers.get("content-type", "").split(";")[0] != "application/json":
+            return JSONResponse({"error": "JSON required"}, 415)
+        if request.headers.get("sec-fetch-site") == "cross-site":
+            return JSONResponse({"error": "Origin"}, 403)
+    try:
+        r = await call_next(request)
+    except Exception:
+        return JSONResponse({"error": "Temporarily unavailable"}, 503)
+    r.headers.update(
+        {
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer",
+            "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'",
+        }
+    )
+    return r
+
+
+class Question(BaseModel, extra="forbid"):
+    text: str = Field(min_length=1, max_length=600, pattern=r"\S")
+    language: Literal["en", "hi", "ta", "hinglish"] | None = None
+    previous: Literal["dengue", "malaria", "tb", "diabetes", "fever"] | None = None
+    external: bool = False
+
+
+class Citation(BaseModel):
+    id: str
+    chunk: Chunk
+    score: float | None
+
+
+class Answer(BaseModel):
+    action: str
+    reason: str
+    language: str
+    text: str
+    warning: str
+    heading: str
+    citations: list[Citation]
+    trace: dict
+    mode: str
+
+
+@app.get("/api/health")
+def health():
+    return {
+        "status": "ok",
+        "loaded": engine is not None,
+        "provider": bool(os.getenv("GROQ_API_KEY")),
+    }
+
+
+@app.post("/api/chat")
+def chat(q: Question, request: Request) -> Answer:
+    r = converse(
+        q.text,
+        index,
+        q.language,
+        q.previous,
+        q.external,
+        limited(request.client.host if request.client else "unknown"),
+    )
+    mode = r.trace.get("mode", r.action)
+    if r.reason in ("RATE_LIMIT", "EVIDENCE_UNAVAILABLE"):
+        mode = "service"
+    return Answer(
+        action=r.action,
+        reason=r.reason,
+        language=r.lang,
+        text=r.text,
+        warning=r.warning,
+        heading=phrase("urgent", r.lang),
+        citations=[Citation(id=h.chunk.id, chunk=h.chunk, score=h.score) for h in r.citations],
+        trace=r.trace,
+        mode=mode,
+    )
+
+
+@app.get("/api/library")
+def library():
+    return dict(
+        sources=json.loads(LOCK.read_text("utf8")),
+        passages=[dict(id=c.id, chunk=c, summary={k: claim(c, k) for k in LANGS}) for c in load()],
+    )
+
+
+@app.get("/api/report/{filename}")
+def report(
+    filename: Literal[
+        "summary.json", "traces.json", "components.json", "cases.csv", "audit.json", "RESULTS.md"
+    ],
+):
+    return FileResponse(Path("reports") / filename)
+
+
+if Path("frontend/dist/index.html").exists():
+    app.mount("/", StaticFiles(directory="frontend/dist", html=True))

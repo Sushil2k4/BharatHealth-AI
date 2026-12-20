@@ -16,7 +16,7 @@ jobs:
           python-version: '3.11'
       - name: Install UI and safety test dependencies without model weights
         run: |
-          grep -E '^(streamlit|numpy|pydantic|httpx|beautifulsoup4|pypdf|psutil|ruff|pytest)==' requirements*.txt -h > /tmp/ci.txt
+          grep -E '^(fastapi|uvicorn|streamlit|numpy|pydantic|httpx|beautifulsoup4|pypdf|psutil|ruff|pytest)==' requirements*.txt -h > /tmp/ci.txt
           python -m pip install -r /tmp/ci.txt
       - run: ruff check . && ruff format --check . && python -m pytest -q
       - name: Reject accidental provider tokens
