@@ -2158,3 +2158,7 @@ Optimize for maximum verified implementation progress per token consumed.
 Begin implementation immediately and complete as much verified work as possible within the available session.
 
 Start now.
+
+## Current delivery scope
+
+[Phase 2](PHASE_2.md) supersedes the public Streamlit UI, deployment assumptions and branding requirements above. The primary experience is a local React/Vite frontend served by FastAPI. The research baseline remains direct E5-large. See [the delivery record](PROGRESS.md).

@@ -1,5 +1,5 @@
 # ArogyaVani
 Read docs/{PROGRESS,NEXT_STEPS,DECISIONS}.md and git status before work. Consult docs/PROJECT_SPEC.md for scope.
-Use Python 3.11, uv pip install -r requirements-dev.txt --index-strategy unsafe-best-match, python -m pytest, ruff check ., ruff format --check ., streamlit run app.py.
+Use Python 3.11, python -m pip install -r requirements-dev.txt, python -m pytest, ruff check ., ruff format --check ., npm ci --prefix frontend, npm test --prefix frontend, npm run build --prefix frontend, python -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --no-access-log. Streamlit is internal only. Keep browser memory ephemeral and never send earlier turns. Preserve pilot results at 3c36b89. Run scripts/product.py for browser regression.
 Keep the direct multilingual-e5-large cosine baseline intact. Separate translation and ablations offline. Never invent evidence, metrics or clinical validation. Emergency before intent before retrieval. Fail closed on missing evidence or invalid citations. Never expose prescribing text or log queries. Use official reviewed sources only.
 Keep student IDs, credentials, weights and restricted text private. No spending. Check diffs and tests, commit scoped Conventional Commits, update trackers and push authorized changes without rewriting history.

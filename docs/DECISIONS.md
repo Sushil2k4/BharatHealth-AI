@@ -7,3 +7,9 @@ The supplied text was the only available review material. The local private copy
 - Preserve E5 large. No substitute model or translation was used in the primary experiment. Custom Python keeps decisions visible and testable. The shared emergency fallback, curated phrase bank and qualified influenza example limit scope. See [safety](SAFETY.md).
 - Groq changed availability. The optional adapter is a constrained candidate selector. Local evidence is the only measured response mode. See [deployment](DEPLOYMENT.md).
 - Keep the original 0.76 threshold. Development calibration did not improve held-out rejection. Maintain new independent test sets for future revisions.
+
+## Phase 2
+
+The React application supersedes the initial Streamlit brief. Preserve the original offline experiments at 3c36b89. The English index now includes an Indian TB flyer and mosquito control guidance. Dedicated warnings replace the shared fallback. The remaining sepsis passage is retained for research, never used as a missing disease warning. Raw PDF dates remain unknown when no document date is verified. The NCVBDC site footer is not a publication date. WHO page dates are reported as source dates. A 404, an untrusted certificate and malformed PDF extracts were excluded without disabling certificate checks.
+
+The production service retains the exact-claim Groq selector. A free-form generator would exceed the available validation evidence. Provider consent is explicit. Static-only hosting would leave the model endpoint inaccessible. See [deployment](DEPLOYMENT.md).

@@ -1,0 +1,21 @@
+# Web architecture and API
+
+The React single page app is built by Vite. FastAPI serves the distribution and JSON on one origin. Tailwind and semantic CSS variables define light and dark themes. Radix provides the mobile dialog. Motion respects reduced motion. The research view lazy-loads Recharts and React Flow. The graph has stage buttons and sequential navigation.
+
+`src/api.py` owns Pydantic contracts and uses synchronous endpoints with an initialization lock. A single process reuses one CPU encoder, which serializes inference. `src/conversation.py` runs emergency and refusal checks before conversational adjustments. The last answered disease is optional. Safe short anaphora can reuse it, while explicit changes and unresolved references cannot inherit it automatically. A small normalization layer handles informal TB wording, Roman Hindi, sugar and care questions. It can still misinterpret novel terms. `src/pipeline.py` rechecks safety and validates the retrieved topic, warning and exact claim. Direct offline experiments call the underlying pipeline without conversation rewriting.
+
+| Method and path | Contract |
+|---|---|
+| GET /api/health | Process status, index loaded flag and provider key presence. No inference or key disclosure. |
+| POST /api/chat | JSON with text (1–600 characters), optional language (en, hi, hinglish, ta), optional previous (dengue, malaria, tb, diabetes, fever), external boolean default false. |
+| GET /api/library | Release sources and locked passages with translated summaries. |
+| GET /api/report/{filename} | Allowlisted offline results, including summary.json, traces.json, cases.csv, components.json, audit.json and RESULTS.md. |
+| GET /openapi.json | Generated service schemas. |
+
+```json
+{"text":"Aur ye kaise failta hai?","previous":"dengue","language":"hinglish","external":false}
+```
+
+The chat response includes action, reason, language, text, warning, heading, mode, citations and a sanitized trace. Each citation has a stable ID, chunk metadata and optional score. Local and fallback identify deterministic summaries. Groq means exact verified selection only. Refusal, clarification, abstention and escalation return no invented sources. Missing index or throttling produces a service status. Intake rejects invalid JSON fields with 422, large or unbounded bodies with 413, other media with 415 and explicit cross-site POSTs with 403. API failures show a retry control. No CORS origins are opened. The Vite development proxy routes /api locally.
+
+The client stops waiting when cancelled. CPU inference already in progress can finish server-side. The memory-only limiter admits 12 ordinary requests per peer per minute, retaining up to 2,048 peers. Emergency detection and refusals take precedence. The UI sends no earlier raw messages and limits retained turns to ten. Per-peer limiting is unsuitable alone for public abuse protection. Run without access logs. No patient data belongs in experiments.
