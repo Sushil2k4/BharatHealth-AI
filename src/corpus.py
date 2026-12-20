@@ -10,6 +10,7 @@ from typing import Literal
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field, model_validator
 
+DENGUE_QA = "https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue"
 BASE = "https://www.who.int/news-room/fact-sheets/detail/"
 PAGES = {
     "dengue": "dengue-and-severe-dengue",
@@ -61,6 +62,14 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
         "tb_infection",
         "testing",
         "complications",
+        "contact",
+        "exceptions",
+        "biting",
+        "bite_protection",
+        "progression",
+        "parasites",
+        "long_term",
+        "delayed_signs",
         "causes",
     ]
     source_id: str
@@ -74,9 +83,9 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
 
     @model_validator(mode="after")
     def validate_source(self):
-        if self.source_url != URLS.get(self.source_id) or self.organization != OWNERS.get(
-            self.source_id, "WHO"
-        ):
+        if self.source_url != (
+            DENGUE_QA if self.source_id == "dengueqa" else URLS.get(self.source_id)
+        ) or self.organization != OWNERS.get(self.source_id, "WHO"):
             raise ValueError("Unapproved source")
         if re.search(
             r"�|\b(?:mg|mcg|prescribe|tablets?|dosage|aspirin|antibiotics?)\b|ignore previous",

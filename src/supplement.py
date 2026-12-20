@@ -1,0 +1,97 @@
+"""Phase 4 overlay. Keep the original corpus and Chroma release intact."""
+
+import json
+import urllib.request
+from pathlib import Path
+from bs4 import BeautifulSoup
+from src.corpus import LOCK, Chunk, extract, download, digest, DENGUE_QA
+
+MANIFEST = Path("data/phase4.json")
+CACHE = Path("data/processed/phase4.json")
+SPANS = {
+    "dengueqa": [("dengue", "biting", 373, 373), ("dengue", "contact", 374, 374)],
+    "dengue": [("dengue", "exceptions", 57, 59), ("dengue", "bite_protection", 67, 70)],
+    "tb": [("tb", "progression", 21, 22)],
+    "diabetes": [("diabetes", "long_term", 29, 29), ("diabetes", "delayed_signs", 32, 32)],
+    "malaria": [("malaria", "parasites", 12, 12)],
+}
+
+
+def prepare():
+    base = json.loads(LOCK.read_bytes())
+    manifest = {}
+    chunks = []
+    for key, spans in SPANS.items():
+        if key == "dengueqa":
+            file = Path(".local/dengueqa.html")
+            if not file.exists():
+                file.parent.mkdir(exist_ok=True)
+                with urllib.request.urlopen(DENGUE_QA, timeout=25) as r:
+                    if r.url != DENGUE_QA:
+                        raise ValueError("Review redirect")
+                    file.write_bytes(r.read(3000000))
+            raw = file.read_bytes()
+            soup = BeautifulSoup(raw, "html.parser")
+            nodes = [" ".join(p.text.split()) for p in soup.select("p,li")]
+            meta = dict(
+                title="Dengue and severe dengue · Q&A",
+                revision="2 October 2024",
+                retrieved="2026-12-21",
+                organization="WHO",
+                url=DENGUE_QA,
+                sha256=digest(raw),
+                format="html",
+                rights="Publisher terms apply. Local extraction only.",
+            )
+        else:
+            raw = download(key).read_bytes()
+            nodes = extract(key, raw)[2]
+            meta = base[key].copy()
+            if digest(raw) != meta["sha256"]:
+                raise ValueError("Original document changed")
+        meta.update(sections={}, spans={})
+        for d, section, i, j in spans:
+            c = Chunk(
+                disease=d,
+                section=section,
+                source_id=key,
+                source_title=meta["title"],
+                source_url=meta["url"],
+                publication_date=meta["revision"],
+                text=" ".join(nodes[i : j + 1]),
+            )
+            chunks.append(c.model_dump())
+            meta["sections"][c.id] = c.content_hash
+            meta["spans"][c.id] = [i, j]
+        manifest[key] = meta
+    return manifest, chunks
+
+
+def load_extra():
+    if not CACHE.exists():
+        return []
+    m = json.loads(MANIFEST.read_bytes())
+    chunks = [Chunk(**r) for r in json.loads(CACHE.read_bytes())]
+    if len(chunks) != sum(len(x) for x in SPANS.values()) or len({c.id for c in chunks}) != len(
+        chunks
+    ):
+        raise ValueError("Missing supplemental evidence")
+    for c in chunks:
+        s = m[c.source_id]
+        if (s["sections"].get(c.id), s["title"], s["revision"], s["url"]) != (
+            c.content_hash,
+            c.source_title,
+            c.publication_date,
+            c.source_url,
+        ):
+            raise ValueError("Supplement drift")
+    return chunks
+
+
+if __name__ == "__main__":
+    manifest, chunks = prepare()
+    if manifest != json.loads(MANIFEST.read_bytes()):
+        raise ValueError("Review changed source or selection")
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(chunks, ensure_ascii=False), "utf8")
+    print(len(load_extra()), "supplemental passages")

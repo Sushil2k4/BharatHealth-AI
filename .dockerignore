@@ -13,6 +13,7 @@ frontend/dist/
 !src/*.py
 !data/
 !data/manifest.json
+!data/phase4.json
 !reports/
 !reports/*.json
 !reports/*.csv

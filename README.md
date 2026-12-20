@@ -23,6 +23,7 @@ python -m pip install -r requirements-dev.txt
 npm ci --prefix frontend
 npm run build --prefix frontend
 python -m src.corpus
+python -m src.supplement
 python -m src.search
 python -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
