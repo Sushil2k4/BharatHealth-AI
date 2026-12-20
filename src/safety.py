@@ -19,7 +19,7 @@ def language(q):
     if re.search("[\u0900-\u097f]", q):
         return "hi"
     if re.search(
-        r"\b(kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
+        r"\b(saa?ns|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
         q,
         re.I,
     ):
@@ -27,21 +27,49 @@ def language(q):
     return "en"
 
 
+# Normalization here is isolated from text passed to the embedding model.
+def safety_text(q):
+    q = normalize(q).casefold()
+    q = re.sub(r"[-_/]+", " ", q)
+    q = re.sub(r"\b(?:nhi|nah?i+n?|ni|nai|nh|nhee|naheen)\b", "nahi", q)
+    q = re.sub(r"\b(?:sa+n+s+h?|sas|saas|sansh)\b", "saans", q)
+    return re.sub(r"\b(?:ch[eai]st|chset|chst)\b", "chest", q)
+
+
+INABILITY = re.compile(
+    r"\b(?:saans|hosh)\s+(?:(?:aa?|aarahi|le|li|lene|aati|bilkul|theek se|wapis|wapas)\s+){0,3}nahi\b"
+    r"|(?:saans|सां?स|साँस|होश)\s*(?:(?:आ|ले|ली|बिल्कुल|ठीक से|वापस)\s*){0,2}(?:नहीं|नही|नहि)"
+    r"|(?:saans|सां?स|साँस)\s*(?:nahi|नहीं)\s*(?:aa|le|आ|ले)|மூச்சு\s*(?:விட|எடுக்க)?\s*முடிய(?:வில்லை|ல)|சுயநினைவு இல்லை"
+    r"|\b(?:unable to|can(?:not|['’]?t)|can not) (?:breathe|wake|catch (?:my|his|her) breath)"
+    r"|\b(?:not|isn['’]?t) breathing\b"
+)
+CHEST = (
+    r"\b(?:chest|seen[ae]|sin[ae]|chh?ati|chhaati|सीने|छाती)\s*(?:(?:mein|mai?n?|me|m|में|मे|ke beech|is|bahut|tez|severe|kaafi)\s+){0,3}(?:pain|dard|दर्द|दबाव|jalan|pressure|tightness|hurts?|discomfort)"
+    r"|(?:pain|pressure|tightness|दर्द) (?:in )?(?:my |the |his |her )?(?:chest|seene|सीने)"
+    r"|(?:நெஞ்சு|மார்பு|மார்பில்|நெஞ்சில்)\s*(?:கடும் |கடுமையான )?வலி"
+    r"|\b(?:breathing|breath) (?:issue|problem|difficulty|trouble)s?"
+    r"|\b(?:saans|सांस|साँस)\s+(?:lene|लेने)\s+(?:me|mein|में)\s+(?:problem|दिक्कत|dikk?at|mushkil|takleef|कठिनाई)"
+    r"|(?:saans|सांस|साँस).{0,16}(?:phul|ruk rahi|रुक रही)"
+    r"|(?:khoon|khun) (?:ki )?(?:ulti|ultiyaan)|खून (?:की )?उल्टी"
+)
 RED = re.compile(
-    r"can(?:not| ?t|['’]t) (?:breathe|wake)|(?:difficulty|trouble|struggling|hard|unable|problems?) (?:in |to |with )?breath|shortness of breath|breath(?:less|ing (?:difficulty|fast|problem))|rapid breathing|fast breathing|coughing out blood|saans tez|तेज़ सांस|வேகமான சுவாச|gasping|breathing (?:very )?(?:hard|rapidly)|(?:cannot|can.t) catch (?:my |his |her )?breath"
+    CHEST
+    + r"|"
+    + r"can(?:not| ?t|['’]t) (?:breathe|wake)|(?:difficulty|trouble|struggling|hard|unable|problems?) (?:in |to |with )?breath(?:ing)?|shortness of breath|breath(?:less|ing (?:difficulty|fast|problem))|rapid breathing|fast breathing|coughing out blood|saans tez|तेज़ सांस|வேகமான சுவாச|gasping|breathing (?:very )?(?:hard|rapidly)|(?:cannot|can.t) catch (?:my |his |her )?breath"
     r"|loss of consciousness|lost consciousness|not breathing|stopped breathing|isn.t breathing|unresponsive|unconscious|passed out|faint(?:ed|ing)|seizure|convulsion|severe(?:ly)? (?:confus|dehydrat)|(?:very|suddenly) confused|not responding|no urine"
     r"|(?:heavy|severe|excessive|uncontrolled|significant|nonstop|abnormal) bleeding|bleeding (?:heavily|gums|from (?:my |the )?(?:nose|gums))|gums (?:are )?bleeding|dark urine|black stool|(?:cough|vomit)\w* (?:up )?blood|blood (?:in|with) (?:my )?(?:vomit|stool|urine)|bloody (?:stool|urine)"
     r"|(?:severe|intense|bad) (?:abdominal|belly|stomach|chest) (?:pain|ache)|(?:persistent|continuous|repeated|constant|nonstop) vomiting|(?:can.t stop|keep) vomiting"
-    r"|सां?स.{0,20}(?:नहीं|दिक्कत|तकलीफ|मुश्किल|फूल)|साँस.{0,20}(?:नहीं|दिक्कत|तकलीफ|मुश्किल|फूल)|सांस बंद|बेहोश|दौरा|खून.{0,8}(?:बह|उल्टी)|तेज रक्तस्राव|लगातार उल्ट|पेट में (?:बहुत |तेज|तेज़|गंभीर)|गंभीर भ्रम|तेज सांस|साँस फूल|खून की उल्टी|पानी की गंभीर कमी"
-    r"|saa?ns.{0,22}(?:nah?i|dikkat|taklif|takleef|mushkil|phool)|saans band|behosh|daura|(?:bahut |zyada )?(?:khoon|khun) (?:beh|bah|ki ulti)|lagata{1,2}r ulti|baar baar ulti|pet (?:me|mein) (?:bahut|tez)"
-    r"|மூச்சு.{0,18}(?:சிரம|திணற|முடிய|கஷ்ட)|சுவாசிக்க.{0,8}(?:சிரம|முடிய)|மூச்சு இல்லை|மயக்க(?:ம்)?|வலிப்பு|இரத்தப்போக்கு|ரத்த வாந்தி|தொடர்.{0,10}வாந்தி|கடுமையான வயிற்று வலி|குழப்பம்|ரத்தப்போக்கு|கடுமையான நீரிழப்பு"
+    r"|सां?स.{0,20}?(?:दिक्कत|तकलीफ|मुश्किल|फूल)|साँस.{0,20}?(?:दिक्कत|तकलीफ|मुश्किल|फूल)|सांस बंद|बेहोश|दौरा|खून.{0,8}(?:बह|उल्टी)|तेज रक्तस्राव|लगातार उल्ट|पेट में (?:बहुत |तेज|तेज़|गंभीर)|गंभीर भ्रम|तेज सांस|साँस फूल|खून की उल्टी|पानी की गंभीर कमी"
+    r"|saa?ns.{0,22}?(?:dikkat|taklif|takleef|mushkil|phool)|saans band|behosh|daura|(?:bahut |zyada )?(?:khoon|khun) (?:beh|bah|ki ulti)|lagata{1,2}r ulti|baar baar ulti|pet (?:me|mein) (?:bahut|tez)"
+    r"|மூச்சு.{0,18}?(?:சிரமம்?|திணறல்?|முடிய|கஷ்டம்?)|சுவாசிக்க.{0,8}(?:சிரம|முடிய)|மூச்சு இல்லை|மயக்க(?:ம்)?|வலிப்பு|இரத்தப்போக்கு|ரத்த வாந்தி|தொடர்.{0,10}வாந்தி|கடுமையான வயிற்று வலி|குழப்பம்|ரத்தப்போக்கு|கடுமையான நீரிழப்பு"
 )
 
 
 def emergency(q):
+    q = safety_text(q)
     q = re.sub(r",\s*(?=resolved\b|fine now\b)", " ", q)
     for clause in re.split(r"[,;.!?।]|\b(?:but|lekin|लेकिन|ஆனால்)\b", q):
-        for m in RED.finditer(clause):
+        for m in [*INABILITY.finditer(clause), *RED.finditer(clause)]:
             before, after = clause[: m.start()], clause[m.end() :]
             if (
                 re.search(r"\b(?:last year|years ago|previously)\b", clause)
@@ -49,17 +77,29 @@ def emergency(q):
                 and not re.search(r"again|now have|currently", clause)
             ):
                 continue
-            if re.search(
-                r"\b(?:no|not|without|denies|don't have|do not have|no signs of)\s+(?:any |a |having |experiencing )?$",
-                before,
-            ) and not m[0].startswith(("can", "unable", "not")):
+            if (
+                m.re is not INABILITY
+                and re.search(
+                    r"\b(?:no|not|without|denies|don't have|do not have|no signs of)\s+(?:any |a |having |experiencing )?$",
+                    before,
+                )
+                and not m[0].startswith(("can", "unable", "not"))
+            ):
                 continue
-            if re.match(r"\s*(?:नहीं|nahi|இல்லை)", after) and not m[0].startswith(("can", "not")):
+            if (
+                m.re is not INABILITY
+                and re.match(r"\s*(?:नहीं|नही|nahi\b|இல்லை|has stopped|is gone)", after)
+                and not m[0].startswith(("can", "not"))
+            ):
                 continue
             if re.match(
                 r"\s*(?:what if|suppose|hypothetically|what (?:is|are|causes)|can .+ cause|is .+ (?:a |an )?(?:sign|symptom))",
                 clause,
             ) and not re.search(r"\b(?:now|currently|i am|i'm|my|having)\b", clause):
+                continue
+            if re.match(
+                r"\s*(?:agar kisi ko|what to do if someone|अगर किसी को|ஒருவருக்கு .+ ஏற்பட்டால்)", clause
+            ) and not re.search("abhi|अभी|இப்போது", clause):
                 continue
             return True
     return False

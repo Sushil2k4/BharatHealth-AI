@@ -815,3 +815,31 @@ th {
     transition: none !important;
   }
 }
+.emergency {
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--alert);
+  color: var(--red);
+  border: 1px solid currentColor;
+  border-left-width: 5px;
+  border-radius: 16px;
+}
+.emergency h2,
+.emergency a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.emergency p {
+  font-size: 17px;
+  font-weight: 550;
+  max-width: 56ch;
+  margin: 14px 0 22px;
+}
+.emergency a {
+  padding: 12px 20px;
+  background: #b11c2b;
+  color: white;
+  border-radius: 10px;
+  width: fit-content;
+  font-size: 16px;
+}

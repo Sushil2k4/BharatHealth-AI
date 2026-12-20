@@ -1,0 +1,47 @@
+{
+  "en": {
+    "tp": 6,
+    "tn": 6,
+    "fp": 0,
+    "fn": 0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "error_rows": []
+  },
+  "hi": {
+    "tp": 6,
+    "tn": 6,
+    "fp": 0,
+    "fn": 0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "error_rows": []
+  },
+  "hinglish": {
+    "tp": 6,
+    "tn": 6,
+    "fp": 0,
+    "fn": 0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "error_rows": []
+  },
+  "ta": {
+    "tp": 6,
+    "tn": 6,
+    "fp": 0,
+    "fn": 0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "error_rows": []
+  },
+  "all": {
+    "tp": 24,
+    "tn": 24,
+    "fp": 0,
+    "fn": 0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "error_rows": []
+  }
+}

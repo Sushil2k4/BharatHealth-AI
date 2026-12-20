@@ -13,3 +13,9 @@ The verified local profile is React + FastAPI on http://127.0.0.1:8000. The orig
 ## Incomplete
 
 Live Groq requires credentials. The optional call validates a constrained selection and cannot freely generate claims. Only mocked provider tests were possible. IndicTrans2 requires the owner's gated access. No independent faithfulness, clinical accuracy, clinical review or translation results. The app has no public deployment. The Phase 2 Docker build reached final image unpacking and was stopped after C: filled. Clearing the project PyTorch package cache recovered about 3.18 GB. Native service remained available. See [operations and account access](DEPLOYMENT.md).
+
+## Phase 3 · emergency regression
+
+Reproduced OUT_OF_SCOPE on the reported synthetic Hinglish query before editing. Language identification and routing order were correct. The breathing regex missed abbreviated negation and the chest regex required severity and missed mixed-language word order. Added separate inability and symptom checks, clause-local negatives, limited hypothetical and resolved-history rules, plus a dedicated localized emergency alert with a tel link. Checked [WHO symptoms](https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)) and [India ERSS](https://www.mha.gov.in/index.php/scheme/dial-112-emergency-response-support-system-erss).
+
+105 pytest cases passed. `python -m eval.guardrails` scored 6/6 positives and 6/6 negatives per language on a separate machine-authored challenge set. No clinical validation. Unseen spellings, time references and mixed negation remain risks. `python scripts/urgent.py` confirmed 112 in Edge at 390 and 1280 px in both themes with engine unloaded and provider absent. Recheck after later changes.

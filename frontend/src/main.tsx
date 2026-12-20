@@ -77,8 +77,10 @@ const examples = [
 ];
 const promptIcons = [Droplets, Leaf, Wind, Activity];
 
+import { Emergency } from "./Emergency";
 function Reply({ r }: { r: Answer }) {
   const [copied, set] = useState("");
+  if (r.action === "escalate") return <Emergency r={r} />;
   const sources = r.citations;
   const hasBody = sources.length > 1 || !r.warning;
   return (
@@ -93,11 +95,7 @@ function Reply({ r }: { r: Answer }) {
             : modes[r.mode]}
         </small>
       </div>
-      <div
-        lang={r.language === "hinglish" ? "hi-Latn" : r.language}
-        role={r.action === "escalate" ? "alert" : undefined}
-        className={r.action === "escalate" ? "urgent" : ""}
-      >
+      <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
         {hasBody && (
           <div className="prose">
             <Markdown>{r.text}</Markdown>

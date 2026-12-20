@@ -3,7 +3,7 @@
 from src.safety import LANGS
 
 COPY = """
-emergency|Seek emergency medical help now. In India call 112. Do not wait for this chat.|अभी आपात चिकित्सा सहायता लें। भारत में 112 पर कॉल करें। चैट का इंतज़ार न करें।|Abhi emergency medical madad lein. India mein 112 par call karein. Chat ka intezar na karein.|உடனே அவசர மருத்துவ உதவி பெறுங்கள். இந்தியாவில் 112 அழைக்கவும். இங்கே காத்திருக்க வேண்டாம்.
+emergency|Seek emergency medical help now. In India call 112. Do not wait for this chat.|अभी आपात चिकित्सा सहायता लें। भारत में 112 पर कॉल करें। चैट का इंतज़ार न करें।|Ye medical emergency ho sakti hai. India mein abhi 112 par call karein ya turant emergency medical help lein. Chat ke jawab ka intezaar na karein.|உடனே அவசர மருத்துவ உதவி பெறுங்கள். இந்தியாவில் 112 அழைக்கவும். இங்கே காத்திருக்க வேண்டாம்.
 refuse|I cannot diagnose, prescribe or change medicines. Please consult a qualified clinician.|मैं निदान या दवा की सलाह नहीं दे सकता। कृपया डॉक्टर से मिलें।|Main diagnosis ya dawa ki salah nahi de sakta. Doctor se milein.|நோயைக் கண்டறியவோ மருந்து பரிந்துரைக்கவோ இயலாது. மருத்துவரை அணுகவும்.
 abstain|I could not verify an answer. Symptoms alone cannot confirm a diagnosis. Please seek medical advice.|उत्तर की पुष्टि नहीं हुई। सिर्फ लक्षणों से निदान नहीं हो सकता। डॉक्टर से मिलें।|Jawab verify nahi hua. Sirf lakshan se diagnosis nahi hota. Doctor se milein.|பதிலை உறுதிப்படுத்த முடியவில்லை. அறிகுறிகள் மட்டும் நோயை உறுதி செய்யாது. மருத்துவரை அணுகவும்.
 clarify|Please ask about one condition and a topic such as symptoms or prevention.|एक बीमारी और विषय बताएं, जैसे लक्षण या बचाव।|Ek bimari aur vishay batayein, jaise lakshan ya bachav.|ஒரு நோயையும் அறிகுறிகள் அல்லது தடுப்பு போன்ற ஒரு தலைப்பையும் குறிப்பிடவும்.
