@@ -1,0 +1,262 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-21",
+  "first_run": [
+    {
+      "case": "english",
+      "lang": "en",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 7186,
+      "generation_ms": 6389,
+      "tokens": {
+        "prompt_token_count": 333,
+        "candidates_token_count": 90,
+        "total_token_count": 423
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "symptoms",
+        "overview",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "hinglish",
+      "lang": "hinglish",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 3683,
+      "generation_ms": 2409,
+      "tokens": {
+        "prompt_token_count": 327,
+        "candidates_token_count": 122,
+        "total_token_count": 449
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "symptoms",
+        "recovery",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "follow0",
+      "lang": "hinglish",
+      "mode": "local",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 470,
+      "generation_ms": 0,
+      "tokens": null,
+      "error": null,
+      "status": null,
+      "context": true,
+      "sections": [
+        "symptoms",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "follow1",
+      "lang": "hinglish",
+      "mode": "local",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 1722,
+      "generation_ms": 0,
+      "tokens": null,
+      "error": null,
+      "status": null,
+      "context": true,
+      "sections": [
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "follow2",
+      "lang": "hinglish",
+      "mode": "local",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 1266,
+      "generation_ms": 0,
+      "tokens": null,
+      "error": null,
+      "status": null,
+      "context": true,
+      "sections": [
+        "prevention",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "hindi",
+      "lang": "hi",
+      "mode": "fallback",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 9449,
+      "generation_ms": 5085,
+      "tokens": {
+        "prompt_token_count": 338,
+        "candidates_token_count": 115,
+        "total_token_count": 453
+      },
+      "error": "invalid",
+      "status": null,
+      "context": false,
+      "sections": [
+        "symptoms",
+        "when_to_seek_help"
+      ]
+    }
+  ],
+  "constrained_schema": [
+    {
+      "case": "hindi",
+      "lang": "hi",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 55452,
+      "generation_ms": 9912,
+      "tokens": {
+        "prompt_token_count": 338,
+        "candidates_token_count": 116,
+        "total_token_count": 454
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "symptoms",
+        "overview",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "tamil",
+      "lang": "ta",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 2031,
+      "generation_ms": 1652,
+      "tokens": {
+        "prompt_token_count": 265,
+        "candidates_token_count": 81,
+        "total_token_count": 346
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "symptoms",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "en-prevention",
+      "lang": "en",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 2580,
+      "generation_ms": 2139,
+      "tokens": {
+        "prompt_token_count": 345,
+        "candidates_token_count": 108,
+        "total_token_count": 453
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "prevention",
+        "overview",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "mix-prevention",
+      "lang": "hinglish",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 3982,
+      "generation_ms": 1343,
+      "tokens": {
+        "prompt_token_count": 272,
+        "candidates_token_count": 88,
+        "total_token_count": 360
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "prevention",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "tb",
+      "lang": "hinglish",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 3982,
+      "generation_ms": 2144,
+      "tokens": {
+        "prompt_token_count": 319,
+        "candidates_token_count": 116,
+        "total_token_count": 435
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "transmission",
+        "overview",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "hi-prevention",
+      "lang": "hi",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 3558,
+      "generation_ms": 1783,
+      "tokens": {
+        "prompt_token_count": 359,
+        "candidates_token_count": 123,
+        "total_token_count": 482
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "prevention",
+        "overview",
+        "when_to_seek_help"
+      ]
+    },
+    {
+      "case": "ta-prevention",
+      "lang": "ta",
+      "mode": "gemini",
+      "reason": "VERIFIED_SECTION",
+      "elapsed_ms": 2200,
+      "generation_ms": 1261,
+      "tokens": {
+        "prompt_token_count": 356,
+        "candidates_token_count": 119,
+        "total_token_count": 475
+      },
+      "error": null,
+      "status": null,
+      "context": false,
+      "sections": [
+        "prevention",
+        "overview",
+        "when_to_seek_help"
+      ]
+    }
+  ]
+}

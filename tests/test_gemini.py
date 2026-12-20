@@ -20,7 +20,20 @@ def client(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "kind", ["valid", "lang", "id", "unsupported", "429", "timeout", "truncated", "junk", "abstain"]
+    "kind",
+    [
+        "valid",
+        "lang",
+        "id",
+        "unsupported",
+        "429",
+        "403",
+        "network",
+        "timeout",
+        "truncated",
+        "junk",
+        "abstain",
+    ],
 )
 def test_gemini(client, kind, monkeypatch):
     refs = [hit("prevention"), hit("overview")]
@@ -43,18 +56,30 @@ def test_gemini(client, kind, monkeypatch):
     generate = client.models.generate_content
     generate.return_value = SimpleNamespace(
         text="{" if kind == "junk" else json.dumps(response),
+        usage_metadata=SimpleNamespace(
+            prompt_token_count=10, candidates_token_count=5, total_token_count=15
+        ),
         candidates=[SimpleNamespace(finish_reason="MAX_TOKENS" if kind == "truncated" else "STOP")],
     )
-    if kind == "429":
+    if kind == "network":
+        generate.side_effect = ConnectionError()
+    if kind in ("429", "403"):
         exc = RuntimeError("untrusted message")
-        exc.code = 429
+        exc.code = int(kind)
         generate.side_effect = exc
     if kind == "timeout":
         generate.side_effect = TimeoutError()
     result = ask(Q, Dummy, external=True)
     assert generate.call_count == 1
+    if kind == "valid":
+        assert result.trace["tokens"]["total_token_count"] == 15
+    if kind == "403":
+        assert result.trace["provider_error"] == "credentials"
     assert client.call_args.kwargs["http_options"].retry_options.attempts == 1
     assert Q not in generate.call_args.kwargs["contents"]
+    props = generate.call_args.kwargs["config"].response_json_schema["properties"]
+    assert props["language"]["enum"] == ["en"] and len(props["text"]["enum"]) == 3
+    assert props["citation_ids"]["items"]["enum"] == [h.chunk.id for h in refs]
     assert "synthetic" not in str(result) and "untrusted message" not in str(result)
     if kind == "valid":
         assert (

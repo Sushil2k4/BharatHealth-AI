@@ -14,6 +14,14 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False, interp
 MODEL = "gemini-3.5-flash-lite"
 # Only these synthetic examples may reach the external composition step.
 EXAMPLES = {
+    "what are the common symptoms of dengue?",
+    "how can malaria be prevented?",
+    "malaria se bachne ke liye kya karna chahiye?",
+    "tb kaise failta hai?",
+    "डेंगू के सामान्य लक्षण क्या हैं?",
+    "मलेरिया से कैसे बचा जा सकता है?",
+    "டெங்குவின் பொதுவான அறிகுறிகள் என்ன?",
+    "மலேரியாவை எவ்வாறு தடுக்கலாம்?",
     "what are the early symptoms of dengue?",
     "what are the symptoms of dengue?",
     "how can dengue be prevented?",
@@ -46,7 +54,22 @@ def configured():
     return None
 
 
-def gemini(data, key):
+def response_schema(data):
+    """Constrain decoding as well as checking the final output independently."""
+    task = json.loads(data)
+    facts = [task["primary"], *task["background"]]
+    schema = Draft.model_json_schema()
+    props = schema["properties"]
+    props["language"]["enum"] = [task["language"]]
+    props["citation_ids"]["items"]["enum"] = [f["id"] for f in facts]
+    props["text"]["enum"] = [
+        "",
+        *["\n\n".join(f["fact"] for f in facts[:n]) for n in range(1, len(facts) + 1)],
+    ]
+    return schema
+
+
+def gemini(data, key, trace):
     from google import genai
     from google.genai import types
 
@@ -59,12 +82,19 @@ def gemini(data, key):
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM,
                 response_mime_type="application/json",
-                response_json_schema=Draft.model_json_schema(),
+                response_json_schema=response_schema(data),
                 max_output_tokens=1024,
                 temperature=0.1,
                 thinking_config=types.ThinkingConfig(thinking_level="MINIMAL"),
             ),
         )
+        usage = getattr(result, "usage_metadata", None)
+        if usage:
+            trace["tokens"] = {
+                k: n
+                for k in ("prompt_token_count", "candidates_token_count", "total_token_count")
+                if isinstance(n := getattr(usage, k, None), int)
+            }
         if len(result.candidates or []) != 1 or result.candidates[0].finish_reason != "STOP":
             raise ValueError("Incomplete output")
         return result.text
@@ -106,7 +136,8 @@ def compose(hits, lang, trace):
     )
     trace["provider"] = name
     try:
-        raw = (gemini if name == "gemini" else groq)(payload, os.environ[name.upper() + "_API_KEY"])
+        key = os.environ[name.upper() + "_API_KEY"]
+        raw = gemini(payload, key, trace) if name == "gemini" else groq(payload, key)
         if not isinstance(raw, str) or len(raw) > 3000:
             raise ValueError()
         draft = Draft.model_validate_json(raw, strict=True)
@@ -126,8 +157,12 @@ def compose(hits, lang, trace):
         code = getattr(exc, "code", None) or getattr(
             getattr(exc, "response", None), "status_code", None
         )
+        if type(code) is int and 400 <= code <= 599:
+            trace["provider_status"] = code
         trace["provider_error"] = (
-            "rate_limit"
+            "credentials"
+            if code in (401, 403)
+            else "rate_limit"
             if code == 429
             else "timeout"
             if isinstance(exc, (httpx.TimeoutException, TimeoutError))

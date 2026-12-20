@@ -221,13 +221,17 @@ function App() {
   const [turns, update] = useState<Turn[]>([]),
     [text, write] = useState(""),
     [loading, busy] = useState(false),
+    [permitted, allow] = useState<string[]>([]),
     [provider, enable] = useState<string | null>(null),
     [external, consent] = useState(false);
   const controller = useRef<AbortController | null>(null),
     field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    api<{ provider: string | null }>("health")
-      .then((d) => enable(d.provider))
+    api<{ provider: string | null; examples: string[] }>("health")
+      .then((d) => {
+        enable(d.provider);
+        allow(d.examples);
+      })
       .catch(() => {});
   }, []);
   useEffect(() => {
@@ -282,7 +286,7 @@ function App() {
           text: q,
           language: lang === "auto" ? null : lang,
           previous: topic(before),
-          external: external && examples.some(([s]) => s === q),
+          external: external && permitted.includes(q.toLowerCase()),
         }),
         signal: c.signal,
       });
@@ -420,19 +424,21 @@ function App() {
           </button>
         )}
       </div>
-      {provider && !loading && examples.some(([s]) => text.trim() === s) && (
-        <label className="block text-sm mt-3">
-          <input
-            type="checkbox"
-            checked={external}
-            onChange={(e) => consent(e.target.checked)}
-          />{" "}
-          I'm an adult developer. Use{" "}
-          {provider === "gemini" ? "Gemini" : "Groq"} for this example. Sends
-          public facts, topic and language only. Free services may retain and
-          review data.
-        </label>
-      )}
+      {provider &&
+        !loading &&
+        permitted.includes(text.trim().toLowerCase()) && (
+          <label className="block text-sm mt-3">
+            <input
+              type="checkbox"
+              checked={external}
+              onChange={(e) => consent(e.target.checked)}
+            />{" "}
+            I'm an adult developer. Use{" "}
+            {provider === "gemini" ? "Gemini" : "Groq"} for this example. Sends
+            public facts, topic and language only. Free services may retain and
+            review data.
+          </label>
+        )}
     </form>
   );
   return (
