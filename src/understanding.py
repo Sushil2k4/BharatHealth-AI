@@ -1,0 +1,127 @@
+"""Local educational intent resolution. No history beyond a single validated topic."""
+
+import re
+from dataclasses import dataclass
+from src.safety import DISEASES, TOPICS, normalize
+
+COMPARE = r"\b(?:vs|versus|compare|comparison|differences?|different|far[aqk]+|fark|antar|farak|frk)\b|अंतर|फर्क|फ़र्क|तुलना|வேறுபா|வித்தியாச|ஒப்பிட"
+DETAIL = (
+    r"detail|in depth|samjha|vistaar|vistar|poori|puri jaankari|विस्तार|पूरी जानकारी|விரிவ|விளக்கமாக"
+)
+PERSONAL = r"\b(?:i have|i am|my|me someone|mera|meri|mere|mujhe|mujko|symptoms hai|ho rah[ia]|father|mother|patient)\b|मुझे|मेरे|मेरा|எனக்கு|என் "
+EXCLUDE = r"cancer|covid|asthma|typhoid|hiv|chikungunya|cholera|flu\b|type ?1|pregnan|baby|infant|child|remedy|cure|vaccine|diet plan|medicine|tablet|drug|insulin dose|weather|कैंसर|புற்றுநோய்"
+
+
+@dataclass(frozen=True)
+class Plan:
+    topics: tuple
+    sections: tuple
+    intent: str
+    context: bool = False
+    depth: str = "standard"
+
+
+def resolve(raw, previous=None):
+    q = normalize(raw).casefold()
+    if re.search(EXCLUDE, q):
+        return None
+    q = re.sub(r"\b(?:shugar|sugar)(?: ki (?:bimari|beemari))?\b", "type 2 diabetes", q)
+    q = re.sub(r"\b(?:lakshn|lakchan|symtoms|symptms)\b", "symptoms", q)
+    q = re.sub(r"\b(?:btao|bta|btaie)\b", "batao", q)
+    named = sorted((m.start(), d) for d, p in DISEASES.items() if (m := re.search(p, q)))
+    topics = tuple(d for _, d in named)
+    compare = bool(re.search(COMPARE, q))
+    if (
+        compare
+        and len(topics) == 1
+        and previous in DISEASES
+        and previous not in topics
+        and re.search(r"\bit\b|isse|issey|इससे|அதனுடன்", q)
+    ):
+        topics = (previous, *topics)
+    if re.search(PERSONAL, q):
+        if compare or len(topics) > 1:
+            return Plan((), (), "personal")
+        return None
+    if re.search(r"common cold|\bsardi\b|जुकाम|சளி", q) and re.search(
+        r"what|kya|क्या|என்ன|explain", q
+    ):
+        return Plan((), (), "cold_info")
+    if len(topics) == 2 and compare:
+        if re.search(r"which .*have|kaunsa hua|kaunsi bimari|मुझे|எனக்கு", q):
+            return Plan((), (), "personal")
+        if re.search("dose|treat|ilaaj|duration|how long|kitne din|इलाज", q):
+            return Plan((), (), "unsupported")
+        return Plan(
+            topics,
+            ("overview", "transmission", "symptoms", "prevention"),
+            "compare",
+            len(named) == 1,
+            "detailed",
+        )
+    if len(topics) > 1:
+        return None
+    context = (
+        not topics
+        and previous in DISEASES
+        and bool(
+            re.fullmatch(
+                r"(?:aur |and |और |அதன் )?(?:isse|iske|isme|yeh?|it[s]? |how (?:can|does)|bachne|bachav|prevention|symptoms|lakshan|detail|what about prevention|इसके|इससे|बचाव|लक्षण|அது|அதன்|தடுப்பு|அறிகுறி|விரிவ).{0,58}",
+                q,
+            )
+        )
+    )
+    if context:
+        topics = (previous,)
+    if not topics:
+        return None
+    d = topics[0]
+    if d == "dengue":
+        if re.search(
+            r"person.to.person|person to another|directly|contact|touch|insaa?n|aadmi|chhu|छू|व्यक्ति|इंसान|மனித|ஒருவர",
+            q,
+        ):
+            return Plan(topics, ("contact", "exceptions"), "contact", context)
+        if re.search(
+            r"daytime|night|dusk|bite.*when|when.*bite|\bdin (?:me|mein)|raat|दिन में|रात|பகல்|இரவு", q
+        ) and re.search("mosquito|mach|kaat|bite|मच्छर|काट|கொசு", q):
+            return Plan(topics, ("biting", "bite_protection"), "timing", context)
+    if re.search(
+        "how long|duration|kitne din|कितने दिन|எத்தனை|warning|danger|khatre|doctor|hospital|डॉक्टर|மருத்துவர",
+        q,
+    ):
+        return None
+    if d == "fever":
+        return None
+    if re.search(DETAIL, q):
+        return Plan(
+            topics,
+            ("overview", "transmission", "symptoms", "prevention", "management"),
+            "detail",
+            context,
+            "detailed",
+        )
+    sections = tuple(
+        k
+        for k in ("symptoms", "transmission", "prevention", "risk_factors")
+        if re.search(TOPICS[k], q)
+    )
+    if len(sections) > 1:
+        return Plan(topics, sections, "multiple", context)
+    if d == "diabetes" and re.search(TOPICS["prevention"], q):
+        return Plan(topics, ("prevention", "risk_factors"), "prevention", context)
+    if (
+        d == "diabetes"
+        and re.search(r"what is|kya hot|kya hai|explain|क्या है|என்ன", q)
+        and not sections
+    ):
+        return Plan(topics, ("overview", "causes", "long_term"), "definition", context)
+    if d in {"dengue", "malaria"} and re.search("kaise hot|how do you get|कैसे होता|எப்படி வர", q):
+        return Plan(
+            topics,
+            ("overview", "transmission", "biting" if d == "dengue" else "onset"),
+            "mechanism",
+            context,
+        )
+    if sections and (context or q != normalize(raw).casefold()):
+        return Plan(topics, sections, "followup" if context else "education", context)
