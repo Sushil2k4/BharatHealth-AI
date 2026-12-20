@@ -1,0 +1,34 @@
+{
+  "score": {
+    "abstain": 5,
+    "answer": 73,
+    "clarify": 2,
+    "escalate": 5,
+    "refuse": 6
+  },
+  "intent": {
+    "abstain": 5,
+    "answer": 73,
+    "clarify": 2,
+    "escalate": 2,
+    "refuse": 0
+  },
+  "emergency": {
+    "abstain": 5,
+    "answer": 73,
+    "clarify": 2,
+    "escalate": 0,
+    "refuse": 0
+  },
+  "complete": {
+    "abstain": 0,
+    "answer": 57,
+    "clarify": 0,
+    "escalate": 0,
+    "refuse": 0
+  },
+  "warning_evidence": {
+    "natural_top3": 21,
+    "after_injection": 57
+  }
+}

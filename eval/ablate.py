@@ -1,6 +1,6 @@
 """Replay synthetic retrieval traces to measure candidate exposure, never generate advice."""
 
-from pathlib import Path
+from eval import REPLAY
 import json
 from eval.dataset import PATH
 from src.corpus import digest, LOCK
@@ -8,7 +8,7 @@ from src.safety import normalize, refusal, emergency
 
 
 def replay():
-    out = Path("reports")
+    out = REPLAY
     runs = json.loads((out / "traces.json").read_text("utf8"))
     if digest(PATH.read_bytes().replace(b"\r\n", b"\n")) != runs["dataset"]:
         raise ValueError("Dataset drift")

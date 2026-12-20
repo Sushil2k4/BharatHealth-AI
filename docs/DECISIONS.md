@@ -12,4 +12,8 @@ The supplied text was the only available review material. The local private copy
 
 The React application supersedes the initial Streamlit brief. Preserve the original offline experiments at 3c36b89. The English index now includes an Indian TB flyer and mosquito control guidance. Dedicated warnings replace the shared fallback. The remaining sepsis passage is retained for research, never used as a missing disease warning. Raw PDF dates remain unknown when no document date is verified. The NCVBDC site footer is not a publication date. WHO page dates are reported as source dates. A 404, an untrusted certificate and malformed PDF extracts were excluded without disabling certificate checks.
 
-The production service retains the exact-claim Groq selector. A free-form generator would exceed the available validation evidence. Provider consent is explicit. Static-only hosting would leave the model endpoint inaccessible. See [deployment](DEPLOYMENT.md).
+Phase 2 retained the exact-claim Groq selector. A free-form generator would exceed the available validation evidence. Provider consent is explicit. Static-only hosting would leave the model endpoint inaccessible. See [deployment](DEPLOYMENT.md).
+
+## Phase 3 decisions
+
+The previous selection path became bounded paragraph composition for a fixed list of developer examples. Free Gemini processing has restrictions on sensitive information and medical uses. Input filtering alone cannot reliably remove personal details, so the provider request is assembled only from approved evidence and task metadata. The local assistant remains available for free-form questions. Generation never supplies emergency guidance. The conversational variant keeps the same encoder and threshold and is evaluated separately from direct E5. Influenza-only material is labeled in the explorer and withheld for general fever chat.

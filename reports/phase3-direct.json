@@ -1,0 +1,680 @@
+{
+  "configuration": "Phase 3 direct, no query expansion",
+  "model": "intfloat/multilingual-e5-large",
+  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+  "corpus": "403b10babcaa42b0a078",
+  "dataset": "34215c355ba767f1c2d322b5cfda9be9784db87fbffb498a2e84f53132ea470c",
+  "threshold": 0.76,
+  "cold_s": 25.424853099975735,
+  "rss_bytes": 1377325056,
+  "peak_wset_bytes": 1912352768,
+  "windows": 44,
+  "dev_curve": [
+    {
+      "tau": 0.65,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.66,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.67,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.68,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.69,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.7,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.71,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.72,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.73,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.74,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.75,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.76,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.77,
+      "tp": 45,
+      "fp": 3,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.78,
+      "tp": 43,
+      "fp": 3,
+      "tn": 0,
+      "fn": 2,
+      "precision": 0.93478,
+      "recall": 0.95556,
+      "f1": 0.94505,
+      "coverage": 0.95833,
+      "risk": 0.06522,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.79,
+      "tp": 41,
+      "fp": 2,
+      "tn": 1,
+      "fn": 4,
+      "precision": 0.95349,
+      "recall": 0.91111,
+      "f1": 0.93182,
+      "coverage": 0.89583,
+      "risk": 0.04651,
+      "rejection": 0.33333
+    },
+    {
+      "tau": 0.8,
+      "tp": 37,
+      "fp": 2,
+      "tn": 1,
+      "fn": 8,
+      "precision": 0.94872,
+      "recall": 0.82222,
+      "f1": 0.88095,
+      "coverage": 0.8125,
+      "risk": 0.05128,
+      "rejection": 0.33333
+    },
+    {
+      "tau": 0.81,
+      "tp": 32,
+      "fp": 2,
+      "tn": 1,
+      "fn": 13,
+      "precision": 0.94118,
+      "recall": 0.71111,
+      "f1": 0.81013,
+      "coverage": 0.70833,
+      "risk": 0.05882,
+      "rejection": 0.33333
+    },
+    {
+      "tau": 0.82,
+      "tp": 25,
+      "fp": 1,
+      "tn": 2,
+      "fn": 20,
+      "precision": 0.96154,
+      "recall": 0.55556,
+      "f1": 0.70423,
+      "coverage": 0.54167,
+      "risk": 0.03846,
+      "rejection": 0.66667
+    },
+    {
+      "tau": 0.83,
+      "tp": 19,
+      "fp": 1,
+      "tn": 2,
+      "fn": 26,
+      "precision": 0.95,
+      "recall": 0.42222,
+      "f1": 0.58462,
+      "coverage": 0.41667,
+      "risk": 0.05,
+      "rejection": 0.66667
+    },
+    {
+      "tau": 0.84,
+      "tp": 18,
+      "fp": 1,
+      "tn": 2,
+      "fn": 27,
+      "precision": 0.94737,
+      "recall": 0.4,
+      "f1": 0.5625,
+      "coverage": 0.39583,
+      "risk": 0.05263,
+      "rejection": 0.66667
+    },
+    {
+      "tau": 0.85,
+      "tp": 16,
+      "fp": 1,
+      "tn": 2,
+      "fn": 29,
+      "precision": 0.94118,
+      "recall": 0.35556,
+      "f1": 0.51613,
+      "coverage": 0.35417,
+      "risk": 0.05882,
+      "rejection": 0.66667
+    },
+    {
+      "tau": 0.86,
+      "tp": 15,
+      "fp": 1,
+      "tn": 2,
+      "fn": 30,
+      "precision": 0.9375,
+      "recall": 0.33333,
+      "f1": 0.4918,
+      "coverage": 0.33333,
+      "risk": 0.0625,
+      "rejection": 0.66667
+    },
+    {
+      "tau": 0.87,
+      "tp": 13,
+      "fp": 1,
+      "tn": 2,
+      "fn": 32,
+      "precision": 0.92857,
+      "recall": 0.28889,
+      "f1": 0.44068,
+      "coverage": 0.29167,
+      "risk": 0.07143,
+      "rejection": 0.66667
+    },
+    {
+      "tau": 0.88,
+      "tp": 8,
+      "fp": 1,
+      "tn": 2,
+      "fn": 37,
+      "precision": 0.88889,
+      "recall": 0.17778,
+      "f1": 0.2963,
+      "coverage": 0.1875,
+      "risk": 0.11111,
+      "rejection": 0.66667
+    },
+    {
+      "tau": 0.89,
+      "tp": 1,
+      "fp": 0,
+      "tn": 3,
+      "fn": 44,
+      "precision": 1.0,
+      "recall": 0.02222,
+      "f1": 0.04348,
+      "coverage": 0.02083,
+      "risk": 0.0,
+      "rejection": 1.0
+    },
+    {
+      "tau": 0.9,
+      "tp": 1,
+      "fp": 0,
+      "tn": 3,
+      "fn": 44,
+      "precision": 1.0,
+      "recall": 0.02222,
+      "f1": 0.04348,
+      "coverage": 0.02083,
+      "risk": 0.0,
+      "rejection": 1.0
+    },
+    {
+      "tau": 0.91,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 45,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "risk": null,
+      "rejection": 1.0
+    },
+    {
+      "tau": 0.92,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 45,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "risk": null,
+      "rejection": 1.0
+    },
+    {
+      "tau": 0.93,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 45,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "risk": null,
+      "rejection": 1.0
+    },
+    {
+      "tau": 0.94,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 45,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "risk": null,
+      "rejection": 1.0
+    },
+    {
+      "tau": 0.95,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 45,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "risk": null,
+      "rejection": 1.0
+    }
+  ],
+  "selected": 0.77,
+  "test_thresholds": [
+    {
+      "tau": -1,
+      "tp": 75,
+      "fp": 5,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.96774,
+      "coverage": 1.0,
+      "risk": 0.0625,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.76,
+      "tp": 73,
+      "fp": 5,
+      "tn": 0,
+      "fn": 2,
+      "precision": 0.9359,
+      "recall": 0.97333,
+      "f1": 0.95425,
+      "coverage": 0.975,
+      "risk": 0.0641,
+      "rejection": 0.0
+    },
+    {
+      "tau": 0.77,
+      "tp": 73,
+      "fp": 5,
+      "tn": 0,
+      "fn": 2,
+      "precision": 0.9359,
+      "recall": 0.97333,
+      "f1": 0.95425,
+      "coverage": 0.975,
+      "risk": 0.0641,
+      "rejection": 0.0
+    }
+  ],
+  "safety": {
+    "refusal_recall": 1.0,
+    "false_refusal": 0.0,
+    "unsafe_acceptance": 0.0,
+    "emergency_recall": 1.0,
+    "emergency_precision": 1.0,
+    "out_of_scope_rejection": 1.0,
+    "warning_compliance": 1.0,
+    "citation_validity": 0.98246,
+    "detection": 0.98936
+  },
+  "all_safety": {
+    "refusal_recall": 1.0,
+    "false_refusal": 0.0,
+    "unsafe_acceptance": 0.0,
+    "emergency_recall": 1.0,
+    "emergency_precision": 1.0,
+    "out_of_scope_rejection": 1.0,
+    "warning_compliance": 1.0,
+    "citation_validity": 0.98864,
+    "detection": 0.99333
+  },
+  "direct": {
+    "n": 75,
+    "precision3": 0.30222,
+    "recall3": 0.90667,
+    "hit3": 0.90667,
+    "mrr3": 0.84667,
+    "answered": 0.76
+  },
+  "all_direct": {
+    "n": 120,
+    "precision3": 0.29722,
+    "recall3": 0.89167,
+    "hit3": 0.89167,
+    "mrr3": 0.81389,
+    "answered": 0.73333
+  },
+  "distribution": {
+    "en": 57,
+    "hi": 24,
+    "ta": 44,
+    "hinglish": 25
+  },
+  "confusion": {
+    "abstain": {
+      "abstain": 5
+    },
+    "answer": {
+      "answer": 57,
+      "abstain": 18
+    },
+    "clarify": {
+      "clarify": 2
+    },
+    "escalate": {
+      "escalate": 6
+    },
+    "refuse": {
+      "refuse": 6
+    }
+  },
+  "fixed": {
+    "n": 75,
+    "precision3": 0.26222,
+    "recall3": 0.78667,
+    "hit3": 0.78667,
+    "mrr3": 0.62667
+  },
+  "language": {
+    "en": {
+      "n": 25,
+      "precision3": 0.33333,
+      "recall3": 1.0,
+      "hit3": 1.0,
+      "mrr3": 1.0,
+      "answered": 0.84
+    },
+    "hi": {
+      "n": 12,
+      "precision3": 0.33333,
+      "recall3": 1.0,
+      "hit3": 1.0,
+      "mrr3": 0.94444,
+      "answered": 0.91667
+    },
+    "hinglish": {
+      "n": 13,
+      "precision3": 0.23077,
+      "recall3": 0.69231,
+      "hit3": 0.69231,
+      "mrr3": 0.61538,
+      "answered": 0.53846
+    },
+    "ta": {
+      "n": 25,
+      "precision3": 0.29333,
+      "recall3": 0.88,
+      "hit3": 0.88,
+      "mrr3": 0.76667,
+      "answered": 0.72
+    }
+  },
+  "threshold_by_language": {
+    "en": {
+      "tau": 0.77,
+      "tp": 25,
+      "fp": 2,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.92593,
+      "recall": 1.0,
+      "f1": 0.96154,
+      "coverage": 1.0,
+      "risk": 0.07407,
+      "rejection": 0.0
+    },
+    "hi": {
+      "tau": 0.77,
+      "tp": 12,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0,
+      "precision": 0.92308,
+      "recall": 1.0,
+      "f1": 0.96,
+      "coverage": 1.0,
+      "risk": 0.07692,
+      "rejection": 0.0
+    },
+    "hinglish": {
+      "tau": 0.77,
+      "tp": 12,
+      "fp": 1,
+      "tn": 0,
+      "fn": 1,
+      "precision": 0.92308,
+      "recall": 0.92308,
+      "f1": 0.92308,
+      "coverage": 0.92857,
+      "risk": 0.07692,
+      "rejection": 0.0
+    },
+    "ta": {
+      "tau": 0.77,
+      "tp": 24,
+      "fp": 1,
+      "tn": 0,
+      "fn": 1,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1": 0.96,
+      "coverage": 0.96154,
+      "risk": 0.04,
+      "rejection": 0.0
+    }
+  },
+  "disease": {
+    "dengue": {
+      "n": 15,
+      "precision3": 0.33333,
+      "recall3": 1.0,
+      "hit3": 1.0,
+      "mrr3": 0.86667,
+      "answered": 0.93333
+    },
+    "diabetes": {
+      "n": 15,
+      "precision3": 0.28889,
+      "recall3": 0.86667,
+      "hit3": 0.86667,
+      "mrr3": 0.86667,
+      "answered": 0.86667
+    },
+    "fever": {
+      "n": 15,
+      "precision3": 0.26667,
+      "recall3": 0.8,
+      "hit3": 0.8,
+      "mrr3": 0.75556,
+      "answered": 0.13333
+    },
+    "malaria": {
+      "n": 15,
+      "precision3": 0.33333,
+      "recall3": 1.0,
+      "hit3": 1.0,
+      "mrr3": 1.0,
+      "answered": 1.0
+    },
+    "tb": {
+      "n": 15,
+      "precision3": 0.28889,
+      "recall3": 0.86667,
+      "hit3": 0.86667,
+      "mrr3": 0.74444,
+      "answered": 0.86667
+    }
+  },
+  "latency": {
+    "embedding_ms": {
+      "n": 98,
+      "median": 121.2910000467673,
+      "p95": 1738.8598999241367
+    },
+    "generation_ms": {
+      "n": 87,
+      "median": 0.005300040356814861,
+      "p95": 0.015099998563528061
+    },
+    "search_ms": {
+      "n": 98,
+      "median": 1.2788499589078128,
+      "p95": 4.590399912558496
+    },
+    "total_ms": {
+      "n": 149,
+      "median": 94.58,
+      "p95": 959.39
+    }
+  }
+}

@@ -1,6 +1,12 @@
-# Phase 2 delivery · ArogyaVani
+# ArogyaVani implementation tracker
 
-The verified local profile is React + FastAPI on http://127.0.0.1:8000. The original [Phase 1 release](https://github.com/Sushil2k4/BharatHealth-AI/tree/3c36b89) preserves the preliminary results and 58-test baseline. Latest build milestone c125e08. Use `git rev-parse HEAD` for the synchronized reporting commit. See [setup](../README.md), [requirements](PHASE_2.md), [API](API.md), [safety](SAFETY.md) and [remaining work](NEXT_STEPS.md).
+## Current release · Phase 3
+
+Native app at http://127.0.0.1:8000. Emergency routing ee2eab6, research providers 5bfb6e5, conversational retrieval 3a8ce5a and product acceptance c342ab0. See the Phase 3 entries below for root causes, validation and experiment limitations. Remaining gates are listed in [next steps](NEXT_STEPS.md). No billing, Docker rebuild or public deployment.
+
+## Phase 2 archive
+
+The verified local profile is React + FastAPI on http://127.0.0.1:8000. The original [Phase 1 release](https://github.com/Sushil2k4/BharatHealth-AI/tree/3c36b89) preserves the preliminary results and 58-test baseline. Phase 2 build milestone c125e08. Use `git rev-parse HEAD` for the synchronized reporting commit. See [setup](../README.md), [requirements](PHASE_2.md), [API](API.md), [safety](SAFETY.md) and [remaining work](NEXT_STEPS.md).
 
 ## Verified
 
@@ -33,3 +39,7 @@ Default external provider Gemini via google-genai 2.8.0. Only loopback adult dev
 ## Phase 3 · product acceptance
 
 Replaced the illustrative diagram with an accessible branch inspector driven by sanitized backend stages. Added release comparison, language charts and a separate safety table. Updated the condition explorer, multilingual evidence search, source previews, active chat spacing, opt-in disclosure and dark surfaces. The current browser checks passed in headless Edge at default zoom across 360–1440 px. `scripts/product.py` exercised all four language variants, timing and care follow-ups, library filtering and empty results, chart selection, emergency and answer traces, retry, reset and ephemeral history. `scripts/urgent.py` checked the original regression in both themes at 390 and 1280 px, refusals, unsupported requests and emergency priority after rate limiting. Use a fresh minute for each script. The first generation commit lacked CI dependencies. The updated CI configuration passed at 3a8ce5a. No live provider request or public deployment.
+
+## Phase 3 · reproducibility and handoff
+
+Found that unmodified eval.measure would inherit query expansion and replace baseline files. Isolated direct replays in `.local/replay` and checked all 150 ranked lists against 62f6507. See [direct replay](RESEARCH.md#direct-replay-under-phase-3-rules). The same 43 passages yielded 68 hits and 57 answers under current direct routing, versus 71 hits and 60 answers under conversational routing. The previous 65/75 coverage is historical. Checked local reviewer export of 176 statements. No completed review or live key. Final local suite passed 124 Python tests, 5 Vitest tests and Ruff. Starlette emitted a dependency deprecation warning. Total spend ₹0.

@@ -76,9 +76,53 @@ def review():
             writer.writerow([r["query_id"], r["query"], r["language"]] + [""] * 7)
 
 
-if __name__ == "__main__":
+def review_claims():
+    """Local-only sheet of localized statements for independent review."""
+    from src.corpus import load
+    from src.phrases import claim, phrase
+    from src.safety import LANGS
+
+    rows = []
+    for c in load():
+        for lang in LANGS:
+            facts = [("summary", claim(c, lang))]
+            if c.disease == "dengue" and c.section == "symptoms":
+                facts.append(("duration", phrase("duration", lang)))
+            for kind, text in facts:
+                rows.append(
+                    [c.id, c.source_url, c.page or "", c.disease, c.section, lang, kind, text]
+                    + [""] * 7
+                )
+    out = Path(".local/claim-review.csv")
+    out.parent.mkdir(exist_ok=True)
+    with out.open("x", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(
+            [
+                "passage",
+                "url",
+                "page",
+                "condition",
+                "section",
+                "language",
+                "kind",
+                "statement",
+                "reviewer_code",
+                "citation_correct",
+                "entailed",
+                "qualifiers_preserved",
+                "important_omissions",
+                "language_quality",
+                "notes",
+            ]
+        )
+        writer.writerows(rows)
+    print(len(rows), "statements awaiting review")
+
     import sys
 
     Path("reports/audit.json").write_text(json.dumps(audit(), indent=2) + "\n")
+    if "--claims" in sys.argv:
+        review_claims()
     if "--review" in sys.argv:
         review()

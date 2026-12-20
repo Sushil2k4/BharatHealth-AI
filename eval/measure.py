@@ -4,7 +4,7 @@ import json
 import time
 import psutil
 import sys
-from pathlib import Path
+from eval import REPLAY
 from eval.dataset import PATH
 from src.corpus import digest
 from src.search import Index, passage, MODEL, REV
@@ -44,7 +44,7 @@ def run(translate=False):
     rows = []
     for case in cases:
         q = case["query"]
-        r = ask(q, lambda: index, selected=case["language"])
+        r = ask(q, lambda: index, selected=case["language"], expand=False)
         trace = r.trace
         top = trace.get("top3") or [(h.chunk.id, h.score) for h in index.search(q)]
         ids = [h.chunk.id for h in r.citations]
@@ -62,9 +62,10 @@ def run(translate=False):
         )
         if len(rows) % 30 == 0:
             print(len(rows), flush=True)
-    out = Path("reports")
-    out.mkdir(exist_ok=True)
+    out = REPLAY
+    out.mkdir(exist_ok=True, parents=True)
     result = dict(
+        configuration="Phase 3 direct, no query expansion",
         model=MODEL,
         revision=REV,
         corpus=index.version,

@@ -84,3 +84,24 @@ def test_no_sensitive_requests(client, monkeypatch):
     assert providers.configured() is None
     assert ask(Q, Dummy, external=True).trace["mode"] == "local"
     client.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "peer,opt_in,expected",
+    [("127.0.0.1", True, "fallback"), ("127.0.0.1", False, "local"), ("testclient", True, "local")],
+)
+def test_server_enforces_research_boundary(client, monkeypatch, peer, opt_in, expected):
+    from fastapi.testclient import TestClient
+    from src import api
+
+    monkeypatch.setattr(api, "index", Dummy)
+    monkeypatch.setattr(api, "limited", lambda ip: False)
+    client.models.generate_content.side_effect = TimeoutError()
+    web = TestClient(api.app, client=(peer, 50000))
+    result = web.post("/api/chat", json={"text": Q, "external": opt_in}).json()
+    assert result["mode"] == expected and result["action"] == "answer"
+    assert client.call_count == int(expected == "fallback")
+    assert "synthetic" not in str(result)
+    if expected == "fallback":
+        assert result["trace"]["stages"]["provider"] == "failed"
+        assert result["trace"]["stages"]["local"] == "ran"

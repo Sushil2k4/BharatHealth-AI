@@ -3,9 +3,7 @@ import json
 import math
 import statistics
 from collections import Counter
-from pathlib import Path
-
-OUT = Path("reports")
+from eval import REPLAY as OUT
 
 
 def ratio(a, b):
@@ -27,7 +25,7 @@ def retrieval(rows, mode="direct"):
         recall3=ratio(found, n),
         hit3=ratio(found, n),
         mrr3=ratio(sum(1 / i for i in ranks if i), n),
-        answered=ratio(sum(r["actual"] == "answer" for r in rs), n),
+        answered=ratio(sum(r["actual"] == "answer" for r in rs), n) if mode == "direct" else None,
     )
 
 
@@ -139,7 +137,7 @@ def report():
             )
     (OUT / "summary.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
     lines = [
-        "# ArogyaVani · offline pilot",
+        "# ArogyaVani · direct retrieval replay",
         "Machine labels pending human review. Test split only. Local summaries, no LLM judge.",
         "",
         "| Method | N | Precision@3 | Recall@3 | MRR@3 |",

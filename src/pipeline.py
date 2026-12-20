@@ -54,7 +54,7 @@ def retrieval_query(q, disease, section):
     return q
 
 
-def ask(raw, get_index, selected=None, external=False, throttled=False):
+def ask(raw, get_index, selected=None, external=False, throttled=False, *, expand=True):
     t = time.perf_counter()
     q = normalize(raw)
     low = q.casefold()
@@ -107,7 +107,7 @@ def ask(raw, get_index, selected=None, external=False, throttled=False):
         tau = threshold()
         index = get_index()
         stages[stage] = "ran"
-        query = retrieval_query(q, d, "duration" if duration else section)
+        query = retrieval_query(q, d, "duration" if duration else section) if expand else q
         trace["expanded"] = query != q
         stage = "embedding"
         hits = index.search(query, trace)

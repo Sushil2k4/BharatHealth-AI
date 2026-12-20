@@ -56,3 +56,13 @@ def test_limits():
         == "triggered"
     )
     assert "retrieval" not in converse("dose?", None).trace["stages"]
+
+
+def test_frozen_direct_retrieval_is_unexpanded():
+    from src.pipeline import ask
+
+    ix = ExampleIndex()
+    q = "Dengue ke symptoms kya hain?"
+    ask(q, lambda: ix, expand=False)
+    ask(q, lambda: ix)
+    assert ix.queries == [q, "dengue symptoms. " + q]

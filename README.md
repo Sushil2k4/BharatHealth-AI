@@ -6,7 +6,7 @@ Ask questions in English, Hindi, Hinglish or Tamil. Explore cited public health 
 
 ![ArogyaVani assistant](assets/product/welcome.png)
 
-[Mobile](assets/product/mobile-chat.png) · [Conversation](assets/product/followup.png) · [Citations](assets/product/citations.png) · [Research lab](assets/product/research.png) · [Interactive architecture](assets/product/architecture.png) · [All captures](assets/product)
+[Emergency alert](assets/product/emergency.png) · [Duration follow-up](assets/product/duration.png) · [Mobile](assets/product/mobile-chat.png) · [Conversation](assets/product/followup.png) · [Citations](assets/product/citations.png) · [Research lab](assets/product/research.png) · [Interactive architecture](assets/product/architecture.png) · [All captures](assets/product)
 
 > Educational prototype awaiting clinical and language review. Do not use it for diagnosis, prescribing or triage. For emergencies in India, [call 112](https://www.mha.gov.in/index.php/scheme/dial-112-emergency-response-support-system-erss). No endorsement by public authorities. Keep personal details out of questions.
 
@@ -45,12 +45,12 @@ flowchart LR
  G -->|missing| A[Abstain]
  G -->|match| W[Filtered warning lookup]
  W -->|missing| A
- W --> S[Local summary or optional Groq selection]
+ W --> S[Local summary or opt-in Gemini or Groq composition]
  S --> V[Validate claim and citation]
  V --> O[Localized response with warning]
 ```
 
-The browser keeps ten turns in memory. Only the immediately preceding answered topic can carry over. The optional provider receives the question and relevant evidence when the user opts in. The default path selects a localized summary bound to a verified passage. Explore conditions, filter the evidence library or inspect sanitized traces without disabling safety checks. [API and architecture](docs/API.md) · [Safety and limitations](docs/SAFETY.md) · [Source manifest](data/manifest.json).
+The browser keeps ten turns in memory. Only the immediately preceding answered topic can carry over. Gemini is the default external provider. Only fixed educational examples on the private loopback server support opt-in developer experiments. The provider receives a topic, language, public excerpts and localized facts. Free-form questions remain with the app. See [configuration and terms](docs/DEPLOYMENT.md#optional-developer-experiments). The default path selects a localized summary bound to a verified passage. Explore conditions, filter the evidence library or inspect sanitized traces without disabling safety checks. [API and architecture](docs/API.md) · [Safety and limitations](docs/SAFETY.md) · [Source manifest](data/manifest.json).
 
 ## What we measured
 
@@ -59,12 +59,17 @@ The browser keeps ten turns in memory. Only the immediately preceding answered t
 | [Original 32 passages](https://github.com/Sushil2k4/BharatHealth-AI/tree/3c36b89/reports) |75|31.56%|94.67%|.8756|
 | 43 passages, section aware |75|30.22%|90.67%|.8467|
 | 44 fixed windows |75|26.22%|78.67%|.6267|
+| [43 conversational](reports/phase3.json) |75|31.56%|94.67%|.9000|
+
+The conversational variant retrieved 71/75 assigned sections and answered 60/75. More conservative fever handling reduced coverage. Hinglish retrieval improved from 9/13 to 11/13. A separate [synthetic emergency set](reports/emergency.json) had 24 true positives and 24 true negatives. Human assessment remains outstanding.
+
+Under the new guardrails the [isolated direct replay](reports/phase3-direct.json) answered 57/75 with unchanged rankings. The following figures describe the historical Phase 2 run.
 
 The expanded collection retrieved the single labeled passage for 68 questions. The complete direct pipeline answered 65 and abstained on 10. All 19 held-out challenge actions matched expectations, including six emergencies. The synthetic benchmark uses one relevant passage per positive, so precision@3 cannot exceed 33.33%. These are retrieval and routing results only. Translation and independent semantic faithfulness results are pending. [Research design](docs/RESEARCH.md) · [Case outcomes](reports/cases.csv) · [Release status](docs/PROGRESS.md).
 
 ## Verification
 
-Run from another activated terminal at the repository root. The browser test uses Edge on Windows or Chromium on Linux (`python -m playwright install chromium`). It expects a fresh local server and updates screenshots. Offline evaluation overwrites reports. Preserve human annotations separately.
+Run from another activated terminal at the repository root. The browser test uses Edge on Windows or Chromium on Linux (`python -m playwright install chromium`). It expects a fresh local server and updates screenshots. Direct replays go to `.local/replay`. The conversational and emergency scripts regenerate their own Phase 3 files. Keep human annotations separate.
 
 ```sh
 ruff check .
@@ -73,12 +78,14 @@ python -m pytest -q
 npm test --prefix frontend
 python -m scripts.smoke
 python scripts/product.py
-python -m eval.dataset
 python -m eval.measure
 python -m eval.report
 python -m eval.ablate
 python -m eval.audit
-python -m eval.conversations
+python -m eval.guardrails
+python -X utf8 -m eval.phase3
+# Run in a fresh rate-limit window
+python scripts/urgent.py
 ```
 
 [Academic attribution and viva](docs/VIVA.md) · [Review corrections](docs/DECISIONS.md) · [Contributing](CONTRIBUTING.md) · [Privacy](SECURITY.md)
