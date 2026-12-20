@@ -1,4 +1,4 @@
-# ArogyaVani · offline pilot
+# BharatHealth AI · offline pilot
 Machine labels pending human review. Test split only. Local summaries, no LLM judge.
 
 | Method | N | Precision@3 | Recall@3 | MRR@3 |

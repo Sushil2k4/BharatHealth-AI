@@ -1,10 +1,10 @@
-# ArogyaVani
+# BharatHealth AI
 
-**Understand your health, in your language.** Powered by BharatHealthAI.
+**Understand your health, in your language.**
 
 Ask questions in English, Hindi, Hinglish or Tamil. Explore cited public health passages about dengue, malaria, tuberculosis, type 2 diabetes and acute fever. Source excerpts remain in English. Fever alone cannot establish a viral cause. Seasonal influenza is one qualified example.
 
-![ArogyaVani assistant](assets/product/welcome.png)
+![BharatHealth AI assistant](assets/product/welcome.png)
 
 [Emergency alert](assets/product/emergency.png) · [Duration follow-up](assets/product/duration.png) · [Mobile](assets/product/mobile-chat.png) · [Conversation](assets/product/followup.png) · [Citations](assets/product/citations.png) · [Research lab](assets/product/research.png) · [Interactive architecture](assets/product/architecture.png) · [All captures](assets/product)
 
@@ -27,7 +27,7 @@ python -m src.search
 python -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-On Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`. Open [ArogyaVani](http://127.0.0.1:8000). No provider key required. See [deployment](docs/DEPLOYMENT.md) for Docker, Vite development, gated accounts and free hosting constraints. Streamlit remains a legacy internal view only. Native execution was verified. The Phase 2 Docker build was interrupted during image unpacking due to disk exhaustion.
+On Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`. Open [BharatHealth AI](http://127.0.0.1:8000). No provider key required. See [deployment](docs/DEPLOYMENT.md) for Docker, Vite development, gated accounts and free hosting constraints. Streamlit remains a legacy internal view only. Native execution was verified. The Phase 2 Docker build was interrupted during image unpacking due to disk exhaustion.
 
 ## How it works
 

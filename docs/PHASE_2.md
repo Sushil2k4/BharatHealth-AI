@@ -1,4 +1,6 @@
-# BharatHealthAI / ArogyaVani — Phase 2: Comprehensive Product Transformation, Research Completion and Production-Quality Engineering
+> Historical requirements with current naming. Original wording is preserved at Git revision 7f13b22.
+
+# BharatHealth AI — Phase 2: Comprehensive Product Transformation, Research Completion and Production-Quality Engineering
 
 ## 1. Critical feedback on the current implementation
 
@@ -48,7 +50,7 @@ Maintain backward compatibility where practical.
 
 ## 3. Product identity and branding
 
-The product is ArogyaVani, powered by BharatHealthAI.
+The product is BharatHealth AI.
 
 Treat it as an independent healthcare information and research platform.
 
@@ -81,7 +83,7 @@ The public-facing identity must communicate:
 - Scientific credibility.
 - Privacy-conscious design.
 
-Use ArogyaVani as the primary consumer-facing brand and BharatHealthAI as the underlying research framework.
+Use BharatHealth AI throughout.
 
 Develop a coherent visual identity with a distinctive, minimal healthcare-inspired logo or original SVG brand mark.
 
@@ -204,7 +206,7 @@ Redesign it completely.
 
 Create a polished initial welcome state featuring:
 
-- ArogyaVani branding.
+- BharatHealth AI branding.
 - A concise explanation of what the assistant can help with.
 - Supported languages.
 - Contextually useful suggested questions.
@@ -503,7 +505,7 @@ Condition detail pages should include:
 - Warning signs.
 - Source references.
 - Related educational questions.
-- Ask ArogyaVani functionality.
+- Ask BharatHealth AI functionality.
 
 Use appropriate visual organization rather than repetitive generic cards.
 
@@ -986,7 +988,7 @@ Commit and push each verified milestone.
 The transformation is successful only when:
 
 - The public-facing product no longer looks like a generic Streamlit assignment.
-- ArogyaVani has a coherent independent product identity.
+- BharatHealth AI has a coherent independent product identity.
 - Unnecessary university branding is removed.
 - The modern frontend is connected to the real backend.
 - The chatbot is natural, multilingual and useful within its evidence boundaries.

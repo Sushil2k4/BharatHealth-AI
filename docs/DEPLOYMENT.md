@@ -5,10 +5,10 @@
 Use [the README setup](../README.md) from the repository root. The production server binds to localhost on port 8000 with access logging off. The Vite developer option is `npm run dev --prefix frontend` in another terminal with the API running. It proxies /api to port 8000. Restart the Python worker after source or corpus updates. Use one worker to avoid duplicating E5 memory.
 
 ```sh
-docker build -t arogyavani:v2 .
-docker run --rm -d --name arogyavani-v2 -p 127.0.0.1:8510:8000 arogyavani:v2
+docker build -t bharathealthai:v2 .
+docker run --rm -d --name bharathealthai-v2 -p 127.0.0.1:8510:8000 bharathealthai:v2
 curl -f http://127.0.0.1:8510/api/health
-docker stop arogyavani-v2
+docker stop bharathealthai-v2
 ```
 
 **Phase 2 Docker verification is incomplete.** The build completed npm, Python dependencies, all 43 passages and E5 indexing. Docker filled C: while unpacking the image on Windows. The build was interrupted, and clearing the project’s PyTorch package cache recovered about 3.18 GB. Docker layers can still occupy space. Use the verified native app. Before retrying, allocate Docker storage on a drive with adequate headroom and confirm the health endpoint and a real chat request. No indiscriminate pruning or virtual disk manipulation was performed.

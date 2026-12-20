@@ -1,1 +1,1 @@
-"""ArogyaVani research application."""
+"""BharatHealth AI research application."""

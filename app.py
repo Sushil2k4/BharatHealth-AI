@@ -7,7 +7,7 @@ from src.search import Index
 from src.pipeline import ask
 from src.phrases import claim, phrase
 
-st.set_page_config(page_title="ArogyaVani · BharatHealthAI", page_icon="🌿", layout="wide")
+st.set_page_config(page_title="BharatHealth AI", page_icon="🌿", layout="wide")
 st.html("""<style>
 [data-testid="stAppDeployButton"]{display:none}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{color:#e2f4fa!important}
@@ -53,13 +53,13 @@ NAMES = dict(
 )
 LANG = {"Auto": None, "English": "en", "हिन्दी": "hi", "Hinglish": "hinglish", "தமிழ்": "ta"}
 with st.sidebar:
-    st.markdown(f'<div class="brand">{MARK}BharatHealthAI</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="brand">{MARK}BharatHealth AI</div>', unsafe_allow_html=True)
     page = st.radio("Workspace", PAGES, label_visibility="collapsed")
     st.divider()
     st.markdown("**Academic prototype**")
-    st.caption("BharatHealthAI · Internal research view")
+    st.caption("BharatHealth AI · Internal research view")
     st.caption("No clinical validation. In an emergency in India, call 112 immediately.")
-st.html('<div class="kicker">ArogyaVani &nbsp; / &nbsp; Public health research</div>')
+st.html('<div class="kicker">BharatHealth AI &nbsp; / &nbsp; Public health research</div>')
 
 
 @st.cache_resource(show_spinner=False)
@@ -128,7 +128,7 @@ def chat():
         with st.chat_message("user", avatar=":material/person:"):
             st.text(question)
         with st.chat_message("assistant", avatar=":material/health_and_safety:"):
-            st.caption(f"ArogyaVani    /    {r.action.title()}    /    {r.lang.upper()}")
+            st.caption(f"BharatHealth AI    /    {r.action.title()}    /    {r.lang.upper()}")
             if r.action == "escalate":
                 st.error(r.text)
                 st.markdown("[India emergency service](https://112.gov.in/)")
@@ -269,9 +269,9 @@ elif page == PAGES[4]:
             st.subheader(f"{i:02}   {title}")
             st.write(detail)
 else:
-    st.title("About ArogyaVani")
+    st.title("About BharatHealth AI")
     st.write(
-        "BharatHealthAI: A Cross-Lingual, Source-Grounded RAG Framework with Deterministic Clinical Guardrails for Vernacular Health Advisory"
+        "BharatHealth AI: A Cross-Lingual, Source-Grounded RAG Framework with Deterministic Clinical Guardrails for Vernacular Health Advisory"
     )
     st.write("Internal research interface · See the React app for the public experience.")
     st.write("Divyansh Kumar Singh and Sushil Kumar Mishra · Guided by Dr. S. Delsi Robinsha")

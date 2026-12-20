@@ -108,7 +108,8 @@ a:hover,
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 23px;
+  font-size: 19px;
+  white-space: nowrap;
   font-weight: 750;
   letter-spacing: -1px;
   margin: 0 8px 28px;
@@ -1093,5 +1094,20 @@ th {
   .branchrow button {
     padding: 10px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .brand {
+    font-size: 17px;
+  }
+  .brand img {
+    width: 28px;
+  }
+}
+@media (max-width: 390px) {
+  header .mobile {
+    font-size: 13px;
+    white-space: nowrap;
   }
 }

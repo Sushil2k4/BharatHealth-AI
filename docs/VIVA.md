@@ -18,7 +18,7 @@ Start with the commands in the README. Show the evidence library and its SHA-256
 
 ## Academic attribution
 
-**BharatHealthAI: A Cross-Lingual, Source-Grounded RAG Framework with Deterministic Clinical Guardrails for Vernacular Health Advisory**
+**BharatHealth AI: A Cross-Lingual, Source-Grounded RAG Framework with Deterministic Clinical Guardrails for Vernacular Health Advisory**
 
 SRM Institute of Science and Technology · School of Computing · Department of Computing Technologies · 21CSP401L Major Project · Batch B679. Divyansh Kumar Singh and Sushil Kumar Mishra, guided by Dr. S. Delsi Robinsha. Educational objectives align with SDG 3 and SDG 10.
 

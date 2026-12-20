@@ -1,4 +1,6 @@
-# MASTER IMPLEMENTATION PROMPT — BHARATHEALTHAI (AROGYAVANI)
+> Historical requirements with current naming. Original wording is preserved at Git revision 7f13b22.
+
+# MASTER IMPLEMENTATION PROMPT — BharatHealth AI
 
 ## 1. Role and operating instructions
 
@@ -32,13 +34,13 @@ Ask me for assistance only when genuinely necessary, such as authentication, API
 
 ## 2. Project identity and academic context
 
-**Project Name:** BharatHealthAI
+**Project Name:** BharatHealth AI
 
-**Application Name:** ArogyaVani
+**Application Name:** BharatHealth AI
 
 **Official Academic Title:**
 
-BharatHealthAI: A Cross-Lingual, Source-Grounded RAG Framework with Deterministic Clinical Guardrails for Vernacular Health Advisory
+BharatHealth AI: A Cross-Lingual, Source-Grounded RAG Framework with Deterministic Clinical Guardrails for Vernacular Health Advisory
 
 **Institution:** SRM Institute of Science and Technology
 
@@ -79,7 +81,7 @@ Official organizations such as WHO, MoHFW and NCVBDC publish authoritative publi
 
 General-purpose LLMs may produce unsupported medical recommendations, fabricate citations, recommend inappropriate medication or fail to recognize emergency symptoms.
 
-BharatHealthAI must address these limitations through:
+BharatHealth AI must address these limitations through:
 
 - Direct cross-lingual retrieval over English public health documents.
 - Section-aware clinical document ingestion.
@@ -994,9 +996,9 @@ Avoid excessive gradients, unnecessary animations, distracting decorations and g
 
 ### Application branding
 
-Primary brand: **BharatHealthAI**
+Primary brand: **BharatHealth AI**
 
-Product name: **ArogyaVani**
+Product name: **BharatHealth AI**
 
 Suggested tagline:
 
@@ -2110,7 +2112,7 @@ When encountering an authentication blocker, complete all independent work befor
 
 Prioritize a complete, reliable, evidence-grounded, academically defensible and professionally engineered application over superficial feature quantity.
 
-Build BharatHealthAI into an exceptional final-year major project that demonstrates meaningful AI/ML research, responsible healthcare information delivery, multilingual NLP, retrieval-augmented generation, software engineering and practical deployment.
+Build BharatHealth AI into an exceptional final-year major project that demonstrates meaningful AI/ML research, responsible healthcare information delivery, multilingual NLP, retrieval-augmented generation, software engineering and practical deployment.
 
 ## TOKEN EFFICIENCY AND CONTEXT MANAGEMENT
 

@@ -50,7 +50,7 @@ const extra = {
     "Testing",
     "Causes",
     "Complications",
-    "Ask ArogyaVani",
+    "Ask BharatHealth AI",
   ],
   hi: [
     "ठीक होने के बाद",
@@ -61,7 +61,7 @@ const extra = {
     "जाँच",
     "कारण",
     "जटिलताएँ",
-    "आरोग्यवाणी से पूछें",
+    "BharatHealth AI से पूछें",
   ],
   ta: [
     "மீட்பு",
@@ -72,7 +72,7 @@ const extra = {
     "பரிசோதனை",
     "காரணங்கள்",
     "சிக்கல்கள்",
-    "ஆரோக்யவாணியிடம் கேளுங்கள்",
+    "BharatHealth AI இடம் கேளுங்கள்",
   ],
   hinglish: [
     "Recovery",
@@ -83,7 +83,7 @@ const extra = {
     "Jaanch",
     "Wajah",
     "Complications",
-    "ArogyaVani se poochhein",
+    "BharatHealth AI se poochhein",
   ],
 };
 const more = [
@@ -446,8 +446,8 @@ export function About() {
   return (
     <>
       <p>
-        ArogyaVani helps people explore official health information across
-        languages. BharatHealthAI is the research framework behind it.
+        BharatHealth AI helps people explore official health information across
+        languages.
       </p>
       <section className="panel">
         <h2>Why multilingual retrieval?</h2>

@@ -87,7 +87,7 @@ function Reply({ r }: { r: Answer }) {
     <div className="reply">
       <div className="flex gap-2 items-center mb-3">
         <img width="25" src="/mark.svg" alt="" />
-        <strong>ArogyaVani</strong>
+        <strong>BharatHealth AI</strong>
         <small>
           ·{" "}
           {r.reason === "OUT_OF_SCOPE"
@@ -241,7 +241,7 @@ function App() {
     toggle(false);
     go(i);
     window.scrollTo(0, 0);
-    document.title = pages[i] + " · ArogyaVani";
+    document.title = pages[i] + " · BharatHealth AI";
   }
   function reset() {
     controller.current?.abort();
@@ -325,7 +325,7 @@ function App() {
     <>
       <div className="brand">
         <img src="/mark.svg" width="36" alt="" />
-        ArogyaVani
+        BharatHealth AI
       </div>
       <button className="primary" onClick={reset}>
         <Plus /> New conversation
@@ -357,7 +357,7 @@ function App() {
         </div>
       </div>
       <small>
-        Powered by <b>BharatHealthAI</b>
+        <b>Health education</b>
       </small>
     </>
   );
@@ -373,7 +373,7 @@ function App() {
       <textarea
         ref={field}
         maxLength={600}
-        aria-label="Ask ArogyaVani"
+        aria-label="Ask BharatHealth AI"
         placeholder="Ask a health question…"
         value={text}
         onChange={(e) => {
@@ -468,7 +468,7 @@ function App() {
             </Dialog.Portal>
           </Dialog.Root>
           <span className="desktop">{pages[page]}</span>
-          <span className="mobile">ArogyaVani</span>
+          <span className="mobile">BharatHealth AI</span>
           <div className="grow" />
           {!welcome && (
             <button

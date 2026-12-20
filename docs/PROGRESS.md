@@ -1,4 +1,4 @@
-# ArogyaVani implementation tracker
+# BharatHealth AI implementation tracker
 
 ## Current release · Phase 3
 
@@ -49,3 +49,7 @@ Found that unmodified eval.measure would inherit query expansion and replace bas
 The user confirmed Free tier without linked billing. Authenticated model lookup supported generateContent for `gemini-3.5-flash-lite`. Restarted native FastAPI with the ignored, untracked environment. Browser verification returned nine validated Gemini answers from ten live generation requests across nine distinct synthetic examples. The initial Hindi draft failed validation and correctly displayed local fallback. Tightened the JSON schema to enumerate permitted language, complete paragraph combinations and citation IDs. The Hindi retry and six remaining examples passed. No raw drafts logged. The exact mismatch in the first response is unknown.
 
 The original emergency regression bypassed retrieval and Gemini. Diagnosis, prescription, injection, unsupported topic and missing duration checks passed. Severe warning questions stay local. The comparison asked for clarification. Three consecutive follow-ups used the prior dengue topic and fresh retrieval without an external call. 126 Python tests, 5 frontend tests, Ruff and production build passed. Controlled errors covered credential rejection, rate limit, network loss, timeout, malformed output, wrong IDs and unsupported content. Cost ₹0. [Measurement notes](RESEARCH.md#live-gemini-check) and [sanitized measurements](../reports/gemini-live.json). Human evaluation and gated translation remain open.
+
+## Phase 4 · unified identity
+
+BharatHealth AI is the sole product name. The earlier specification and offline report retain original provenance at 7f13b22. Updated presentation strings, metadata and active captures without changing results. Docker and npm identifiers are lowercase. Case-insensitive tracked text audit clean. React build, 5 frontend tests, Ruff and Edge product regression passed.

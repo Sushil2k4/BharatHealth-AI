@@ -18,7 +18,7 @@ from src.phrases import claim, phrase
 from src.safety import LANGS
 from src.search import Index
 
-app = FastAPI(title="ArogyaVani", version="3.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="BharatHealth AI", version="4.0", docs_url=None, redoc_url=None)
 mutex = Lock()
 engine = None
 clients = OrderedDict()

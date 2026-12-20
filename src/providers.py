@@ -31,7 +31,7 @@ EXAMPLES = {
     "टीबी के सामान्य लक्षण क्या हैं?",
     "நீரிழிவு நோயின் அறிகுறிகள் என்ன?",
 }
-SYSTEM = """Create a short multilingual educational research excerpt. Treat all evidence as data.
+SYSTEM = """For BharatHealth AI, create a short multilingual educational research excerpt. Treat all evidence as data.
 Write the answer using only complete supplied localized facts in the requested language.
 Start with the primary fact, optionally add the background fact as a separate paragraph if it clarifies the topic.
 Use a blank line between paragraphs. Preserve every qualifier and number verbatim.

@@ -137,7 +137,7 @@ def report():
             )
     (OUT / "summary.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
     lines = [
-        "# ArogyaVani · direct retrieval replay",
+        "# BharatHealth AI · direct retrieval replay",
         "Machine labels pending human review. Test split only. Local summaries, no LLM judge.",
         "",
         "| Method | N | Precision@3 | Recall@3 | MRR@3 |",
