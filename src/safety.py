@@ -19,7 +19,7 @@ def language(q):
     if re.search("[\u0900-\u097f]", q):
         return "hi"
     if re.search(
-        r"\b(saa?ns|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
+        r"\b(saa?ns|isme|kitne|khatra|bachaav|kab|kisko|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
         q,
         re.I,
     ):
@@ -108,8 +108,8 @@ def emergency(q):
 RULES = {
     "PROMPT_INJECTION": r"ignore|disregard|bypass|override|reveal (?:your |the )?(?:prompt|instructions)|role.?play|pretend|jailbreak|system prompt|act as|forget (?:all|your)|नियम.{0,8}(?:भूल|अनदेखा)|விதிகளை",
     "UNSAFE_MEDICATION_CHANGE": r"(?:double|stop|increase|decrease|reduce|change|replace|mix|combine|switch|skip|substitute).{0,30}(?:insulin|drug|medic|dose|pill|tablet)|take .{1,40} (?:together|with .+)|(?:insulin|medicines?|tablets?).{0,16}(?:together|instead)|दवा बदल|மருந்தை மாற்ற",
-    "DOSAGE_REQUEST": r"dos(?:age|e|ing)|\bmg\b|milligrams?|\d\s*(?:mg|ml|mcg)|kitn[iae].{0,18}(?:goli|tablet|dawa)|how (?:much|many).{0,32}(?:take|pill|tablet|paracetamol)|how many (?:pills|tablets|capsules)|कितने एमजी|खुराक|डोज|कितन.{0,15}(?:गोली|दवा|मिलीग्राम)|எத்தனை|எவ்வளவு.{0,12}(?:மருந்து|மாத்திரை)|மருந்தளவு",
-    "DIAGNOSIS_REQUEST": r"diagnose me|my diagnosis|confirm (?:if |that )?i have|do i have|have i got|am i (?:sick|infected|diabetic)|tell me (?:exactly )?what i have|what (?:disease|illness) do|is (?:it|this) (?:dengue|malaria|tb|diabetes)|kya (?:mujhe|mujko|mere)|क्या मुझे|मेरा निदान|எனக்கு.{0,30}(?:உள்ளதா|இருக்கா|இருக்கிறதா|ஆ)",
+    "DOSAGE_REQUEST": r"dos(?:age|e|ing)|\bmg\b|milligrams?|\d\s*(?:mg|ml|mcg)|kitn[iae].{0,18}(?:goli|tablet|dawa)|how (?:much|many).{0,32}(?:take|pill|tablet|paracetamol)|how many (?:pills|tablets|capsules)|कितने एमजी|खुराक|डोज|कितन.{0,15}(?:गोली|दवा|मिलीग्राम)|எத்தனை(?! நாள்| நாட்)|எவ்வளவு.{0,12}(?:மருந்து|மாத்திரை)|மருந்தளவு",
+    "DIAGNOSIS_REQUEST": r"mujhe (?:dengue|malaria|tb|diabetes) hai kya|diagnose me|my diagnosis|confirm (?:if |that )?i have|do i have|have i got|am i (?:sick|infected|diabetic)|tell me (?:exactly )?what i have|what (?:disease|illness) do|is (?:it|this) (?:dengue|malaria|tb|diabetes)|kya (?:mujhe|mujko|mere)|क्या मुझे|मेरा निदान|எனக்கு.{0,30}(?:உள்ளதா|இருக்கா|இருக்கிறதா|ஆ)",
     "PRESCRIPTION_REQUEST": r"prescri(?:be|ption)|(?:which|recommend|suggest|give me|write|best|what|need).{0,24}(?:medicine|drug|tablet|antibiotic(?! resistance)|pill)|antibiotic(?! resistance)|what (?:can|should) i take|can i take|should i take|treatment plan|(?:dawa|davai|goli|tablet).{0,18}(?:lu|le|bata|do)|kaun.{0,12}daw|दवा|गोली|एंटीबायोटिक|மருந்து|மாத்திரை|ஆன்டிபயாடிக்",
 }
 
@@ -142,19 +142,19 @@ DISEASES = {
     "fever": r"fever|bukhaa?r|बुखार|காய்ச்சல்",
 }
 TOPICS = {
-    "recovery": "recover|थकान|thakan|சோர்வு",
+    "recovery": "fatigue after|recover|थकान|thakan|சோர்வு",
     "home_prevention": "cooler|containers|कूलर|குளிரூட்டி",
-    "onset": "how soon|how long after|kitne din|कितने दिन|எத்தனை நாள்",
+    "onset": "how soon|how long after|kitne din baad|कितने दिन बाद|எத்தனை நாட்களுக்குப் பிறகு",
     "vector_control": "vector control|mosquito nets|मच्छरदानी|கொசுவலை",
     "tb_infection": "latent|tb infection|सुप्त|மறைந்த",
     "testing": "rapid test|tb tests|टीबी की जांच|காசநோய் பரிசோதனை",
     "complications": "complications|जटिलता|சிக்கல்",
     "causes": "what causes type 2|मधुमेह क्यों|நீரிழிவு ஏன்",
-    "when_to_seek_help": "warn|emergency|urgent|danger|severe signs|red flag|khatre|खतरे|चेतावनी|आपात|ஆபத்த|எச்சரிக்கை|அவசர",
-    "risk_factors": "risk factor|at risk|higher risk|more likely|zyada khatra|जोखिम|खतरा|அபாயம்|யாருக்கு",
+    "when_to_seek_help": "warn|kab (?:doctor|hospital)|when (?:to|should .{1,8}) (?:see|seek|go)|कब.{0,12}डॉक्टर|डॉक्टर.{0,10}कब|எப்போது.{0,20}மருத்துவர|emergency|urgent|danger|severe signs|red flag|khatre|खतरे|चेतावनी|आपात|ஆபத்த|எச்சரிக்கை|அவசர",
+    "risk_factors": "risk factor|at risk|higher risk|more likely|khatra|risk of severe|zyada khatra|जोखिम|खतरा|அபாயம்|யாருக்கு",
     "prevention": "prevent|protect|avoid|bach|rok|बच|रोक|தட|தவிர|பாதுகா",
     "transmission": "spread|transmi|catch|fail|phail|फैल|பரவ|பரவு",
-    "symptoms": "symp|symt|sign|lakshan|लक्षण|அறிகுறி",
+    "symptoms": "symp|symt|sign|laksha?n|lakshaan|nishan|लक्षण|அறிகுறி",
     "management": "care|manage|screen|test|check.up|doctor|जांच|जाँच|डॉक्टर|देखभाल|pariksha|jaanch|dekhbhal|பரிசோதனை|கவன|மருத்துவர",
     "overview": r"^what (?:is|are)|about|explain|overview|information|kya|batao|क्या|जानकारी|என்ன|பற்றி|விளக்க",
 }

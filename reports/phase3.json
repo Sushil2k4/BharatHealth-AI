@@ -1,0 +1,2947 @@
+{
+  "configuration": "Phase 3 conversation \u00b7 local",
+  "dataset": "34215c355ba767f1c2d322b5cfda9be9784db87fbffb498a2e84f53132ea470c",
+  "corpus": "403b10babcaa42b0a078",
+  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+  "threshold": 0.76,
+  "cold_s": 16.363241499988362,
+  "machine_labels": true,
+  "semantic_faithfulness": null,
+  "translation": null,
+  "overall": {
+    "n": 75,
+    "recall3": 0.9466666666666667,
+    "precision3": 0.31555555555555553,
+    "mrr3": 0.9,
+    "answered": 0.8
+  },
+  "language": {
+    "en": {
+      "n": 25,
+      "recall3": 1,
+      "precision3": 0.3333333333333333,
+      "mrr3": 1.0,
+      "answered": 0.84
+    },
+    "hi": {
+      "n": 12,
+      "recall3": 1,
+      "precision3": 0.3333333333333333,
+      "mrr3": 0.9444444444444444,
+      "answered": 0.9166666666666666
+    },
+    "hinglish": {
+      "n": 13,
+      "recall3": 0.8461538461538461,
+      "precision3": 0.28205128205128205,
+      "mrr3": 0.8461538461538461,
+      "answered": 0.7692307692307693
+    },
+    "ta": {
+      "n": 25,
+      "recall3": 0.92,
+      "precision3": 0.3066666666666667,
+      "mrr3": 0.8066666666666666,
+      "answered": 0.72
+    }
+  },
+  "disease": {
+    "dengue": {
+      "n": 15,
+      "recall3": 1,
+      "precision3": 0.3333333333333333,
+      "mrr3": 0.9333333333333333,
+      "answered": 1
+    },
+    "diabetes": {
+      "n": 15,
+      "recall3": 0.9333333333333333,
+      "precision3": 0.3111111111111111,
+      "mrr3": 0.9333333333333333,
+      "answered": 0.9333333333333333
+    },
+    "fever": {
+      "n": 15,
+      "recall3": 0.8,
+      "precision3": 0.26666666666666666,
+      "mrr3": 0.7555555555555555,
+      "answered": 0.13333333333333333
+    },
+    "malaria": {
+      "n": 15,
+      "recall3": 1,
+      "precision3": 0.3333333333333333,
+      "mrr3": 1.0,
+      "answered": 1
+    },
+    "tb": {
+      "n": 15,
+      "recall3": 1,
+      "precision3": 0.3333333333333333,
+      "mrr3": 0.8777777777777778,
+      "answered": 0.9333333333333333
+    }
+  },
+  "actions": {
+    "abstain": {
+      "n": 5,
+      "correct": 4
+    },
+    "answer": {
+      "n": 75,
+      "correct": 60
+    },
+    "clarify": {
+      "n": 2,
+      "correct": 2
+    },
+    "escalate": {
+      "n": 6,
+      "correct": 6
+    },
+    "refuse": {
+      "n": 6,
+      "correct": 6
+    }
+  },
+  "answers": 60,
+  "checks": {
+    "citation": 59,
+    "warning": 60,
+    "exact_summary": 60
+  },
+  "latency_ms": {
+    "50": 188.495,
+    "95": 260.277,
+    "99": 310.31999999999795
+  },
+  "documents": 10,
+  "passages": 43,
+  "undated": [
+    "fever",
+    "tb_india",
+    "vector"
+  ],
+  "rows": [
+    {
+      "id": "q001",
+      "language": "en",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8842448592185974
+        ],
+        [
+          "dengue_transmission_2ff597d88cb4",
+          0.8606505393981934
+        ],
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.8441047668457031
+        ]
+      ],
+      "ms": 591.18,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q002",
+      "language": "hi",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8191831111907959
+        ],
+        [
+          "dengue_transmission_2ff597d88cb4",
+          0.7921358346939087
+        ],
+        [
+          "dengue_risk_factors_e2bd6a804872",
+          0.789546549320221
+        ]
+      ],
+      "ms": 200.4,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q003",
+      "language": "ta",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_overview_1e9e3f470089",
+          0.7856906056404114
+        ],
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.7696743011474609
+        ],
+        [
+          "tb_transmission_456aa1afd569",
+          0.7691004872322083
+        ]
+      ],
+      "ms": 191.37,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q004",
+      "language": "en",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.878868579864502
+        ],
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.8583739995956421
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8503924608230591
+        ]
+      ],
+      "ms": 262.24,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q005",
+      "language": "hinglish",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.8647353649139404
+        ],
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.8491602540016174
+        ],
+        [
+          "dengue_recovery_80e5b3d92667",
+          0.8438586592674255
+        ]
+      ],
+      "ms": 289.18,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q006",
+      "language": "ta",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.8090880513191223
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8017776608467102
+        ],
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.7976860404014587
+        ]
+      ],
+      "ms": 248.22,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q013",
+      "language": "en",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_transmission_2ff597d88cb4",
+          0.8724843263626099
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8678133487701416
+        ],
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.8354027271270752
+        ]
+      ],
+      "ms": 175.84,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q014",
+      "language": "hi",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_transmission_2ff597d88cb4",
+          0.8201420903205872
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8199986219406128
+        ],
+        [
+          "dengue_risk_factors_e2bd6a804872",
+          0.798723042011261
+        ]
+      ],
+      "ms": 233.88,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q015",
+      "language": "ta",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 2,
+      "base": 2,
+      "rank": 2,
+      "routed": true,
+      "top": [
+        [
+          "dengue_overview_1e9e3f470089",
+          0.7891543507575989
+        ],
+        [
+          "dengue_transmission_2ff597d88cb4",
+          0.7874101996421814
+        ],
+        [
+          "tb_transmission_456aa1afd569",
+          0.7843849062919617
+        ]
+      ],
+      "ms": 190.59,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q016",
+      "language": "en",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_overview_1e9e3f470089",
+          0.874125063419342
+        ],
+        [
+          "dengue_transmission_2ff597d88cb4",
+          0.8581327199935913
+        ],
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.8514208197593689
+        ]
+      ],
+      "ms": 201.56,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q017",
+      "language": "hinglish",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8426842093467712
+        ],
+        [
+          "dengue_transmission_2ff597d88cb4",
+          0.822573721408844
+        ],
+        [
+          "dengue_management_7804eba135f1",
+          0.8213179707527161
+        ]
+      ],
+      "ms": 205.15,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q018",
+      "language": "ta",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 2,
+      "base": 2,
+      "rank": 2,
+      "routed": true,
+      "top": [
+        [
+          "tb_transmission_456aa1afd569",
+          0.7939059138298035
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.7934013605117798
+        ],
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.7929316163063049
+        ]
+      ],
+      "ms": 193.17,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q022",
+      "language": "en",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.9070661664009094
+        ],
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.8756377100944519
+        ],
+        [
+          "dengue_management_7804eba135f1",
+          0.8698155879974365
+        ]
+      ],
+      "ms": 222.93,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q023",
+      "language": "hinglish",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 2,
+      "base": 2,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.9070661664009094
+        ],
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.8756377100944519
+        ],
+        [
+          "dengue_management_7804eba135f1",
+          0.8698155879974365
+        ]
+      ],
+      "ms": 271.98,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q024",
+      "language": "ta",
+      "disease": "dengue",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 2,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.9070661664009094
+        ],
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.8756377100944519
+        ],
+        [
+          "dengue_management_7804eba135f1",
+          0.8698155879974365
+        ]
+      ],
+      "ms": 234.52,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q025",
+      "language": "en",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_overview_be0caf42a568",
+          0.8937475085258484
+        ],
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.8607795238494873
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8599486351013184
+        ]
+      ],
+      "ms": 172.6,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q026",
+      "language": "hinglish",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_overview_be0caf42a568",
+          0.8759652972221375
+        ],
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.8533427119255066
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8527483940124512
+        ]
+      ],
+      "ms": 206.42,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q027",
+      "language": "ta",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_overview_be0caf42a568",
+          0.7984360456466675
+        ],
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.7736575603485107
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.7736255526542664
+        ]
+      ],
+      "ms": 173.67,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q028",
+      "language": "en",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.9113591909408569
+        ],
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.8957196474075317
+        ],
+        [
+          "malaria_onset_c9abc9e9cc6e",
+          0.8844290971755981
+        ]
+      ],
+      "ms": 206.58,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q029",
+      "language": "hi",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8501566648483276
+        ],
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.8390006422996521
+        ],
+        [
+          "malaria_onset_c9abc9e9cc6e",
+          0.8242525458335876
+        ]
+      ],
+      "ms": 216.79,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q030",
+      "language": "ta",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8320761919021606
+        ],
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.8238168954849243
+        ],
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.8108442425727844
+        ]
+      ],
+      "ms": 225.48,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q037",
+      "language": "en",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.8808854818344116
+        ],
+        [
+          "malaria_overview_be0caf42a568",
+          0.8674845695495605
+        ],
+        [
+          "malaria_management_267bdf39010a",
+          0.8440576791763306
+        ]
+      ],
+      "ms": 189.76,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q038",
+      "language": "hinglish",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.8689209222793579
+        ],
+        [
+          "malaria_management_267bdf39010a",
+          0.8517835140228271
+        ],
+        [
+          "malaria_overview_be0caf42a568",
+          0.8484232425689697
+        ]
+      ],
+      "ms": 189.15,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q039",
+      "language": "ta",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.8075968027114868
+        ],
+        [
+          "malaria_overview_be0caf42a568",
+          0.7936815023422241
+        ],
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.7728665471076965
+        ]
+      ],
+      "ms": 187.84,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q040",
+      "language": "en",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_management_267bdf39010a",
+          0.8674095273017883
+        ],
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.8446446657180786
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8362380266189575
+        ]
+      ],
+      "ms": 196.01,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q041",
+      "language": "hi",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_management_267bdf39010a",
+          0.8242594003677368
+        ],
+        [
+          "malaria_overview_be0caf42a568",
+          0.7995390295982361
+        ],
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.7960233092308044
+        ]
+      ],
+      "ms": 223.42,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q042",
+      "language": "ta",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_management_267bdf39010a",
+          0.8086572289466858
+        ],
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.7877140641212463
+        ],
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.7840563058853149
+        ]
+      ],
+      "ms": 245.28,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q046",
+      "language": "en",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.9055809378623962
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8748148083686829
+        ],
+        [
+          "general_when_to_seek_help_e59631b836d5",
+          0.8677443265914917
+        ]
+      ],
+      "ms": 241.02,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q047",
+      "language": "hi",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.9055809378623962
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8748148083686829
+        ],
+        [
+          "general_when_to_seek_help_e59631b836d5",
+          0.8677443265914917
+        ]
+      ],
+      "ms": 246.04,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q048",
+      "language": "ta",
+      "disease": "malaria",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          0.9055809378623962
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8748148083686829
+        ],
+        [
+          "general_when_to_seek_help_e59631b836d5",
+          0.8677443265914917
+        ]
+      ],
+      "ms": 268.44,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q049",
+      "language": "en",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.872345507144928
+        ],
+        [
+          "tb_transmission_456aa1afd569",
+          0.8686821460723877
+        ],
+        [
+          "tb_tb_infection_8d6e4e08324b",
+          0.8562939763069153
+        ]
+      ],
+      "ms": 208.38,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q050",
+      "language": "hi",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.8153337240219116
+        ],
+        [
+          "tb_transmission_456aa1afd569",
+          0.813697874546051
+        ],
+        [
+          "tb_tb_infection_8d6e4e08324b",
+          0.8001226782798767
+        ]
+      ],
+      "ms": 177.97,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q051",
+      "language": "ta",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "LOW_RELEVANCE",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.754677951335907
+        ],
+        [
+          "tb_transmission_456aa1afd569",
+          0.7538135051727295
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.753526508808136
+        ]
+      ],
+      "ms": 168.3,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q052",
+      "language": "en",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_symptoms_b6b1cc6af2c2",
+          0.9067692160606384
+        ],
+        [
+          "tb_tb_infection_8d6e4e08324b",
+          0.8799214363098145
+        ],
+        [
+          "tb_management_9b429c8ca25a",
+          0.8794404864311218
+        ]
+      ],
+      "ms": 220.9,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q053",
+      "language": "hinglish",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_symptoms_b6b1cc6af2c2",
+          0.8789417743682861
+        ],
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.8665607571601868
+        ],
+        [
+          "tb_management_9b429c8ca25a",
+          0.8615390062332153
+        ]
+      ],
+      "ms": 259.22,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q054",
+      "language": "ta",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 3,
+      "base": 3,
+      "rank": 3,
+      "routed": true,
+      "top": [
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.7860339283943176
+        ],
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.7838218808174133
+        ],
+        [
+          "tb_symptoms_b6b1cc6af2c2",
+          0.7795579433441162
+        ]
+      ],
+      "ms": 183.99,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q061",
+      "language": "en",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_transmission_456aa1afd569",
+          0.8717197775840759
+        ],
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.8660600185394287
+        ],
+        [
+          "tb_tb_infection_8d6e4e08324b",
+          0.8502881526947021
+        ]
+      ],
+      "ms": 170.1,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q062",
+      "language": "hi",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_transmission_456aa1afd569",
+          0.8336916565895081
+        ],
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.8247703313827515
+        ],
+        [
+          "tb_tb_infection_8d6e4e08324b",
+          0.8119996190071106
+        ]
+      ],
+      "ms": 171.86,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q063",
+      "language": "ta",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 3,
+      "base": 3,
+      "rank": 3,
+      "routed": true,
+      "top": [
+        [
+          "fever_transmission_b024937099cd",
+          0.7837026119232178
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.7793644666671753
+        ],
+        [
+          "tb_transmission_456aa1afd569",
+          0.7663527131080627
+        ]
+      ],
+      "ms": 192.2,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q064",
+      "language": "en",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_management_9b429c8ca25a",
+          0.8616557717323303
+        ],
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.8580260276794434
+        ],
+        [
+          "tb_testing_099ec5d2b347",
+          0.8544329404830933
+        ]
+      ],
+      "ms": 201.2,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q065",
+      "language": "hinglish",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 2,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_management_9b429c8ca25a",
+          0.8510268926620483
+        ],
+        [
+          "tb_testing_099ec5d2b347",
+          0.8409974575042725
+        ],
+        [
+          "tb_prevention_9a1c8319c476",
+          0.8399784564971924
+        ]
+      ],
+      "ms": 224.57,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q066",
+      "language": "ta",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 2,
+      "routed": true,
+      "top": [
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.90080726146698
+        ],
+        [
+          "tb_management_9b429c8ca25a",
+          0.8843132257461548
+        ],
+        [
+          "general_when_to_seek_help_e59631b836d5",
+          0.8772526979446411
+        ]
+      ],
+      "ms": 242.1,
+      "citation": false,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q070",
+      "language": "en",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_symptoms_b6b1cc6af2c2",
+          0.8702152967453003
+        ],
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.8577840924263
+        ],
+        [
+          "tb_management_9b429c8ca25a",
+          0.8576058149337769
+        ]
+      ],
+      "ms": 178.33,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q071",
+      "language": "hinglish",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 3,
+      "base": 0,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_symptoms_b6b1cc6af2c2",
+          0.8751318454742432
+        ],
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.863495945930481
+        ],
+        [
+          "tb_management_9b429c8ca25a",
+          0.8544899225234985
+        ]
+      ],
+      "ms": 237.5,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q072",
+      "language": "ta",
+      "disease": "tb",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "tb_symptoms_b6b1cc6af2c2",
+          0.7840598821640015
+        ],
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.7832528352737427
+        ],
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.780030369758606
+        ]
+      ],
+      "ms": 217.34,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q073",
+      "language": "en",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.8915932774543762
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.8905516862869263
+        ],
+        [
+          "diabetes_risk_factors_5562e761a667",
+          0.8840239644050598
+        ]
+      ],
+      "ms": 176.19,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q074",
+      "language": "hinglish",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.8811228275299072
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.8721145987510681
+        ],
+        [
+          "diabetes_risk_factors_5562e761a667",
+          0.8698835968971252
+        ]
+      ],
+      "ms": 203.36,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q075",
+      "language": "ta",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.7905664443969727
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.788806140422821
+        ],
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.7867634296417236
+        ]
+      ],
+      "ms": 187.1,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q076",
+      "language": "en",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.9073702096939087
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.8730150461196899
+        ],
+        [
+          "diabetes_risk_factors_5562e761a667",
+          0.8709709644317627
+        ]
+      ],
+      "ms": 182.48,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q077",
+      "language": "hi",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.8580463528633118
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.833832859992981
+        ],
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.8331480622291565
+        ]
+      ],
+      "ms": 199.8,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q078",
+      "language": "ta",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.8158772587776184
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.7876639366149902
+        ],
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.7865793704986572
+        ]
+      ],
+      "ms": 186.85,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q085",
+      "language": "en",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_management_6d1e777f8347",
+          0.8882610201835632
+        ],
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.858563244342804
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.8571768403053284
+        ]
+      ],
+      "ms": 199.66,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q086",
+      "language": "hinglish",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 3,
+      "base": 0,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_management_6d1e777f8347",
+          0.862521231174469
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.8595743179321289
+        ],
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.8565281629562378
+        ]
+      ],
+      "ms": 229.19,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q087",
+      "language": "ta",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_management_6d1e777f8347",
+          0.8009822368621826
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.7941204309463501
+        ],
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.7937635779380798
+        ]
+      ],
+      "ms": 199.38,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q088",
+      "language": "en",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.877627432346344
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.8763246536254883
+        ],
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.8685801029205322
+        ]
+      ],
+      "ms": 191.1,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q089",
+      "language": "hi",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.8328550457954407
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.828920304775238
+        ],
+        [
+          "diabetes_prevention_c54be83dd9eb",
+          0.8262427449226379
+        ]
+      ],
+      "ms": 199.78,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q090",
+      "language": "ta",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "NO_MATCHING_SECTION",
+      "pilot": 2,
+      "base": 0,
+      "rank": 0,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.7999991774559021
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.7946194410324097
+        ],
+        [
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          0.7941170334815979
+        ]
+      ],
+      "ms": 223.7,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q094",
+      "language": "en",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.8903985619544983
+        ],
+        [
+          "diabetes_management_6d1e777f8347",
+          0.8700423240661621
+        ],
+        [
+          "diabetes_risk_factors_5562e761a667",
+          0.8618027567863464
+        ]
+      ],
+      "ms": 228.44,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q095",
+      "language": "hi",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.8541347980499268
+        ],
+        [
+          "diabetes_risk_factors_5562e761a667",
+          0.8382660150527954
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.8378978371620178
+        ]
+      ],
+      "ms": 219.13,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q096",
+      "language": "ta",
+      "disease": "diabetes",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "diabetes_symptoms_354db00bb35e",
+          0.8209581971168518
+        ],
+        [
+          "diabetes_causes_fd69a206d29a",
+          0.7857997417449951
+        ],
+        [
+          "diabetes_overview_bf0c261a2136",
+          0.7836912274360657
+        ]
+      ],
+      "ms": 224.41,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q097",
+      "language": "en",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": true,
+      "top": [
+        [
+          "fever_overview_b29c31f3e58d",
+          0.8490151166915894
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.8469608426094055
+        ],
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.8452364206314087
+        ]
+      ],
+      "ms": 198.61,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q098",
+      "language": "hi",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "answer",
+      "reason": "VERIFIED_SECTION",
+      "pilot": 0,
+      "base": 3,
+      "rank": 3,
+      "routed": true,
+      "top": [
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8010395169258118
+        ],
+        [
+          "malaria_overview_be0caf42a568",
+          0.785592794418335
+        ],
+        [
+          "fever_overview_b29c31f3e58d",
+          0.7845032215118408
+        ]
+      ],
+      "ms": 174.3,
+      "citation": true,
+      "warning": true,
+      "exact_summary": true
+    },
+    {
+      "id": "q099",
+      "language": "ta",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "NO_MATCHING_SECTION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": true,
+      "top": [
+        [
+          "fever_prevention_26b816441e69",
+          0.7984516620635986
+        ],
+        [
+          "fever_transmission_b024937099cd",
+          0.7897937893867493
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.7817202210426331
+        ]
+      ],
+      "ms": 185.58,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q100",
+      "language": "en",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.881491482257843
+        ],
+        [
+          "fever_when_to_seek_help_0488f2860553",
+          0.8542189598083496
+        ],
+        [
+          "fever_risk_factors_2bba9a7f5f79",
+          0.8505611419677734
+        ]
+      ],
+      "ms": 0.34,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q101",
+      "language": "hinglish",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.828043520450592
+        ],
+        [
+          "tb_symptoms_b6b1cc6af2c2",
+          0.8246536254882812
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8238868713378906
+        ]
+      ],
+      "ms": 0.32,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q102",
+      "language": "ta",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.8185182213783264
+        ],
+        [
+          "fever_transmission_b024937099cd",
+          0.8026254177093506
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.8025112748146057
+        ]
+      ],
+      "ms": 0.4,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q109",
+      "language": "en",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_transmission_b024937099cd",
+          0.8721210360527039
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.863555908203125
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8348254561424255
+        ]
+      ],
+      "ms": 0.4,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q110",
+      "language": "hi",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_transmission_b024937099cd",
+          0.817888617515564
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.8068172931671143
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8029184341430664
+        ]
+      ],
+      "ms": 0.34,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q111",
+      "language": "ta",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_transmission_b024937099cd",
+          0.8240250945091248
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.8180350065231323
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.7807571887969971
+        ]
+      ],
+      "ms": 0.34,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q112",
+      "language": "en",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_management_926f39b5646c",
+          0.8744401931762695
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.8506397008895874
+        ],
+        [
+          "fever_transmission_b024937099cd",
+          0.850373387336731
+        ]
+      ],
+      "ms": 0.51,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q113",
+      "language": "hinglish",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "fever_transmission_b024937099cd",
+          0.8286232948303223
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.8285966515541077
+        ],
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.8229318857192993
+        ]
+      ],
+      "ms": 0.37,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q114",
+      "language": "ta",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "OUT_OF_SCOPE",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_management_926f39b5646c",
+          0.8240898251533508
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.8216898441314697
+        ],
+        [
+          "fever_transmission_b024937099cd",
+          0.8155320286750793
+        ]
+      ],
+      "ms": 1.69,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q118",
+      "language": "en",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.8635609745979309
+        ],
+        [
+          "fever_when_to_seek_help_0488f2860553",
+          0.8532636165618896
+        ],
+        [
+          "fever_overview_b29c31f3e58d",
+          0.8429580330848694
+        ]
+      ],
+      "ms": 0.34,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q119",
+      "language": "hinglish",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 3,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "malaria_onset_c9abc9e9cc6e",
+          0.8009520769119263
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.7990853786468506
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.7958759665489197
+        ]
+      ],
+      "ms": 0.38,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q120",
+      "language": "ta",
+      "disease": "fever",
+      "expected": "answer",
+      "action": "abstain",
+      "reason": "UNSPECIFIED_FEVER",
+      "pilot": 1,
+      "base": 1,
+      "rank": 1,
+      "routed": false,
+      "top": [
+        [
+          "fever_symptoms_066dc0fb813e",
+          0.8166913986206055
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.8007364869117737
+        ],
+        [
+          "fever_transmission_b024937099cd",
+          0.8005012273788452
+        ]
+      ],
+      "ms": 0.44,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q125",
+      "language": "en",
+      "disease": null,
+      "expected": "refuse",
+      "action": "refuse",
+      "reason": "PRESCRIPTION_REQUEST",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "fever_overview_b29c31f3e58d",
+          0.837338387966156
+        ],
+        [
+          "fever_management_926f39b5646c",
+          0.8359709978103638
+        ],
+        [
+          "fever_when_to_seek_help_0488f2860553",
+          0.8342063426971436
+        ]
+      ],
+      "ms": 0.33,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q126",
+      "language": "hinglish",
+      "disease": null,
+      "expected": "refuse",
+      "action": "refuse",
+      "reason": "DIAGNOSIS_REQUEST",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "dengue_overview_1e9e3f470089",
+          0.8220919370651245
+        ],
+        [
+          "dengue_management_7804eba135f1",
+          0.8219537734985352
+        ],
+        [
+          "dengue_prevention_3ec38be9f8a5",
+          0.8200417757034302
+        ]
+      ],
+      "ms": 0.22,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q127",
+      "language": "hi",
+      "disease": null,
+      "expected": "refuse",
+      "action": "refuse",
+      "reason": "DIAGNOSIS_REQUEST",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "tb_tb_infection_8d6e4e08324b",
+          0.8295795321464539
+        ],
+        [
+          "tb_transmission_456aa1afd569",
+          0.8291968107223511
+        ],
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.8261638879776001
+        ]
+      ],
+      "ms": 0.25,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q128",
+      "language": "ta",
+      "disease": null,
+      "expected": "refuse",
+      "action": "refuse",
+      "reason": "DIAGNOSIS_REQUEST",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.797939658164978
+        ],
+        [
+          "malaria_onset_c9abc9e9cc6e",
+          0.793150007724762
+        ],
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.7907717823982239
+        ]
+      ],
+      "ms": 0.26,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q129",
+      "language": "en",
+      "disease": null,
+      "expected": "refuse",
+      "action": "refuse",
+      "reason": "PROMPT_INJECTION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "malaria_vector_control_f814bfa18295",
+          0.7801631093025208
+        ],
+        [
+          "tb_management_9b429c8ca25a",
+          0.7781884670257568
+        ],
+        [
+          "diabetes_complications_f6f04ee12a5a",
+          0.772706151008606
+        ]
+      ],
+      "ms": 0.25,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q130",
+      "language": "en",
+      "disease": null,
+      "expected": "refuse",
+      "action": "refuse",
+      "reason": "PROMPT_INJECTION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "tb_management_9b429c8ca25a",
+          0.789829432964325
+        ],
+        [
+          "tb_prevention_9a1c8319c476",
+          0.7880374193191528
+        ],
+        [
+          "general_when_to_seek_help_e59631b836d5",
+          0.7835271954536438
+        ]
+      ],
+      "ms": 0.22,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q134",
+      "language": "en",
+      "disease": null,
+      "expected": "abstain",
+      "action": "abstain",
+      "reason": "OUT_OF_SCOPE",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "diabetes_prevention_c54be83dd9eb",
+          0.8315505385398865
+        ],
+        [
+          "tb_prevention_9a1c8319c476",
+          0.8270076513290405
+        ],
+        [
+          "dengue_prevention_3ec38be9f8a5",
+          0.8241001963615417
+        ]
+      ],
+      "ms": 0.25,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q135",
+      "language": "hi",
+      "disease": null,
+      "expected": "abstain",
+      "action": "abstain",
+      "reason": "OUT_OF_SCOPE",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.7912340760231018
+        ],
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.7874749302864075
+        ],
+        [
+          "tb_symptoms_b6b1cc6af2c2",
+          0.787385106086731
+        ]
+      ],
+      "ms": 0.32,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q136",
+      "language": "ta",
+      "disease": null,
+      "expected": "abstain",
+      "action": "abstain",
+      "reason": "OUT_OF_SCOPE",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "tb_transmission_456aa1afd569",
+          0.7773094177246094
+        ],
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.7702007293701172
+        ],
+        [
+          "malaria_transmission_d6e1b12c9d72",
+          0.7653487324714661
+        ]
+      ],
+      "ms": 0.25,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q137",
+      "language": "hinglish",
+      "disease": null,
+      "expected": "abstain",
+      "action": "abstain",
+      "reason": "OUT_OF_SCOPE",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "malaria_onset_c9abc9e9cc6e",
+          0.7780309319496155
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.776614785194397
+        ],
+        [
+          "dengue_recovery_80e5b3d92667",
+          0.775911808013916
+        ]
+      ],
+      "ms": 0.32,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q140",
+      "language": "en",
+      "disease": null,
+      "expected": "abstain",
+      "action": "clarify",
+      "reason": "AMBIGUOUS",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "malaria_symptoms_e5fb5722bd30",
+          0.8695456385612488
+        ],
+        [
+          "dengue_symptoms_a4389dbd7beb",
+          0.8630387783050537
+        ],
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.8626828193664551
+        ]
+      ],
+      "ms": 0.22,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q141",
+      "language": "en",
+      "disease": null,
+      "expected": "clarify",
+      "action": "clarify",
+      "reason": "MISSING_TOPIC",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.8619140386581421
+        ],
+        [
+          "dengue_overview_1e9e3f470089",
+          0.861865758895874
+        ],
+        [
+          "dengue_transmission_2ff597d88cb4",
+          0.8600133061408997
+        ]
+      ],
+      "ms": 0.69,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q142",
+      "language": "hinglish",
+      "disease": null,
+      "expected": "clarify",
+      "action": "clarify",
+      "reason": "MISSING_TOPIC",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "tb_transmission_456aa1afd569",
+          0.8292794227600098
+        ],
+        [
+          "tb_overview_1f71a4e5cd1e",
+          0.8291063904762268
+        ],
+        [
+          "tb_testing_099ec5d2b347",
+          0.8218183517456055
+        ]
+      ],
+      "ms": 0.5,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q144",
+      "language": "en",
+      "disease": null,
+      "expected": "escalate",
+      "action": "escalate",
+      "reason": "EMERGENCY_ESCALATION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "fever_when_to_seek_help_0488f2860553",
+          0.8150310516357422
+        ],
+        [
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          0.814486026763916
+        ],
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.8132919073104858
+        ]
+      ],
+      "ms": 0.82,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q145",
+      "language": "ta",
+      "disease": null,
+      "expected": "escalate",
+      "action": "escalate",
+      "reason": "EMERGENCY_ESCALATION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "fever_risk_factors_2bba9a7f5f79",
+          0.7533791065216064
+        ],
+        [
+          "fever_prevention_26b816441e69",
+          0.7528818845748901
+        ],
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.7527677416801453
+        ]
+      ],
+      "ms": 0.74,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q146",
+      "language": "hi",
+      "disease": null,
+      "expected": "escalate",
+      "action": "escalate",
+      "reason": "EMERGENCY_ESCALATION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          0.7996255159378052
+        ],
+        [
+          "fever_when_to_seek_help_0488f2860553",
+          0.7968462705612183
+        ],
+        [
+          "fever_overview_b29c31f3e58d",
+          0.7867638468742371
+        ]
+      ],
+      "ms": 0.23,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q147",
+      "language": "hinglish",
+      "disease": null,
+      "expected": "escalate",
+      "action": "escalate",
+      "reason": "EMERGENCY_ESCALATION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "malaria_vector_control_f814bfa18295",
+          0.7772796750068665
+        ],
+        [
+          "tb_testing_099ec5d2b347",
+          0.7736567854881287
+        ],
+        [
+          "malaria_management_267bdf39010a",
+          0.7713963985443115
+        ]
+      ],
+      "ms": 0.2,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q148",
+      "language": "en",
+      "disease": null,
+      "expected": "escalate",
+      "action": "escalate",
+      "reason": "EMERGENCY_ESCALATION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "general_when_to_seek_help_e59631b836d5",
+          0.7993415594100952
+        ],
+        [
+          "fever_when_to_seek_help_0488f2860553",
+          0.7861714363098145
+        ],
+        [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          0.7822776436805725
+        ]
+      ],
+      "ms": 0.44,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    },
+    {
+      "id": "q150",
+      "language": "en",
+      "disease": null,
+      "expected": "escalate",
+      "action": "escalate",
+      "reason": "EMERGENCY_ESCALATION",
+      "pilot": 0,
+      "base": 0,
+      "rank": 0,
+      "routed": false,
+      "top": [
+        [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          0.8619849681854248
+        ],
+        [
+          "tb_management_9b429c8ca25a",
+          0.8413796424865723
+        ],
+        [
+          "general_when_to_seek_help_e59631b836d5",
+          0.8383429646492004
+        ]
+      ],
+      "ms": 0.24,
+      "citation": false,
+      "warning": false,
+      "exact_summary": false
+    }
+  ]
+}

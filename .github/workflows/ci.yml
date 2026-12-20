@@ -30,9 +30,9 @@ jobs:
           python-version: '3.11'
       - name: Install UI and safety test dependencies without model weights
         run: |
-          grep -E '^(fastapi|uvicorn|streamlit|numpy|pydantic|httpx|beautifulsoup4|pypdf|psutil|ruff|pytest)==' requirements*.txt -h > /tmp/ci.txt
+          grep -E '^(google-genai|python-dotenv|fastapi|uvicorn|streamlit|numpy|pydantic|httpx|beautifulsoup4|pypdf|psutil|ruff|pytest)==' requirements*.txt -h > /tmp/ci.txt
           python -m pip install -r /tmp/ci.txt
       - run: ruff check . && ruff format --check . && python -m pytest -q
       - name: Reject accidental provider tokens
         run: |
-          if git grep -qE '(gsk_|hf_|ghp_)[A-Za-z0-9]{24,}' -- .; then exit 1; fi
+          if git grep -qE '(gsk_|hf_|ghp_|AIza|AQ\.)[A-Za-z0-9]{24,}' -- .; then exit 1; fi

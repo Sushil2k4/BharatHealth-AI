@@ -47,7 +47,10 @@ def test_reformulation():
 
     instance = Capture()
     assert converse("tb kaise failta hai", lambda: instance).reason == "LOW_RELEVANCE"
-    assert instance.query == "Tuberculosis kaise phailta hai?"
+    assert (
+        instance.query.endswith("Tuberculosis kaise phailta hai?")
+        and "transmission" in instance.query
+    )
     assert converse("mujhe sardi khaasi lag raha", None).reason == "COLD"
     assert converse("khasi aur bukhar me kya difference hai", None).reason == "COMPARISON"
     assert converse("What is asthma?", None, previous="dengue").reason == "OUT_OF_SCOPE"

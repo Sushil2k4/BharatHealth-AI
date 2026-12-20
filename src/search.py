@@ -139,6 +139,8 @@ class Index:
         t = time.perf_counter()
         v = self.encoder.encode([q], query=True)
         mid = time.perf_counter()
+        if times is not None and "stages" in times:
+            times["stages"].update(embedding="ran", retrieval="failed")
         r = self.db.query(query_embeddings=v, n_results=3, include=["distances"])
         if times is not None:
             times.update(

@@ -151,7 +151,14 @@ def library():
 @app.get("/api/report/{filename}")
 def report(
     filename: Literal[
-        "summary.json", "traces.json", "components.json", "cases.csv", "audit.json", "RESULTS.md"
+        "phase3.json",
+        "emergency.json",
+        "summary.json",
+        "traces.json",
+        "components.json",
+        "cases.csv",
+        "audit.json",
+        "RESULTS.md",
     ],
 ):
     return FileResponse(Path("reports") / filename)
