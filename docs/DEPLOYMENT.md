@@ -1,30 +1,45 @@
-# Local deployment and operational notes
+# Deployment and account access
 
-## Verified profile
+## Primary demonstration
 
-CPU-only Python 3.11 with the original E5 large checkpoint. The native Windows build took 56.21 s with weights present. Peak process working set was 1,940,316,160 bytes during that build, with 4,541,583,360 bytes of private memory at sampling. The 16 GB system was under memory pressure. The evaluation cold load took 21.85 s. Warm median / p95 were 249.8 / 335.6 ms for embedding, 2.07 / 2.72 ms for Chroma and 237.5 / 332.4 ms across all routes. The mixed-route median is lower because some decisions bypass retrieval. No external generation was timed.
+Use [the README setup](../README.md) from the repository root. The production server binds to localhost on port 8000 with access logging off. The Vite developer option is `npm run dev --prefix frontend` in another terminal with the API running. It proxies /api to port 8000. Restart the Python worker after source or corpus updates. Use one worker to avoid duplicating E5 memory.
 
 ```sh
-docker build -t arogyavani:pilot .
-docker run --rm -d --name arogyavani-pilot -p 127.0.0.1:8510:8501 arogyavani:pilot
-curl -f http://127.0.0.1:8510/_stcore/health
-docker exec arogyavani-pilot python -c "from src.pipeline import ask; from src.search import Index; print(ask('How can I prevent dengue?',Index).reason)"
-docker stop arogyavani-pilot
+docker build -t arogyavani:v2 .
+docker run --rm -d --name arogyavani-v2 -p 127.0.0.1:8510:8000 arogyavani:v2
+curl -f http://127.0.0.1:8510/api/health
+docker stop arogyavani-v2
 ```
 
-The tested Docker build downloaded sources and weights, built 32 vectors, then started Streamlit on 8501 as an unprivileged user. The image baked in the cached model, corpus and versioned collection. New containers start from the same image on ephemeral storage. Runtime performs no re-embedding. Chroma can maintain internal files in the writable layer. It is logically read-only during service, not a filesystem read-only deployment. Docker reported image size 1,885,600,270 bytes. Container build-step RSS at sampling was 2,039,869,440 bytes. The local health check returned OK. A cold Docker exec probe with offline Hugging Face access returned VERIFIED_SECTION after 45.71 s. This was a local test before the final pattern expansion. No public endpoint was created. Health alone does not test model readiness.
+**Phase 2 Docker verification is incomplete.** The build completed npm, Python dependencies, all 43 passages and E5 indexing. Docker filled C: while unpacking the image on Windows. The build was interrupted, and clearing the project’s PyTorch package cache recovered about 3.18 GB. Docker layers can still occupy space. Use the verified native app. Before retrying, allocate Docker storage on a drive with adequate headroom and confirm the health endpoint and a real chat request. No indiscriminate pruning or virtual disk manipulation was performed.
 
-When a source changes, do not remove the lock. Review the changed sections and translations, refresh checksums after review and rebuild the dataset and evaluation. If Chroma is missing, build with `python -m src.search`. For corruption, preserve the old data directory for inspection and rebuild in a clean clone. Restart Streamlit after changing code or data because file watching is disabled. Slow first requests may reflect download, verification or memory paging. No quantization, ONNX conversion or model downgrade was benchmarked.
+The Node 24 stage builds static assets. Python 3.11 downloads and verifies the release and E5 large, then embeds the corpus once. Starting a new container restores the image's model, locked excerpts and Chroma collection. The service runs as an unprivileged user with Hugging Face offline mode. The runtime never embeds the corpus on a request. Chroma may write internal files to the ephemeral layer. Health verifies the process only. Ask a synthetic dengue question to test the model. Never publish the built image without clearing source redistribution rights.
 
-## Hosting assessment
+The measured Windows CPU experiment loaded the index and model in 7.70 seconds with cached weights. Peak working set was 1,790,259,200 bytes. Warm median / p95 were 115.2 / 156.8 ms for embedding, 1.20 / 1.70 ms for Chroma search and 109 / 157.3 ms over mixed routes including bypasses. Working set does not measure all committed memory. Paging, especially alongside Docker on 16 GB machines, can greatly increase cold latency. These are local process measurements, not service guarantees. No quantized substitute was used.
 
-- [Render](https://render.com/pricing) lists 512 MB on the free web instance, below the measured footprint.
-- [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) documents variable memory up to approximately 2.7 GB. That ceiling leaves insufficient predictable headroom for the full model and cold initialization.
-- [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-overview) lists 16 GB RAM, two cores and 50 GB ephemeral storage for CPU Basic. Current documentation requires a paid plan to create compute-backed Spaces despite zero hourly CPU Basic pricing. Static hosting cannot run this app.
-- [GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) supports free standard public runners. Both workflows restrict themselves to public repositories. Routine CI excludes weights. The manual offline workflow prints a report without uploading the underlying documents.
+If a source no longer matches, inspect the publisher and the selected section. Do not automatically replace hashes. Review citations, translations and rights before refreshing a release. For index corruption preserve the original directory, then rerun ingestion and indexing from a clean checkout. The default guardrail threshold is 0.76. Set BH_THRESHOLD only for controlled studies.
 
-Use local Docker or native Streamlit for review. No cost was incurred. No free public host with adequate verified resources, account authorization and clinical release readiness was established. Authentication alone cannot resolve these limitations. Never publish raw documents or the built image without checking redistribution terms.
+## Zero-cost decision
+
+- [Render](https://render.com/pricing) lists 512 MB for the free web instance, below measured residency. [Free services](https://render.com/docs/free) also sleep after inactivity and have ephemeral filesystems.
+- [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-overview) lists CPU Basic at 16 GB, two cores and 50 GB ephemeral storage, but creating a Docker Space requires a paid plan. Free static hosting cannot serve the index. A possible Gradio ZeroGPU exception for eligible accounts does not run this Docker architecture.
+- [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) hosts static content, with a published site size limit of 1 GB. A detached client without a reachable backend could not answer. [GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) standard public runners handle CI and manual experiments only.
+- [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) lists variable memory up to about 2.7 GB. It cannot host the primary FastAPI application as configured.
+
+No publicly reachable service or billed resource was provisioned. An owner-authorized free host capable of the full container, clinical review, source rights clearance, TLS, provider privacy review and deployment-level abuse controls remain outstanding.
 
 ## Optional Groq
 
-The app defaults to local execution. The requested Llama variants are enterprise-only according to [Groq models](https://console.groq.com/docs/models) and [deprecations](https://console.groq.com/docs/deprecations). The adapter targets openai/gpt-oss-20b, explicitly separate from the proposed Llama experiment. [Free plan limits](https://console.groq.com/docs/rate-limits) listed 10 requests per minute, 100 per day, 8K tokens per minute and 200K per day when checked. Confirm actual organization limits first. Use only a free account, set GROQ_API_KEY privately in the launching environment, optionally override GROQ_MODEL, restart and opt in for a synthetic query. No key is required for any reported result. One request per turn at temperature 0.1, maximum 800 completion tokens, 10 s HTTP phase timeout, no automatic retries. The provider has only been tested with mocks.
+The requested Llama variants are enterprise-only in the checked [model list](https://console.groq.com/docs/models). The adapter defaults to openai/gpt-oss-20b. [Free limits](https://console.groq.com/docs/rate-limits) listed 10 requests/minute, 100/day, 8K tokens/minute and 200K/day. Check the account's actual limits. Do not enable billing. On an eligible account create a project key in [Groq Console](https://console.groq.com/keys). In an activated PowerShell terminal use a masked prompt, never a literal secret or a VITE variable.
+
+```powershell
+$env:GROQ_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Groq key' -AsSecureString)).Password
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --no-access-log
+Remove-Item Env:GROQ_API_KEY
+```
+
+Stop the previous local server before starting another on the same port. Refresh the client and explicitly opt in for a synthetic question. Check for the Groq validated selection mode. Model and evidence IDs must match the allowed candidate exactly. The adapter makes a single request at temperature 0.1 with up to 800 completion tokens and a 10-second HTTP phase timeout. Invalid drafts, provider rejection, rate limits and timeouts return a visibly labeled local fallback. Live account compatibility is unverified.
+
+## Optional IndicTrans2
+
+Sign in and review the [checkpoint terms](https://huggingface.co/ai4bharat/indictrans2-indic-en-dist-200M). Submit the publisher's request form and wait for granted access. Generate a read-only token at [Hugging Face settings](https://huggingface.co/settings/tokens) restricted to this model. Set HF_TOKEN through the same masked process-level method. Follow the separate Linux environment instructions in [research](RESEARCH.md). Review the pinned remote code before executing. Never put either token in browser code, screenshots, version control or chat. No token was available during this delivery.

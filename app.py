@@ -58,7 +58,7 @@ with st.sidebar:
     page = st.radio("Workspace", PAGES, label_visibility="collapsed")
     st.divider()
     st.markdown("**Academic prototype**")
-    st.caption("SRM Institute of Science and Technology · Batch B679")
+    st.caption("BharatHealthAI · Internal research view")
     st.caption("No clinical validation. In an emergency in India, call 112 immediately.")
 st.html('<div class="kicker">ArogyaVani &nbsp; / &nbsp; Public health research</div>')
 
@@ -69,7 +69,9 @@ def index():
 
 
 def source(c, score=None):
-    with st.expander(f"WHO · {c.source_title}  /  {c.section.replace('_', ' ').title()}"):
+    with st.expander(
+        f"{c.organization} · {c.source_title}  /  {c.section.replace('_', ' ').title()}"
+    ):
         st.text(c.text)
         st.caption(
             (c.publication_date or "Date unavailable")
@@ -85,7 +87,7 @@ def chat():
     turns = st.session_state.turns
     if not turns:
         st.markdown(
-            """<div class="hero"><div class="kicker">Health advisory</div><h1>Verified health knowledge.<br>In your language.</h1><p>Explore five health topics with evidence from the World Health Organization.</p><svg viewBox="0 0 200 180" fill="none"><circle cx="100" cy="90" r="82" fill="#c3ebde"/><path d="M48 38h104q16 0 16 16v65q0 16-16 16h-35l-29 23v-23H48q-16 0-16-16V54q0-16 16-16" fill="#10766c"/><path d="M53 88h24l15-31 17 56 14-25h25" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158" cy="39" r="23" fill="#fff"/><path d="M148 39l7 7 13-14" stroke="#10766c" stroke-width="5" stroke-linecap="round"/></svg></div>""",
+            """<div class="hero"><div class="kicker">Health advisory</div><h1>Verified health knowledge.<br>In your language.</h1><p>Explore five health topics with evidence from WHO and Indian public health agencies.</p><svg viewBox="0 0 200 180" fill="none"><circle cx="100" cy="90" r="82" fill="#c3ebde"/><path d="M48 38h104q16 0 16 16v65q0 16-16 16h-35l-29 23v-23H48q-16 0-16-16V54q0-16 16-16" fill="#10766c"/><path d="M53 88h24l15-31 17 56 14-25h25" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158" cy="39" r="23" fill="#fff"/><path d="M148 39l7 7 13-14" stroke="#10766c" stroke-width="5" stroke-linecap="round"/></svg></div>""",
             unsafe_allow_html=True,
         )
     else:
@@ -165,7 +167,7 @@ def library(explore):
         if name == "fever":
             st.info("Fever has many causes. Seasonal flu is one example only.")
         for c in sorted(chunks, key=lambda c: c.section != "overview"):
-            if c.disease == name or (name not in ["dengue", "malaria"] and c.disease == "general"):
+            if c.disease == name:
                 st.subheader(
                     c.section.replace("_", " ").title()
                     if c.disease != "general"
@@ -182,7 +184,8 @@ def library(explore):
             with st.container(border=True):
                 st.subheader(v["title"])
                 st.write(
-                    "WHO · "
+                    v["organization"]
+                    + " · "
                     + (v["revision"] or "Publication date unavailable")
                     + " · "
                     + v["format"].upper()
@@ -258,7 +261,7 @@ elif page == PAGES[4]:
             ),
             (
                 "Gate 3 · Warning signs",
-                "Fetch a linked warning by metadata. TB, diabetes and fever use general infection warnings only.",
+                "Fetch a linked warning by metadata. All five topics have a warning passage. Clinical review remains pending.",
             ),
             (
                 "Response validation",
@@ -275,9 +278,7 @@ else:
     st.write(
         "BharatHealthAI: A Cross-Lingual, Source-Grounded RAG Framework with Deterministic Clinical Guardrails for Vernacular Health Advisory"
     )
-    st.write(
-        "SRM Institute of Science and Technology · Department of Computing Technologies · 21CSP401L"
-    )
+    st.write("Internal research interface · See the React app for the public experience.")
     st.write("Divyansh Kumar Singh and Sushil Kumar Mishra · Guided by Dr. S. Delsi Robinsha")
     st.write(
         "We study direct retrieval across English, Hindi, Hinglish and Tamil for dengue, malaria, TB, type 2 diabetes and acute fever. Our goals align with SDG 3 and SDG 10."
