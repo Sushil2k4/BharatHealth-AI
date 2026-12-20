@@ -1,2 +1,8 @@
-# Next
-Verify official sources, build index and measure real retrieval before enabling answers.
+# Next steps
+
+The latest technical and documentation baseline is e939da9 on main. The status commit follows it. Confirm current HEAD and read [delivery status](PROGRESS.md) before continuing. Last run passed 58 pytest checks and 12 live scenarios. Preserve the frozen pilot and use an independent holdout for new work.
+
+1. First extend the corpus with verified non-prescriptive, disease-specific urgent-care passages for TB, diabetes and acute fever. Review source rights and exact excerpts with a qualified clinician. Update source adapters, version lock, translated claims, filtered warning lookup, regression tests and dataset together. Require independent language and medical review before any public release.
+2. Ask the account owner to accept the [IndicTrans2 terms](https://huggingface.co/ai4bharat/indictrans2-indic-en-dist-200M) and configure a local read token. Follow [translation commands](RESEARCH.md). Keep the 150-case baseline intact and record translation latency and errors separately.
+3. If a free Groq account is available, configure GROQ_API_KEY privately and use synthetic queries only. Validate provider access and response compatibility. Measure independent claim support, language and completeness. Do not infer these from citation validity.
+4. Obtain the actual review presentation and confirm any additional constraints. Recheck free-hosting eligibility and permissions. If justified, benchmark a separately versioned quantized E5 large profile against the same holdout. Rebuild Docker from the final commit and run the deployment checks in [the guide](DEPLOYMENT.md). Do not promise a public URL until verified.
