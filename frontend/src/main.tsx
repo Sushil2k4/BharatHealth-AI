@@ -98,17 +98,22 @@ function Reply({ r }: { r: Answer }) {
       <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
         {hasBody && (
           <div className="prose">
-            <Markdown>{r.text}</Markdown>
-            {!!sources.length && (
-              <a
-                href={sources[0].chunk.source_url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {" "}
-                [1]
-              </a>
-            )}
+            {r.text.split("\n\n").map((paragraph, i) => (
+              <div key={i}>
+                <Markdown>{paragraph}</Markdown>
+                {sources[i] && (
+                  <a
+                    aria-label={"Source " + (i + 1)}
+                    href={sources[i].chunk.source_url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {" "}
+                    [{i + 1}]
+                  </a>
+                )}
+              </div>
+            ))}
           </div>
         )}
         {r.warning && (
@@ -214,12 +219,12 @@ function App() {
   const [turns, update] = useState<Turn[]>([]),
     [text, write] = useState(""),
     [loading, busy] = useState(false),
-    [provider, enable] = useState(false),
+    [provider, enable] = useState<string | null>(null),
     [external, consent] = useState(false);
   const controller = useRef<AbortController | null>(null),
     field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    api<{ provider: boolean }>("health")
+    api<{ provider: string | null }>("health")
       .then((d) => enable(d.provider))
       .catch(() => {});
   }, []);
@@ -258,6 +263,7 @@ function App() {
     controller.current = c;
     write("");
     busy(true);
+    consent(false);
     next({ q });
     const timer = setTimeout(() => c.abort("timeout"), 120000);
     const scroll = () =>
@@ -273,7 +279,7 @@ function App() {
           text: q,
           language: lang === "auto" ? null : lang,
           previous: topic(before),
-          external,
+          external: external && examples.some(([s]) => s === q),
         }),
         signal: c.signal,
       });
@@ -359,7 +365,10 @@ function App() {
         aria-label="Ask ArogyaVani"
         placeholder="Ask a health question…"
         value={text}
-        onChange={(e) => write(e.target.value)}
+        onChange={(e) => {
+          write(e.target.value);
+          consent(false);
+        }}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.nativeEvent.isComposing && !e.shiftKey) {
             e.preventDefault();
@@ -383,16 +392,6 @@ function App() {
           </select>
           <ChevronDown size={15} />
         </label>
-        {provider && (
-          <label className="small">
-            <input
-              type="checkbox"
-              checked={external}
-              onChange={(e) => consent(e.target.checked)}
-            />{" "}
-            Share question & sources with Groq
-          </label>
-        )}
         <span className="grow" />
         {text.length > 450 && <small>{text.length}/600</small>}
         {loading ? (
@@ -414,6 +413,19 @@ function App() {
           </button>
         )}
       </div>
+      {provider && !loading && examples.some(([s]) => text.trim() === s) && (
+        <label className="block text-sm mt-3">
+          <input
+            type="checkbox"
+            checked={external}
+            onChange={(e) => consent(e.target.checked)}
+          />{" "}
+          I'm an adult developer. Use{" "}
+          {provider === "gemini" ? "Gemini" : "Groq"} for this example. Sends
+          public facts, topic and language only. Free services may retain and
+          review data.
+        </label>
+      )}
     </form>
   );
   return (

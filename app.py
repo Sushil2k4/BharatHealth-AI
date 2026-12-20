@@ -1,6 +1,5 @@
 import json
 import time
-import os
 from pathlib import Path
 import streamlit as st
 from src.corpus import load, LOCK
@@ -102,10 +101,6 @@ def chat():
         "Educational prototype · No clinical validation or diagnosis. Avoid names, IDs and private records. In India, call 112 for emergencies."
     )
     external = False
-    if os.getenv("GROQ_API_KEY"):
-        external = st.checkbox(
-            "Allow sending this question and evidence to Groq for constrained generation"
-        )
     composer = st if turns else st.container()
     q = None
     if not turns:

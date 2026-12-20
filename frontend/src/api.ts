@@ -77,9 +77,10 @@ export function label(s: string) {
   return s.replaceAll("_", " ").replace(/^./, (v) => v.toUpperCase());
 }
 export const modes: Record<string, string> = {
-  groq: "Groq · validated selection",
+  gemini: "Gemini · constrained composition",
+  groq: "Groq · constrained composition",
   local: "Local evidence",
-  fallback: "Local fallback · Groq unavailable or invalid",
+  fallback: "Local fallback · provider unavailable or invalid",
   escalate: "Emergency guidance",
   refuse: "Safety boundary",
   clarify: "Clarification",

@@ -95,7 +95,7 @@ def converse(text, index, selected=None, previous=None, external=False, throttle
         q = re.sub(r"kaise hota h(?:ai)?\??$", "kaise failta hai?", q, flags=re.I)
     if re.search(r"kab (?:doctor|hospital)|when (?:to|should i) (?:seek|see)", low):
         q += " warning signs"
-    r = ask(q, index, lang, external)
+    r = ask(q, index, lang, external and not resolved and q == normalize(text))
     r.trace.update(detected=detected, context_used=resolved, reformulated=q != normalize(text))
     if r.reason == "OUT_OF_SCOPE":
         r.text = MESSAGES["unsupported"][lang]

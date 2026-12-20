@@ -33,6 +33,7 @@ Q = "How can dengue be prevented?"
 
 
 def test_gates(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     assert ask(Q, Dummy, external=True).trace["mode"] == "local"
     assert ask(Q, lambda: None).reason == "EVIDENCE_UNAVAILABLE"
@@ -49,6 +50,7 @@ def test_gates(monkeypatch):
     "kind", ["timeout", "rate", "bad_id", "bad_body", "bad_lang", "valid", "junk"]
 )
 def test_provider(kind, monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
     monkeypatch.setenv("GROQ_API_KEY", "test")
 
     def post(*args, **kw):

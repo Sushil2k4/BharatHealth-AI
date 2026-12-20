@@ -1,7 +1,7 @@
 """Same-origin HTTP facade. Session state stays in the browser."""
 
 import json
-import os
+from src.providers import configured
 import time
 from collections import deque, OrderedDict
 from pathlib import Path
@@ -18,7 +18,7 @@ from src.phrases import claim, phrase
 from src.safety import LANGS
 from src.search import Index
 
-app = FastAPI(title="ArogyaVani", version="2.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="ArogyaVani", version="3.0", docs_url=None, redoc_url=None)
 mutex = Lock()
 engine = None
 clients = OrderedDict()
@@ -110,7 +110,7 @@ def health():
     return {
         "status": "ok",
         "loaded": engine is not None,
-        "provider": bool(os.getenv("GROQ_API_KEY")),
+        "provider": configured(),
     }
 
 
@@ -121,7 +121,7 @@ def chat(q: Question, request: Request) -> Answer:
         index,
         q.language,
         q.previous,
-        q.external,
+        q.external and request.client is not None and request.client.host in ("127.0.0.1", "::1"),
         limited(request.client.host if request.client else "unknown"),
     )
     mode = r.trace.get("mode", r.action)

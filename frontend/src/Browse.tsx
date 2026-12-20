@@ -283,7 +283,7 @@ export function Trust() {
         ],
         [
           "What stays private",
-          "The last ten turns live in this tab. New conversation clears them. Only the previous answered topic can be sent with your next question. No conversation database. Avoid identifying details. If enabled, Groq receives your question and selected evidence only when you opt in.",
+          "The last ten turns live in this tab. New conversation clears them. Only the previous answered topic can be sent with your next question. No conversation database. Avoid identifying details. Only adult developer research examples can use Gemini or Groq with consent. They send a public topic, language and selected facts. Providers may retain and review data. Free text stays with this app server.",
         ],
         [
           "What can go wrong",

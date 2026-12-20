@@ -49,7 +49,7 @@ const steps = [
   ],
   [
     "Response selection",
-    "Local summaries are the default. Optional Groq can only select a supplied claim or abstain.",
+    "Local summaries are the default. Gemini or Groq can compose verified paragraphs for opt-in examples.",
   ],
   [
     "Validation",

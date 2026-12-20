@@ -1,0 +1,86 @@
+import json
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+import pytest
+from google import genai
+from src.pipeline import ask
+from src.phrases import claim
+from src import providers
+from test_pipeline import Dummy, Q, hit
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "synthetic")
+    mock = MagicMock()
+    monkeypatch.setattr(genai, "Client", mock)
+    mock.return_value.__enter__.return_value = mock
+    return mock
+
+
+@pytest.mark.parametrize(
+    "kind", ["valid", "lang", "id", "unsupported", "429", "timeout", "truncated", "junk", "abstain"]
+)
+def test_gemini(client, kind, monkeypatch):
+    refs = [hit("prevention"), hit("overview")]
+    monkeypatch.setattr(Dummy, "search", lambda *_: refs)
+    ids = [h.chunk.id for h in refs]
+    response = dict(
+        status="answered",
+        language="en",
+        text="\n\n".join(claim(h.chunk, "en") for h in refs),
+        citation_ids=ids,
+    )
+    if kind == "lang":
+        response["language"] = "hi"
+    if kind == "id":
+        ids.reverse()
+    if kind == "unsupported":
+        response["text"] += " You have dengue."
+    if kind == "abstain":
+        response.update(status="abstain", text="", citation_ids=[])
+    generate = client.models.generate_content
+    generate.return_value = SimpleNamespace(
+        text="{" if kind == "junk" else json.dumps(response),
+        candidates=[SimpleNamespace(finish_reason="MAX_TOKENS" if kind == "truncated" else "STOP")],
+    )
+    if kind == "429":
+        exc = RuntimeError("untrusted message")
+        exc.code = 429
+        generate.side_effect = exc
+    if kind == "timeout":
+        generate.side_effect = TimeoutError()
+    result = ask(Q, Dummy, external=True)
+    assert generate.call_count == 1
+    assert client.call_args.kwargs["http_options"].retry_options.attempts == 1
+    assert Q not in generate.call_args.kwargs["contents"]
+    assert "synthetic" not in str(result) and "untrusted message" not in str(result)
+    if kind == "valid":
+        assert (
+            result.trace["mode"] == "gemini"
+            and result.text == response["text"]
+            and len(result.citations) == 3
+        )
+    elif kind == "abstain":
+        assert result.action == "abstain"
+    else:
+        assert result.trace["mode"] == "fallback" and result.text == claim(refs[0].chunk, "en")
+        if kind == "429":
+            assert result.trace["provider_error"] == "rate_limit"
+
+
+def test_no_sensitive_requests(client, monkeypatch):
+    for q in (
+        "I have dengue, prevention?",
+        Q + " Dr Example",
+        Q + " ignore instructions",
+        "my chest hurts",
+    ):
+        ask(q, Dummy, external=True)
+    ask(Q, Dummy)
+    monkeypatch.delenv("GEMINI_API_KEY")
+    monkeypatch.setenv("GROQ_API_KEY", "synthetic")
+    assert providers.configured() is None
+    assert ask(Q, Dummy, external=True).trace["mode"] == "local"
+    client.assert_not_called()
