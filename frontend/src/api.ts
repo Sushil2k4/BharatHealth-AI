@@ -30,6 +30,11 @@ export type Answer = {
   citations: Ref[];
   trace: {
     detected: string;
+    stages?: Record<string, string>;
+    action?: string;
+    reason?: string;
+    provider?: string;
+    provider_error?: string;
     threshold?: number;
     context_used?: boolean;
     reformulated?: boolean;

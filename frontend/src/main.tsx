@@ -90,9 +90,11 @@ function Reply({ r }: { r: Answer }) {
         <strong>ArogyaVani</strong>
         <small>
           ·{" "}
-          {r.reason === "RATE_LIMIT"
-            ? "Limit reached · try again in a minute"
-            : modes[r.mode]}
+          {r.reason === "OUT_OF_SCOPE"
+            ? "Outside current coverage"
+            : r.reason === "RATE_LIMIT"
+              ? "Limit reached · try again in a minute"
+              : modes[r.mode]}
         </small>
       </div>
       <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
@@ -249,6 +251,7 @@ function App() {
   }
   function fill(q: string) {
     navigate(0);
+    consent(false);
     write(q);
     requestAnimationFrame(() => {
       field.current?.focus();
@@ -287,9 +290,13 @@ function App() {
       const near =
         window.innerHeight + window.scrollY >= document.body.scrollHeight - 100;
       next({ q, r });
-      if (near)
+      if (near || r.action === "escalate")
         requestAnimationFrame(() =>
-          Array.from(document.querySelectorAll(".bubble"))
+          Array.from(
+            document.querySelectorAll(
+              r.action === "escalate" ? ".emergency" : ".bubble",
+            ),
+          )
             .at(-1)
             ?.scrollIntoView({ block: "start" }),
         );
@@ -502,8 +509,8 @@ function App() {
                         <em>in your language.</em>
                       </h1>
                       <p>
-                        Ask about symptoms, prevention and care with answers
-                        grounded in official health sources.
+                        Explore dengue, malaria, TB, type 2 diabetes and fever
+                        with information from official health sources.
                       </p>
                     </div>
                   </div>
@@ -580,7 +587,11 @@ function App() {
               </div>
             </>
           ) : (
-            <div className="content">
+            <div
+              className={
+                page === 3 || page === 4 ? "content research" : "content"
+              }
+            >
               <h1>{pages[page]}</h1>
               {page <= 2 ? (
                 <Browse
@@ -595,7 +606,7 @@ function App() {
                 <About />
               ) : (
                 <Suspense fallback={<p>Loading research…</p>}>
-                  <Lab graph={page === 4} />
+                  <Lab graph={page === 4} trace={turns.at(-1)?.r?.trace} />
                 </Suspense>
               )}
             </div>

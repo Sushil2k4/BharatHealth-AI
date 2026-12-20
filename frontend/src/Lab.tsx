@@ -11,128 +11,179 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { ReactFlow, Background, Controls, MarkerType } from "@xyflow/react";
-import "@xyflow/react/dist/style.css";
-import { api, label } from "./api";
+import { api, label, type Answer } from "./api";
+type Run = Answer["trace"];
 const steps = [
   [
-    "Your question",
-    "A same-origin POST accepts up to 600 characters and an optional prior topic. Invalid inputs are rejected.",
+    "input",
+    "Question",
+    "The server accepts a single question and an optional topic from the last answered turn.",
+    "",
   ],
   [
-    "Language",
-    "Unicode and vocabulary rules estimate the script. Manual selection controls the reply language.",
+    "language",
+    "Language & context",
+    "Local rules recognize script and common phrases. A selected language controls the answer.",
+    "",
   ],
   [
+    "emergency",
     "Emergency check",
-    "Local patterns inspect the current turn. A match exits immediately with emergency guidance. Patterns can miss unfamiliar wording.",
+    "Urgent symptom rules run before throttling, retrieval and providers. Unfamiliar wording can be missed.",
+    "Urgent → 112",
   ],
   [
-    "Intent & scope",
-    "Restricted instructions are refused. A missing topic may need clarification. Short follow-ups can inherit one topic.",
+    "intent",
+    "Intent guardrail",
+    "Diagnosis, dosage, prescriptions and attempts to override the rules stop here.",
+    "Restricted → refuse",
   ],
   [
-    "E5 embedding",
-    "The multilingual model maps a prefixed question to a normalized vector. Oversized inputs fail closed.",
+    "scope",
+    "Topic & scope",
+    "Ambiguous questions can require clarification. The prior topic can resolve a follow-up.",
+    "Unclear → clarify",
   ],
   [
+    "index",
+    "Evidence index",
+    "Load the locked Chroma collection and local model. Fail closed on missing evidence.",
+    "",
+  ],
+  [
+    "embedding",
+    "Multilingual E5",
+    "Encode the normalized question with multilingual-e5-large. English evidence is embedded offline.",
+    "",
+  ],
+  [
+    "retrieval",
     "Cosine search",
-    "Chroma returns three English passages. Similarity is one minus cosine distance. Index failures stop retrieval.",
+    "Retrieve the top three English sections. Similarity is one minus cosine distance.",
+    "",
   ],
   [
+    "gate",
     "Relevance gate",
-    "Check threshold, unique matching disease and section. Ambiguous evidence triggers abstention.",
+    "Require an above-threshold section matching both condition and intent.",
+    "No match → abstain",
   ],
   [
-    "Warning lookup",
-    "Metadata filters select the matching urgent-care passage. Missing evidence blocks the answer.",
+    "warning",
+    "Warning evidence",
+    "Attach the warning passage for the same condition even if absent from the top three.",
+    "Missing → abstain",
   ],
   [
-    "Response selection",
-    "Local summaries are the default. Gemini or Groq can compose verified paragraphs for opt-in examples.",
+    "provider",
+    "Gemini or Groq",
+    "Only opt-in synthetic examples can request composition. Validate complete facts, language and ordered IDs.",
+    "Failure → local",
   ],
   [
-    "Validation",
-    "Claim, language and ID must match. Invalid drafts fall back locally. No independent entailment checker.",
+    "local",
+    "Local evidence",
+    "Use localized evidence directly for ordinary questions or as a fallback on provider failure.",
+    "",
   ],
   [
-    "Localized answer",
-    "Attach verified source links and warning evidence. Clinical and language review are pending.",
+    "validation",
+    "Response validation",
+    "Check the final response against bound summaries. This cannot establish clinical accuracy.",
+    "Invalid → abstain",
+  ],
+  [
+    "abstain",
+    "Abstain or clarify",
+    "Withhold claims if the service, scope or evidence gates stop the request.",
+    "",
+  ],
+  [
+    "output",
+    "Localized response",
+    "Show the result in the selected language. Only supported answers carry source links.",
+    "",
   ],
 ];
-function Graph() {
+function Graph({ trace }: { trace?: Run }) {
   const [active, set] = useState(0);
-  const nodes = steps.map(([name], i) => ({
-    id: String(i),
-    position: {
-      x: i % 4 === 1 || i % 4 === 2 ? 215 : 0,
-      y: Math.floor(i / 2) * 99,
-    },
-    data: { label: i + 1 + " · " + name },
-    style: {
-      width: 184,
-      background: active === i ? "#066c60" : "#edf7f3",
-      color: active === i ? "white" : "#163639",
-      border: "1px solid #65ab9e",
-      borderRadius: 10,
-      padding: 13,
-      fontSize: 13,
-    },
-    sourcePosition: (i % 2
-      ? "bottom"
-      : i % 4
-        ? "left"
-        : "right") as import("@xyflow/react").Position,
-    targetPosition: (i % 2
-      ? i % 4 === 1
-        ? "left"
-        : "right"
-      : "top") as import("@xyflow/react").Position,
-  }));
-  const edges = steps
-    .slice(1)
-    .map((_, i) => ({
-      id: "e" + i,
-      source: String(i),
-      target: String(i + 1),
-      markerEnd: { type: MarkerType.ArrowClosed },
-      style: { stroke: "#489d88", strokeWidth: 2 },
-    }));
+  const [key, name, desc] = steps[active];
+  const state = (id: string) =>
+    trace?.stages ? (trace.stages[id] ?? "skipped") : "";
+  const timing =
+    key === "embedding"
+      ? trace?.embedding_ms
+      : key === "retrieval"
+        ? trace?.search_ms
+        : key === "output"
+          ? trace?.total_ms
+          : undefined;
   return (
     <>
       <p>
-        Select a stage to inspect the successful answer path and its early
-        exits.
+        {trace?.stages
+          ? "Latest response in this tab · " +
+            label((trace.reason ?? "").toLowerCase())
+          : "Explore the decision branches. Send a question in Health assistant to see its actual route here."}
       </p>
-      <div className="graph">
-        <div style={{ height: 590 }}>
-          <ReactFlow
-            fitView
-            nodes={nodes}
-            edges={edges}
-            nodesDraggable={false}
-            nodesConnectable={false}
-            onNodeClick={(_, n) => set(+n.id)}
-            zoomOnScroll={false}
-            minZoom={0.3}
-          >
-            <Background />
-            <Controls showInteractive={false} />
-          </ReactFlow>
+      <div className="walk">
+        <div className="branch">
+          {steps.map(([id, title, , exit], i) => (
+            <div key={id} className="branchrow">
+              <button
+                data-state={state(id)}
+                aria-pressed={active === i}
+                onClick={() => set(i)}
+              >
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {title}
+                <small>{state(id)}</small>
+              </button>
+              {exit && <small>{exit}</small>}
+            </div>
+          ))}
         </div>
-        <div className="panel">
-          <small>Stage {active + 1} of 11</small>
-          <h2>{steps[active][0]}</h2>
-          <p>{steps[active][1]}</p>
+        <section className="panel inspector" aria-live="polite">
+          <small>
+            {trace?.stages ? "Latest trace" : "Architecture"} · {active + 1} /{" "}
+            {steps.length}
+          </small>
+          <h2>{name}</h2>
+          <strong>
+            {state(key)}{" "}
+            {timing !== undefined && " · " + timing.toFixed(1) + " ms"}
+          </strong>
+          <p>{desc}</p>
+          {key === "provider" && trace?.provider && (
+            <p>
+              {trace.provider}{" "}
+              {trace.provider_error && label(trace.provider_error)}
+            </p>
+          )}
+          {key === "gate" &&
+            trace?.top3?.map(([id, v]) => (
+              <p key={id}>
+                {id.slice(0, -13).replaceAll("_", " ")} · {v.toFixed(3)}
+              </p>
+            ))}
           <div className="tabs">
             <button disabled={!active} onClick={() => set(active - 1)}>
               Back
             </button>
-            <button disabled={active === 10} onClick={() => set(active + 1)}>
+            <button
+              disabled={active === steps.length - 1}
+              onClick={() => set(active + 1)}
+            >
               Next
             </button>
           </div>
-        </div>
+          {trace?.stages && (
+            <small>
+              {Object.keys(trace.stages).length} stages recorded · No message
+              text shown.
+            </small>
+          )}
+        </section>
       </div>
     </>
   );
@@ -174,13 +225,35 @@ type Trace = {
 };
 const percent = (v: number) =>
   Number.isFinite(v) ? (100 * v).toFixed(1) + "%" : "—";
+type Study = {
+  overall: Rates;
+  language: Record<string, Rates>;
+  disease: Record<string, Rates>;
+  latency_ms: Record<string, number>;
+  answers: number;
+  checks: { citation: number; warning: number };
+};
+type Safety = Record<
+  string,
+  {
+    tp: number;
+    tn: number;
+    fp: number;
+    fn: number;
+    recall: number;
+    specificity: number;
+  }
+>;
 function Report() {
-  const [data, save] = useState<[Summary, Trace]>(),
+  const [variant, change] = useState(true);
+  const [data, save] = useState<[Summary, Trace, Study, Safety]>(),
     [error, fail] = useState(false);
   useEffect(() => {
     Promise.all([
       api<Summary>("report/summary.json"),
       api<Trace>("report/traces.json"),
+      api<Study>("report/phase3.json"),
+      api<Safety>("report/emergency.json"),
     ])
       .then(save)
       .catch(() => fail(true));
@@ -193,7 +266,8 @@ function Report() {
           : "Loading recorded experiments…"}
       </p>
     );
-  const [d, t] = data;
+  const [d, t, v, safety] = data;
+  const shown = variant ? v.overall : d.direct;
   const lang = Object.keys(d.language),
     diseases = Object.keys(d.disease);
   const hist = Array.from({ length: 9 }, (_, i) => ({
@@ -223,12 +297,20 @@ function Report() {
         Offline retrieval study · {t.rows.length} synthetic questions · Machine
         labels awaiting human review
       </p>
+      <div className="tabs">
+        <button aria-pressed={!variant} onClick={() => change(false)}>
+          Direct · 43 passages
+        </button>
+        <button aria-pressed={variant} onClick={() => change(true)}>
+          Conversational · 43 passages
+        </button>
+      </div>
       <div className="metrics">
         {Object.entries({
-          "Recall@3": d.direct.recall3,
-          "Precision@3": d.direct.precision3,
-          "MRR@3": d.direct.mrr3,
-          Coverage: d.direct.answered,
+          "Recall@3": shown.recall3,
+          "Precision@3": shown.precision3,
+          "MRR@3": shown.mrr3,
+          Coverage: shown.answered,
         }).map(([k, v]) => (
           <div key={k}>
             <small>{k}</small>
@@ -242,7 +324,10 @@ function Report() {
           32-passage pilot
         </a>{" "}
         reached 94.7% recall. Adding evidence changed rankings. The current
-        release indexes 43 passages from 10 documents.
+        release indexes 43 passages from 10 documents.{" "}
+        {variant
+          ? "Conversational retrieval expands the inferred topic. Stricter fever rules reduce coverage. Offline ranking includes raw searches for questions stopped before retrieval."
+          : "Direct retrieval embeds each original question."}
       </p>
       <p>
         For {d.direct.n} held-out supported prompts, recall equals hit rate
@@ -253,7 +338,7 @@ function Report() {
       </p>
       <div className="charts">
         <section className="panel">
-          <h2>Chunking comparison</h2>
+          <h2>Chunking · direct baseline</h2>
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={series}>
               <XAxis dataKey="method" />
@@ -280,13 +365,21 @@ function Report() {
                     hinglish: "Hinglish",
                   } as Record<string, string>
                 )[l],
-                ...d.language[l],
+                direct: d.language[l].recall3,
+                conversational: v.language[l].recall3,
               }))}
             >
               <XAxis type="number" domain={[0, 1]} />
               <YAxis type="category" dataKey="name" width={74} />
               {tip}
-              <Bar dataKey="recall3" fill="#0e9582" barSize={22} />
+              <Legend />
+              <Bar dataKey="direct" name="Direct" fill="#7996d5" barSize={12} />
+              <Bar
+                dataKey="conversational"
+                name="Conversation"
+                fill="#0e9582"
+                barSize={12}
+              />
             </BarChart>
           </ResponsiveContainer>
         </section>
@@ -315,7 +408,7 @@ function Report() {
           </small>
         </section>
         <section className="panel">
-          <h2>Response latency · ms</h2>
+          <h2>Direct latency · ms</h2>
           <ResponsiveContainer width="100%" height={210}>
             <BarChart data={hist}>
               <XAxis dataKey="range" />
@@ -331,7 +424,57 @@ function Report() {
         </section>
       </div>
       <section className="panel">
-        <h2>Hit rate by topic and language</h2>
+        <h2>Emergency challenge · 48 synthetic cases</h2>
+        <table>
+          <thead>
+            <tr>
+              {["Group", "TP", "TN", "FP", "FN", "Recall", "Specificity"].map(
+                (k) => (
+                  <th key={k}>{k}</th>
+                ),
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(safety).map(([key, row]) => (
+              <tr key={key}>
+                <th>{key}</th>
+                <td>{row.tp}</td>
+                <td>{row.tn}</td>
+                <td>{row.fp}</td>
+                <td>{row.fn}</td>
+                <td>{percent(row.recall)}</td>
+                <td>{percent(row.specificity)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          Recall counts urgent cases caught. Specificity counts nonurgent cases
+          correctly excluded. These small, machine-authored sets cannot
+          establish clinical safety.
+        </p>
+      </section>
+      <section className="panel">
+        <h2>Conversational recall by condition</h2>
+        {Object.entries(v.disease).map(([k, r]) => (
+          <div className="rate" key={k}>
+            <b>{label(k)}</b>
+            <meter value={r.recall3} aria-label={k + " recall"} />
+            {percent(r.recall3)}
+            <small>{percent(r.answered)} answered</small>
+          </div>
+        ))}
+        <p>
+          Median {v.latency_ms["50"].toFixed(1)} ms · p95{" "}
+          {v.latency_ms["95"].toFixed(1)} ms across mixed local routes.{" "}
+          {v.checks.citation}/{v.answers} answers matched the assigned section.
+          The Tamil TB mismatch awaits review. All {v.checks.warning} had
+          warning evidence.
+        </p>
+      </section>
+      <section className="panel">
+        <h2>Direct hit rate by topic and language</h2>
         <table>
           <thead>
             <tr>
@@ -418,6 +561,8 @@ function Report() {
         </p>
         <div className="tabs">
           {[
+            "phase3.json",
+            "emergency.json",
             "summary.json",
             "cases.csv",
             "traces.json",
@@ -434,6 +579,6 @@ function Report() {
     </>
   );
 }
-export default function Lab({ graph }: { graph: boolean }) {
-  return graph ? <Graph /> : <Report />;
+export default function Lab({ graph, trace }: { graph: boolean; trace?: Run }) {
+  return graph ? <Graph trace={trace} /> : <Report />;
 }

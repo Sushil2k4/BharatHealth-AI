@@ -29,3 +29,7 @@ Default external provider Gemini via google-genai 2.8.0. Only loopback adult dev
 ## Phase 3 · conversation and evaluation
 
 120 Python tests passed. Replayed 94 synthetic test items and checked 10 documents, 43 passages and 172 localization slots. The three-turn dengue example now retrieves separately for symptoms, duration and warning signs. See RESEARCH.md for measured gains, the coverage tradeoff and the unresolved Tamil citation disagreement. Research traces contain stage flags and timing, no question text. Next verify the UI and update release instructions.
+
+## Phase 3 · product acceptance
+
+Replaced the illustrative diagram with an accessible branch inspector driven by sanitized backend stages. Added release comparison, language charts and a separate safety table. Updated the condition explorer, multilingual evidence search, source previews, active chat spacing, opt-in disclosure and dark surfaces. The current browser checks passed in headless Edge at default zoom across 360–1440 px. `scripts/product.py` exercised all four language variants, timing and care follow-ups, library filtering and empty results, chart selection, emergency and answer traces, retry, reset and ephemeral history. `scripts/urgent.py` checked the original regression in both themes at 390 and 1280 px, refusals, unsupported requests and emergency priority after rate limiting. Use a fresh minute for each script. The first generation commit lacked CI dependencies. The updated CI configuration passed at 3a8ce5a. No live provider request or public deployment.

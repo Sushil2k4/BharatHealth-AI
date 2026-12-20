@@ -34,6 +34,68 @@ const sections = [
   "risk_factors",
   "management",
 ];
+const names = {
+  en: Object.values(conditions),
+  hinglish: ["Dengue", "Malaria", "TB", "Type 2 diabetes", "Bukhar"],
+  hi: ["डेंगू", "मलेरिया", "टीबी", "टाइप 2 मधुमेह", "बुखार"],
+  ta: ["டெங்கு", "மலேரியா", "காசநோய்", "வகை 2 நீரிழிவு", "காய்ச்சல்"],
+};
+const extra = {
+  en: [
+    "Recovery",
+    "Prevention at home",
+    "Onset",
+    "Mosquito control",
+    "TB infection",
+    "Testing",
+    "Causes",
+    "Complications",
+    "Ask ArogyaVani",
+  ],
+  hi: [
+    "ठीक होने के बाद",
+    "घर में बचाव",
+    "शुरुआत",
+    "मच्छर नियंत्रण",
+    "टीबी संक्रमण",
+    "जाँच",
+    "कारण",
+    "जटिलताएँ",
+    "आरोग्यवाणी से पूछें",
+  ],
+  ta: [
+    "மீட்பு",
+    "வீட்டில் தடுப்பு",
+    "ஆரம்பம்",
+    "கொசு கட்டுப்பாடு",
+    "காசநோய் தொற்று",
+    "பரிசோதனை",
+    "காரணங்கள்",
+    "சிக்கல்கள்",
+    "ஆரோக்யவாணியிடம் கேளுங்கள்",
+  ],
+  hinglish: [
+    "Recovery",
+    "Ghar par bachav",
+    "Shuruaat",
+    "Machchhar se bachav",
+    "TB infection",
+    "Jaanch",
+    "Wajah",
+    "Complications",
+    "ArogyaVani se poochhein",
+  ],
+};
+const more = [
+  "recovery",
+  "home_prevention",
+  "onset",
+  "vector_control",
+  "tb_infection",
+  "testing",
+  "causes",
+  "complications",
+];
 const headings = {
   hi: ["परिचय", "लक्षण", "तुरंत मदद", "बचाव", "फैलाव", "जोखिम", "देखभाल"],
   ta: [
@@ -96,22 +158,53 @@ export function Browse({
           ((sections.indexOf(a.chunk.section) + 10) % 10) -
           ((sections.indexOf(b.chunk.section) + 10) % 10),
       );
+    const title = names[lang][Object.keys(conditions).indexOf(d)];
+    const questions = {
+      en: [
+        "What are the warning signs of " + title + "?",
+        d === "fever"
+          ? "What is fever?"
+          : "What are the symptoms of " + title + "?",
+      ],
+      hi: [
+        title + " के खतरे के संकेत क्या हैं?",
+        title + (d === "fever" ? " क्या है?" : " के लक्षण क्या हैं?"),
+      ],
+      hinglish: [
+        title + " ke warning signs kya hain?",
+        title + (d === "fever" ? " kya hai?" : " ke symptoms kya hain?"),
+      ],
+      ta: [
+        title + " எச்சரிக்கை அறிகுறிகள் என்ன?",
+        title + (d === "fever" ? " என்றால் என்ன?" : " அறிகுறிகள் என்ன?"),
+      ],
+    }[lang];
+    const priority = [
+      "overview",
+      "when_to_seek_help",
+      ...sections.slice(1),
+      ...more,
+    ];
+    const ordered = part.sort(
+      (a, b) =>
+        priority.indexOf(a.chunk.section) - priority.indexOf(b.chunk.section),
+    );
     return (
       <>
         <p>Browse health topics and check the evidence behind each summary.</p>
         <div className="tabs">
-          {diseases.map(([v, l], i) => {
+          {diseases.map(([v], i) => {
             const Icon = [Droplets, Leaf, Wind, Activity, Thermometer][i];
             return (
               <button key={v} aria-pressed={v === d} onClick={() => change(v)}>
                 <Icon size={17} />
-                {l}
+                {names[lang][i]}
               </button>
             );
           })}
         </div>
         <div className="row">
-          <h2>{conditions[d]}</h2>
+          <h2>{title}</h2>
           <select
             aria-label="Summary language"
             value={lang}
@@ -132,43 +225,60 @@ export function Browse({
             cause.
           </p>
         )}
-        {part.map(({ id, chunk: c, summary }) => (
-          <section
-            className={
-              "entry " + (c.section === "when_to_seek_help" ? "warning" : "")
-            }
-            key={id}
-          >
-            <h3>
-              {headings[lang][sections.indexOf(c.section)] ?? label(c.section)}
-            </h3>
-            <p>{summary[lang]}</p>
-            <a target="_blank" rel="noreferrer" href={c.source_url}>
-              {c.organization} · {c.source_title} {c.page && " · p. " + c.page}{" "}
-              ↗
-            </a>
-          </section>
-        ))}
-        <h2>Ask ArogyaVani</h2>
-        {["What are the symptoms of ", "How can I prevent "].map((prompt) => (
-          <button
-            key={prompt}
-            className="prompt"
-            onClick={() => ask(prompt + conditions[d] + "?")}
-          >
-            {prompt}
-            {conditions[d]}?<ArrowRight />
-          </button>
-        ))}
+        <div className="topics">
+          {ordered.map(({ id, chunk: c, summary }) => (
+            <section
+              className={
+                "entry " +
+                c.section +
+                " " +
+                (c.section === "when_to_seek_help" ? "warning" : "")
+              }
+              key={id}
+            >
+              <h3>
+                {headings[lang][sections.indexOf(c.section)] ??
+                  extra[lang][more.indexOf(c.section)] ??
+                  label(c.section)}
+              </h3>
+              {c.source_id === "flu" && (
+                <strong>Seasonal influenza only</strong>
+              )}
+              <p lang={lang === "hinglish" ? "hi-Latn" : lang}>
+                {summary[lang]}
+              </p>
+              <a target="_blank" rel="noreferrer" href={c.source_url}>
+                {c.organization} · {c.source_title}{" "}
+                {c.page && " · p. " + c.page} ↗
+              </a>
+            </section>
+          ))}
+        </div>
+        <h2>{extra[lang][8]}</h2>
+        <div className="grid sm:grid-cols-2 gap-3 mt-4">
+          {questions.map((prompt) => (
+            <button key={prompt} className="prompt" onClick={() => ask(prompt)}>
+              {prompt}
+              <ArrowRight />
+            </button>
+          ))}
+        </div>
       </>
     );
   }
   const matches = passages.filter(
-    ({ chunk: c }) =>
+    ({ chunk: c, summary }) =>
       (!cond || c.disease === cond) &&
       (!org || c.organization === org) &&
       (!sec || c.section === sec) &&
-      [c.source_title, c.text, c.organization, c.disease, label(c.section)]
+      [
+        c.source_title,
+        c.text,
+        c.organization,
+        c.disease,
+        label(c.section),
+        ...Object.values(summary),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(q.toLowerCase().trim()),
@@ -221,43 +331,74 @@ export function Browse({
       <small aria-live="polite">
         {ids.length} documents · {matches.length} matching passages
       </small>
-      {ids.map((id) => {
-        const s = sources[id],
-          items = matches.filter((p) => p.chunk.source_id === id);
-        return (
-          <details key={id}>
-            <summary>
-              <BookOpen />
-              {s.title}
-              <small>
-                {s.organization} · {items.length} of{" "}
-                {Object.keys(s.sections).length}
-              </small>
-            </summary>
-            <div className="detail">
-              <p>
-                Source date {s.revision || "unavailable"} · Retrieved{" "}
-                {s.retrieved} · {s.format.toUpperCase()}
-              </p>
-              <a target="_blank" href={s.url} rel="noreferrer">
-                Open official document ↗
-              </a>
-              {items.map(({ id, chunk: c }) => (
-                <div className="entry" key={id}>
-                  <strong>
-                    {label(c.section)} {c.page && " · p. " + c.page}
-                  </strong>
-                  <p>{c.text}</p>
-                  <small>{id}</small>
-                </div>
-              ))}
-              <small>
-                Selected passages hash-checked · Original SHA-256 {s.sha256}
-              </small>
-            </div>
-          </details>
-        );
-      })}
+      <button
+        className="link ml-3"
+        onClick={() => {
+          filter("");
+          change("");
+          section("");
+          search("");
+        }}
+      >
+        Clear filters
+      </button>
+      {!ids.length && (
+        <p role="status">
+          No passages match these filters. Try a shorter term or clear the
+          selection.
+        </p>
+      )}
+      <div className="documents">
+        {ids.map((id) => {
+          const s = sources[id],
+            items = matches.filter((p) => p.chunk.source_id === id);
+          return (
+            <details key={id} className="document">
+              <summary>
+                <BookOpen />
+                <span>
+                  {s.title}
+                  <small>
+                    {s.revision || "Source date unavailable"} · Retrieved{" "}
+                    {s.retrieved}
+                  </small>
+                  <span className="preview">{items[0].chunk.text}</span>
+                  <small>
+                    {Array.from(
+                      new Set(items.map((x) => label(x.chunk.section))),
+                    ).join("  ·  ")}
+                  </small>
+                </span>
+                <small>
+                  {s.organization} · {items.length} of{" "}
+                  {Object.keys(s.sections).length}
+                </small>
+              </summary>
+              <div className="detail">
+                <p>
+                  Source date {s.revision || "unavailable"} · Retrieved{" "}
+                  {s.retrieved} · {s.format.toUpperCase()}
+                </p>
+                <a target="_blank" href={s.url} rel="noreferrer">
+                  Open official document ↗
+                </a>
+                {items.map(({ id, chunk: c }) => (
+                  <div className="entry" key={id}>
+                    <strong>
+                      {label(c.section)} {c.page && " · p. " + c.page}
+                    </strong>
+                    <p>{c.text}</p>
+                    <small>{id}</small>
+                  </div>
+                ))}
+                <small>
+                  Selected passages hash-checked · Original SHA-256 {s.sha256}
+                </small>
+              </div>
+            </details>
+          );
+        })}
+      </div>
     </>
   );
 }
@@ -308,6 +449,20 @@ export function About() {
         ArogyaVani helps people explore official health information across
         languages. BharatHealthAI is the research framework behind it.
       </p>
+      <section className="panel">
+        <h2>Why multilingual retrieval?</h2>
+        <p>
+          A question in everyday Hindi or Tamil may need an answer from an
+          English source. We search across languages, check for warning signs
+          locally and link each supported answer to its evidence.
+        </p>
+        <h3>Open research</h3>
+        <p>
+          The code, synthetic benchmark and experiment results are public. The
+          collection covers five topics. Localized summaries await independent
+          review and cannot establish a diagnosis.
+        </p>
+      </section>
       <div className="entry">
         <h2>Research team</h2>
         <p>
