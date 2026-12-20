@@ -229,16 +229,14 @@ function App() {
   const [turns, update] = useState<Turn[]>([]),
     [text, write] = useState(""),
     [loading, busy] = useState(false),
-    [permitted, allow] = useState<string[]>([]),
     [provider, enable] = useState<string | null>(null),
     [external, consent] = useState(false);
   const controller = useRef<AbortController | null>(null),
     field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    api<{ provider: string | null; examples: string[] }>("health")
+    api<{ provider: string | null }>("health")
       .then((d) => {
         enable(d.provider);
-        allow(d.examples);
       })
       .catch(() => {});
   }, []);
@@ -294,7 +292,7 @@ function App() {
           text: q,
           language: lang === "auto" ? null : lang,
           previous: topic(before),
-          external: external && permitted.includes(q.toLowerCase()),
+          external,
         }),
         signal: c.signal,
       });
@@ -432,21 +430,19 @@ function App() {
           </button>
         )}
       </div>
-      {provider &&
-        !loading &&
-        permitted.includes(text.trim().toLowerCase()) && (
-          <label className="block text-sm mt-3">
-            <input
-              type="checkbox"
-              checked={external}
-              onChange={(e) => consent(e.target.checked)}
-            />{" "}
-            I'm an adult developer. Use{" "}
-            {provider === "gemini" ? "Gemini" : "Groq"} for this example. Sends
-            public facts, topic and language only. Free services may retain and
-            review data.
-          </label>
-        )}
+      {provider && !loading && text.trim().length > 0 && (
+        <label className="block text-sm mt-3">
+          <input
+            type="checkbox"
+            checked={external}
+            onChange={(e) => consent(e.target.checked)}
+          />{" "}
+          I'm an adult developer. Use{" "}
+          {provider === "gemini" ? "Gemini" : "Groq"} for eligible general
+          education only. Sends public facts, topic and language only. Free
+          services may retain and review data.
+        </label>
+      )}
     </form>
   );
   return (

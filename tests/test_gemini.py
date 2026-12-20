@@ -130,3 +130,31 @@ def test_server_enforces_research_boundary(client, monkeypatch, peer, opt_in, ex
     if expected == "fallback":
         assert result["trace"]["stages"]["provider"] == "failed"
         assert result["trace"]["stages"]["local"] == "ran"
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "What are common symptoms of dengue",
+        "Bhai malaria ke aam lakshan kya hain?",
+        "मलेरिया के लक्षण बताइए",
+        "டெங்கு அறிகுறிகள் என்ன?",
+    ],
+)
+def test_canonical_vocabulary(q):
+    assert providers.educational(q)
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "my malaria symptoms",
+        "dengue symptoms 22",
+        "dengue symptoms for Anya",
+        "मेरे डेंगू के लक्षण",
+        "எனக்கு டெங்கு அறிகுறிகள்",
+        "dengue symptoms name@example.com",
+    ],
+)
+def test_private_wording(q):
+    assert not providers.educational(q)

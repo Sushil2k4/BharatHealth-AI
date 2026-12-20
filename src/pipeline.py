@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from src.safety import emergency, refusal, scope, language, normalize, threshold, LANGS
 from src.phrases import claim, phrase
 from src.search import Hit
-from src.providers import compose, EXAMPLES
+from src.providers import compose, educational, configured
 
 
 @dataclass
@@ -146,7 +146,17 @@ def ask(raw, get_index, selected=None, external=False, throttled=False, *, expan
 
         start = time.perf_counter()
         body, mode, used = bound(best), "local", [best]
-        if external and low in EXAMPLES and section in {"symptoms", "prevention", "transmission"}:
+        eligible = educational(low) and section in {"symptoms", "prevention", "transmission"}
+        trace["eligibility"] = (
+            "local_only"
+            if not eligible
+            else "opt_in_required"
+            if not external
+            else "missing_provider"
+            if not configured()
+            else "educational"
+        )
+        if external and eligible:
             background = [
                 h
                 for h in hits

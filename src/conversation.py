@@ -115,9 +115,9 @@ def converse(text, index, selected=None, previous=None, external=False, throttle
         r"what about (?!symptoms|prevention|transmission|warning signs)", low
     ):
         return message("unsupported")
-    from src.providers import EXAMPLES
+    from src.providers import educational
 
-    if detected == "hinglish" and low not in EXAMPLES:
+    if detected == "hinglish" and not (external and educational(low)):
         q = re.sub(r"\btb\b", "Tuberculosis", q, flags=re.I)
         q = re.sub(r"\bfailta\b", "phailta", q, flags=re.I)
         if re.search(r"\bkaise phailt[ai] hai[n]?$", q, re.I):

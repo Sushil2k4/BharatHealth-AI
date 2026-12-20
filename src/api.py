@@ -1,7 +1,7 @@
 """Same-origin HTTP facade. Session state stays in the browser."""
 
 import json
-from src.providers import configured, EXAMPLES
+from src.providers import configured
 import time
 from collections import deque, OrderedDict
 from pathlib import Path
@@ -112,7 +112,6 @@ def health():
         "status": "ok",
         "loaded": engine is not None,
         "provider": configured(),
-        "examples": sorted(EXAMPLES),
     }
 
 
