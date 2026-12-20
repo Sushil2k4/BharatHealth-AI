@@ -104,6 +104,9 @@ class Index:
             :20
         ]
         db = chromadb.PersistentClient(path="data/vectorstore")
+        self.client = db
+        self.extra_lock = Lock()
+        self.extended = None
         name = "e5-" + self.version
         meta = {"hnsw:space": "cosine", "revision": REV, "model": MODEL}
         if build:
@@ -150,6 +153,79 @@ class Index:
             Hit(self.chunks[i], n, d)
             for n, (i, d) in enumerate(zip(r["ids"][0], r["distances"][0], strict=True), 1)
         ]
+
+    def focused(self, pairs, trace):
+        """Separate section queries on the same cosine space. No changes to baseline."""
+        from src.supplement import load_extra
+
+        if not 1 <= len(pairs) <= 8:
+            raise ValueError("Invalid section budget")
+        with self.extra_lock:
+            if self.extended is None:
+                extra = load_extra()
+                added = {c.id: c for c in extra}
+                if added:
+                    db = self.client.get_or_create_collection(
+                        "supp-" + digest((REV + "".join(map(passage, extra))).encode())[:20],
+                        metadata={"hnsw:space": "cosine"},
+                        embedding_function=None,
+                    )
+                    existing = set(db.get(include=[])["ids"])
+                    missing = [c for c in extra if c.id not in existing]
+                    if missing:
+                        db.add(
+                            ids=[c.id for c in missing],
+                            embeddings=self.encoder.encode([passage(c) for c in missing]),
+                            metadatas=[self.metadata(c) for c in missing],
+                        )
+                    if set(db.get(include=[])["ids"]) != added.keys():
+                        raise ValueError("Overlay drift")
+                self.extended = (
+                    {(c.disease, c.section) for c in extra},
+                    added,
+                    db if added else None,
+                )
+        extra_keys, added, db = self.extended
+        terms = {
+            "biting": "Aedes mosquito daytime peak biting periods",
+            "bite_protection": "avoid mosquito bites clothing screens nets",
+            "contact": "direct person to person spread by contact",
+            "exceptions": "maternal transmission and blood transfusions",
+            "progression": "TB disease symptoms mild for months",
+            "long_term": "damage nerves blood vessels over time",
+            "delayed_signs": "type 2 mild symptoms unnoticed years",
+            "parasites": "Plasmodium parasite species",
+            "causes": "insulin production causes",
+            "management": "care medical check ups",
+        }
+        t = time.perf_counter()
+        names = {"diabetes": "Type 2 diabetes", "tb": "Tuberculosis (TB)", "fever": "Acute fever"}
+        vectors = self.encoder.encode(
+            [names.get(d, d) + " " + terms.get(s, s.replace("_", " ")) for d, s in pairs],
+            query=True,
+        )
+        mid = time.perf_counter()
+        trace.update(embedding_ms=(mid - t) * 1000)
+        groups = []
+        for pair, v in zip(pairs, vectors, strict=True):
+            d, s = pair
+            collection, lookup = (db, added) if pair in extra_keys else (self.db, self.chunks)
+            r = collection.query(
+                query_embeddings=[v],
+                where={"$and": [{"disease": d}, {"section": s}]},
+                n_results=3,
+                include=["distances"],
+            )
+            groups.append(
+                [
+                    Hit(lookup[i], rank, x)
+                    for rank, (i, x) in enumerate(
+                        zip(r["ids"][0], r["distances"][0], strict=True), 1
+                    )
+                ]
+            )
+        trace.update(search_ms=(time.perf_counter() - mid) * 1000)
+        return groups
 
     def warning(self, disease):
         key = disease

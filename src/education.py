@@ -1,0 +1,139 @@
+"""Assemble a bounded educational answer with one source per block."""
+
+import time
+from src.pipeline import Result
+from src.phrases import claim, phrase
+from src.safety import LANGS, threshold
+
+COPY = """
+compare|These differences cannot diagnose an illness. Symptoms can overlap.|इस तुलना से निदान नहीं होता। लक्षण मिलते-जुलते हो सकते हैं।|Kuch lakshan ek jaise ho sakte hain. Sirf inka farq dekhkar bimari ki pushti nahi hoti.|அறிகுறிகள் ஒத்திருக்கலாம். இந்த ஒப்பீட்டால் நோயை உறுதி செய்ய முடியாது.
+cold_info|I don’t have a verified source for the common cold. I can explain fever separately.|मेरे पास जुकाम के बारे में प्रमाणित स्रोत नहीं है। बुखार की जानकारी दे सकता हूँ।|Common cold yaani sardi-zukaam par mere paas verified source nahi hai. Bukhar ke baare mein alag se bata sakta hoon.|சளி பற்றிய உறுதியான ஆதாரம் என்னிடம் இல்லை. காய்ச்சல் பற்றி தனியாக விளக்க முடியும்.
+missing|I couldn’t verify all the requested details. Try asking about one aspect at a time.|सभी पहलुओं की पुष्टि नहीं हो पाई। एक बार में एक पहलू पूछें।|Saari baaton ke liye bharosemand saboot nahi mile. Ek baar mein ek pehlu poochhein.|கேட்ட அனைத்து விவரங்களுக்கும் ஆதாரம் இல்லை. ஒரு பகுதியைப் பற்றி மட்டும் கேளுங்கள்.
+boundary|Fever alone cannot establish a viral cause. This comparison only covers general fever and warning signs for that topic.|सिर्फ बुखार से वायरस की पुष्टि नहीं होती। यहाँ बुखार की सामान्य जानकारी और खतरे के संकेत हैं।|Sirf bukhar se viral infection confirm nahi hota. Isliye yahan bukhar ki basic jaankari aur warning signs hi hain.|காய்ச்சலால் மட்டும் வைரஸ் தொற்றை உறுதிப்படுத்த முடியாது. பொதுத் தகவலும் எச்சரிக்கைகளும் மட்டுமே உள்ளன.
+"""
+
+
+def copy(key, lang):
+    return next(
+        x.split("|")[1 + LANGS.index(lang)]
+        for x in COPY.strip().splitlines()
+        if x.startswith(key + "|")
+    )
+
+
+def educate(plan, index, lang, detected):
+    start = time.perf_counter()
+    stages = dict(input="ran", language="ran", emergency="ran", intent="ran", scope="ran")
+    trace = dict(
+        detected=detected,
+        reply=lang,
+        context_used=plan.context,
+        intent=plan.intent,
+        depth=plan.depth,
+        stages=stages,
+        eligibility="local_structured",
+    )
+
+    def done(action, reason, text, warning="", refs=None, blocks=None):
+        if action != "answer":
+            stages["abstain"] = "triggered"
+        stages["output"] = "ran"
+        trace.update(
+            action=action,
+            reason=reason,
+            mode="local" if action == "answer" else action,
+            total_ms=round(1000 * (time.perf_counter() - start), 2),
+        )
+        return Result(action, reason, lang, text, warning, refs or [], trace, blocks or [])
+
+    if plan.intent == "cold_info":
+        return done("abstain", "COLD_EDUCATION", copy("cold_info", lang))
+    if not plan.topics:
+        return done("abstain", "UNSUPPORTED", copy("missing", lang))
+    pairs = [
+        (d, s)
+        for s in plan.sections
+        for d in plan.topics
+        if not (d == "diabetes" and s == "transmission" or d == "fever" and s != "overview")
+    ]
+    if not pairs or len(pairs) > 8:
+        return done("abstain", "UNSUPPORTED", copy("missing", lang))
+    step = "index"
+    try:
+        ix = index()
+        stages[step] = "ran"
+        step = "embedding"
+        groups = ix.focused(pairs, trace)
+        stages.update(embedding="ran", retrieval="ran", gate="ran")
+        step = "gate"
+        tau = threshold()
+        trace.update(
+            threshold=tau,
+            queries=len(pairs),
+            top3=[(h.chunk.id, h.score) for group in groups for h in group],
+        )
+        refs = []
+        for (d, s), hits in zip(pairs, groups, strict=True):
+            valid = [
+                h
+                for h in hits
+                if h.chunk.disease == d
+                and h.chunk.section == s
+                and h.score >= tau
+                and h.chunk.source_id != "flu"
+            ]
+            if len(valid) != 1:
+                trace["missing_section"] = s
+                stages[step] = "triggered"
+                return done("abstain", "INSUFFICIENT_SECTIONS", copy("missing", lang))
+            refs.append(valid[0])
+        step = "warning"
+        for d in plan.topics:
+            h = ix.warning(d)
+            if not h or h.chunk.disease != d or h.chunk.section != "when_to_seek_help":
+                stages[step] = "failed"
+                return done("abstain", "MISSING_WARNING", copy("missing", lang))
+            refs.append(h)
+        stages.update(warning="ran", local="ran")
+        step = "validation"
+        if len({h.chunk.id for h in refs}) != len(refs):
+            raise ValueError()
+        blocks = [
+            dict(
+                disease=h.chunk.disease,
+                section=h.chunk.section,
+                text=claim(h.chunk, lang),
+                source=i,
+            )
+            for i, h in enumerate(refs, 1)
+        ]
+        if any(not b["text"] for b in blocks):
+            raise ValueError()
+        stages[step] = "ran"
+        trace["sources"] = [h.chunk.source_id for h in refs]
+
+        def join(parts):
+            return "\n\n".join(
+                (b["disease"].upper() + " · " if plan.intent == "compare" else "")
+                + b["text"]
+                + " ["
+                + str(b["source"])
+                + "]"
+                for b in parts
+            )
+
+        intro = copy("compare", lang) if plan.intent == "compare" else ""
+        if "fever" in plan.topics:
+            intro += " " + copy("boundary", lang)
+        trace["introduction"] = intro
+        return done(
+            "answer",
+            "VERIFIED_SECTIONS",
+            (intro + "\n\n" + join(blocks[: len(pairs)])).strip(),
+            join(blocks[len(pairs) :]),
+            refs,
+            blocks,
+        )
+    except Exception:
+        stages[step] = "failed"
+        return done("abstain", "EVIDENCE_UNAVAILABLE", phrase("offline", lang))

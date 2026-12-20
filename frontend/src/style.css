@@ -1111,3 +1111,23 @@ th {
     white-space: nowrap;
   }
 }
+
+.education table {
+  min-width: 580px;
+  text-align: left;
+  table-layout: fixed;
+  margin: 14px 0;
+}
+.education th:first-child {
+  width: 22%;
+}
+.education td,
+.education th {
+  padding: 12px;
+  vertical-align: top;
+  text-align: left;
+}
+.education a {
+  font-weight: 650;
+  white-space: nowrap;
+}

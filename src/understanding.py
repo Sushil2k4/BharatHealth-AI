@@ -76,6 +76,8 @@ def resolve(raw, previous=None):
     if not topics:
         return None
     d = topics[0]
+    if re.search(r"food|water|paani|khaana|खाने|உணவு", q) and re.search(TOPICS["transmission"], q):
+        return Plan((), (), "unsupported")
     if d == "dengue":
         if re.search(
             r"person.to.person|person to another|directly|contact|touch|insaa?n|aadmi|chhu|छू|व्यक्ति|इंसान|மனித|ஒருவர",
@@ -93,6 +95,55 @@ def resolve(raw, previous=None):
         return None
     if d == "fever":
         return None
+    if d == "tb" and re.search(DETAIL, q):
+        return Plan(
+            topics,
+            (
+                "overview",
+                "progression",
+                "symptoms",
+                "transmission",
+                "testing",
+                "prevention",
+                "management",
+            ),
+            "detail",
+            context,
+            "detailed",
+        )
+    if d == "diabetes" and re.search(DETAIL, q):
+        return Plan(
+            topics,
+            (
+                "overview",
+                "causes",
+                "symptoms",
+                "delayed_signs",
+                "risk_factors",
+                "prevention",
+                "long_term",
+                "management",
+            ),
+            "detail",
+            context,
+            "detailed",
+        )
+    if d == "malaria" and re.search(DETAIL, q):
+        return Plan(
+            topics,
+            (
+                "overview",
+                "parasites",
+                "transmission",
+                "onset",
+                "symptoms",
+                "prevention",
+                "management",
+            ),
+            "detail",
+            context,
+            "detailed",
+        )
     if re.search(DETAIL, q):
         return Plan(
             topics,
@@ -123,5 +174,7 @@ def resolve(raw, previous=None):
             "mechanism",
             context,
         )
+    if context and sections == ("transmission",):
+        return None
     if sections and (context or q != normalize(raw).casefold()):
         return Plan(topics, sections, "followup" if context else "education", context)

@@ -1,0 +1,115 @@
+import { label, type Answer } from "./api";
+const headings: Record<string, string[]> = {
+  overview: ["Overview", "परिचय", "Bimari kya hai", "அறிமுகம்"],
+  transmission: ["Spread", "फैलाव", "Kaise phailti hai", "பரவல்"],
+  symptoms: ["Common symptoms", "आम लक्षण", "Aam lakshan", "அறிகுறிகள்"],
+  prevention: ["Prevention", "बचाव", "Bachav", "தடுப்பு"],
+  management: [
+    "Medical care",
+    "देखभाल",
+    "Doctor se kab milein",
+    "மருத்துவ உதவி",
+  ],
+  testing: ["Testing", "जाँच", "Jaanch", "பரிசோதனை"],
+  progression: [
+    "Progression",
+    "बीमारी का बढ़ना",
+    "Aage kya ho sakta hai",
+    "நோயின் போக்கு",
+  ],
+  when_to_seek_help: [
+    "Warning signs",
+    "खतरे के संकेत",
+    "Khatre ke sanket",
+    "எச்சரிக்கை அறிகுறிகள்",
+  ],
+};
+export function Education({ r }: { r: Answer }) {
+  const blocks = r.blocks!;
+  type Block = (typeof blocks)[number];
+  const lang = ["en", "hi", "hinglish", "ta"].indexOf(r.language);
+  const title = (s: string) => headings[s]?.[lang] ?? label(s);
+  const name = (d: string) =>
+    (({ tb: "TB", diabetes: "Type 2 diabetes" }) as Record<string, string>)[
+      d
+    ] ?? label(d);
+  const show = (b?: Block) =>
+    b ? (
+      <>
+        {b.text}{" "}
+        <a
+          target="_blank"
+          rel="noreferrer"
+          href={r.citations[b.source - 1].chunk.source_url}
+        >
+          [{b.source}]
+        </a>
+      </>
+    ) : (
+      <span aria-label="No comparable section">—</span>
+    );
+  const compare = r.trace.intent === "compare";
+  const topics = Array.from(new Set(blocks.map((b) => b.disease)));
+  const sections = Array.from(new Set(blocks.map((b) => b.section)));
+  return (
+    <div className="education">
+      {r.trace.introduction && <p>{r.trace.introduction}</p>}
+      {compare ? (
+        <div
+          className="overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Condition comparison"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">
+                  {["Topic", "विषय", "Vishay", "தலைப்பு"][lang]}
+                </th>
+                {topics.map((d) => (
+                  <th scope="col" key={d}>
+                    {name(d)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sections.map((s) => (
+                <tr
+                  key={s}
+                  className={s === "when_to_seek_help" ? "warning" : ""}
+                >
+                  <th scope="row">{title(s)}</th>
+                  {topics.map((d) => (
+                    <td key={d}>
+                      {show(
+                        blocks.find((b) => b.section === s && b.disease === d),
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        blocks.map((b) => (
+          <div
+            key={b.source}
+            className={b.section === "when_to_seek_help" ? "warning" : "mb-3"}
+          >
+            {b.section === "when_to_seek_help" ? (
+              <strong>{r.heading}</strong>
+            ) : (
+              r.trace.depth === "detailed" && (
+                <strong>{title(b.section)}</strong>
+              )
+            )}
+            <p>{show(b)}</p>
+          </div>
+        ))
+      )}
+    </div>
+  );
+}

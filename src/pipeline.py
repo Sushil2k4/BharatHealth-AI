@@ -18,6 +18,7 @@ class Result:
     warning: str = ""
     citations: list[Hit] = field(default_factory=list)
     trace: dict = field(default_factory=dict)
+    blocks: list[dict] = field(default_factory=list)
 
 
 def early_trace(detected, reason, action):

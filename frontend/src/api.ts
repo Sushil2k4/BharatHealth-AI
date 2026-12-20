@@ -28,8 +28,19 @@ export type Answer = {
   text: string;
   warning: string;
   citations: Ref[];
+  blocks?: {
+    disease: Disease;
+    section: string;
+    text: string;
+    source: number;
+  }[];
   trace: {
     detected: string;
+    intent?: string;
+    depth?: string;
+    introduction?: string;
+    eligibility?: string;
+    queries?: number;
     stages?: Record<string, string>;
     action?: string;
     reason?: string;
@@ -74,7 +85,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
 }
 export function topic(turns: Turn[]) {
   const last = turns.at(-1)?.r;
-  return last?.action === "answer"
+  return last?.action === "answer" && last.trace?.intent !== "compare"
     ? last.citations[0]?.chunk.disease
     : undefined;
 }

@@ -103,6 +103,7 @@ class Answer(BaseModel):
     citations: list[Citation]
     trace: dict
     mode: str
+    blocks: list[dict]
 
 
 @app.get("/api/health")
@@ -138,14 +139,25 @@ def chat(q: Question, request: Request) -> Answer:
         citations=[Citation(id=h.chunk.id, chunk=h.chunk, score=h.score) for h in r.citations],
         trace=r.trace,
         mode=mode,
+        blocks=r.blocks,
     )
 
 
 @app.get("/api/library")
 def library():
+    from src.supplement import load_extra, MANIFEST
+
+    extra = load_extra()
+    sources = json.loads(LOCK.read_text("utf8"))
+    if extra:
+        for key, s in json.loads(MANIFEST.read_bytes()).items():
+            sources.setdefault(key, s)["sections"].update(s["sections"])
     return dict(
-        sources=json.loads(LOCK.read_text("utf8")),
-        passages=[dict(id=c.id, chunk=c, summary={k: claim(c, k) for k in LANGS}) for c in load()],
+        sources=sources,
+        passages=[
+            dict(id=c.id, chunk=c, summary={k: claim(c, k) for k in LANGS})
+            for c in [*load(), *extra]
+        ],
     )
 
 

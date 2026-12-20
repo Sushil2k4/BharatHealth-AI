@@ -77,6 +77,7 @@ const examples = [
 ];
 const promptIcons = [Droplets, Leaf, Wind, Activity];
 
+import { Education } from "./Education";
 import { Emergency } from "./Emergency";
 function Reply({ r }: { r: Answer }) {
   const [copied, set] = useState("");
@@ -98,27 +99,31 @@ function Reply({ r }: { r: Answer }) {
         </small>
       </div>
       <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
-        {hasBody && (
-          <div className="prose">
-            {r.text.split("\n\n").map((paragraph, i) => (
-              <div key={i}>
-                <Markdown>{paragraph}</Markdown>
-                {sources[i] && (
-                  <a
-                    aria-label={"Source " + (i + 1)}
-                    href={sources[i].chunk.source_url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {" "}
-                    [{i + 1}]
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
+        {r.blocks?.length ? (
+          <Education r={r} />
+        ) : (
+          hasBody && (
+            <div className="prose">
+              {r.text.split("\n\n").map((paragraph, i) => (
+                <div key={i}>
+                  <Markdown>{paragraph}</Markdown>
+                  {sources[i] && (
+                    <a
+                      aria-label={"Source " + (i + 1)}
+                      href={sources[i].chunk.source_url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {" "}
+                      [{i + 1}]
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          )
         )}
-        {r.warning && (
+        {r.warning && !r.blocks?.length && (
           <div className="warning">
             <strong>
               <TriangleAlert size={16} />
@@ -183,7 +188,10 @@ function Reply({ r }: { r: Answer }) {
         <details className="trace">
           <summary>Research trace</summary>
           <small>
-            Detected {r.trace.detected} · {label(r.reason.toLowerCase())}{" "}
+            {r.trace.queries && r.trace.queries + " section searches · "}
+            {r.trace.eligibility &&
+              label(r.trace.eligibility) + " · "}Detected {r.trace.detected} ·{" "}
+            {label(r.reason.toLowerCase())}{" "}
             {r.trace.reformulated && " · Wording normalized"}
             {r.trace.context_used && " · Previous topic used"}{" "}
             {r.trace.total_ms !== undefined &&

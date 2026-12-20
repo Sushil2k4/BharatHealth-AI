@@ -2,6 +2,8 @@
 
 import re
 from src.safety import LANGS, DISEASES, scope, normalize, language, refusal, emergency
+from src.education import educate
+from src.understanding import resolve
 from src.pipeline import ask, Result, early_trace
 
 COPY = """
@@ -44,6 +46,11 @@ def converse(text, index, selected=None, previous=None, external=False, throttle
         r"weather|cricket|football|stock price|capital of|write (a |some )?code|मौसम|வானிலை", low
     ):
         return message("unrelated")
+    plan = resolve(low, previous)
+    if plan:
+        if plan.intent == "personal":
+            return message("diagnosis", "refuse")
+        return educate(plan, index, lang, detected)
     if re.search(r"khasi|khansi|khaasi", low) and "difference" in low and "bukhar" in low:
         return message("comparison", "clarify")
     if re.search(r"\bsardi|khaa?[sn]s?i|zukam|जुकाम|सर्दी|சளி|common cold", low) and not re.search(
