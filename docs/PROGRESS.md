@@ -53,3 +53,9 @@ The original emergency regression bypassed retrieval and Gemini. Diagnosis, pres
 ## Phase 4 · unified identity
 
 BharatHealth AI is the sole product name. The earlier specification and offline report retain original provenance at 7f13b22. Updated presentation strings, metadata and active captures without changing results. Docker and npm identifiers are lowercase. Case-insensitive tracked text audit clean. React build, 5 frontend tests, Ruff and Edge product regression passed.
+
+## Phase 4 · baseline reproduction
+
+Ran `scripts/phase4.py --before` in Edge against the unchanged conversation routes. A–C, F and G returned one localized summary with warning. D was AMBIGUOUS because two named conditions were always rejected. E was MISSING_TOPIC because vector activity had no intent. F matched transmission but lacked contact-specific evidence. G discarded the requested depth. H hit the personal cold branch without a disclosure. I correctly escalated locally. These are development cases, excluded from independent scoring.
+
+A zero generation time on these paths is expected. The UI only offered per-turn consent for exact examples. The server also required a loopback client, exact normalized text, unchanged wording, no contextual resolution and a supported single section. Key configuration alone never selected Gemini. [Google terms](https://ai.google.dev/gemini-api/terms) exclude medical advice and sensitive submissions. [Use policy](https://policies.google.com/terms/generative-ai/use-policy) also applies. Keep professional adult educational research private and opt-in.
