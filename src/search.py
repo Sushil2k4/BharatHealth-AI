@@ -150,7 +150,7 @@ class Index:
         ]
 
     def warning(self, disease):
-        key = disease if disease in ("malaria", "dengue") else "general"
+        key = disease
         r = self.db.get(
             where={"$and": [{"section": "when_to_seek_help"}, {"disease": key}]}, include=[]
         )

@@ -22,13 +22,13 @@
   },
   "complete": {
     "abstain": 0,
-    "answer": 68,
+    "answer": 65,
     "clarify": 0,
     "escalate": 0,
     "refuse": 0
   },
   "warning_evidence": {
-    "natural_top3": 17,
-    "after_injection": 68
+    "natural_top3": 22,
+    "after_injection": 65
   }
 }

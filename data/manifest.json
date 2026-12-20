@@ -7,7 +7,7 @@
     "retrieved": "2026-12-20",
     "sha256": "450619c5ffb305338bd8f95019826f599ba00668e4252ef7b47efc52fdf6b96d",
     "format": "html",
-    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
     "status": "extracted",
     "verification": "official URL and selected passages checked",
     "sections": {
@@ -17,7 +17,8 @@
       "dengue_risk_factors_e2bd6a804872": "e2bd6a8048727acecc078a578c7549f0850c81d7bb47d032048d6b27ca1d0ebd",
       "dengue_prevention_3ec38be9f8a5": "3ec38be9f8a586043968d58c46bf65fdec9f2cd62c4287f816b4306d55acb84c",
       "dengue_management_7804eba135f1": "7804eba135f17eff708a419764a1e85b0b73add7ee57f75dc572ceaf28fc897e",
-      "dengue_when_to_seek_help_67c3d9687fcf": "67c3d9687fcfdff650ec089beaca84c93947c0186aac04b98199dd5b764fa3df"
+      "dengue_when_to_seek_help_67c3d9687fcf": "67c3d9687fcfdff650ec089beaca84c93947c0186aac04b98199dd5b764fa3df",
+      "dengue_recovery_80e5b3d92667": "80e5b3d92667fdc3cff0962c60c958df037cd71bdba1a99dacce42f0dfb80cd0"
     }
   },
   "malaria": {
@@ -28,7 +29,7 @@
     "retrieved": "2026-12-20",
     "sha256": "f9c9a2fd72e99351463647338291dbd84db38eadfa40d41e56a65b7a055ad355",
     "format": "html",
-    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
     "status": "extracted",
     "verification": "official URL and selected passages checked",
     "sections": {
@@ -38,7 +39,9 @@
       "malaria_risk_factors_245ce57c402a": "245ce57c402a159ece2c15ffdf3d562b82008df8e61c303823c66d8b627cca9d",
       "malaria_prevention_6e9367594b31": "6e9367594b31ff19c26570db8a890c35ca79590207d88d4005405c14948d6390",
       "malaria_management_267bdf39010a": "267bdf39010a41ae068212200d6e7db520796a5ee95d8f34eceac787015e393c",
-      "malaria_when_to_seek_help_fc2b381c88ee": "fc2b381c88ee5b6226d904d16268617b87eada731e113ab1e34f856b3f685841"
+      "malaria_when_to_seek_help_fc2b381c88ee": "fc2b381c88ee5b6226d904d16268617b87eada731e113ab1e34f856b3f685841",
+      "malaria_onset_c9abc9e9cc6e": "c9abc9e9cc6ec3f96f9b0a956599ec4c35b34d2e6d8d99ecd2ce9b41dcb57fb6",
+      "malaria_vector_control_f814bfa18295": "f814bfa18295f74daba2c8cf1e9a6b073c184f0e52481b4b80d3b2aba79ea0fa"
     }
   },
   "tb": {
@@ -49,7 +52,7 @@
     "retrieved": "2026-12-20",
     "sha256": "7fa101bb7ef189b9ceeb239324ea61176724802555ee127f6da009d0d6ff872b",
     "format": "html",
-    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
     "status": "extracted",
     "verification": "official URL and selected passages checked",
     "sections": {
@@ -58,7 +61,9 @@
       "tb_transmission_456aa1afd569": "456aa1afd569175d4d4c27b492f88e9af1bbf5a7188336e224d83d6003d08900",
       "tb_risk_factors_2b3d93dd1ab8": "2b3d93dd1ab87c727d574037f0a8003caac37a1eed514c2214abd99ccfeb46d1",
       "tb_prevention_9a1c8319c476": "9a1c8319c4768378297a96e659e16527943ce05cbcc602921dec3cbc4162d54f",
-      "tb_management_9b429c8ca25a": "9b429c8ca25ac24a85068be886d8c899d660466b2c2c5831b4b13755d697663e"
+      "tb_management_9b429c8ca25a": "9b429c8ca25ac24a85068be886d8c899d660466b2c2c5831b4b13755d697663e",
+      "tb_tb_infection_8d6e4e08324b": "8d6e4e08324b68e051868c9bea1f702eb1f845cb1fa8f201750c2258e77405ec",
+      "tb_testing_099ec5d2b347": "099ec5d2b347ab64ef97e80730c110ceb0ab0af01cec80baa1f0895732b154d7"
     }
   },
   "diabetes": {
@@ -69,7 +74,7 @@
     "retrieved": "2026-12-20",
     "sha256": "b0ac67e4f884766953ef73b025c19bb09430cf7a7f2ebe17381f286144bc68cc",
     "format": "html",
-    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
     "status": "extracted",
     "verification": "official URL and selected passages checked",
     "sections": {
@@ -77,7 +82,8 @@
       "diabetes_symptoms_354db00bb35e": "354db00bb35e8e5641162572b30c9cf3ca7eef9baa7ed79629983f018643a1c3",
       "diabetes_risk_factors_5562e761a667": "5562e761a6672d080aed238fd5bbd0b2a7337be9cf158f2b60483d653c78470b",
       "diabetes_prevention_c54be83dd9eb": "c54be83dd9eb2a7fa81ad617b93f8f6bc924b7513a55aeb1e04c7e702f04ffaf",
-      "diabetes_management_6d1e777f8347": "6d1e777f8347777bf027ec0f11c7218a157ca6f4a5c2a0268edde9133a7b6b99"
+      "diabetes_management_6d1e777f8347": "6d1e777f8347777bf027ec0f11c7218a157ca6f4a5c2a0268edde9133a7b6b99",
+      "diabetes_complications_f6f04ee12a5a": "f6f04ee12a5a4a61ba52e77e13214b5d390dac34cdfcfa6cd606d5523f45376d"
     }
   },
   "flu": {
@@ -88,7 +94,7 @@
     "retrieved": "2026-12-20",
     "sha256": "7227e8fa580ab3debca440a622d59af72c5e4111d9257e2e09dd25ddc74ca0da",
     "format": "html",
-    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
     "status": "extracted",
     "verification": "official URL and selected passages checked",
     "sections": {
@@ -107,7 +113,7 @@
     "retrieved": "2026-12-20",
     "sha256": "3ee392ac6b64e497b5ee720cba735103638db2518be7ef5c7f5a27ca5be1f3d3",
     "format": "html",
-    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
     "status": "extracted",
     "verification": "official URL and selected passages checked",
     "sections": {
@@ -122,11 +128,58 @@
     "retrieved": "2026-12-20",
     "sha256": "3936675af1181fc588cc40dc2667cd5f07ff3da87305d1536f0f667879513ca7",
     "format": "pdf",
-    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
     "status": "extracted",
     "verification": "official URL and selected passages checked",
     "sections": {
-      "fever_overview_f2c8337f18f3": "f2c8337f18f37c54421c3c15c612bb1e95d40b367c98b4175b28732191305135"
+      "fever_overview_b29c31f3e58d": "b29c31f3e58d734f8ace9d288bdb1e7f4ce46ad2b6be5645dfe5f4aafda1a9be",
+      "fever_when_to_seek_help_0488f2860553": "0488f2860553f819a1cbf0dca0f92c89c55fb7493a4fd73b8492ad49157ed485",
+      "diabetes_when_to_seek_help_0a52f8660e61": "0a52f8660e618769c492c182fba6e560843bc39bfe7d515be968baf612b0b74c"
+    }
+  },
+  "tb_india": {
+    "title": "National Guidance on Differentiated TB Care • ASHA and families",
+    "organization": "Central TB Division, MoHFW",
+    "url": "https://tbcindia.mohfw.gov.in/wp-content/uploads/2026/03/Flyer-for-Asha.pdf",
+    "revision": null,
+    "retrieved": "2026-12-20",
+    "sha256": "c635d491109fc09288013751b9c782f14763f681be10640c2ad05a0c59703570",
+    "format": "pdf",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "tb_when_to_seek_help_fa11e3d71f04": "fa11e3d71f04b8e551653eefd680f4b7873d30134fbd6bdda803cd76d72b2485"
+    }
+  },
+  "vector": {
+    "title": "DO'S AND DON'TS :: National Center for Vector Borne Diseases Control (NCVBDC)",
+    "organization": "NCVBDC, MoHFW",
+    "url": "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&lid=3724&linkid=442",
+    "revision": null,
+    "retrieved": "2026-12-20",
+    "sha256": "d3a52c57c1f0c8b89dce1d81806329356d6a72710ca48f082931b48feacc9de7",
+    "format": "html",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "dengue_home_prevention_5675b29dea4a": "5675b29dea4a6d888af8a51977577158c5cf078664604b3cd73a4ed7c1eeb521"
+    }
+  },
+  "diabqa": {
+    "title": "Diabetes • Questions and answers",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/questions-and-answers/item/diabetes",
+    "revision": "1 September 2026",
+    "retrieved": "2026-12-20",
+    "sha256": "751b65af398f66b94858d60a134154199fb3417a827a7b3a3ffecb0957a728d8",
+    "format": "html",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "diabetes_causes_fd69a206d29a": "fd69a206d29a04b97963ea78dc5b32d163c214cfaf5b9ee37ae5292136841981"
     }
   }
 }

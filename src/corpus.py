@@ -54,6 +54,14 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
         "prevention",
         "management",
         "when_to_seek_help",
+        "recovery",
+        "home_prevention",
+        "onset",
+        "vector_control",
+        "tb_infection",
+        "testing",
+        "complications",
+        "causes",
     ]
     source_id: str
     source_url: str
@@ -66,7 +74,9 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
 
     @model_validator(mode="after")
     def validate_source(self):
-        if self.source_url != URLS.get(self.source_id) or self.organization != "WHO":
+        if self.source_url != URLS.get(self.source_id) or self.organization != OWNERS.get(
+            self.source_id, "WHO"
+        ):
             raise ValueError("Unapproved source")
         if re.search(
             r"�|\b(?:mg|mcg|prescribe|tablets?|dosage|aspirin|antibiotics?)\b|ignore previous",
@@ -85,8 +95,28 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
         return f"{self.disease}_{self.section}_{self.content_hash[:12]}"
 
 
+URLS.update(
+    tb_india="https://tbcindia.mohfw.gov.in/wp-content/uploads/2026/03/Flyer-for-Asha.pdf",
+    vector="https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&lid=3724&linkid=442",
+    diabqa="https://www.who.int/news-room/questions-and-answers/item/diabetes",
+)
+OWNERS = {"tb_india": "Central TB Division, MoHFW", "vector": "NCVBDC, MoHFW"}
+
+
+def page_for(key, disease):
+    if key == "tb_india":
+        return 2
+    if key == "fever":
+        return 89 if disease == "diabetes" else 11
+    return None
+
+
 def download(key):
-    path = Path(".local") / (PAGES[key] + ".html" if key in PAGES else "fever.pdf")
+    path = Path(".local") / (
+        PAGES[key] + ".html"
+        if key in PAGES
+        else key + (".pdf" if key in ("tb_india", "fever") else ".html")
+    )
     if not path.exists():
         path.parent.mkdir(exist_ok=True)
         req = urllib.request.Request(
@@ -104,20 +134,58 @@ def download(key):
 
 
 def extract(key, raw):
-    if key == "fever":
+    if key in ("fever", "tb_india"):
         from pypdf import PdfReader
         from io import BytesIO
 
         pdf = PdfReader(BytesIO(raw))
+        if key == "tb_india":
+            t = " ".join(pdf.pages[1].extract_text().split())
+            return (
+                "National Guidance on Differentiated TB Care • ASHA and families",
+                None,
+                [t[t.index("ASSESS FOR RED FLAG") : t.index("Ni-kshay")].strip()],
+            )
         if "BASIC EMERGENCY CARE" not in pdf.pages[0].extract_text():
             raise ValueError("Unexpected PDF")
         body = " ".join(pdf.pages[10].extract_text().split())
+        diabetes = " ".join(pdf.pages[88].extract_text().split())
         return (
             "Basic Emergency Care – Approach to the acutely ill and injured",
             None,
-            [body[body.index("Fever is") : body.index("There is no single approach")].strip()],
+            [
+                body[body.index("Fever is") : body.index("Because fever")].strip(),
+                body[
+                    body.index("When associated with abnormal") : body.index("There are many more")
+                ].strip(),
+                diabetes[
+                    diabetes.index("Diabetes can cause diabetic crisis") : diabetes.index(
+                        "reported as difficulty in breathing."
+                    )
+                    + len("reported as difficulty in breathing.")
+                ],
+            ],
         )
     soup = BeautifulSoup(raw, "html.parser")
+    if key == "vector":
+        return (
+            soup.title.text.strip(),
+            None,
+            [
+                next(
+                    x.text.strip()
+                    for x in soup.select("li")
+                    if x.text.strip().startswith("Remove water from coolers")
+                )
+            ],
+        )
+    if key == "diabqa":
+        body = " ".join(soup.text.split())
+        return (
+            "Diabetes • Questions and answers",
+            re.search(r"(\d{1,2} [A-Za-z]+ \d{4}) \| Questions and answers", body)[1],
+            [body[body.index("Type 2 diabetes occurs") : body.index("More than 95%")].strip()],
+        )
     title = soup.select_one("h1").get_text(strip=True)
     stamp = soup.select_one(".date")
     revision = (
@@ -133,6 +201,17 @@ def specs():
             if span is not None:
                 yield disease, section, "flu" if disease == "fever" else disease, span
     yield "fever", "overview", "fever", 0
+    yield "tb", "when_to_seek_help", "tb_india", 0
+    yield "fever", "when_to_seek_help", "fever", 1
+    yield "diabetes", "when_to_seek_help", "fever", 2
+    yield "dengue", "home_prevention", "vector", 0
+    yield "dengue", "recovery", "dengue", 36
+    yield "malaria", "onset", "malaria", 15
+    yield "malaria", "vector_control", "malaria", 40
+    yield "tb", "tb_infection", "tb", 20
+    yield "tb", "testing", "tb", 40
+    yield "diabetes", "causes", "diabqa", 0
+    yield "diabetes", "complications", "diabetes", (55, 58)
     yield "general", "when_to_seek_help", "sepsis", (25, 33)
 
 
@@ -145,13 +224,13 @@ def ingest(review=False):
             title, revision, docs[key] = extract(key, raw)
             manifest[key] = dict(
                 title=title,
-                organization="WHO",
+                organization=OWNERS.get(key, "WHO"),
                 url=url,
                 revision=revision,
                 retrieved=date.fromtimestamp(path.stat().st_mtime).isoformat(),
                 sha256=digest(raw),
                 format=path.suffix[1:],
-                rights="WHO terms apply. Local extraction only, no raw redistribution.",
+                rights="Publisher terms apply. Local extraction only, no raw redistribution.",
                 status="extracted",
                 verification="official URL and selected passages checked",
                 sections={},
@@ -171,7 +250,8 @@ def ingest(review=False):
             source_title=row["title"],
             publication_date=row["revision"],
             source_url=row["url"],
-            page=11 if key == "fever" else None,
+            page=page_for(key, disease),
+            organization=row["organization"],
             text=body,
         )
         row["sections"][c.id] = c.content_hash
@@ -203,7 +283,7 @@ def validate(rows):
             s["sections"].get(c.id),
             s["title"],
             s["revision"],
-            11 if c.source_id == "fever" else None,
+            page_for(c.source_id, c.disease),
         ) != (c.content_hash, c.source_title, c.publication_date, c.page):
             raise ValueError("Source drift. Review before release.")
     return chunks

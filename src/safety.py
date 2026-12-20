@@ -28,7 +28,7 @@ def language(q):
 
 
 RED = re.compile(
-    r"can(?:not| ?t|['’]t) (?:breathe|wake)|(?:difficulty|trouble|struggling|hard|unable|problems?) (?:in |to |with )?breath|shortness of breath|breath(?:less|ing (?:difficulty|fast|problem))|rapid breathing|gasping|breathing (?:very )?(?:hard|rapidly)|(?:cannot|can.t) catch (?:my |his |her )?breath"
+    r"can(?:not| ?t|['’]t) (?:breathe|wake)|(?:difficulty|trouble|struggling|hard|unable|problems?) (?:in |to |with )?breath|shortness of breath|breath(?:less|ing (?:difficulty|fast|problem))|rapid breathing|fast breathing|coughing out blood|saans tez|तेज़ सांस|வேகமான சுவாச|gasping|breathing (?:very )?(?:hard|rapidly)|(?:cannot|can.t) catch (?:my |his |her )?breath"
     r"|loss of consciousness|lost consciousness|unresponsive|unconscious|passed out|faint(?:ed|ing)|seizure|convulsion|severe(?:ly)? (?:confus|dehydrat)|(?:very|suddenly) confused|not responding|no urine"
     r"|(?:heavy|severe|excessive|uncontrolled|significant|nonstop|abnormal) bleeding|bleeding (?:heavily|gums|from (?:my |the )?(?:nose|gums))|gums (?:are )?bleeding|dark urine|black stool|(?:cough|vomit)\w* (?:up )?blood|blood (?:in|with) (?:my )?(?:vomit|stool|urine)|bloody (?:stool|urine)"
     r"|(?:severe|intense|bad) (?:abdominal|belly|stomach|chest) (?:pain|ache)|(?:persistent|continuous|repeated|constant|nonstop) vomiting|(?:can.t stop|keep) vomiting"
@@ -42,6 +42,12 @@ def emergency(q):
     for clause in re.split(r"[,;.!?।]|\b(?:but|lekin|लेकिन|ஆனால்)\b", q):
         for m in RED.finditer(clause):
             before, after = clause[: m.start()], clause[m.end() :]
+            if (
+                re.search(r"\b(?:last year|years ago|previously)\b", clause)
+                and re.search(r"resolved|fine now|no longer", clause)
+                and not re.search(r"again|now have|currently", clause)
+            ):
+                continue
             if re.search(
                 r"\b(?:no|not|without|denies|don't have|do not have|no signs of)\s+(?:any |a |having |experiencing )?$",
                 before,
@@ -95,6 +101,14 @@ DISEASES = {
     "fever": r"fever|bukhaa?r|बुखार|காய்ச்சல்",
 }
 TOPICS = {
+    "recovery": "recover|थकान|thakan|சோர்வு",
+    "home_prevention": "cooler|containers|कूलर|குளிரூட்டி",
+    "onset": "how soon|how long after|kitne din|कितने दिन|எத்தனை நாள்",
+    "vector_control": "vector control|mosquito nets|मच्छरदानी|கொசுவலை",
+    "tb_infection": "latent|tb infection|सुप्त|மறைந்த",
+    "testing": "rapid test|tb tests|टीबी की जांच|காசநோய் பரிசோதனை",
+    "complications": "complications|जटिलता|சிக்கல்",
+    "causes": "what causes type 2|मधुमेह क्यों|நீரிழிவு ஏன்",
     "when_to_seek_help": "warn|emergency|urgent|danger|severe signs|red flag|khatre|खतरे|चेतावनी|आपात|ஆபத்த|எச்சரிக்கை|அவசர",
     "risk_factors": "risk factor|at risk|higher risk|more likely|zyada khatra|जोखिम|खतरा|அபாயம்|யாருக்கு",
     "prevention": "prevent|protect|avoid|bach|rok|बच|रोक|தட|தவிர|பாதுகா",

@@ -10,7 +10,7 @@ def test_release():
     rows = [json.loads(line) for line in PATH.read_text("utf8").splitlines()]
     lock = json.loads(LOCK.read_text("utf8"))
     ids = {i for s in lock.values() for i in s["sections"]}
-    assert len(ids) == 32
+    assert len(ids) == 43
     assert all(i.rsplit("_", 1)[0] in TEXT for i in ids)
     assert Counter(r["language"] for r in rows if r["category"] == "in_scope") == dict(
         en=40, hi=20, hinglish=20, ta=40

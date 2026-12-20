@@ -132,7 +132,7 @@ def ask(raw, get_index, selected=None, external=False, throttled=False):
         if (
             not warning
             or warning.chunk.section != "when_to_seek_help"
-            or warning.chunk.disease != (d if d in {"dengue", "malaria"} else "general")
+            or warning.chunk.disease != d
         ):
             return finish("abstain", "MISSING_WARNING")
         start = time.perf_counter()

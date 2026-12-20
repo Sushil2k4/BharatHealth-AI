@@ -21,7 +21,7 @@ CASES = [
 ]
 if __name__ == "__main__":
     index = Index(build=True)
-    assert len(index.chunks) == 32
+    assert len(index.chunks) == 43
     for c in index.chunks.values():
         assert all(claim(c, lang) for lang in LANGS)
     for n, (q, action, lang) in enumerate(CASES, 1):
