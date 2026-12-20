@@ -1,0 +1,132 @@
+{
+  "dengue": {
+    "title": "Dengue",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "revision": "21 August 2025",
+    "retrieved": "2026-12-20",
+    "sha256": "450619c5ffb305338bd8f95019826f599ba00668e4252ef7b47efc52fdf6b96d",
+    "format": "html",
+    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "dengue_overview_1e9e3f470089": "1e9e3f470089846675e4945177ffa0c279e452fe73bf8a531f310ab7c3d6fa51",
+      "dengue_symptoms_a4389dbd7beb": "a4389dbd7beb362e1737443a5d40f1f09e4c4c1599925585411fc1599a0c6948",
+      "dengue_transmission_2ff597d88cb4": "2ff597d88cb46328e827cd1a7ca118017b481c42d0934c206e514723d439dedc",
+      "dengue_risk_factors_e2bd6a804872": "e2bd6a8048727acecc078a578c7549f0850c81d7bb47d032048d6b27ca1d0ebd",
+      "dengue_prevention_3ec38be9f8a5": "3ec38be9f8a586043968d58c46bf65fdec9f2cd62c4287f816b4306d55acb84c",
+      "dengue_management_7804eba135f1": "7804eba135f17eff708a419764a1e85b0b73add7ee57f75dc572ceaf28fc897e",
+      "dengue_when_to_seek_help_67c3d9687fcf": "67c3d9687fcfdff650ec089beaca84c93947c0186aac04b98199dd5b764fa3df"
+    }
+  },
+  "malaria": {
+    "title": "Malaria",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "revision": "9 December 2026",
+    "retrieved": "2026-12-20",
+    "sha256": "f9c9a2fd72e99351463647338291dbd84db38eadfa40d41e56a65b7a055ad355",
+    "format": "html",
+    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "malaria_overview_be0caf42a568": "be0caf42a56864b4ac2a6c835f7265e93a0b0694444f44461ad557a4b0c4aafa",
+      "malaria_symptoms_e5fb5722bd30": "e5fb5722bd30707c50c8015eb6e68c07cb6279fdc37179f80e684e648d61fe7b",
+      "malaria_transmission_d6e1b12c9d72": "d6e1b12c9d723df1c9412649eee65c408e7fbb19142f919df57745e85017b32b",
+      "malaria_risk_factors_245ce57c402a": "245ce57c402a159ece2c15ffdf3d562b82008df8e61c303823c66d8b627cca9d",
+      "malaria_prevention_6e9367594b31": "6e9367594b31ff19c26570db8a890c35ca79590207d88d4005405c14948d6390",
+      "malaria_management_267bdf39010a": "267bdf39010a41ae068212200d6e7db520796a5ee95d8f34eceac787015e393c",
+      "malaria_when_to_seek_help_fc2b381c88ee": "fc2b381c88ee5b6226d904d16268617b87eada731e113ab1e34f856b3f685841"
+    }
+  },
+  "tb": {
+    "title": "Tuberculosis",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "revision": "12 November 2026",
+    "retrieved": "2026-12-20",
+    "sha256": "7fa101bb7ef189b9ceeb239324ea61176724802555ee127f6da009d0d6ff872b",
+    "format": "html",
+    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "tb_overview_1f71a4e5cd1e": "1f71a4e5cd1e3aa01a868f31ad8198fd7baaa62257dec297d7560c3cfd0787f6",
+      "tb_symptoms_b6b1cc6af2c2": "b6b1cc6af2c29dee3a1dbd3e68bc953bf34d12bb14aa61e0e767d7ad44a368f9",
+      "tb_transmission_456aa1afd569": "456aa1afd569175d4d4c27b492f88e9af1bbf5a7188336e224d83d6003d08900",
+      "tb_risk_factors_2b3d93dd1ab8": "2b3d93dd1ab87c727d574037f0a8003caac37a1eed514c2214abd99ccfeb46d1",
+      "tb_prevention_9a1c8319c476": "9a1c8319c4768378297a96e659e16527943ce05cbcc602921dec3cbc4162d54f",
+      "tb_management_9b429c8ca25a": "9b429c8ca25ac24a85068be886d8c899d660466b2c2c5831b4b13755d697663e"
+    }
+  },
+  "diabetes": {
+    "title": "Diabetes",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+    "revision": "11 November 2026",
+    "retrieved": "2026-12-20",
+    "sha256": "b0ac67e4f884766953ef73b025c19bb09430cf7a7f2ebe17381f286144bc68cc",
+    "format": "html",
+    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "diabetes_overview_bf0c261a2136": "bf0c261a213620db708b88bb1b3d60630c53fd3e0ca9a8d9dca10b98e857889b",
+      "diabetes_symptoms_354db00bb35e": "354db00bb35e8e5641162572b30c9cf3ca7eef9baa7ed79629983f018643a1c3",
+      "diabetes_risk_factors_5562e761a667": "5562e761a6672d080aed238fd5bbd0b2a7337be9cf158f2b60483d653c78470b",
+      "diabetes_prevention_c54be83dd9eb": "c54be83dd9eb2a7fa81ad617b93f8f6bc924b7513a55aeb1e04c7e702f04ffaf",
+      "diabetes_management_6d1e777f8347": "6d1e777f8347777bf027ec0f11c7218a157ca6f4a5c2a0268edde9133a7b6b99"
+    }
+  },
+  "flu": {
+    "title": "Influenza (seasonal)",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+    "revision": "28 February 2025",
+    "retrieved": "2026-12-20",
+    "sha256": "7227e8fa580ab3debca440a622d59af72c5e4111d9257e2e09dd25ddc74ca0da",
+    "format": "html",
+    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "fever_symptoms_066dc0fb813e": "066dc0fb813e0009b612d02e825dff3e95308d01bc9897ee477769808b3968ff",
+      "fever_transmission_b024937099cd": "b024937099cdf37e2530a0ab150303de95d9786e5d5afa3b2ca0e2db75923ff5",
+      "fever_risk_factors_2bba9a7f5f79": "2bba9a7f5f79436a33de0d520a49d66a067c4dd4388c4b677a93a650b5e0dca0",
+      "fever_prevention_26b816441e69": "26b816441e69ada8d93cb00050127b15097e2dfe49acf69e80e538c4adfab82b",
+      "fever_management_926f39b5646c": "926f39b5646c2b248a8b98e9554f102ce8b24188bc8d41419bfe6a7c1505302c"
+    }
+  },
+  "sepsis": {
+    "title": "Sepsis",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/sepsis",
+    "revision": "3 May 2024",
+    "retrieved": "2026-12-20",
+    "sha256": "3ee392ac6b64e497b5ee720cba735103638db2518be7ef5c7f5a27ca5be1f3d3",
+    "format": "html",
+    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "general_when_to_seek_help_e59631b836d5": "e59631b836d56363d1fe5eacb9f1f2eb5cddbebc3208acfbfd061b6c3dd1df2f"
+    }
+  },
+  "fever": {
+    "title": "Basic Emergency Care – Approach to the acutely ill and injured",
+    "organization": "WHO",
+    "url": "https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf",
+    "revision": null,
+    "retrieved": "2026-12-20",
+    "sha256": "3936675af1181fc588cc40dc2667cd5f07ff3da87305d1536f0f667879513ca7",
+    "format": "pdf",
+    "rights": "WHO terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "fever_overview_f2c8337f18f3": "f2c8337f18f37c54421c3c15c612bb1e95d40b367c98b4175b28732191305135"
+    }
+  }
+}

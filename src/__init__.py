@@ -1,0 +1,1 @@
+"""ArogyaVani research application."""
