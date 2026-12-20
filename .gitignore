@@ -1,0 +1,16 @@
+.venv/
+.env*
+!.env.example
+**/secrets.toml
+__pycache__/
+*.pyc
+.*cache/
+.local/
+data/raw*/
+data/processed/
+data/vector*/
+*.log
+docs/PROJECT_SPEC.private.md
+*.sqlite3
+*.bin
+*.safetensors
