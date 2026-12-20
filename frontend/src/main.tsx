@@ -1,0 +1,598 @@
+import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  BookOpen,
+  ShieldCheck,
+  Plus,
+  Sun,
+  Moon,
+  Languages,
+  Menu,
+  X,
+  MessageCircle,
+  Compass,
+  ChartNoAxesCombined,
+  Info,
+  ChevronDown,
+  LockKeyhole,
+  Waypoints,
+  ArrowUp,
+  TriangleAlert,
+  MoveUpRight,
+  Leaf,
+  Droplets,
+  Wind,
+  Activity,
+  LoaderCircle,
+  Square,
+  Copy,
+  Check,
+  RotateCcw,
+  ArrowRight,
+  Shield,
+} from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { motion, MotionConfig } from "motion/react";
+import Markdown from "react-markdown";
+import {
+  api,
+  topic,
+  modes,
+  languages,
+  label,
+  type Answer,
+  type Turn,
+  type Lang,
+} from "./api";
+import { Browse, Trust, About } from "./Browse";
+import Landscape from "./Landscape";
+import "@fontsource-variable/dm-sans";
+import "@fontsource/noto-sans-devanagari/devanagari-400.css";
+import "@fontsource/noto-sans-tamil/tamil-400.css";
+import "./style.css";
+const Lab = lazy(() => import("./Lab"));
+const pages = [
+  "Health assistant",
+  "Explore conditions",
+  "Evidence library",
+  "Research lab",
+  "How it works",
+  "Trust & safety",
+  "About",
+];
+const icons = [
+  MessageCircle,
+  Compass,
+  BookOpen,
+  ChartNoAxesCombined,
+  Waypoints,
+  ShieldCheck,
+  Info,
+];
+const examples = [
+  ["What are the early symptoms of dengue?", "English"],
+  ["Malaria se kaise bach sakte hain?", "Hinglish"],
+  ["टीबी के सामान्य लक्षण क्या हैं?", "हिन्दी"],
+  ["நீரிழிவு நோயின் அறிகுறிகள் என்ன?", "தமிழ்"],
+];
+const promptIcons = [Droplets, Leaf, Wind, Activity];
+
+function Reply({ r }: { r: Answer }) {
+  const [copied, set] = useState("");
+  const sources = r.citations;
+  const hasBody = sources.length > 1 || !r.warning;
+  return (
+    <div className="reply">
+      <div className="flex gap-2 items-center mb-3">
+        <img width="25" src="/mark.svg" alt="" />
+        <strong>ArogyaVani</strong>
+        <small>
+          ·{" "}
+          {r.reason === "RATE_LIMIT"
+            ? "Limit reached · try again in a minute"
+            : modes[r.mode]}
+        </small>
+      </div>
+      <div
+        lang={r.language === "hinglish" ? "hi-Latn" : r.language}
+        role={r.action === "escalate" ? "alert" : undefined}
+        className={r.action === "escalate" ? "urgent" : ""}
+      >
+        {hasBody && (
+          <div className="prose">
+            <Markdown>{r.text}</Markdown>
+            {!!sources.length && (
+              <a
+                href={sources[0].chunk.source_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {" "}
+                [1]
+              </a>
+            )}
+          </div>
+        )}
+        {r.warning && (
+          <div className="warning">
+            <strong>
+              <TriangleAlert size={16} />
+              {r.heading}
+            </strong>
+            {r.warning}{" "}
+            <a
+              href={sources.at(-1)!.chunk.source_url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              [{sources.length}]
+            </a>
+          </div>
+        )}
+      </div>
+      {sources.map(({ chunk: c, id, score }, i) => (
+        <details key={id}>
+          <summary>
+            <BookOpen size={16} /> [{i + 1}] {c.source_title} ·{" "}
+            {label(c.section)}
+          </summary>
+          <div className="detail">
+            <p>{c.text}</p>
+            <small>
+              {c.organization} {c.page && "· PDF page " + c.page}{" "}
+              {score !== null && "· Retrieval relevance " + score.toFixed(3)}
+            </small>
+            <a target="_blank" rel="noreferrer" href={c.source_url}>
+              Original document ↗
+            </a>
+          </div>
+        </details>
+      ))}
+      <div className="flex gap-2 items-start mt-3">
+        <button
+          className="icon"
+          aria-label="Copy response"
+          title="Copy response"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(
+                [
+                  hasBody ? r.text : "",
+                  r.heading && r.warning ? r.heading : "",
+                  r.warning,
+                  ...sources.map((x) => x.chunk.source_url),
+                ]
+                  .filter(Boolean)
+                  .join("\n"),
+              );
+              set("Copied");
+            } catch {
+              set("Copy unavailable");
+            }
+            setTimeout(() => set(""), 2200);
+          }}
+        >
+          {copied === "Copied" ? <Check /> : <Copy />}
+        </button>
+        {copied && <small role="status">{copied}</small>}
+        <details className="trace">
+          <summary>Research trace</summary>
+          <small>
+            Detected {r.trace.detected} · {label(r.reason.toLowerCase())}{" "}
+            {r.trace.reformulated && " · Wording normalized"}
+            {r.trace.context_used && " · Previous topic used"}{" "}
+            {r.trace.total_ms !== undefined &&
+              " · " + r.trace.total_ms.toFixed(0) + " ms"}
+          </small>
+          {r.trace.top3 && (
+            <>
+              <p>
+                Relevance threshold {r.trace.threshold} · Scores are unrelated
+                to medical certainty.
+              </p>
+              {r.trace.top3.map(([id, v]) => (
+                <p key={id}>
+                  {id} · {v.toFixed(3)}
+                </p>
+              ))}
+              <small>
+                Embedding {r.trace.embedding_ms?.toFixed(1)} ms · Search{" "}
+                {r.trace.search_ms?.toFixed(1)} ms · Generation{" "}
+                {r.trace.generation_ms?.toFixed(1) ?? "—"} ms
+              </small>
+            </>
+          )}
+        </details>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [page, go] = useState(0),
+    [open, toggle] = useState(false),
+    [dark, theme] = useState(false);
+  const [lang, choose] = useState<keyof typeof languages>("auto");
+  const [turns, update] = useState<Turn[]>([]),
+    [text, write] = useState(""),
+    [loading, busy] = useState(false),
+    [provider, enable] = useState(false),
+    [external, consent] = useState(false);
+  const controller = useRef<AbortController | null>(null),
+    field = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    api<{ provider: boolean }>("health")
+      .then((d) => enable(d.provider))
+      .catch(() => {});
+  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
+  function navigate(i: number) {
+    toggle(false);
+    go(i);
+    window.scrollTo(0, 0);
+    document.title = pages[i] + " · ArogyaVani";
+  }
+  function reset() {
+    controller.current?.abort();
+    controller.current = null;
+    update([]);
+    write("");
+    busy(false);
+    consent(false);
+    navigate(0);
+    requestAnimationFrame(() => field.current?.focus());
+  }
+  function fill(q: string) {
+    navigate(0);
+    write(q);
+    requestAnimationFrame(() => {
+      field.current?.focus();
+      field.current?.scrollIntoView({ block: "center" });
+    });
+  }
+  async function send(q: string, retry = false) {
+    if (!q.trim() || loading) return;
+    const before = retry ? turns.slice(0, -1) : turns;
+    const next = (t: Turn) => update([...before, t].slice(-10));
+    const c = new AbortController();
+    controller.current = c;
+    write("");
+    busy(true);
+    next({ q });
+    const timer = setTimeout(() => c.abort("timeout"), 120000);
+    const scroll = () =>
+      requestAnimationFrame(() =>
+        window.scrollTo(0, document.body.scrollHeight),
+      );
+    scroll();
+    try {
+      const r = await api<Answer>("chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: q,
+          language: lang === "auto" ? null : lang,
+          previous: topic(before),
+          external,
+        }),
+        signal: c.signal,
+      });
+      if (controller.current !== c) return;
+      const near =
+        window.innerHeight + window.scrollY >= document.body.scrollHeight - 100;
+      next({ q, r });
+      if (near)
+        requestAnimationFrame(() =>
+          Array.from(document.querySelectorAll(".bubble"))
+            .at(-1)
+            ?.scrollIntoView({ block: "start" }),
+        );
+    } catch {
+      if (controller.current === c)
+        next({
+          q,
+          error:
+            c.signal.aborted && c.signal.reason !== "timeout"
+              ? "Request stopped."
+              : "Connection failed. Please retry. For emergencies in India call 112.",
+        });
+    } finally {
+      clearTimeout(timer);
+      if (controller.current === c) {
+        busy(false);
+        controller.current = null;
+      }
+    }
+  }
+  const nav = (
+    <>
+      <div className="brand">
+        <img src="/mark.svg" width="36" alt="" />
+        ArogyaVani
+      </div>
+      <button className="primary" onClick={reset}>
+        <Plus /> New conversation
+      </button>
+      <nav>
+        {pages.map((s, i) => {
+          const Icon = icons[i];
+          return (
+            <React.Fragment key={s}>
+              {(i === 0 || i === 3) && (
+                <small>{i === 0 ? "Workspace" : "Discover"}</small>
+              )}
+              <button
+                onClick={() => navigate(i)}
+                aria-current={page === i ? "page" : undefined}
+              >
+                <Icon />
+                {s}
+              </button>
+            </React.Fragment>
+          );
+        })}
+      </nav>
+      <div className="foot">
+        <LockKeyhole size={17} />
+        <div>
+          <strong>Private by default</strong>
+          <p>History clears on reload.</p>
+        </div>
+      </div>
+      <small>
+        Powered by <b>BharatHealthAI</b>
+      </small>
+    </>
+  );
+  const welcome = turns.length === 0;
+  const composer = (
+    <form
+      className="composer"
+      onSubmit={(e) => {
+        e.preventDefault();
+        send(text.trim());
+      }}
+    >
+      <textarea
+        ref={field}
+        maxLength={600}
+        aria-label="Ask ArogyaVani"
+        placeholder="Ask a health question…"
+        value={text}
+        onChange={(e) => write(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing && !e.shiftKey) {
+            e.preventDefault();
+            send(text.trim());
+          }
+        }}
+      />
+      <div className="flex items-center gap-3">
+        <label className="select">
+          <Languages />
+          <select
+            aria-label="Response language"
+            value={lang}
+            onChange={(e) => choose(e.target.value as typeof lang)}
+          >
+            {Object.entries(languages).map(([v, l]) => (
+              <option value={v} key={v}>
+                {l}
+              </option>
+            ))}
+          </select>
+          <ChevronDown size={15} />
+        </label>
+        {provider && (
+          <label className="small">
+            <input
+              type="checkbox"
+              checked={external}
+              onChange={(e) => consent(e.target.checked)}
+            />{" "}
+            Share question & sources with Groq
+          </label>
+        )}
+        <span className="grow" />
+        {text.length > 450 && <small>{text.length}/600</small>}
+        {loading ? (
+          <button
+            className="submit"
+            type="button"
+            aria-label="Stop waiting"
+            onClick={() => controller.current?.abort()}
+          >
+            <Square size={16} />
+          </button>
+        ) : (
+          <button
+            className="submit"
+            disabled={!text.trim()}
+            aria-label="Send question"
+          >
+            <ArrowUp size={23} />
+          </button>
+        )}
+      </div>
+    </form>
+  );
+  return (
+    <MotionConfig reducedMotion="user">
+      <aside className="rail">{nav}</aside>
+      <main>
+        <header>
+          <Dialog.Root open={open} onOpenChange={toggle}>
+            <Dialog.Trigger aria-label="Navigation" className="hamburger icon">
+              <Menu />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="veil" />
+              <Dialog.Content
+                aria-describedby={undefined}
+                className="rail drawer"
+              >
+                <Dialog.Title className="sr-only">Navigation</Dialog.Title>
+                <Dialog.Close
+                  className="close icon"
+                  aria-label="Close navigation"
+                >
+                  <X />
+                </Dialog.Close>
+                {nav}
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+          <span className="desktop">{pages[page]}</span>
+          <span className="mobile">ArogyaVani</span>
+          <div className="grow" />
+          {!welcome && (
+            <button
+              className="icon"
+              title="New conversation"
+              aria-label="Start over"
+              onClick={reset}
+            >
+              <Plus />
+            </button>
+          )}
+          <button
+            aria-label="Open safety guide"
+            className="trust"
+            onClick={() => navigate(5)}
+          >
+            <ShieldCheck size={17} />
+            Trust & safety
+          </button>
+          <button
+            className="icon"
+            onClick={() => theme(!dark)}
+            aria-label={dark ? "Light mode" : "Dark mode"}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </button>
+        </header>
+        <motion.div
+          key={page}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22 }}
+        >
+          {page === 0 ? (
+            <>
+              {welcome ? (
+                <>
+                  <div className="hero">
+                    <Landscape />
+                    <div className="intro">
+                      <h1>
+                        Understand your health,
+                        <br />
+                        <em>in your language.</em>
+                      </h1>
+                      <p>
+                        Ask about symptoms, prevention and care with answers
+                        grounded in official health sources.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="home">
+                    {composer}
+                    <div className="support">
+                      English <span>·</span> हिन्दी <span>·</span> Hinglish{" "}
+                      <span>·</span> தமிழ்
+                    </div>
+                    <div className="row">
+                      <h2>Try a question</h2>
+                      <button className="link" onClick={() => navigate(1)}>
+                        Explore conditions <ArrowRight size={15} />
+                      </button>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {examples.map(([q, l], i) => {
+                        const Icon = promptIcons[i];
+                        return (
+                          <button
+                            key={q}
+                            className="prompt"
+                            onClick={() => fill(q)}
+                          >
+                            <span className={"tile t" + i}>
+                              <Icon />
+                            </span>
+                            <span>
+                              {q}
+                              <small>{l}</small>
+                            </span>
+                            <MoveUpRight size={16} />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="thread">
+                  {turns.map(({ q, r, error }, i) => (
+                    <article key={i}>
+                      <div className="bubble">{q}</div>
+                      {r ? (
+                        <Reply r={r} />
+                      ) : error ? (
+                        <p role="alert">{error}</p>
+                      ) : (
+                        <div role="status" className="flex gap-2">
+                          <LoaderCircle className="animate-spin" />
+                          Checking safety and available evidence…
+                        </div>
+                      )}
+                      {i === turns.length - 1 &&
+                        (error ||
+                          r?.mode === "service" ||
+                          r?.mode === "fallback") && (
+                          <button
+                            className="link"
+                            onClick={() => send(q, true)}
+                          >
+                            <RotateCcw size={16} /> Retry
+                          </button>
+                        )}
+                    </article>
+                  ))}
+                  <div className="pinned">{composer}</div>
+                </div>
+              )}
+              <div className="notice">
+                <Shield size={16} />
+                Educational use only · No clinical validation · For emergencies
+                in India, call 112
+              </div>
+            </>
+          ) : (
+            <div className="content">
+              <h1>{pages[page]}</h1>
+              {page <= 2 ? (
+                <Browse
+                  key={page}
+                  library={page === 2}
+                  ask={fill}
+                  initial={lang === "auto" ? "en" : (lang as Lang)}
+                />
+              ) : page === 5 ? (
+                <Trust />
+              ) : page === 6 ? (
+                <About />
+              ) : (
+                <Suspense fallback={<p>Loading research…</p>}>
+                  <Lab graph={page === 4} />
+                </Suspense>
+              )}
+            </div>
+          )}
+        </motion.div>
+      </main>
+    </MotionConfig>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

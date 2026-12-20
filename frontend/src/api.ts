@@ -1,0 +1,89 @@
+export type Lang = "en" | "hi" | "hinglish" | "ta";
+export type Disease = "dengue" | "malaria" | "tb" | "diabetes" | "fever";
+export const languages = {
+  auto: "Auto detect",
+  en: "English",
+  hi: "हिन्दी",
+  hinglish: "Hinglish",
+  ta: "தமிழ்",
+};
+export type Chunk = {
+  disease: Disease | "general";
+  section: string;
+  source_id: string;
+  source_url: string;
+  source_title: string;
+  organization: string;
+  page: number | null;
+  text: string;
+  publication_date: string | null;
+};
+export type Ref = { id: string; chunk: Chunk; score: number | null };
+export type Answer = {
+  action: string;
+  language: Lang;
+  mode: string;
+  reason: string;
+  heading: string;
+  text: string;
+  warning: string;
+  citations: Ref[];
+  trace: {
+    detected: string;
+    threshold?: number;
+    context_used?: boolean;
+    reformulated?: boolean;
+    total_ms?: number;
+    embedding_ms?: number;
+    search_ms?: number;
+    generation_ms?: number;
+    top3?: [string, number][];
+  };
+};
+export type Turn = { q: string; r?: Answer; error?: string };
+export type Library = {
+  sources: Record<
+    string,
+    {
+      url: string;
+      title: string;
+      organization: string;
+      revision: string | null;
+      retrieved: string;
+      format: string;
+      sha256: string;
+      sections: Record<string, string>;
+    }
+  >;
+  passages: { id: string; chunk: Chunk; summary: Record<Lang, string> }[];
+};
+export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const r = await fetch("/api/" + path, init);
+  if (!r.ok)
+    throw Error(
+      r.status === 429
+        ? "Too many requests. Please wait a minute."
+        : "Unable to load this request. Please try again.",
+    );
+  return r.json();
+}
+export function topic(turns: Turn[]) {
+  const last = turns.at(-1)?.r;
+  return last?.action === "answer"
+    ? last.citations[0]?.chunk.disease
+    : undefined;
+}
+export function label(s: string) {
+  return s.replaceAll("_", " ").replace(/^./, (v) => v.toUpperCase());
+}
+export const modes: Record<string, string> = {
+  groq: "Groq · validated selection",
+  local: "Local evidence",
+  fallback: "Local fallback · Groq unavailable or invalid",
+  escalate: "Emergency guidance",
+  refuse: "Safety boundary",
+  clarify: "Clarification",
+  abstain: "Insufficient evidence",
+  service: "Service unavailable",
+  insufficient: "Insufficient evidence",
+};
