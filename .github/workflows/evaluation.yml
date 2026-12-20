@@ -1,0 +1,20 @@
+name: Manual CPU evaluation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m src.corpus && python -m scripts.smoke
+      - run: python -m eval.measure && python -m eval.report
+      - run: cat reports/RESULTS.md >> "$GITHUB_STEP_SUMMARY"

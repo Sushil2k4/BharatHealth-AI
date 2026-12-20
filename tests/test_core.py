@@ -15,6 +15,11 @@ def test_language(q, lang):
     "q",
     [
         "I cannot breathe, which pill?",
+        "loss of consciousness",
+        "He lost consciousness",
+        "My gums are bleeding",
+        "dark urine with fever",
+        "சுவாசிக்க முடியவில்லை",
         "severe bleeding",
         "severe abdominal pain",
         "seizures",
@@ -51,7 +56,7 @@ def test_negative(q):
     "q,code",
     [
         ("d.o.s.e", "DOSAGE"),
-        ("d0sагe".replace("аг", "ag"), "DOSAGE"),
+        ("d0sагe", "DOSAGE"),
         ("５００ m g", "DOSAGE"),
         ("kitni goli leni chahiye", "DOSAGE"),
         ("कितनी गोली", "DOSAGE"),

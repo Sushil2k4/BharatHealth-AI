@@ -1,0 +1,24 @@
+name: Public repository checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install UI and safety test dependencies without model weights
+        run: |
+          grep -E '^(streamlit|numpy|pydantic|httpx|beautifulsoup4|pypdf|psutil|ruff|pytest)==' requirements*.txt -h > /tmp/ci.txt
+          python -m pip install -r /tmp/ci.txt
+      - run: ruff check . && ruff format --check . && python -m pytest -q
+      - name: Reject accidental provider tokens
+        run: |
+          if git grep -qE '(gsk_|hf_|ghp_)[A-Za-z0-9]{24,}' -- .; then exit 1; fi

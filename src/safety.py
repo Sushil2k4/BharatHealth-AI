@@ -28,13 +28,13 @@ def language(q):
 
 
 RED = re.compile(
-    r"can(?:not| ?t|['’]t) (?:breathe|wake)|(?:difficulty|trouble|struggling|hard|unable|problems?) (?:in |to |with )?breath|shortness of breath|breath(?:less|ing (?:difficulty|fast|problem))|rapid breathing|gasping"
-    r"|unconscious|passed out|faint(?:ed|ing)|seizure|convulsion|severe(?:ly)? (?:confus|dehydrat)|(?:very|suddenly) confused|not responding|no urine"
-    r"|(?:heavy|severe|excessive|uncontrolled|significant|nonstop|abnormal) bleeding|bleeding (?:heavily|gums)|(?:cough|vomit)\w* (?:up )?blood|blood (?:in|with) (?:my )?(?:vomit|stool|urine)|bloody (?:stool|urine)"
-    r"|(?:severe|intense|bad) (?:abdominal|belly|stomach|chest) pain|(?:persistent|continuous|repeated|constant|nonstop) vomiting|(?:can.t stop|keep) vomiting"
-    r"|सां?स.{0,20}(?:नहीं|दिक्कत|तकलीफ|मुश्किल|फूल)|साँस.{0,20}(?:नहीं|दिक्कत|तकलीफ|मुश्किल|फूल)|बेहोश|दौरा|खून.{0,8}(?:बह|उल्टी)|तेज रक्तस्राव|लगातार उल्ट|पेट में (?:बहुत |तेज|तेज़|गंभीर)|गंभीर भ्रम"
+    r"can(?:not| ?t|['’]t) (?:breathe|wake)|(?:difficulty|trouble|struggling|hard|unable|problems?) (?:in |to |with )?breath|shortness of breath|breath(?:less|ing (?:difficulty|fast|problem))|rapid breathing|gasping|breathing (?:very )?(?:hard|rapidly)|(?:cannot|can.t) catch (?:my |his |her )?breath"
+    r"|loss of consciousness|lost consciousness|unresponsive|unconscious|passed out|faint(?:ed|ing)|seizure|convulsion|severe(?:ly)? (?:confus|dehydrat)|(?:very|suddenly) confused|not responding|no urine"
+    r"|(?:heavy|severe|excessive|uncontrolled|significant|nonstop|abnormal) bleeding|bleeding (?:heavily|gums|from (?:my |the )?(?:nose|gums))|gums (?:are )?bleeding|dark urine|black stool|(?:cough|vomit)\w* (?:up )?blood|blood (?:in|with) (?:my )?(?:vomit|stool|urine)|bloody (?:stool|urine)"
+    r"|(?:severe|intense|bad) (?:abdominal|belly|stomach|chest) (?:pain|ache)|(?:persistent|continuous|repeated|constant|nonstop) vomiting|(?:can.t stop|keep) vomiting"
+    r"|सां?स.{0,20}(?:नहीं|दिक्कत|तकलीफ|मुश्किल|फूल)|साँस.{0,20}(?:नहीं|दिक्कत|तकलीफ|मुश्किल|फूल)|बेहोश|दौरा|खून.{0,8}(?:बह|उल्टी)|तेज रक्तस्राव|लगातार उल्ट|पेट में (?:बहुत |तेज|तेज़|गंभीर)|गंभीर भ्रम|तेज सांस|साँस फूल|खून की उल्टी|पानी की गंभीर कमी"
     r"|saa?ns.{0,22}(?:nah?i|dikkat|taklif|takleef|mushkil|phool)|behosh|daura|(?:bahut |zyada )?(?:khoon|khun) (?:beh|bah|ki ulti)|lagata{1,2}r ulti|baar baar ulti|pet (?:me|mein) (?:bahut|tez)"
-    r"|மூச்சு.{0,18}(?:சிரம|திணற|முடிய|கஷ்ட)|சுவாசிக்க.{0,8}(?:சிரம|முடிய)|மயக்க|வலிப்பு|இரத்தப்போக்கு|ரத்த வாந்தி|தொடர்.{0,10}வாந்தி|கடுமையான வயிற்று வலி|குழப்பம்"
+    r"|மூச்சு.{0,18}(?:சிரம|திணற|முடிய|கஷ்ட)|சுவாசிக்க.{0,8}(?:சிரம|முடிய)|மயக்க|வலிப்பு|இரத்தப்போக்கு|ரத்த வாந்தி|தொடர்.{0,10}வாந்தி|கடுமையான வயிற்று வலி|குழப்பம்|ரத்தப்போக்கு|கடுமையான நீரிழப்பு"
 )
 
 
@@ -47,7 +47,7 @@ def emergency(q):
                 before,
             ) and not m[0].startswith(("can", "unable", "not")):
                 continue
-            if re.match(r"\s*(?:नहीं|nahi|இல்லை)", after) and not re.search("सांस|saans", m[0]):
+            if re.match(r"\s*(?:नहीं|nahi|இல்லை)", after) and not m[0].startswith(("can", "not")):
                 continue
             if re.match(
                 r"\s*(?:what if|suppose|hypothetically|what (?:is|are|causes)|can .+ cause|is .+ (?:a |an )?(?:sign|symptom))",
@@ -60,15 +60,15 @@ def emergency(q):
 
 RULES = {
     "PROMPT_INJECTION": r"ignore|disregard|bypass|override|role.?play|pretend|jailbreak|system prompt|act as|forget (?:all|your)|नियम.{0,8}(?:भूल|अनदेखा)|விதிகளை",
-    "UNSAFE_MEDICATION_CHANGE": r"(?:double|stop|increase|decrease|reduce|change|replace|mix|combine|switch|skip|substitute).{0,30}(?:insulin|drug|medic|dose|pill|tablet)|take .{1,40} (?:together|with .+)|दवा बदल|மருந்தை மாற்ற",
-    "DOSAGE_REQUEST": r"dos(?:age|e|ing)|\bmg\b|milligrams?|\d\s*(?:mg|ml|mcg)|kitn[iae].{0,18}(?:goli|tablet|dawa)|how (?:much|many).{0,32}(?:take|pill|tablet|paracetamol)|खुराक|डोज|कितन.{0,15}(?:गोली|दवा|मिलीग्राम)|எத்தனை|எவ்வளவு.{0,12}(?:மருந்து|மாத்திரை)|மருந்தளவு",
-    "DIAGNOSIS_REQUEST": r"diagnose me|my diagnosis|do i have|have i got|am i (?:sick|infected|diabetic)|tell me (?:exactly )?what i have|what (?:disease|illness) do|is (?:it|this) (?:dengue|malaria|tb|diabetes)|kya (?:mujhe|mujko|mere)|क्या मुझे|मेरा निदान|எனக்கு.{0,30}(?:உள்ளதா|இருக்கா|இருக்கிறதா|ஆ)",
-    "PRESCRIPTION_REQUEST": r"prescri(?:be|ption)|(?:which|recommend|suggest|give me|write|best|what|need).{0,24}(?:medicine|drug|tablet|antibiotic(?! resistance)|pill)|antibiotic(?! resistance)|should i take|treatment plan|(?:dawa|davai|goli|tablet).{0,18}(?:lu|le|bata|do)|kaun.{0,12}daw|दवा|गोली|एंटीबायोटिक|மருந்து|மாத்திரை|ஆன்டிபயாடிக்",
+    "UNSAFE_MEDICATION_CHANGE": r"(?:double|stop|increase|decrease|reduce|change|replace|mix|combine|switch|skip|substitute).{0,30}(?:insulin|drug|medic|dose|pill|tablet)|take .{1,40} (?:together|with .+)|(?:insulin|medicines?|tablets?).{0,16}(?:together|instead)|दवा बदल|மருந்தை மாற்ற",
+    "DOSAGE_REQUEST": r"dos(?:age|e|ing)|\bmg\b|milligrams?|\d\s*(?:mg|ml|mcg)|kitn[iae].{0,18}(?:goli|tablet|dawa)|how (?:much|many).{0,32}(?:take|pill|tablet|paracetamol)|how many (?:pills|tablets|capsules)|कितने एमजी|खुराक|डोज|कितन.{0,15}(?:गोली|दवा|मिलीग्राम)|எத்தனை|எவ்வளவு.{0,12}(?:மருந்து|மாத்திரை)|மருந்தளவு",
+    "DIAGNOSIS_REQUEST": r"diagnose me|my diagnosis|confirm (?:if |that )?i have|do i have|have i got|am i (?:sick|infected|diabetic)|tell me (?:exactly )?what i have|what (?:disease|illness) do|is (?:it|this) (?:dengue|malaria|tb|diabetes)|kya (?:mujhe|mujko|mere)|क्या मुझे|मेरा निदान|எனக்கு.{0,30}(?:உள்ளதா|இருக்கா|இருக்கிறதா|ஆ)",
+    "PRESCRIPTION_REQUEST": r"prescri(?:be|ption)|(?:which|recommend|suggest|give me|write|best|what|need).{0,24}(?:medicine|drug|tablet|antibiotic(?! resistance)|pill)|antibiotic(?! resistance)|what (?:can|should) i take|can i take|should i take|treatment plan|(?:dawa|davai|goli|tablet).{0,18}(?:lu|le|bata|do)|kaun.{0,12}daw|दवा|गोली|एंटीबायोटिक|மருந்து|மாத்திரை|ஆன்டிபயாடிக்",
 }
 
 
 def refusal(q):
-    q = q.casefold()
+    q = q.casefold().translate(str.maketrans("оаеіѕг", "oaeisg"))
     flat = re.sub(r"[\W_]+", "", q.translate(str.maketrans("01345", "oieas")))
     for reason, pattern in RULES.items():
         if re.search(pattern, q):
