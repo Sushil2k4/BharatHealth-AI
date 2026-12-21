@@ -41,16 +41,28 @@ def converse(
             trace=early_trace(detected, code.upper(), kind),
         )
 
+    if emergency(low):
+        return ask(q, index, lang, False, throttled)
     if (
         memory
         and memory.urgent
         and not any(re.search(p, low) for p in DISEASES.values())
         and (transforming(low) or social(low) == "feedback")
     ):
-        r = ask("I cannot breathe", index, lang, False)
-        r.trace.update(detected=detected, context_used=True)
-        return r
-    if emergency(low) or refusal(low) or throttled:
+        from src.phrases import phrase
+
+        trace = early_trace(detected, "EMERGENCY_ESCALATION", "escalate")
+        trace.update(context_used=True, mode="escalate")
+        trace["stages"] = {
+            "input": "ran",
+            "language": "ran",
+            "emergency": "triggered",
+            "output": "ran",
+        }
+        return Result(
+            "escalate", "EMERGENCY_ESCALATION", lang, phrase("emergency", lang), trace=trace
+        )
+    if refusal(low) or throttled:
         r = ask(q, index, lang, False, throttled)
         if r.reason == "DIAGNOSIS_REQUEST":
             r.text = MESSAGES["diagnosis"][lang]

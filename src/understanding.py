@@ -115,6 +115,26 @@ def resolve(raw, previous=None):
     d = topics[0]
     if re.search(r"food|water|paani|khaana|खाने|உணவு", q) and re.search(TOPICS["transmission"], q):
         return Plan((), (), "unsupported")
+
+    # Explicit conjunctions can request an extra concept alongside a specialized route.
+    def combined(primary, intent, depth="standard"):
+        if re.search(r"\b(?:and|also|aur|or)\b|और|மற்றும்|[,;]", q):
+            extra = tuple(
+                s
+                for s in (
+                    "symptoms",
+                    "prevention",
+                    "transmission",
+                    "risk_factors",
+                    "recovery",
+                    "complications",
+                )
+                if s not in primary and re.search(TOPICS[s], q)
+            )
+            if extra:
+                return Plan(topics, primary + extra, "multiple", context, "detailed")
+        return Plan(topics, primary, intent, context, depth)
+
     if d == "tb" and re.search(
         "latent|inactive|active tb|dormant|supt|सुप्त|सक्रिय|மறைநிலை|செயலில்", q
     ):
@@ -124,7 +144,7 @@ def resolve(raw, previous=None):
     ):
         return Plan(topics, ("progression", "symptoms"), "silent", context)
     if d == "dengue" and re.search("immun|serotyp|प्रतिरक्षा|रोग प्रतिरोध|நோய் எதிர்ப்பு", q):
-        return Plan(topics, ("immunity", "risk_factors"), "immunity", context)
+        return combined(("immunity", "risk_factors"), "immunity")
     if d == "diabetes" and re.search(
         r"asymptomatic|no symptoms|without (?:any )?(?:signs|symptoms)|bina.*(?:symp|laksh)|बिना.*लक्षण|लक्षण.*बिना|அறிகுறி.*இல்லா",
         q,
@@ -134,7 +154,7 @@ def resolve(raw, previous=None):
         "precaution|daily care|day.to.day|manage|dekhbhal|dhyan|savdhani|सावधानी|देखभाल|கவனிக்க|பராமரிப்பு",
         q,
     ):
-        return Plan(topics, ("daily_care", "complications"), "care", context, "detailed")
+        return combined(("daily_care", "complications"), "care", "detailed")
     if d == "diabetes":
         if re.search("contagious|catch it|infectious|chhoot|phail|failta|संक्रामक|फैल|பரவ|தொற்று", q):
             return Plan(topics, ("noncommunicable", "risk_factors"), "spread", context)
@@ -160,7 +180,8 @@ def resolve(raw, previous=None):
         ):
             return Plan(topics, ("contact", "exceptions"), "contact", context)
         if re.search(
-            r"daytime|night|dusk|bite.*when|when.*bite|\bdin (?:me|mein)|raat|दिन में|रात|பகல்|இரவு", q
+            r"daytime|night|dusk|bite.*when|when.*bite|\bdin (?:me|mein)|raat|दिन में|रात|பகல்|பகலில்|இரவு",
+            q,
         ) and re.search("mosquito|mach|kaat|bite|मच्छर|काट|கொசு", q):
             return Plan(topics, ("biting", "bite_protection"), "timing", context)
     if d != "fever" and not re.search(DETAIL, q):
@@ -177,6 +198,13 @@ def resolve(raw, previous=None):
             )
             if re.search(TOPICS[s], q)
         )
+        if (
+            d == "tb"
+            and "testing" not in aspects
+            and aspects
+            and re.search(r"\btests?\b|testing|जाँच|जांच|jaanch", q)
+        ):
+            aspects += ("testing",)
         gap = ("duration",) if re.search(r"how long|duration|kitne din|कितने दिन|எத்தனை", q) else ()
         if len(aspects) > 1 or (
             aspects and gap and d != "dengue" and not re.search(TOPICS["onset"], q)

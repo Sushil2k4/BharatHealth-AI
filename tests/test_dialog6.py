@@ -22,6 +22,20 @@ def test_synthesis(text, first):
     assert r.action == "answer" and r.citations[0].chunk.section == first and r.warning
 
 
+@pytest.mark.parametrize(
+    "q,sections",
+    [
+        ("டெங்கு கொசு பகலில் கடிக்குமா?", {"biting", "bite_protection"}),
+        ("TB symptoms and prevention and tests", {"symptoms", "prevention", "testing"}),
+        ("diabetes symptoms and precautions", {"daily_care", "complications", "symptoms"}),
+        ("dengue immunity and symptoms", {"immunity", "risk_factors", "symptoms"}),
+    ],
+)
+def test_combinations(q, sections):
+    r = converse(q, Stub)
+    assert {h.chunk.section for h in r.citations} == sections | {"when_to_seek_help"}
+
+
 def test_partial():
     ix = Stub()
     original = ix.focused
