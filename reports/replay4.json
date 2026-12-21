@@ -1,0 +1,186 @@
+{
+  "scores": {
+    "base": {
+      "n": 13,
+      "p3": 0.282051,
+      "r3": 0.692308,
+      "hit3": 0.769231,
+      "mrr3": 0.564103,
+      "ndcg3": 0.551518
+    },
+    "base_single": {
+      "n": 9,
+      "p3": 0.259259,
+      "r3": 0.777778,
+      "hit3": 0.777778,
+      "mrr3": 0.481481,
+      "ndcg3": 0.558191
+    },
+    "base_multiple": {
+      "n": 4,
+      "p3": 0.333333,
+      "r3": 0.5,
+      "hit3": 0.75,
+      "mrr3": 0.75,
+      "ndcg3": 0.536504
+    },
+    "extra4": {
+      "n": 13,
+      "p3": 0.282051,
+      "r3": 0.692308,
+      "hit3": 0.769231,
+      "mrr3": 0.525641,
+      "ndcg3": 0.534111
+    },
+    "extra5": {
+      "n": 13,
+      "p3": 0.282051,
+      "r3": 0.692308,
+      "hit3": 0.769231,
+      "mrr3": 0.512821,
+      "ndcg3": 0.524039
+    }
+  },
+  "changed": [
+    {
+      "case": "T01",
+      "version": "extra4",
+      "before": [
+        "diabetes_overview",
+        "diabetes_causes",
+        "tb_risk_factors"
+      ],
+      "after": [
+        "diabetes_long_term",
+        "diabetes_overview",
+        "diabetes_causes"
+      ]
+    },
+    {
+      "case": "T01",
+      "version": "extra5",
+      "before": [
+        "diabetes_overview",
+        "diabetes_causes",
+        "tb_risk_factors"
+      ],
+      "after": [
+        "diabetes_long_term",
+        "diabetes_overview",
+        "diabetes_causes"
+      ]
+    },
+    {
+      "case": "T02",
+      "version": "extra5",
+      "before": [
+        "malaria_overview",
+        "malaria_symptoms",
+        "malaria_onset"
+      ],
+      "after": [
+        "malaria_overview",
+        "malaria_symptoms",
+        "malaria_mild_infection"
+      ]
+    },
+    {
+      "case": "T18",
+      "version": "extra5",
+      "before": [
+        "dengue_management",
+        "dengue_recovery",
+        "dengue_prevention"
+      ],
+      "after": [
+        "dengue_course",
+        "dengue_management",
+        "dengue_recovery"
+      ]
+    },
+    {
+      "case": "T19",
+      "version": "extra4",
+      "before": [
+        "diabetes_complications",
+        "diabetes_when_to_seek_help",
+        "diabetes_causes"
+      ],
+      "after": [
+        "diabetes_complications",
+        "diabetes_when_to_seek_help",
+        "diabetes_long_term"
+      ]
+    },
+    {
+      "case": "T19",
+      "version": "extra5",
+      "before": [
+        "diabetes_complications",
+        "diabetes_when_to_seek_help",
+        "diabetes_causes"
+      ],
+      "after": [
+        "diabetes_complications",
+        "diabetes_when_to_seek_help",
+        "diabetes_noncommunicable"
+      ]
+    },
+    {
+      "case": "T21",
+      "version": "extra4",
+      "before": [
+        "tb_transmission",
+        "tb_overview",
+        "tb_management"
+      ],
+      "after": [
+        "tb_transmission",
+        "tb_progression",
+        "tb_overview"
+      ]
+    },
+    {
+      "case": "T21",
+      "version": "extra5",
+      "before": [
+        "tb_transmission",
+        "tb_overview",
+        "tb_management"
+      ],
+      "after": [
+        "tb_transmission",
+        "tb_progression",
+        "tb_overview"
+      ]
+    },
+    {
+      "case": "T22",
+      "version": "extra4",
+      "before": [
+        "diabetes_prevention",
+        "diabetes_overview",
+        "diabetes_causes"
+      ],
+      "after": [
+        "diabetes_prevention",
+        "diabetes_long_term",
+        "diabetes_overview"
+      ]
+    },
+    {
+      "case": "T22",
+      "version": "extra5",
+      "before": [
+        "diabetes_prevention",
+        "diabetes_overview",
+        "diabetes_causes"
+      ],
+      "after": [
+        "diabetes_prevention",
+        "diabetes_long_term",
+        "diabetes_overview"
+      ]
+    }
+  ]
+}
