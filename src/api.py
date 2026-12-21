@@ -20,7 +20,7 @@ from src.phrases import claim, phrase
 from src.safety import LANGS
 from src.search import Index
 
-app = FastAPI(title="BharatHealth AI", version="6.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="BharatHealth AI", version="7.0", docs_url=None, redoc_url=None)
 mutex = Lock()
 engine = None
 clients = OrderedDict()
@@ -177,6 +177,9 @@ def library():
 def report(
     filename: Literal[
         "phase3.json",
+        "study7.json",
+        "safety7.json",
+        "provider7.json",
         "adaptive6.json",
         "usefulness6.json",
         "paired5.json",
