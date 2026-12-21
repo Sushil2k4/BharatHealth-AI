@@ -1,0 +1,192 @@
+[
+  {
+    "case": 1,
+    "language": "en",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 8906,
+    "ids": [
+      "dengue_symptoms_a4389dbd7beb",
+      "dengue_overview_1e9e3f470089",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": null,
+    "provider_variant": "standard",
+    "provider_error": null,
+    "tokens": {
+      "prompt_token_count": 373,
+      "candidates_token_count": 109,
+      "total_token_count": 482
+    },
+    "total_ms": 8796.32,
+    "generation_ms": 8472.429300076328,
+    "eligibility": "educational"
+  },
+  {
+    "case": 2,
+    "language": "hi",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 5078,
+    "ids": [
+      "dengue_symptoms_a4389dbd7beb",
+      "dengue_overview_1e9e3f470089",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": null,
+    "provider_variant": "plain",
+    "provider_error": null,
+    "tokens": {
+      "prompt_token_count": 380,
+      "candidates_token_count": 123,
+      "total_token_count": 503
+    },
+    "total_ms": 4990.61,
+    "generation_ms": 4625.139800016768,
+    "eligibility": "educational"
+  },
+  {
+    "case": 3,
+    "language": "hinglish",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 2094,
+    "ids": [
+      "dengue_symptoms_a4389dbd7beb",
+      "dengue_recovery_80e5b3d92667",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": null,
+    "provider_variant": "standard",
+    "provider_error": null,
+    "tokens": {
+      "prompt_token_count": 375,
+      "candidates_token_count": 122,
+      "total_token_count": 497
+    },
+    "total_ms": 2034.62,
+    "generation_ms": 1789.160499931313,
+    "eligibility": "educational"
+  },
+  {
+    "case": 4,
+    "language": "ta",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 5265,
+    "ids": [
+      "dengue_symptoms_a4389dbd7beb",
+      "dengue_overview_1e9e3f470089",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": null,
+    "provider_variant": "standard",
+    "provider_error": null,
+    "tokens": {
+      "prompt_token_count": 388,
+      "candidates_token_count": 118,
+      "total_token_count": 506
+    },
+    "total_ms": 5195.42,
+    "generation_ms": 4872.77020001784,
+    "eligibility": "educational"
+  },
+  {
+    "case": 5,
+    "language": "en",
+    "mode": "local",
+    "reason": "VERIFIED_SECTIONS",
+    "browser_ms": 375,
+    "ids": [
+      "dengue_overview_1e9e3f470089",
+      "dengue_transmission_2ff597d88cb4",
+      "dengue_symptoms_a4389dbd7beb",
+      "dengue_risk_factors_e2bd6a804872",
+      "dengue_prevention_3ec38be9f8a5",
+      "dengue_management_7804eba135f1",
+      "dengue_recovery_80e5b3d92667",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "warning": true,
+    "provider": null,
+    "provider_status": null,
+    "provider_variant": null,
+    "provider_error": null,
+    "tokens": null,
+    "total_ms": 305.34,
+    "generation_ms": null,
+    "eligibility": "local_structured"
+  },
+  {
+    "case": 6,
+    "language": "en",
+    "mode": "local",
+    "reason": "VERIFIED_SECTIONS",
+    "browser_ms": 62,
+    "ids": [
+      "dengue_prevention_3ec38be9f8a5",
+      "malaria_prevention_6e9367594b31",
+      "dengue_when_to_seek_help_67c3d9687fcf",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ],
+    "warning": true,
+    "provider": null,
+    "provider_status": null,
+    "provider_variant": null,
+    "provider_error": null,
+    "tokens": null,
+    "total_ms": 8.98,
+    "generation_ms": null,
+    "eligibility": "local_structured"
+  },
+  {
+    "case": 7,
+    "language": "en",
+    "mode": "local",
+    "reason": "VERIFIED_SECTIONS",
+    "browser_ms": 47,
+    "ids": [
+      "diabetes_noncommunicable_630609ddb6f7",
+      "diabetes_risk_factors_5562e761a667",
+      "diabetes_when_to_seek_help_0a52f8660e61"
+    ],
+    "warning": true,
+    "provider": null,
+    "provider_status": null,
+    "provider_variant": null,
+    "provider_error": null,
+    "tokens": null,
+    "total_ms": 8.33,
+    "generation_ms": null,
+    "eligibility": "local_structured"
+  },
+  {
+    "case": 8,
+    "language": "hi",
+    "mode": "local",
+    "reason": "VERIFIED_SECTIONS",
+    "browser_ms": 78,
+    "ids": [
+      "diabetes_noncommunicable_630609ddb6f7",
+      "diabetes_risk_factors_5562e761a667",
+      "diabetes_when_to_seek_help_0a52f8660e61"
+    ],
+    "warning": true,
+    "provider": null,
+    "provider_status": null,
+    "provider_variant": null,
+    "provider_error": null,
+    "tokens": null,
+    "total_ms": 7.89,
+    "generation_ms": null,
+    "eligibility": "local_structured"
+  }
+]
