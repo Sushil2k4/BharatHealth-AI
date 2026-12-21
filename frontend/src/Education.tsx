@@ -1,5 +1,24 @@
 import { label, type Answer } from "./api";
 const headings: Record<string, string[]> = {
+  risk_factors: [
+    "Risk factors",
+    "जोखिम",
+    "Khatra kab badhta hai",
+    "ஆபத்துக் காரணிகள்",
+  ],
+  recovery: ["Recovery", "ठीक होना", "Recovery", "மீட்பு"],
+  daily_care: [
+    "Daily care",
+    "रोज़ की देखभाल",
+    "Roz ki dekhbhal",
+    "தினசரி பராமரிப்பு",
+  ],
+  complications: [
+    "Complications",
+    "जटिलताएँ",
+    "Doosri takleefein",
+    "சிக்கல்கள்",
+  ],
   overview: ["Overview", "परिचय", "Bimari kya hai", "அறிமுகம்"],
   transmission: ["Spread", "फैलाव", "Kaise phailti hai", "பரவல்"],
   symptoms: ["Common symptoms", "आम लक्षण", "Aam lakshan", "அறிகுறிகள்"],
@@ -48,7 +67,7 @@ export function Education({ r }: { r: Answer }) {
     ) : (
       <span aria-label="No comparable section">—</span>
     );
-  const compare = r.trace.intent === "compare";
+  const compare = r.trace.intent === "compare" || r.trace.depth === "table";
   const topics = Array.from(new Set(blocks.map((b) => b.disease)));
   const sections = Array.from(new Set(blocks.map((b) => b.section)));
   return (

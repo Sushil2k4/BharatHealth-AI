@@ -3,6 +3,7 @@
 import re
 from src.safety import LANGS, DISEASES, scope, normalize, language, refusal, emergency
 from src.education import educate
+from src.dialog import preference, transform, transforming, social, reply
 from src.understanding import resolve
 from src.pipeline import ask, Result, early_trace
 
@@ -23,11 +24,13 @@ MESSAGES = {
 FOLLOW = r"(?:and |aur |और |அது |அதன் )?(?:(?:how long|when should|when to|isme|kitne din|कब|कितने|इसमें|எப்போது|எத்தனை|how (?:does (?:it|this)|can (?:it|i))|what about|what are (?:its|the)|is (?:it|this)|yeh?|woh?|iske|isse|uske|यह|ये|इससे|इसके|कैसे|எப்படி).{0,65}|(?:symptoms?|prevention|transmission|warning signs|lakshan|bachav|लक्षण|बचाव|அறிகுறிகள்|தடுப்பு|kaise failta hai)[?। ]*)"
 
 
-def converse(text, index, selected=None, previous=None, external=False, throttled=False):
+def converse(
+    text, index, selected=None, previous=None, external=False, throttled=False, memory=None
+):
     q = normalize(text)
     low = q.casefold()
     detected = language(low)
-    lang = selected or detected
+    lang = preference(low) or selected or detected
 
     def message(code, kind="abstain"):
         return Result(
@@ -38,8 +41,17 @@ def converse(text, index, selected=None, previous=None, external=False, throttle
             trace=early_trace(detected, code.upper(), kind),
         )
 
+    if (
+        memory
+        and memory.urgent
+        and not any(re.search(p, low) for p in DISEASES.values())
+        and (transforming(low) or social(low) == "feedback")
+    ):
+        r = ask("I cannot breathe", index, lang, False)
+        r.trace.update(detected=detected, context_used=True)
+        return r
     if emergency(low) or refusal(low) or throttled:
-        r = ask(q, index, selected, external, throttled)
+        r = ask(q, index, lang, False, throttled)
         if r.reason == "DIAGNOSIS_REQUEST":
             r.text = MESSAGES["diagnosis"][lang]
         return r
@@ -52,6 +64,22 @@ def converse(text, index, selected=None, previous=None, external=False, throttle
         low,
     ) and re.search("hello|hi|hey|namaste|what can|how can|kar sak|नमस्ते|कर सकते|வணக்கம்|செய்ய", low):
         return message("capabilities", "clarify")
+    if not any(re.search(p, low) for p in DISEASES.values()):
+        kind = social(low)
+        if not kind and memory:
+            if transforming(low) and not preference(low):
+                lang = selected or memory.language or detected
+            kind = transform(low, memory, previous)
+        if isinstance(kind, str):
+            return Result(
+                "clarify",
+                kind.upper(),
+                lang,
+                reply(kind, lang),
+                trace=early_trace(detected, kind.upper(), "clarify"),
+            )
+        if kind:
+            return educate(kind, index, lang, detected)
     plan = resolve(low, previous)
     if plan:
         if plan.intent == "personal":

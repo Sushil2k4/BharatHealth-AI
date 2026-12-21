@@ -37,6 +37,7 @@ import Markdown from "react-markdown";
 import {
   api,
   topic,
+  memory,
   followUp,
   modes,
   languages,
@@ -293,6 +294,7 @@ function App() {
           text: q,
           language: lang === "auto" ? null : lang,
           previous: topic(before),
+          memory: memory(before),
           external,
         }),
         signal: c.signal,

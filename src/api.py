@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from src.conversation import converse
+from src.dialog import Memory
 from src.corpus import load, LOCK, Chunk
 from src.phrases import claim, phrase
 from src.safety import LANGS
@@ -85,6 +86,7 @@ class Question(BaseModel, extra="forbid"):
     text: str = Field(min_length=1, max_length=600, pattern=r"\S")
     language: Literal["en", "hi", "ta", "hinglish"] | None = None
     previous: Literal["dengue", "malaria", "tb", "diabetes", "fever"] | None = None
+    memory: Memory | None = None
     external: bool = Field(False, strict=True)
 
 
@@ -133,6 +135,7 @@ def chat(q: Question, request: Request) -> Answer:
         and request.client is not None
         and request.client.host in ("127.0.0.1", "::1"),
         limited(request.client.host if request.client else "unknown"),
+        memory=q.memory,
     )
     mode = r.trace.get("mode", r.action)
     if r.reason in ("RATE_LIMIT", "EVIDENCE_UNAVAILABLE"):

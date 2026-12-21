@@ -83,6 +83,24 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     );
   return r.json();
 }
+export function memory(turns: Turn[]) {
+  const last = turns.at(-1)?.r;
+  if (!last) return undefined;
+  if (last.action === "escalate")
+    return { urgent: true, language: last.language };
+  if (last.action !== "answer") return undefined;
+  const current = topic(turns);
+  const older = turns
+    .slice(0, -1)
+    .reverse()
+    .find((t) => topic([t]) && topic([t]) !== current);
+  return {
+    ids: last.citations.map((c) => c.id),
+    language: last.language,
+    depth: last.trace.depth ?? "standard",
+    older: older ? topic([older]) : undefined,
+  };
+}
 export function topic(turns: Turn[]) {
   const last = turns.at(-1)?.r;
   return last?.action === "answer" && last.trace?.intent !== "compare"
