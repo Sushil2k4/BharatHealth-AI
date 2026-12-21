@@ -196,6 +196,8 @@ def resolve(raw, previous=None):
         if re.search("serious|dangerous|severe|gambhir|गंभीर|தீவிர", q) and not re.search(
             "warning|signs|symptom|risk factor", q
         ):
+            if re.search("kyun|why|क्यों|ஏன்", q):
+                return Plan(topics, ("course", "risk_factors"), "warning_detail", context)
             return Plan(topics, ("course", "risk_factors"), "severity", context)
     if (
         re.search("baare|bare me|बारे|பற்றி", q)

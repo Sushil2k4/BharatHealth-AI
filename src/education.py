@@ -140,6 +140,14 @@ def educate(plan, index, lang, detected):
                     raise ValueError()
                 trace["duration"] = True
                 return phrase("duration", lang)
+            if (
+                (chunk.disease, chunk.section) == ("diabetes", "asymptomatic")
+                and plan.intent in ("not_always", "transform")
+                and plan.depth != "simple"
+            ):
+                return phrase("neutral_diabetes_asymptomatic", lang)
+            if (chunk.disease, chunk.section) == ("dengue", "course") and plan.depth == "short":
+                return phrase("brief_dengue_course", lang)
             key = f"easy_{chunk.disease}_{chunk.section}"
             if plan.depth == "simple" and key in TEXT:
                 return phrase(key, lang)
@@ -181,11 +189,18 @@ def educate(plan, index, lang, detected):
                     "இல்லை, மற்ற உறுப்புகளும் பாதிக்கப்படலாம். [1]",
                 ]
             )[LANGS.index(lang)]
-        if plan.intent == "parasite":
+        if plan.intent == "timing" and pairs[0] == ("dengue", "biting"):
+            intro = [
+                "The source reports daytime peaks. It does not rule out bites at other times. [1]",
+                "स्रोत दिन में काटने के मुख्य समय बताता है। इससे यह साबित नहीं होता कि बाकी समय काटना असंभव है। [1]",
+                "Source din ke sabse aam waqt batata hai. Isse ye nahi keh sakte ki baaki waqt kaatna namumkin hai. [1]",
+                "ஆதாரம் பகலில் அதிகம் கடிக்கும் நேரங்களைக் கூறுகிறது. மற்ற நேரங்களில் கடிக்காது என உறுதியாகச் சொல்ல முடியாது. [1]",
+            ][LANGS.index(lang)]
+        if plan.intent == "parasite" and pairs[0] == ("malaria", "parasites"):
             intro = ["Malaria. [1]", "मलेरिया। [1]", "Malaria. [1]", "மலேரியா. [1]"][
                 LANGS.index(lang)
             ]
-        if plan.intent == "severity" and not missing:
+        if plan.intent == "severity" and pairs[0] == ("dengue", "course") and not missing:
             intro = [
                 "Most cases are mild or have no symptoms. Severe disease can be life-threatening. [1]",
                 "अक्सर लक्षण हल्के होते हैं या नहीं होते। गंभीर डेंगू जानलेवा हो सकता है। [1]",

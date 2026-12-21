@@ -69,3 +69,12 @@ def test_translation_features():
         ("TB no cough", "TB cough"),
     ]:
         assert not preserves(start, end)
+
+
+def test_no_cross_condition_introduction():
+    from test_education import Stub
+
+    r = converse("Can malaria symptoms be mild?", Stub)
+    assert r.action == "answer" and "dengue" not in r.text.lower()
+    r = converse("क्या मधुमेह होने पर हमेशा लक्षण दिखाई देते हैं?", Stub)
+    assert r.text.startswith("हमेशा नहीं") and "हाँ।" not in r.text
