@@ -70,6 +70,7 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
         "immunity",
         "asymptomatic",
         "daily_care",
+        "vector_infection",
         "course",
         "noncommunicable",
         "mild_infection",

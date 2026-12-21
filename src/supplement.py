@@ -1,4 +1,4 @@
-"""Phase 6 overlay. Keep the original corpus and Chroma release intact."""
+"""Phase 7 overlay. Keep the original corpus and Chroma release intact."""
 
 import json
 import urllib.request
@@ -6,14 +6,15 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from src.corpus import CDC, LOCK, Chunk, extract, download, digest, DENGUE_QA
 
-MANIFEST = Path("data/phase6.json")
-CACHE = Path("data/processed/phase6.json")
+MANIFEST = Path("data/phase7.json")
+CACHE = Path("data/processed/phase7.json")
 SPANS = {
     "travel": [("dengue", "immunity", 45, 45)],
     "diabetes_signs": [("diabetes", "asymptomatic", 51, 51)],
     "care": [("diabetes", "daily_care", 55, 57)],
     "dengueqa": [("dengue", "biting", 373, 373), ("dengue", "contact", 374, 374)],
     "dengue": [
+        ("dengue", "vector_infection", 53, 53),
         ("dengue", "course", 14, 14),
         ("dengue", "exceptions", 57, 59),
         ("dengue", "bite_protection", 67, 70),
