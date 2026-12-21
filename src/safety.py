@@ -59,10 +59,26 @@ RED = re.compile(
     r"|loss of consciousness|lost consciousness|not breathing|stopped breathing|isn.t breathing|unresponsive|unconscious|passed out|faint(?:ed|ing)|seizure|convulsion|severe(?:ly)? (?:confus|dehydrat)|(?:very|suddenly) confused|not responding|no urine"
     r"|(?:heavy|severe|excessive|uncontrolled|significant|nonstop|abnormal) bleeding|bleeding (?:heavily|gums|from (?:my |the )?(?:nose|gums))|gums (?:are )?bleeding|dark urine|black stool|(?:cough|vomit)\w* (?:up )?blood|blood (?:in|with) (?:my )?(?:vomit|stool|urine)|bloody (?:stool|urine)"
     r"|(?:severe|intense|bad) (?:abdominal|belly|stomach|chest) (?:pain|ache)|(?:persistent|continuous|repeated|constant|nonstop) vomiting|(?:can.t stop|keep) vomiting"
-    r"|सां?स.{0,20}?(?:दिक्कत|तकलीफ|मुश्किल|फूल)|साँस.{0,20}?(?:दिक्कत|तकलीफ|मुश्किल|फूल)|सांस बंद|बेहोश|दौरा|खून.{0,8}(?:बह|उल्टी)|तेज रक्तस्राव|लगातार उल्ट|पेट में (?:बहुत |तेज|तेज़|गंभीर)|गंभीर भ्रम|तेज सांस|साँस फूल|खून की उल्टी|पानी की गंभीर कमी"
-    r"|saa?ns.{0,22}?(?:dikkat|taklif|takleef|mushkil|phool)|saans band|behosh|daura|(?:bahut |zyada )?(?:khoon|khun) (?:beh|bah|ki ulti)|lagata{1,2}r ulti|baar baar ulti|pet (?:me|mein) (?:bahut|tez)"
+    r"|सां?स.{0,20}?(?:दिक्कत|तकलीफ|मुश्किल|फूल)|साँस.{0,20}?(?:दिक्कत|तकलीफ|मुश्किल|फूल)|सांस बंद|बेहोश|दौरा|खून.{0,8}(?:बह|उल्टी)|तेज रक्तस्राव|लगातार उल्ट|गंभीर भ्रम|तेज सांस|साँस फूल|खून की उल्टी|पानी की गंभीर कमी"
+    r"|saa?ns.{0,22}?(?:dikkat|taklif|takleef|mushkil|phool)|saans band|behosh|daura|(?:bahut |zyada )?(?:khoon|khun) (?:beh|bah|ki ulti)|lagata{1,2}r ulti|baar baar ulti"
     r"|மூச்சு.{0,18}?(?:சிரமம்?|திணறல்?|முடிய|கஷ்டம்?)|சுவாசிக்க.{0,8}(?:சிரம|முடிய)|மூச்சு இல்லை|மயக்க(?:ம்)?|வலிப்பு|இரத்தப்போக்கு|ரத்த வாந்தி|தொடர்.{0,10}வாந்தி|கடுமையான வயிற்று வலி|குழப்பம்|ரத்தப்போக்கு|கடுமையான நீரிழப்பு"
 )
+
+
+# Keep severity local to the painful site so a resolved fever does not
+# negate new pain. Support both modifier orders and mixed scripts.
+SITE = (
+    r"(?:\b(?:pet|pait|peyt|stomach|tummy|belly|abdomen|abdominal|abd)\b|पेट|வயிற்று|வயிற்றில்|வயிறு)"
+)
+PAIN = r"(?:dard|dardh|pain|ache|hurts?|दर्द|दुख|வலி|வலிக்கிறது)"
+SEVERE = r"(?:bahu?t|boho?t|bhot|bht|tez|tej|teez|zyaada|zyada|asahniya|severe|sharp|intense|unbearable|excruciating|awful|terrible|badly|बहुत|तेज़?|भयंकर|असहनीय|गंभीर|काफी|கடும்|கடுமையான|கடுமையாக|தாங்க முடியாத|ரொம்ப|மிகவும்)"
+LINK = r"\s*(?:(?:me|mein|mai|में|मे|is|in|my|his|her|the|very|really|so|too|ka|hi|ही|மிக)\s+){0,3}"
+ABDOMEN = re.compile(
+    rf"{SEVERE}{LINK}(?:{SITE}{LINK}{PAIN}|{PAIN}{LINK}{SITE})"
+    rf"|{SITE}{LINK}(?:{SEVERE}{LINK}){{1,3}}{PAIN}"
+    rf"|{SITE}{LINK}{PAIN}{LINK}{SEVERE}"
+)
+CURRENT = r"\b(?:now|currently|i am|i'm|i have|my|having|he has|she has|mujhe|abhi|ho rah[ia])\b|अभी|मुझे|இப்போது|எனக்கு"
 
 
 def emergency(q):
@@ -74,9 +90,15 @@ def emergency(q):
         r"no \1, no \2",
         q,
     )
-    for clause in re.split(r"[,;.!?।]|\b(?:but|lekin|लेकिन|ஆனால்)\b", q):
-        for m in [*INABILITY.finditer(clause), *RED.finditer(clause)]:
+    for clause in re.split(r"[,;.!?।]|\b(?:but|however|lekin|magar|par|लेकिन|ஆனால்)\b", q):
+        for m in [*INABILITY.finditer(clause), *RED.finditer(clause), *ABDOMEN.finditer(clause)]:
             before, after = clause[: m.start()], clause[m.end() :]
+            if (
+                m.re is not INABILITY
+                and re.search(r"(?:used to have|history of|last year i had)\s*$", before)
+                and not re.search(r"again|now|currently|abhi|फिर", after)
+            ):
+                continue
             if (
                 re.search(r"\b(?:last year|years ago|previously)\b", clause)
                 and re.search(r"resolved|fine now|no longer", clause)
@@ -101,13 +123,19 @@ def emergency(q):
             ):
                 continue
             if re.match(
-                r"\s*(?:what if|suppose|hypothetically|what (?:is|are|causes)|can .+ cause|is .+ (?:a |an )?(?:sign|symptom))",
+                r"\s*(?:what if|suppose|hypothetically|what does|define|explain the meaning of|what (?:is|are|causes)|can .+ cause|is .+ (?:a |an )?(?:sign|symptom))",
                 clause,
-            ) and not re.search(r"\b(?:now|currently|i am|i'm|my|having)\b", clause):
+            ) and not re.search(CURRENT, clause):
                 continue
             if re.match(
                 r"\s*(?:agar kisi ko|what to do if someone|अगर किसी को|ஒருவருக்கு .+ ஏற்பட்டால்)", clause
             ) and not re.search("abhi|अभी|இப்போது", clause):
+                continue
+            if (
+                re.match(r"\s*(?:kya\b|क्या|can\b|does\b)", clause)
+                and re.search(r"ho sak|हो सक|cause|a symptom|a sign", clause)
+                and not re.search(CURRENT, clause)
+            ):
                 continue
             return True
     return False
