@@ -102,6 +102,36 @@ worker = Worker()
 atexit.register(worker.close)
 
 
+def preserves(original, translated):
+    """Conservative feature equality, never a certificate of equivalent meaning."""
+    import re
+    from src.safety import DISEASES, TOPICS, safety_text, emergency, refusal
+
+    if emergency(translated) or refusal(translated):
+        return False
+    patterns = [
+        *DISEASES.values(),
+        TOPICS["symptoms"],
+        TOPICS["vector_control"],
+        r"\b(?:no|never|not|without|nahi|bina|cannot|can't|don't|isn't)\b|नहीं|बिना|இல்ல|முடியாது",
+        r"cough|khansi|खांसी|இரும",
+        r"headache|sir dard|सिरदर्द|தலைவலி",
+        r"vomit|ulti|उल्टी|வாந்தி",
+        r"rash|चकत्त|தடிப்பு",
+        r"bleed|khoon|खून|ரத்த",
+        r"breath|saans|साँस|மூச்சு",
+        r"abdom|stomach|pet dard|पेट|வயிற",
+        r"compare|difference|versus|\bvs\b|farak|fark|अंतर|வேறுபா",
+        r"mosquito net|bed net|machhardani|मच्छरदानी|கொசுவலை",
+    ]
+
+    def features(q):
+        text = safety_text(q)
+        return ([bool(re.search(p, text)) for p in patterns], re.findall(r"\d+(?:\.\d+)?", text))
+
+    return features(original) == features(translated)
+
+
 def adaptive(index, q, d, section, lang, tau, trace):
     from eval.translation import roman
     from src.providers import educational
@@ -122,7 +152,16 @@ def adaptive(index, q, d, section, lang, tau, trace):
         return hits
     # Never relax the original intent, disease or threshold to accept a translation.
     if os.getenv("BH_LOCAL_TRANSLATION") == "on" and educational(q):
+        original = index.search(q, trace)
+        if matched(original):
+            trace["retrieval_route"] = "original_match"
+            return original
         english = worker.translate(q, lang, trace)
+        if english and not preserves(q, english):
+            trace["translation_guard"] = "rejected"
+            english = None
+        elif english:
+            trace["translation_guard"] = "passed"
         if english and scope(english.casefold()) == (d, section):
             other = index.search(english, trace)
             if matched(other):
