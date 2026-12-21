@@ -119,6 +119,7 @@ def health():
     return {
         "status": "ok",
         "loaded": engine is not None,
+        "retrieval": "ready" if engine is not None else "loading" if mutex.locked() else "cold",
         "provider": configured(),
         "developer": developer(),
     }

@@ -41,3 +41,45 @@ def test_anchored_topic(monkeypatch):
     p = transform(q, m, "dengue")
     assert p.topics == ("tb",) and p.sections == ("prevention",)
     assert transform("summarize the earlier answer", m, "dengue") == "reference"
+
+
+def test_concurrent_provider_dedup(monkeypatch):
+    from src import providers
+    from test_pipeline import hit
+
+    refs = [hit("prevention")]
+    monkeypatch.setattr(providers, "configured", lambda: "gemini")
+    monkeypatch.setenv("GEMINI_API_KEY", "synthetic")
+    nested = {}
+    calls = []
+
+    def busy(payload, key, trace):
+        calls.append(True)
+        assert providers.compose(refs, "en", nested)[1] == "fallback"
+        raise TimeoutError()
+
+    monkeypatch.setattr(providers, "gemini", busy)
+    for _ in range(2):
+        trace = {}
+        assert providers.compose(refs, "en", trace)[1] == "fallback"
+        assert trace["provider_error"] == "timeout"
+    assert len(calls) == 2 and nested == {"provider_error": "duplicate_inflight"}
+
+
+def test_loading_independent_of_emergency(monkeypatch):
+    from src import api
+
+    monkeypatch.setattr(api, "engine", None)
+    with api.mutex:
+        assert api.health()["retrieval"] == "loading"
+        assert converse("I cannot breathe", None, external=True).action == "escalate"
+    assert api.health()["retrieval"] == "cold"
+
+
+def test_weights_integrity(tmp_path):
+    import pytest
+    from src.search import verify_weights
+
+    (tmp_path / "model.safetensors").write_bytes(b"invalid")
+    with pytest.raises(ValueError):
+        verify_weights(tmp_path)

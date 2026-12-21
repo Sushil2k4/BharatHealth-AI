@@ -29,13 +29,27 @@ def passage(c):
     return f"{disease} | {c.source_title} | {c.section.replace('_', ' ')}. {c.text}"
 
 
+def verify_weights(folder):
+    start = time.perf_counter()
+    with (folder / "model.safetensors").open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != WEIGHTS:
+            raise ValueError("Wrong E5 weights")
+    return time.perf_counter() - start
+
+
 class Encoder:
     def __init__(self):
-        import torch
-        from transformers import AutoTokenizer, AutoModel
-        from huggingface_hub import snapshot_download
+        start = time.perf_counter()
+        from concurrent.futures import ThreadPoolExecutor
 
         folder = Path(".local/e5")
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            check = pool.submit(verify_weights, folder) if folder.exists() else None
+            import torch
+            from transformers import AutoTokenizer, AutoModel
+            from huggingface_hub import snapshot_download
+
+            imported = time.perf_counter()
         if not folder.exists():
             folder = Path(
                 snapshot_download(
@@ -50,13 +64,20 @@ class Encoder:
                     ],
                 )
             )
-        with (folder / "model.safetensors").open("rb") as f:
-            if hashlib.file_digest(f, "sha256").hexdigest() != WEIGHTS:
-                raise ValueError("Wrong E5 weights")
+        hash_seconds = check.result() if check else verify_weights(folder)
+        verified = time.perf_counter()
         torch.set_num_threads(min(4, os.cpu_count() or 1))
         self.tokenizer = AutoTokenizer.from_pretrained(folder)
+        tokenized = time.perf_counter()
         self.model = AutoModel.from_pretrained(folder, use_safetensors=True).eval()
         self.lock = Lock()
+        self.startup = dict(
+            imports=imported - start,
+            verify_wait=verified - imported,
+            hash_seconds=hash_seconds,
+            tokenizer=tokenized - verified,
+            weights=time.perf_counter() - tokenized,
+        )
 
     def encode(self, texts, query=False):
         import torch
@@ -97,7 +118,10 @@ class Hit:
 
 class Index:
     def __init__(self, build=False):
+        start = time.perf_counter()
         import chromadb
+
+        imported = time.perf_counter()
 
         self.chunks = {c.id: c for c in load()}
         self.version = digest((MODEL + REV + "".join(map(passage, self.chunks.values()))).encode())[
@@ -107,6 +131,8 @@ class Index:
         self.client = db
         self.extra_lock = Lock()
         self.section_vectors = {}
+        self.section_hits = {}
+        self.warnings = {}
         self.runtime = False
         self.extended = None
         name = "e5-" + self.version
@@ -117,7 +143,9 @@ class Index:
             self.db = db.get_collection(name, embedding_function=None)
         if any(self.db.metadata.get(k) != v for k, v in meta.items()):
             raise ValueError("Incompatible collection")
+        connected = time.perf_counter()
         self.encoder = Encoder()
+        loaded = time.perf_counter()
         if build:
             ids = [i for i in self.chunks if i not in set(self.db.get(include=[])["ids"])]
             if ids:
@@ -133,6 +161,18 @@ class Index:
         for i, m, v in zip(stored["ids"], stored["metadatas"], stored["embeddings"], strict=True):
             if self.metadata(self.chunks[i]) != m or len(v) != 1024 or not abs(v @ v - 1) < 1e-4:
                 raise ValueError("Index mismatch")
+
+        self.startup = dict(
+            chroma_import=imported - start,
+            connection=connected - imported,
+            **self.encoder.startup,
+            validation=time.perf_counter() - loaded,
+        )
+
+        # Derive warnings only after validating every stored ID and metadata row.
+        for c in self.chunks.values():
+            if c.section == "when_to_seek_help":
+                self.warnings[c.disease] = None if c.disease in self.warnings else Hit(c, 0)
 
     @staticmethod
     def metadata(c):
@@ -228,7 +268,14 @@ class Index:
         mid = time.perf_counter()
         trace.update(embedding_ms=(mid - t) * 1000)
         groups = []
+        trace["cached_rankings"] = 0
         for pair, v in zip(pairs, vectors, strict=True):
+            with self.extra_lock:
+                cached = self.section_hits.get(pair)
+            if cached is not None:
+                groups.append(list(cached))
+                trace["cached_rankings"] += 1
+                continue
             d, s = pair
             collection, lookup = (db, added) if pair in extra_keys else (self.db, self.chunks)
             r = collection.query(
@@ -245,10 +292,16 @@ class Index:
                     )
                 ]
             )
+            if groups[-1]:
+                with self.extra_lock:
+                    if len(self.section_hits) < 80:
+                        self.section_hits[pair] = tuple(groups[-1])
         trace.update(search_ms=(time.perf_counter() - mid) * 1000)
         return groups
 
     def warning(self, disease):
+        if self.runtime:
+            return self.warnings.get(disease)
         key = disease
         r = self.db.get(
             where={"$and": [{"section": "when_to_seek_help"}, {"disease": key}]}, include=[]

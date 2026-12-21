@@ -1,6 +1,7 @@
 """Private research only. No free-form queries, user metadata or history in requests."""
 
 import json
+from threading import Lock
 import os
 from pathlib import Path
 from typing import Literal
@@ -153,6 +154,10 @@ def unique_fields(fields):
     return obj
 
 
+_inflight: set[tuple[str, str]] = set()
+_gate = Lock()
+
+
 def compose(hits, lang, trace):
     primary = hits[0].chunk
     safe = claim(primary, lang)
@@ -171,6 +176,13 @@ def compose(hits, lang, trace):
         ),
         ensure_ascii=False,
     )
+    # Suppress only concurrent duplicates of the same public evidence payload.
+    token = (name, payload)
+    with _gate:
+        if token in _inflight:
+            trace["provider_error"] = "duplicate_inflight"
+            return safe, "fallback", hits[:1]
+        _inflight.add(token)
     trace["provider"] = name
     try:
         key = os.environ[name.upper() + "_API_KEY"]
@@ -212,3 +224,6 @@ def compose(hits, lang, trace):
             else "unavailable"
         )
         return safe, "fallback", hits[:1]
+    finally:
+        with _gate:
+            _inflight.discard(token)
