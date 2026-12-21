@@ -1,0 +1,6388 @@
+{
+  "summary": {
+    "direct": {
+      "all": {
+        "n": 120,
+        "p1": 0.75,
+        "r1": 0.75,
+        "hit1": 0.75,
+        "mrr1": 0.75,
+        "ndcg1": 0.75,
+        "p3": 0.297222,
+        "r3": 0.891667,
+        "hit3": 0.891667,
+        "mrr3": 0.813889,
+        "ndcg3": 0.833926,
+        "p5": 0.193333,
+        "r5": 0.966667,
+        "hit5": 0.966667,
+        "mrr5": 0.832222,
+        "ndcg5": 0.865862,
+        "ms": {
+          "translation": 0,
+          "embedding": 82.42771,
+          "retrieval": 1.042919,
+          "total": 83.470629
+        }
+      },
+      "test": {
+        "n": 75,
+        "p1": 0.8,
+        "r1": 0.8,
+        "hit1": 0.8,
+        "mrr1": 0.8,
+        "ndcg1": 0.8,
+        "p3": 0.302222,
+        "r3": 0.906667,
+        "hit3": 0.906667,
+        "mrr3": 0.846667,
+        "ndcg3": 0.862062,
+        "p5": 0.194667,
+        "r5": 0.973333,
+        "hit5": 0.973333,
+        "mrr5": 0.863333,
+        "ndcg5": 0.890774,
+        "ms": {
+          "translation": 0,
+          "embedding": 82.921257,
+          "retrieval": 1.040504,
+          "total": 83.961761
+        }
+      },
+      "vernacular": {
+        "n": 80,
+        "p1": 0.625,
+        "r1": 0.625,
+        "hit1": 0.625,
+        "mrr1": 0.625,
+        "ndcg1": 0.625,
+        "p3": 0.279167,
+        "r3": 0.8375,
+        "hit3": 0.8375,
+        "mrr3": 0.720833,
+        "ndcg3": 0.750889,
+        "p5": 0.19,
+        "r5": 0.95,
+        "hit5": 0.95,
+        "mrr5": 0.748333,
+        "ndcg5": 0.798793,
+        "ms": {
+          "translation": 0,
+          "embedding": 83.281482,
+          "retrieval": 1.047595,
+          "total": 84.329078
+        }
+      },
+      "en": {
+        "n": 40,
+        "p1": 1.0,
+        "r1": 1.0,
+        "hit1": 1,
+        "mrr1": 1.0,
+        "ndcg1": 1.0,
+        "p3": 0.333333,
+        "r3": 1.0,
+        "hit3": 1,
+        "mrr3": 1.0,
+        "ndcg3": 1.0,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "ms": {
+          "translation": 0,
+          "embedding": 80.720165,
+          "retrieval": 1.033568,
+          "total": 81.753733
+        }
+      },
+      "hi": {
+        "n": 20,
+        "p1": 0.95,
+        "r1": 0.95,
+        "hit1": 0.95,
+        "mrr1": 0.95,
+        "ndcg1": 0.95,
+        "p3": 0.333333,
+        "r3": 1.0,
+        "hit3": 1,
+        "mrr3": 0.966667,
+        "ndcg3": 0.975,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.966667,
+        "ndcg5": 0.975,
+        "ms": {
+          "translation": 0,
+          "embedding": 78.976325,
+          "retrieval": 1.02424,
+          "total": 80.000565
+        }
+      },
+      "hinglish": {
+        "n": 20,
+        "p1": 0.4,
+        "r1": 0.4,
+        "hit1": 0.4,
+        "mrr1": 0.4,
+        "ndcg1": 0.4,
+        "p3": 0.2,
+        "r3": 0.6,
+        "hit3": 0.6,
+        "mrr3": 0.491667,
+        "ndcg3": 0.519639,
+        "p5": 0.19,
+        "r5": 0.95,
+        "hit5": 0.95,
+        "mrr5": 0.576667,
+        "ndcg5": 0.668185,
+        "ms": {
+          "translation": 0,
+          "embedding": 86.195975,
+          "retrieval": 1.073465,
+          "total": 87.26944
+        }
+      },
+      "ta": {
+        "n": 40,
+        "p1": 0.575,
+        "r1": 0.575,
+        "hit1": 0.575,
+        "mrr1": 0.575,
+        "ndcg1": 0.575,
+        "p3": 0.291667,
+        "r3": 0.875,
+        "hit3": 0.875,
+        "mrr3": 0.7125,
+        "ndcg3": 0.754459,
+        "p5": 0.185,
+        "r5": 0.925,
+        "hit5": 0.925,
+        "mrr5": 0.725,
+        "ndcg5": 0.775993,
+        "ms": {
+          "translation": 0,
+          "embedding": 83.976815,
+          "retrieval": 1.046338,
+          "total": 85.023153
+        }
+      },
+      "dengue": {
+        "n": 24,
+        "p1": 0.666667,
+        "r1": 0.666667,
+        "hit1": 0.666667,
+        "mrr1": 0.666667,
+        "ndcg1": 0.666667,
+        "p3": 0.319444,
+        "r3": 0.958333,
+        "hit3": 0.958333,
+        "mrr3": 0.8125,
+        "ndcg3": 0.850688,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.822917,
+        "ndcg5": 0.868633,
+        "ms": {
+          "translation": 0,
+          "embedding": 84.66365,
+          "retrieval": 1.060575,
+          "total": 85.724225
+        }
+      },
+      "diabetes": {
+        "n": 24,
+        "p1": 0.833333,
+        "r1": 0.833333,
+        "hit1": 0.833333,
+        "mrr1": 0.833333,
+        "ndcg1": 0.833333,
+        "p3": 0.305556,
+        "r3": 0.916667,
+        "hit3": 0.916667,
+        "mrr3": 0.861111,
+        "ndcg3": 0.875,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.881944,
+        "ndcg5": 0.91089,
+        "ms": {
+          "translation": 0,
+          "embedding": 79.790229,
+          "retrieval": 1.022683,
+          "total": 80.812912
+        }
+      },
+      "fever": {
+        "n": 24,
+        "p1": 0.75,
+        "r1": 0.75,
+        "hit1": 0.75,
+        "mrr1": 0.75,
+        "ndcg1": 0.75,
+        "p3": 0.277778,
+        "r3": 0.833333,
+        "hit3": 0.833333,
+        "mrr3": 0.784722,
+        "ndcg3": 0.797122,
+        "p5": 0.191667,
+        "r5": 0.958333,
+        "hit5": 0.958333,
+        "mrr5": 0.815972,
+        "ndcg5": 0.850957,
+        "ms": {
+          "translation": 0,
+          "embedding": 81.929129,
+          "retrieval": 1.044717,
+          "total": 82.973846
+        }
+      },
+      "malaria": {
+        "n": 24,
+        "p1": 0.875,
+        "r1": 0.875,
+        "hit1": 0.875,
+        "mrr1": 0.875,
+        "ndcg1": 0.875,
+        "p3": 0.319444,
+        "r3": 0.958333,
+        "hit3": 0.958333,
+        "mrr3": 0.916667,
+        "ndcg3": 0.927577,
+        "p5": 0.191667,
+        "r5": 0.958333,
+        "hit5": 0.958333,
+        "mrr5": 0.916667,
+        "ndcg5": 0.927577,
+        "ms": {
+          "translation": 0,
+          "embedding": 78.337829,
+          "retrieval": 1.004537,
+          "total": 79.342367
+        }
+      },
+      "tb": {
+        "n": 24,
+        "p1": 0.625,
+        "r1": 0.625,
+        "hit1": 0.625,
+        "mrr1": 0.625,
+        "ndcg1": 0.625,
+        "p3": 0.263889,
+        "r3": 0.791667,
+        "hit3": 0.791667,
+        "mrr3": 0.694444,
+        "ndcg3": 0.719244,
+        "p5": 0.183333,
+        "r5": 0.916667,
+        "hit5": 0.916667,
+        "mrr5": 0.723611,
+        "ndcg5": 0.771253,
+        "ms": {
+          "translation": 0,
+          "embedding": 87.417712,
+          "retrieval": 1.082083,
+          "total": 88.499796
+        }
+      }
+    },
+    "translated": {
+      "all": {
+        "n": 120,
+        "p1": 0.941667,
+        "r1": 0.941667,
+        "hit1": 0.941667,
+        "mrr1": 0.941667,
+        "ndcg1": 0.941667,
+        "p3": 0.325,
+        "r3": 0.975,
+        "hit3": 0.975,
+        "mrr3": 0.955556,
+        "ndcg3": 0.960515,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.961389,
+        "ndcg5": 0.970917,
+        "ms": {
+          "translation": 316.456673,
+          "embedding": 80.253567,
+          "retrieval": 1.024822,
+          "total": 397.735062
+        }
+      },
+      "test": {
+        "n": 75,
+        "p1": 0.933333,
+        "r1": 0.933333,
+        "hit1": 0.933333,
+        "mrr1": 0.933333,
+        "ndcg1": 0.933333,
+        "p3": 0.328889,
+        "r3": 0.986667,
+        "hit3": 0.986667,
+        "mrr3": 0.955556,
+        "ndcg3": 0.963491,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.958889,
+        "ndcg5": 0.969234,
+        "ms": {
+          "translation": 333.023687,
+          "embedding": 80.269663,
+          "retrieval": 1.01372,
+          "total": 414.307069
+        }
+      },
+      "vernacular": {
+        "n": 80,
+        "p1": 0.9125,
+        "r1": 0.9125,
+        "hit1": 0.9125,
+        "mrr1": 0.9125,
+        "ndcg1": 0.9125,
+        "p3": 0.320833,
+        "r3": 0.9625,
+        "hit3": 0.9625,
+        "mrr3": 0.933333,
+        "ndcg3": 0.940773,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.942083,
+        "ndcg5": 0.956376,
+        "ms": {
+          "translation": 474.68501,
+          "embedding": 80.509814,
+          "retrieval": 1.027201,
+          "total": 556.222025
+        }
+      },
+      "en": {
+        "n": 40,
+        "p1": 1.0,
+        "r1": 1.0,
+        "hit1": 1,
+        "mrr1": 1.0,
+        "ndcg1": 1.0,
+        "p3": 0.333333,
+        "r3": 1.0,
+        "hit3": 1,
+        "mrr3": 1.0,
+        "ndcg3": 1.0,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "ms": {
+          "translation": 0,
+          "embedding": 79.741072,
+          "retrieval": 1.020065,
+          "total": 80.761137
+        }
+      },
+      "hi": {
+        "n": 20,
+        "p1": 0.95,
+        "r1": 0.95,
+        "hit1": 0.95,
+        "mrr1": 0.95,
+        "ndcg1": 0.95,
+        "p3": 0.333333,
+        "r3": 1.0,
+        "hit3": 1,
+        "mrr3": 0.966667,
+        "ndcg3": 0.975,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.966667,
+        "ndcg5": 0.975,
+        "ms": {
+          "translation": 429.945585,
+          "embedding": 78.989885,
+          "retrieval": 1.01922,
+          "total": 509.95469
+        }
+      },
+      "hinglish": {
+        "n": 20,
+        "p1": 1.0,
+        "r1": 1.0,
+        "hit1": 1,
+        "mrr1": 1.0,
+        "ndcg1": 1.0,
+        "p3": 0.333333,
+        "r3": 1.0,
+        "hit3": 1,
+        "mrr3": 1.0,
+        "ndcg3": 1.0,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "ms": {
+          "translation": 486.183345,
+          "embedding": 81.448865,
+          "retrieval": 1.028495,
+          "total": 568.660705
+        }
+      },
+      "ta": {
+        "n": 40,
+        "p1": 0.85,
+        "r1": 0.85,
+        "hit1": 0.85,
+        "mrr1": 0.85,
+        "ndcg1": 0.85,
+        "p3": 0.308333,
+        "r3": 0.925,
+        "hit3": 0.925,
+        "mrr3": 0.883333,
+        "ndcg3": 0.894046,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.900833,
+        "ndcg5": 0.925252,
+        "ms": {
+          "translation": 491.305555,
+          "embedding": 80.800253,
+          "retrieval": 1.030545,
+          "total": 573.136352
+        }
+      },
+      "dengue": {
+        "n": 24,
+        "p1": 0.958333,
+        "r1": 0.958333,
+        "hit1": 0.958333,
+        "mrr1": 0.958333,
+        "ndcg1": 0.958333,
+        "p3": 0.319444,
+        "r3": 0.958333,
+        "hit3": 0.958333,
+        "mrr3": 0.958333,
+        "ndcg3": 0.958333,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.966667,
+        "ndcg5": 0.974452,
+        "ms": {
+          "translation": 273.738829,
+          "embedding": 83.025162,
+          "retrieval": 1.016042,
+          "total": 357.780033
+        }
+      },
+      "diabetes": {
+        "n": 24,
+        "p1": 0.958333,
+        "r1": 0.958333,
+        "hit1": 0.958333,
+        "mrr1": 0.958333,
+        "ndcg1": 0.958333,
+        "p3": 0.319444,
+        "r3": 0.958333,
+        "hit3": 0.958333,
+        "mrr3": 0.958333,
+        "ndcg3": 0.958333,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.96875,
+        "ndcg5": 0.976278,
+        "ms": {
+          "translation": 353.794521,
+          "embedding": 78.392883,
+          "retrieval": 1.013142,
+          "total": 433.200546
+        }
+      },
+      "fever": {
+        "n": 24,
+        "p1": 0.875,
+        "r1": 0.875,
+        "hit1": 0.875,
+        "mrr1": 0.875,
+        "ndcg1": 0.875,
+        "p3": 0.333333,
+        "r3": 1.0,
+        "hit3": 1,
+        "mrr3": 0.923611,
+        "ndcg3": 0.942955,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.923611,
+        "ndcg5": 0.942955,
+        "ms": {
+          "translation": 395.889788,
+          "embedding": 79.420817,
+          "retrieval": 1.059696,
+          "total": 476.3703
+        }
+      },
+      "malaria": {
+        "n": 24,
+        "p1": 1.0,
+        "r1": 1.0,
+        "hit1": 1,
+        "mrr1": 1.0,
+        "ndcg1": 1.0,
+        "p3": 0.333333,
+        "r3": 1.0,
+        "hit3": 1,
+        "mrr3": 1.0,
+        "ndcg3": 1.0,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 1.0,
+        "ndcg5": 1.0,
+        "ms": {
+          "translation": 270.03135,
+          "embedding": 80.141192,
+          "retrieval": 1.001825,
+          "total": 351.174367
+        }
+      },
+      "tb": {
+        "n": 24,
+        "p1": 0.916667,
+        "r1": 0.916667,
+        "hit1": 0.916667,
+        "mrr1": 0.916667,
+        "ndcg1": 0.916667,
+        "p3": 0.319444,
+        "r3": 0.958333,
+        "hit3": 0.958333,
+        "mrr3": 0.9375,
+        "ndcg3": 0.942955,
+        "p5": 0.2,
+        "r5": 1.0,
+        "hit5": 1,
+        "mrr5": 0.947917,
+        "ndcg5": 0.9609,
+        "ms": {
+          "translation": 288.828879,
+          "embedding": 80.287779,
+          "retrieval": 1.033408,
+          "total": 370.150067
+        }
+      }
+    }
+  },
+  "model": "intfloat/multilingual-e5-large",
+  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+  "translator": "ai4bharat/indictrans2-indic-en-dist-200M@d66a2122ad6d28184f3dc3797b652bd80ae3f65f",
+  "corpus": "403b10babcaa42b0a078",
+  "hash": "49e2986a7b1b611346afbaed8386e238359d603bdc18d254b4ae7136fdd22b52",
+  "n": 150,
+  "translated_n": 93,
+  "empty": 0,
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "ram": 16876888064,
+  "translation_rss": 1038045184,
+  "retrieval_rss": 1877712896,
+  "rows": [
+    {
+      "query_id": "q001",
+      "language": "en",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_overview_1e9e3f470089"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.27520000934601,
+          "retrieval": 0.9753999710083008,
+          "total": 76.25059998035431
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.81200003623962,
+          "retrieval": 0.99590003490448,
+          "total": 74.8079000711441
+        }
+      }
+    },
+    {
+      "query_id": "q002",
+      "language": "hi",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_overview_1e9e3f470089"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_management_7804eba135f1",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.05579996109009,
+          "retrieval": 0.9426000118255615,
+          "total": 77.99839997291565
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 348.61240005493164,
+          "embedding": 80.24100005626678,
+          "retrieval": 1.0712997913360596,
+          "total": 429.9246999025345
+        }
+      }
+    },
+    {
+      "query_id": "q003",
+      "language": "ta",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_overview_1e9e3f470089"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 300.0778999328613,
+          "embedding": 72.60580003261566,
+          "retrieval": 0.9907999038696289,
+          "total": 373.6744998693466
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.96329998970032,
+          "retrieval": 1.0445001125335693,
+          "total": 83.00780010223389
+        }
+      }
+    },
+    {
+      "query_id": "q004",
+      "language": "en",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_symptoms_a4389dbd7beb"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_overview_1e9e3f470089",
+          "dengue_recovery_80e5b3d92667",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 90.03549993038177,
+          "retrieval": 1.1463000774383545,
+          "total": 91.18180000782013
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_overview_1e9e3f470089",
+          "dengue_recovery_80e5b3d92667",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.20010006427765,
+          "retrieval": 1.0954999923706055,
+          "total": 80.29560005664825
+        }
+      }
+    },
+    {
+      "query_id": "q005",
+      "language": "hinglish",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_symptoms_a4389dbd7beb"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "malaria_symptoms_e5fb5722bd30",
+          "dengue_overview_1e9e3f470089",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 773.2678999900818,
+          "embedding": 81.16100001335144,
+          "retrieval": 1.1114000082015991,
+          "total": 855.5403000116348
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_symptoms_a4389dbd7beb",
+          "fever_symptoms_066dc0fb813e",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.91359984874725,
+          "retrieval": 1.0754001140594482,
+          "total": 86.9889999628067
+        }
+      }
+    },
+    {
+      "query_id": "q006",
+      "language": "ta",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_symptoms_a4389dbd7beb"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_symptoms_a4389dbd7beb",
+          "malaria_symptoms_e5fb5722bd30",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_symptoms_b6b1cc6af2c2",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 82.23080003261566,
+          "retrieval": 0.9980999231338501,
+          "total": 83.22889995574951
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_overview_1e9e3f470089",
+          "malaria_symptoms_e5fb5722bd30",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 777.9177000522614,
+          "embedding": 79.87940001487732,
+          "retrieval": 1.0077999830245972,
+          "total": 858.8049000501633
+        }
+      }
+    },
+    {
+      "query_id": "q007",
+      "language": "en",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_prevention_3ec38be9f8a5"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_management_7804eba135f1",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.87489998340607,
+          "retrieval": 0.9527000188827515,
+          "total": 75.82760000228882
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_management_7804eba135f1",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.92260003089905,
+          "retrieval": 0.9652999639511108,
+          "total": 75.88789999485016
+        }
+      }
+    },
+    {
+      "query_id": "q008",
+      "language": "hi",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_prevention_3ec38be9f8a5"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_management_7804eba135f1",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.93760001659393,
+          "retrieval": 1.303299903869629,
+          "total": 77.24089992046356
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_management_7804eba135f1"
+        ],
+        "times": {
+          "translation": 352.65500009059906,
+          "embedding": 73.90970003604889,
+          "retrieval": 0.9708999395370483,
+          "total": 427.535600066185
+        }
+      }
+    },
+    {
+      "query_id": "q009",
+      "language": "ta",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_prevention_3ec38be9f8a5"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_management_7804eba135f1"
+        ],
+        "times": {
+          "translation": 312.56180000305176,
+          "embedding": 80.00109994411469,
+          "retrieval": 0.8935999870300293,
+          "total": 393.4564999341965
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_home_prevention_5675b29dea4a",
+          "dengue_prevention_3ec38be9f8a5",
+          "tb_prevention_9a1c8319c476",
+          "malaria_prevention_6e9367594b31",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.2558000087738,
+          "retrieval": 0.9731999635696411,
+          "total": 78.22899997234344
+        }
+      }
+    },
+    {
+      "query_id": "q010",
+      "language": "en",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_risk_factors_e2bd6a804872"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_management_7804eba135f1",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.80079996585846,
+          "retrieval": 1.0748001337051392,
+          "total": 75.8756000995636
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_management_7804eba135f1",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.47349989414215,
+          "retrieval": 1.0513001680374146,
+          "total": 80.52480006217957
+        }
+      }
+    },
+    {
+      "query_id": "q011",
+      "language": "hinglish",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_risk_factors_e2bd6a804872"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_management_7804eba135f1",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 499.2059999704361,
+          "embedding": 76.34109997749329,
+          "retrieval": 0.9538999795913696,
+          "total": 576.5009999275208
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_management_7804eba135f1",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.10160005092621,
+          "retrieval": 1.063499927520752,
+          "total": 79.16509997844696
+        }
+      }
+    },
+    {
+      "query_id": "q012",
+      "language": "ta",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_risk_factors_e2bd6a804872"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_management_7804eba135f1",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_overview_1e9e3f470089",
+          "dengue_recovery_80e5b3d92667",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.36340010166168,
+          "retrieval": 0.9564999341964722,
+          "total": 74.31990003585815
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_management_7804eba135f1",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 324.1542999744415,
+          "embedding": 74.05359995365143,
+          "retrieval": 0.9932000637054443,
+          "total": 399.2010999917984
+        }
+      }
+    },
+    {
+      "query_id": "q013",
+      "language": "en",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_transmission_2ff597d88cb4"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_prevention_3ec38be9f8a5"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 72.6797000169754,
+          "retrieval": 1.030900001525879,
+          "total": 73.71060001850128
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_prevention_3ec38be9f8a5"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.5816000699997,
+          "retrieval": 1.0369000434875488,
+          "total": 76.61850011348724
+        }
+      }
+    },
+    {
+      "query_id": "q014",
+      "language": "hi",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_transmission_2ff597d88cb4"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089",
+          "dengue_risk_factors_e2bd6a804872",
+          "fever_transmission_b024937099cd",
+          "dengue_symptoms_a4389dbd7beb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.4737000465393,
+          "retrieval": 1.0713000297546387,
+          "total": 75.54500007629395
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_prevention_3ec38be9f8a5"
+        ],
+        "times": {
+          "translation": 356.8959001302719,
+          "embedding": 77.00279998779297,
+          "retrieval": 0.9788999557495117,
+          "total": 434.8776000738144
+        }
+      }
+    },
+    {
+      "query_id": "q015",
+      "language": "ta",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_transmission_2ff597d88cb4"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_overview_1e9e3f470089",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_prevention_3ec38be9f8a5"
+        ],
+        "times": {
+          "translation": 337.88590002059937,
+          "embedding": 75.14019989967346,
+          "retrieval": 0.9503000974655151,
+          "total": 413.97640001773834
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "tb_transmission_456aa1afd569",
+          "fever_transmission_b024937099cd",
+          "tb_overview_1f71a4e5cd1e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.68570005893707,
+          "retrieval": 0.9860999584197998,
+          "total": 76.67180001735687
+        }
+      }
+    },
+    {
+      "query_id": "q016",
+      "language": "en",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_overview_1e9e3f470089"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.51709997653961,
+          "retrieval": 1.0303000211715698,
+          "total": 86.54739999771118
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.85889995098114,
+          "retrieval": 1.0820001363754272,
+          "total": 77.94090008735657
+        }
+      }
+    },
+    {
+      "query_id": "q017",
+      "language": "hinglish",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_overview_1e9e3f470089"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_symptoms_a4389dbd7beb"
+        ],
+        "times": {
+          "translation": 242.6075999736786,
+          "embedding": 79.86600005626678,
+          "retrieval": 0.986299991607666,
+          "total": 323.45990002155304
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_management_7804eba135f1",
+          "malaria_vector_control_f814bfa18295",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_home_prevention_5675b29dea4a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.92409992218018,
+          "retrieval": 0.9160001277923584,
+          "total": 76.84010004997253
+        }
+      }
+    },
+    {
+      "query_id": "q018",
+      "language": "ta",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_overview_1e9e3f470089"
+      ],
+      "direct": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "dengue_overview_1e9e3f470089",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_testing_099ec5d2b347",
+          "dengue_home_prevention_5675b29dea4a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.97369992733002,
+          "retrieval": 1.0079001188278198,
+          "total": 79.98160004615784
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 202.6923999786377,
+          "embedding": 74.57300007343292,
+          "retrieval": 0.9888999462127686,
+          "total": 278.2542999982834
+        }
+      }
+    },
+    {
+      "query_id": "q019",
+      "language": "en",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_prevention_3ec38be9f8a5"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.69320011138916,
+          "retrieval": 1.1878999471664429,
+          "total": 79.8811000585556
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_risk_factors_e2bd6a804872"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.98219990730286,
+          "retrieval": 1.0684001445770264,
+          "total": 79.05060005187988
+        }
+      }
+    },
+    {
+      "query_id": "q020",
+      "language": "hi",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_prevention_3ec38be9f8a5"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "dengue_management_7804eba135f1",
+          "malaria_prevention_6e9367594b31",
+          "malaria_vector_control_f814bfa18295"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 103.67350006103516,
+          "retrieval": 1.0255999565124512,
+          "total": 104.69910001754761
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_management_7804eba135f1"
+        ],
+        "times": {
+          "translation": 307.6347999572754,
+          "embedding": 114.65869998931885,
+          "retrieval": 1.1686999797821045,
+          "total": 423.46219992637634
+        }
+      }
+    },
+    {
+      "query_id": "q021",
+      "language": "ta",
+      "disease": "dengue",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "dengue_prevention_3ec38be9f8a5"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_management_7804eba135f1"
+        ],
+        "times": {
+          "translation": 411.4889999628067,
+          "embedding": 104.44489991664886,
+          "retrieval": 1.0377999544143677,
+          "total": 516.9716998338699
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_home_prevention_5675b29dea4a",
+          "dengue_prevention_3ec38be9f8a5",
+          "tb_prevention_9a1c8319c476",
+          "malaria_prevention_6e9367594b31",
+          "malaria_vector_control_f814bfa18295"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 125.28689992427826,
+          "retrieval": 1.3718000650405884,
+          "total": 126.65869998931885
+        }
+      }
+    },
+    {
+      "query_id": "q022",
+      "language": "en",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_when_to_seek_help_67c3d9687fcf"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 111.86989998817444,
+          "retrieval": 1.280500054359436,
+          "total": 113.15040004253387
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 106.05159986019135,
+          "retrieval": 0.9231001138687134,
+          "total": 106.97469997406006
+        }
+      }
+    },
+    {
+      "query_id": "q023",
+      "language": "hinglish",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_when_to_seek_help_67c3d9687fcf"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_transmission_2ff597d88cb4"
+        ],
+        "times": {
+          "translation": 487.317999958992,
+          "embedding": 107.7282999753952,
+          "retrieval": 0.922200083732605,
+          "total": 595.9685000181198
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_management_7804eba135f1"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 100.88580012321472,
+          "retrieval": 0.9399999380111694,
+          "total": 101.82580006122589
+        }
+      }
+    },
+    {
+      "query_id": "q024",
+      "language": "ta",
+      "disease": "dengue",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "dengue_when_to_seek_help_67c3d9687fcf"
+      ],
+      "direct": {
+        "ids": [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "tb_symptoms_b6b1cc6af2c2",
+          "malaria_when_to_seek_help_fc2b381c88ee"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 100.68059992790222,
+          "retrieval": 1.1796000003814697,
+          "total": 101.86019992828369
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 534.7553000450134,
+          "embedding": 97.89019989967346,
+          "retrieval": 1.0602000951766968,
+          "total": 633.7057000398636
+        }
+      }
+    },
+    {
+      "query_id": "q025",
+      "language": "en",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_overview_be0caf42a568"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_overview_be0caf42a568",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_management_267bdf39010a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 93.95869994163513,
+          "retrieval": 1.003600001335144,
+          "total": 94.96229994297028
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_overview_be0caf42a568",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_management_267bdf39010a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 87.23510015010834,
+          "retrieval": 1.028499960899353,
+          "total": 88.26360011100769
+        }
+      }
+    },
+    {
+      "query_id": "q026",
+      "language": "hinglish",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_overview_be0caf42a568"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_overview_be0caf42a568",
+          "malaria_management_267bdf39010a",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 87.09159994125366,
+          "retrieval": 1.0257999897003174,
+          "total": 88.11739993095398
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_overview_be0caf42a568",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_management_267bdf39010a"
+        ],
+        "times": {
+          "translation": 253.74609994888306,
+          "embedding": 90.5022999048233,
+          "retrieval": 1.2511999607086182,
+          "total": 345.499599814415
+        }
+      }
+    },
+    {
+      "query_id": "q027",
+      "language": "ta",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_overview_be0caf42a568"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_overview_be0caf42a568",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_management_267bdf39010a"
+        ],
+        "times": {
+          "translation": 293.6936000585556,
+          "embedding": 139.4650000333786,
+          "retrieval": 0.962399959564209,
+          "total": 434.1210000514984
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_overview_be0caf42a568",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_management_267bdf39010a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.21490001678467,
+          "retrieval": 1.078200101852417,
+          "total": 79.29310011863708
+        }
+      }
+    },
+    {
+      "query_id": "q028",
+      "language": "en",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_symptoms_e5fb5722bd30"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.20050001144409,
+          "retrieval": 1.0448999404907227,
+          "total": 78.24539995193481
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.65990006923676,
+          "retrieval": 0.9905999898910522,
+          "total": 77.65050005912781
+        }
+      }
+    },
+    {
+      "query_id": "q029",
+      "language": "hi",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_symptoms_e5fb5722bd30"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 512.6802999973297,
+          "embedding": 76.92249989509583,
+          "retrieval": 1.0421000719070435,
+          "total": 590.6448999643326
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.71119999885559,
+          "retrieval": 0.9818999767303467,
+          "total": 75.69309997558594
+        }
+      }
+    },
+    {
+      "query_id": "q030",
+      "language": "ta",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_symptoms_e5fb5722bd30"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.72100007534027,
+          "retrieval": 1.0033000707626343,
+          "total": 76.7243001461029
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 516.1139999628067,
+          "embedding": 74.78900003433228,
+          "retrieval": 0.9922000169754028,
+          "total": 591.8952000141144
+        }
+      }
+    },
+    {
+      "query_id": "q031",
+      "language": "en",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_prevention_6e9367594b31"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a",
+          "malaria_overview_be0caf42a568",
+          "malaria_vector_control_f814bfa18295",
+          "dengue_prevention_3ec38be9f8a5"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.2584000825882,
+          "retrieval": 1.0408999919891357,
+          "total": 79.29930007457733
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a",
+          "malaria_overview_be0caf42a568",
+          "malaria_vector_control_f814bfa18295",
+          "dengue_prevention_3ec38be9f8a5"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.2969000339508,
+          "retrieval": 0.9915999174118042,
+          "total": 77.28849995136261
+        }
+      }
+    },
+    {
+      "query_id": "q032",
+      "language": "hinglish",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_prevention_6e9367594b31"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_prevention_6e9367594b31",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.21089994907379,
+          "retrieval": 0.9830000400543213,
+          "total": 78.19389998912811
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a",
+          "malaria_overview_be0caf42a568",
+          "dengue_prevention_3ec38be9f8a5",
+          "malaria_onset_c9abc9e9cc6e"
+        ],
+        "times": {
+          "translation": 309.60719990730286,
+          "embedding": 76.94770002365112,
+          "retrieval": 0.9695998430252075,
+          "total": 387.5244997739792
+        }
+      }
+    },
+    {
+      "query_id": "q033",
+      "language": "ta",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_prevention_6e9367594b31"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a",
+          "malaria_overview_be0caf42a568",
+          "dengue_prevention_3ec38be9f8a5",
+          "malaria_onset_c9abc9e9cc6e"
+        ],
+        "times": {
+          "translation": 304.76260006427765,
+          "embedding": 75.04289996623993,
+          "retrieval": 1.06850004196167,
+          "total": 380.87400007247925
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a",
+          "malaria_overview_be0caf42a568",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_vector_control_f814bfa18295"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 87.640900015831,
+          "retrieval": 1.0398000478744507,
+          "total": 88.68070006370544
+        }
+      }
+    },
+    {
+      "query_id": "q034",
+      "language": "en",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_risk_factors_245ce57c402a"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_risk_factors_245ce57c402a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_overview_be0caf42a568",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.91139996051788,
+          "retrieval": 0.9975999593734741,
+          "total": 81.90899991989136
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_risk_factors_245ce57c402a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_overview_be0caf42a568",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.1405999660492,
+          "retrieval": 0.9434000253677368,
+          "total": 79.08399999141693
+        }
+      }
+    },
+    {
+      "query_id": "q035",
+      "language": "hi",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_risk_factors_245ce57c402a"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_risk_factors_245ce57c402a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_overview_be0caf42a568",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 393.84709990024567,
+          "embedding": 76.58639991283417,
+          "retrieval": 0.9495000839233398,
+          "total": 471.3829998970032
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_risk_factors_245ce57c402a",
+          "malaria_overview_be0caf42a568",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_management_267bdf39010a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.28540003299713,
+          "retrieval": 0.967499852180481,
+          "total": 79.25289988517761
+        }
+      }
+    },
+    {
+      "query_id": "q036",
+      "language": "ta",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_risk_factors_245ce57c402a"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_risk_factors_245ce57c402a",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.85310006141663,
+          "retrieval": 1.1001999378204346,
+          "total": 75.95329999923706
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_risk_factors_245ce57c402a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 351.87719988822937,
+          "embedding": 77.5220000743866,
+          "retrieval": 0.9923999309539795,
+          "total": 430.39159989356995
+        }
+      }
+    },
+    {
+      "query_id": "q037",
+      "language": "en",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_transmission_d6e1b12c9d72"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_management_267bdf39010a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_risk_factors_245ce57c402a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.1074001789093,
+          "retrieval": 0.9763000011444092,
+          "total": 74.08370018005371
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_management_267bdf39010a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_risk_factors_245ce57c402a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.68009996414185,
+          "retrieval": 0.9766000509262085,
+          "total": 76.65670001506805
+        }
+      }
+    },
+    {
+      "query_id": "q038",
+      "language": "hinglish",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_transmission_d6e1b12c9d72"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.04069995880127,
+          "retrieval": 0.9923000335693359,
+          "total": 74.0329999923706
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_management_267bdf39010a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_risk_factors_245ce57c402a"
+        ],
+        "times": {
+          "translation": 342.1924999952316,
+          "embedding": 72.99840009212494,
+          "retrieval": 0.9547998905181885,
+          "total": 416.14569997787476
+        }
+      }
+    },
+    {
+      "query_id": "q039",
+      "language": "ta",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_transmission_d6e1b12c9d72"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_management_267bdf39010a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_risk_factors_245ce57c402a"
+        ],
+        "times": {
+          "translation": 352.3515999317169,
+          "embedding": 74.66149997711182,
+          "retrieval": 0.934999942779541,
+          "total": 427.9480998516083
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_management_267bdf39010a",
+          "malaria_risk_factors_245ce57c402a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.25,
+          "retrieval": 0.952299952507019,
+          "total": 76.20229995250702
+        }
+      }
+    },
+    {
+      "query_id": "q040",
+      "language": "en",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_management_267bdf39010a"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_management_267bdf39010a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_onset_c9abc9e9cc6e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.8076000213623,
+          "retrieval": 0.9929999113082886,
+          "total": 82.8005999326706
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_management_267bdf39010a",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_onset_c9abc9e9cc6e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.57009994983673,
+          "retrieval": 0.9408999681472778,
+          "total": 82.51099991798401
+        }
+      }
+    },
+    {
+      "query_id": "q041",
+      "language": "hi",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_management_267bdf39010a"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_management_267bdf39010a",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 326.62309992313385,
+          "embedding": 75.36770009994507,
+          "retrieval": 1.005199909210205,
+          "total": 402.9959999322891
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_management_267bdf39010a",
+          "malaria_overview_be0caf42a568",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.81389999389648,
+          "retrieval": 0.9729999303817749,
+          "total": 76.78689992427826
+        }
+      }
+    },
+    {
+      "query_id": "q042",
+      "language": "ta",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_management_267bdf39010a"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_management_267bdf39010a",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.78869998455048,
+          "retrieval": 0.9631999731063843,
+          "total": 76.75189995765686
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_management_267bdf39010a",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 619.3224999904633,
+          "embedding": 75.54790008068085,
+          "retrieval": 1.023800015449524,
+          "total": 695.8942000865936
+        }
+      }
+    },
+    {
+      "query_id": "q043",
+      "language": "en",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_prevention_6e9367594b31"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "dengue_prevention_3ec38be9f8a5",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.11179995536804,
+          "retrieval": 0.9976999759674072,
+          "total": 77.10949993133545
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "dengue_prevention_3ec38be9f8a5",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.44910001754761,
+          "retrieval": 0.9944000244140625,
+          "total": 76.44350004196167
+        }
+      }
+    },
+    {
+      "query_id": "q044",
+      "language": "hinglish",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_prevention_6e9367594b31"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.17180001735687,
+          "retrieval": 1.0311000347137451,
+          "total": 76.20290005207062
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a",
+          "malaria_vector_control_f814bfa18295",
+          "malaria_overview_be0caf42a568",
+          "dengue_prevention_3ec38be9f8a5"
+        ],
+        "times": {
+          "translation": 404.3162999153137,
+          "embedding": 74.9831999540329,
+          "retrieval": 0.9783999919891357,
+          "total": 480.27789986133575
+        }
+      }
+    },
+    {
+      "query_id": "q045",
+      "language": "ta",
+      "disease": "malaria",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "malaria_prevention_6e9367594b31"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a",
+          "malaria_vector_control_f814bfa18295",
+          "dengue_prevention_3ec38be9f8a5",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 398.406800031662,
+          "embedding": 75.10149991512299,
+          "retrieval": 1.0011000633239746,
+          "total": 474.50940001010895
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_prevention_6e9367594b31",
+          "malaria_management_267bdf39010a",
+          "malaria_vector_control_f814bfa18295",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_overview_be0caf42a568"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.69840002059937,
+          "retrieval": 0.9755998849868774,
+          "total": 77.67399990558624
+        }
+      }
+    },
+    {
+      "query_id": "q046",
+      "language": "en",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_when_to_seek_help_fc2b381c88ee"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_management_267bdf39010a",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.94240009784698,
+          "retrieval": 1.0407999753952026,
+          "total": 79.98320007324219
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_management_267bdf39010a",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.06169986724854,
+          "retrieval": 0.9823000431060791,
+          "total": 78.04399991035461
+        }
+      }
+    },
+    {
+      "query_id": "q047",
+      "language": "hi",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_when_to_seek_help_fc2b381c88ee"
+      ],
+      "translated": {
+        "ids": [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_management_267bdf39010a"
+        ],
+        "times": {
+          "translation": 527.3810000419617,
+          "embedding": 75.2771999835968,
+          "retrieval": 0.9995999336242676,
+          "total": 603.6577999591827
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "fever_overview_b29c31f3e58d"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.49439990520477,
+          "retrieval": 0.9948000907897949,
+          "total": 86.48919999599457
+        }
+      }
+    },
+    {
+      "query_id": "q048",
+      "language": "ta",
+      "disease": "malaria",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "malaria_when_to_seek_help_fc2b381c88ee"
+      ],
+      "direct": {
+        "ids": [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "general_when_to_seek_help_e59631b836d5"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.59789991378784,
+          "retrieval": 0.9795000553131104,
+          "total": 76.57739996910095
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "general_when_to_seek_help_e59631b836d5"
+        ],
+        "times": {
+          "translation": 573.8305000066757,
+          "embedding": 76.80479991436005,
+          "retrieval": 1.0422999858856201,
+          "total": 651.6775999069214
+        }
+      }
+    },
+    {
+      "query_id": "q049",
+      "language": "en",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_overview_1f71a4e5cd1e"
+      ],
+      "translated": {
+        "ids": [
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_prevention_9a1c8319c476",
+          "tb_symptoms_b6b1cc6af2c2"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 71.4047999382019,
+          "retrieval": 0.9656000137329102,
+          "total": 72.37039995193481
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_prevention_9a1c8319c476",
+          "tb_symptoms_b6b1cc6af2c2"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.75279998779297,
+          "retrieval": 1.0255000591278076,
+          "total": 74.77830004692078
+        }
+      }
+    },
+    {
+      "query_id": "q050",
+      "language": "hi",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_overview_1f71a4e5cd1e"
+      ],
+      "direct": {
+        "ids": [
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.95559990406036,
+          "retrieval": 0.9452999830245972,
+          "total": 75.90089988708496
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_prevention_9a1c8319c476",
+          "tb_symptoms_b6b1cc6af2c2"
+        ],
+        "times": {
+          "translation": 298.5005999803543,
+          "embedding": 74.53120005130768,
+          "retrieval": 1.0436999797821045,
+          "total": 374.0755000114441
+        }
+      }
+    },
+    {
+      "query_id": "q051",
+      "language": "ta",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_overview_1f71a4e5cd1e"
+      ],
+      "translated": {
+        "ids": [
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_symptoms_b6b1cc6af2c2"
+        ],
+        "times": {
+          "translation": 314.4195998907089,
+          "embedding": 75.23510003089905,
+          "retrieval": 0.9665999412536621,
+          "total": 390.62129986286163
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "fever_prevention_26b816441e69",
+          "malaria_overview_be0caf42a568",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.25559997558594,
+          "retrieval": 1.0776000022888184,
+          "total": 77.33319997787476
+        }
+      }
+    },
+    {
+      "query_id": "q052",
+      "language": "en",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_symptoms_b6b1cc6af2c2"
+      ],
+      "direct": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_management_9b429c8ca25a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_transmission_456aa1afd569"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.82300007343292,
+          "retrieval": 1.0529999732971191,
+          "total": 78.87600004673004
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_management_9b429c8ca25a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_transmission_456aa1afd569"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.65519988536835,
+          "retrieval": 1.0421000719070435,
+          "total": 81.69729995727539
+        }
+      }
+    },
+    {
+      "query_id": "q053",
+      "language": "hinglish",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_symptoms_b6b1cc6af2c2"
+      ],
+      "translated": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_management_9b429c8ca25a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_transmission_456aa1afd569"
+        ],
+        "times": {
+          "translation": 461.6243999004364,
+          "embedding": 76.46870005130768,
+          "retrieval": 1.0303999185562134,
+          "total": 539.1234998703003
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_management_9b429c8ca25a",
+          "tb_testing_099ec5d2b347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.39169991016388,
+          "retrieval": 1.3549001216888428,
+          "total": 77.74660003185272
+        }
+      }
+    },
+    {
+      "query_id": "q054",
+      "language": "ta",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_symptoms_b6b1cc6af2c2"
+      ],
+      "direct": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "dengue_symptoms_a4389dbd7beb",
+          "tb_symptoms_b6b1cc6af2c2",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 89.11609995365143,
+          "retrieval": 1.032400131225586,
+          "total": 90.14850008487701
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_management_9b429c8ca25a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_overview_1f71a4e5cd1e"
+        ],
+        "times": {
+          "translation": 619.0300999879837,
+          "embedding": 81.65060007572174,
+          "retrieval": 0.9522998332977295,
+          "total": 701.6329998970032
+        }
+      }
+    },
+    {
+      "query_id": "q055",
+      "language": "en",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_prevention_9a1c8319c476"
+      ],
+      "translated": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.04319989681244,
+          "retrieval": 0.950700044631958,
+          "total": 75.9938999414444
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.11030006408691,
+          "retrieval": 1.0575000047683716,
+          "total": 77.16780006885529
+        }
+      }
+    },
+    {
+      "query_id": "q056",
+      "language": "hi",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_prevention_9a1c8319c476"
+      ],
+      "direct": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_overview_1f71a4e5cd1e",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.30449998378754,
+          "retrieval": 0.9764000177383423,
+          "total": 77.28090000152588
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 354.2568999528885,
+          "embedding": 72.73000001907349,
+          "retrieval": 0.9838999509811401,
+          "total": 427.9707999229431
+        }
+      }
+    },
+    {
+      "query_id": "q057",
+      "language": "ta",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_prevention_9a1c8319c476"
+      ],
+      "translated": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 411.5322000980377,
+          "embedding": 74.71560001373291,
+          "retrieval": 0.989300012588501,
+          "total": 487.23710012435913
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "tb_prevention_9a1c8319c476",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.02090001106262,
+          "retrieval": 0.940000057220459,
+          "total": 79.96090006828308
+        }
+      }
+    },
+    {
+      "query_id": "q058",
+      "language": "en",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_risk_factors_2b3d93dd1ab8"
+      ],
+      "direct": {
+        "ids": [
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.30460000038147,
+          "retrieval": 1.0347999334335327,
+          "total": 75.339399933815
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.78680002689362,
+          "retrieval": 1.2187999486923218,
+          "total": 75.00559997558594
+        }
+      }
+    },
+    {
+      "query_id": "q059",
+      "language": "hinglish",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_risk_factors_2b3d93dd1ab8"
+      ],
+      "translated": {
+        "ids": [
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_overview_1f71a4e5cd1e",
+          "malaria_risk_factors_245ce57c402a",
+          "tb_transmission_456aa1afd569"
+        ],
+        "times": {
+          "translation": 471.3278000354767,
+          "embedding": 79.5385000705719,
+          "retrieval": 0.9516000747680664,
+          "total": 551.8179001808167
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_testing_099ec5d2b347",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_risk_factors_2b3d93dd1ab8"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.36190009117126,
+          "retrieval": 0.9907999038696289,
+          "total": 80.3526999950409
+        }
+      }
+    },
+    {
+      "query_id": "q060",
+      "language": "ta",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_risk_factors_2b3d93dd1ab8"
+      ],
+      "direct": {
+        "ids": [
+          "fever_risk_factors_2bba9a7f5f79",
+          "fever_prevention_26b816441e69",
+          "dengue_management_7804eba135f1",
+          "fever_management_926f39b5646c",
+          "fever_transmission_b024937099cd"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.18489992618561,
+          "retrieval": 0.9966000318527222,
+          "total": 76.18149995803833
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 299.93680000305176,
+          "embedding": 74.32770001888275,
+          "retrieval": 0.9666999578475952,
+          "total": 375.2311999797821
+        }
+      }
+    },
+    {
+      "query_id": "q061",
+      "language": "en",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_transmission_456aa1afd569"
+      ],
+      "translated": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.23780000209808,
+          "retrieval": 0.9665999412536621,
+          "total": 78.20439994335175
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.49090003967285,
+          "retrieval": 1.0794999599456787,
+          "total": 75.57039999961853
+        }
+      }
+    },
+    {
+      "query_id": "q062",
+      "language": "hi",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_transmission_456aa1afd569"
+      ],
+      "direct": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_management_9b429c8ca25a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.09879994392395,
+          "retrieval": 0.9450000524520874,
+          "total": 74.04379999637604
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a"
+        ],
+        "times": {
+          "translation": 315.4617999792099,
+          "embedding": 73.16500008106232,
+          "retrieval": 1.0029000043869019,
+          "total": 389.6297000646591
+        }
+      }
+    },
+    {
+      "query_id": "q063",
+      "language": "ta",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_transmission_456aa1afd569"
+      ],
+      "translated": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8"
+        ],
+        "times": {
+          "translation": 314.8172000646591,
+          "embedding": 73.97609996795654,
+          "retrieval": 1.0785999298095703,
+          "total": 389.87189996242523
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.37340009212494,
+          "retrieval": 1.0074999332427979,
+          "total": 76.38090002536774
+        }
+      }
+    },
+    {
+      "query_id": "q064",
+      "language": "en",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_management_9b429c8ca25a"
+      ],
+      "direct": {
+        "ids": [
+          "tb_management_9b429c8ca25a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_testing_099ec5d2b347",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_risk_factors_2b3d93dd1ab8"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.6576999425888,
+          "retrieval": 1.0742000341415405,
+          "total": 76.73189997673035
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_management_9b429c8ca25a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_testing_099ec5d2b347",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_risk_factors_2b3d93dd1ab8"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.3177000284195,
+          "retrieval": 1.0699999332427979,
+          "total": 78.38769996166229
+        }
+      }
+    },
+    {
+      "query_id": "q065",
+      "language": "hinglish",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_management_9b429c8ca25a"
+      ],
+      "translated": {
+        "ids": [
+          "tb_management_9b429c8ca25a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_testing_099ec5d2b347",
+          "tb_prevention_9a1c8319c476",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 461.40979993343353,
+          "embedding": 76.3416999578476,
+          "retrieval": 0.9970999956130981,
+          "total": 538.7485998868942
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_testing_099ec5d2b347",
+          "tb_management_9b429c8ca25a",
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.8260999917984,
+          "retrieval": 1.065999984741211,
+          "total": 80.89209997653961
+        }
+      }
+    },
+    {
+      "query_id": "q066",
+      "language": "ta",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_management_9b429c8ca25a"
+      ],
+      "direct": {
+        "ids": [
+          "general_when_to_seek_help_e59631b836d5",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "fever_when_to_seek_help_0488f2860553",
+          "malaria_onset_c9abc9e9cc6e",
+          "dengue_management_7804eba135f1"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.9494000673294,
+          "retrieval": 1.026300072669983,
+          "total": 80.97570013999939
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_management_9b429c8ca25a",
+          "tb_testing_099ec5d2b347",
+          "tb_prevention_9a1c8319c476",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 644.2123000621796,
+          "embedding": 79.3173999786377,
+          "retrieval": 1.0394999980926514,
+          "total": 724.5692000389099
+        }
+      }
+    },
+    {
+      "query_id": "q067",
+      "language": "en",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_prevention_9a1c8319c476"
+      ],
+      "translated": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.94439995288849,
+          "retrieval": 1.0185999870300293,
+          "total": 77.96299993991852
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.16339993476868,
+          "retrieval": 1.0661001205444336,
+          "total": 77.22950005531311
+        }
+      }
+    },
+    {
+      "query_id": "q068",
+      "language": "hi",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_prevention_9a1c8319c476"
+      ],
+      "direct": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_overview_1f71a4e5cd1e",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.10259997844696,
+          "retrieval": 1.0108001232147217,
+          "total": 86.11340010166168
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 356.81350004673004,
+          "embedding": 96.01690006256104,
+          "retrieval": 1.2383999824523926,
+          "total": 454.06880009174347
+        }
+      }
+    },
+    {
+      "query_id": "q069",
+      "language": "ta",
+      "disease": "tb",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "tb_prevention_9a1c8319c476"
+      ],
+      "translated": {
+        "ids": [
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a",
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_overview_1f71a4e5cd1e",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 464.86070001125336,
+          "embedding": 109.64140009880066,
+          "retrieval": 1.4757999181747437,
+          "total": 575.9779000282288
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "tb_prevention_9a1c8319c476",
+          "dengue_home_prevention_5675b29dea4a",
+          "dengue_prevention_3ec38be9f8a5",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 108.15610003471375,
+          "retrieval": 0.9816999435424805,
+          "total": 109.13779997825623
+        }
+      }
+    },
+    {
+      "query_id": "q070",
+      "language": "en",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_symptoms_b6b1cc6af2c2"
+      ],
+      "direct": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_management_9b429c8ca25a",
+          "tb_testing_099ec5d2b347",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 116.39629995822906,
+          "retrieval": 1.1748000383377075,
+          "total": 117.57109999656677
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_management_9b429c8ca25a",
+          "tb_testing_099ec5d2b347",
+          "tb_tb_infection_8d6e4e08324b"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 95.97909998893738,
+          "retrieval": 0.9550999402999878,
+          "total": 96.93419992923737
+        }
+      }
+    },
+    {
+      "query_id": "q071",
+      "language": "hinglish",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_symptoms_b6b1cc6af2c2"
+      ],
+      "translated": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_management_9b429c8ca25a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_transmission_456aa1afd569"
+        ],
+        "times": {
+          "translation": 438.0832998752594,
+          "embedding": 96.01569998264313,
+          "retrieval": 0.9737000465393066,
+          "total": 535.0726999044418
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_testing_099ec5d2b347",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_when_to_seek_help_fa11e3d71f04"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 195.48710000514984,
+          "retrieval": 1.9666999578475952,
+          "total": 197.45379996299744
+        }
+      }
+    },
+    {
+      "query_id": "q072",
+      "language": "ta",
+      "disease": "tb",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "tb_symptoms_b6b1cc6af2c2"
+      ],
+      "direct": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "fever_symptoms_066dc0fb813e",
+          "dengue_symptoms_a4389dbd7beb",
+          "malaria_symptoms_e5fb5722bd30",
+          "general_when_to_seek_help_e59631b836d5"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 129.74140000343323,
+          "retrieval": 1.0866000652313232,
+          "total": 130.82800006866455
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_management_9b429c8ca25a",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_testing_099ec5d2b347"
+        ],
+        "times": {
+          "translation": 705.6061000823975,
+          "embedding": 84.86609995365143,
+          "retrieval": 0.923799991607666,
+          "total": 791.3960000276566
+        }
+      }
+    },
+    {
+      "query_id": "q073",
+      "language": "en",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_overview_bf0c261a2136"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.0336000919342,
+          "retrieval": 1.020799994468689,
+          "total": 79.0544000864029
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.72789990901947,
+          "retrieval": 0.9833000898361206,
+          "total": 76.71119999885559
+        }
+      }
+    },
+    {
+      "query_id": "q074",
+      "language": "hinglish",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_overview_bf0c261a2136"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.2036999464035,
+          "retrieval": 0.9706000089645386,
+          "total": 77.17429995536804
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 348.4464999437332,
+          "embedding": 75.51490008831024,
+          "retrieval": 1.110700011253357,
+          "total": 425.0721000432968
+        }
+      }
+    },
+    {
+      "query_id": "q075",
+      "language": "ta",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_overview_bf0c261a2136"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 360.6575999259949,
+          "embedding": 73.55890011787415,
+          "retrieval": 0.9833998680114746,
+          "total": 435.1998999118805
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          "diabetes_risk_factors_5562e761a667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.86140012741089,
+          "retrieval": 1.0699999332427979,
+          "total": 79.93140006065369
+        }
+      }
+    },
+    {
+      "query_id": "q076",
+      "language": "en",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_symptoms_354db00bb35e"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.23230004310608,
+          "retrieval": 1.0201998949050903,
+          "total": 82.25249993801117
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.04840004444122,
+          "retrieval": 0.9777998924255371,
+          "total": 78.02619993686676
+        }
+      }
+    },
+    {
+      "query_id": "q077",
+      "language": "hi",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_symptoms_354db00bb35e"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 695.5425000190735,
+          "embedding": 77.5378999710083,
+          "retrieval": 1.010699987411499,
+          "total": 774.0910999774933
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.2940000295639,
+          "retrieval": 0.9950000047683716,
+          "total": 79.28900003433228
+        }
+      }
+    },
+    {
+      "query_id": "q078",
+      "language": "ta",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_symptoms_354db00bb35e"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_when_to_seek_help_0a52f8660e61"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.66949999332428,
+          "retrieval": 0.9672999382019043,
+          "total": 80.63679993152618
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 689.7001999616623,
+          "embedding": 78.3802000284195,
+          "retrieval": 0.9352999925613403,
+          "total": 769.0156999826431
+        }
+      }
+    },
+    {
+      "query_id": "q079",
+      "language": "en",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_prevention_c54be83dd9eb"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.4779999256134,
+          "retrieval": 1.0578999519348145,
+          "total": 78.53589987754822
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 84.71369993686676,
+          "retrieval": 0.9966000318527222,
+          "total": 85.71029996871948
+        }
+      }
+    },
+    {
+      "query_id": "q080",
+      "language": "hinglish",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_prevention_c54be83dd9eb"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.2344000339508,
+          "retrieval": 0.9811999797821045,
+          "total": 76.21560001373291
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 472.76109993457794,
+          "embedding": 74.30630004405975,
+          "retrieval": 1.0463999509811401,
+          "total": 548.1137999296188
+        }
+      }
+    },
+    {
+      "query_id": "q081",
+      "language": "ta",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_prevention_c54be83dd9eb"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 491.0262999534607,
+          "embedding": 76.08390009403229,
+          "retrieval": 0.9869998693466187,
+          "total": 568.0971999168396
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.63900005817413,
+          "retrieval": 1.0540000200271606,
+          "total": 81.6930000782013
+        }
+      }
+    },
+    {
+      "query_id": "q082",
+      "language": "en",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_risk_factors_5562e761a667"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.82650005817413,
+          "retrieval": 0.9912999868392944,
+          "total": 78.81780004501343
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.82749998569489,
+          "retrieval": 1.0178998708724976,
+          "total": 81.84539985656738
+        }
+      }
+    },
+    {
+      "query_id": "q083",
+      "language": "hi",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_risk_factors_5562e761a667"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 535.2267000675201,
+          "embedding": 76.02419996261597,
+          "retrieval": 1.0500999689102173,
+          "total": 612.3009999990463
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.97950005531311,
+          "retrieval": 1.19979989528656,
+          "total": 81.17929995059967
+        }
+      }
+    },
+    {
+      "query_id": "q084",
+      "language": "ta",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_risk_factors_5562e761a667"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_when_to_seek_help_0a52f8660e61"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.20519995689392,
+          "retrieval": 1.0389000177383423,
+          "total": 80.24409997463226
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 561.0156999826431,
+          "embedding": 78.76930010318756,
+          "retrieval": 1.0025999546051025,
+          "total": 640.7876000404358
+        }
+      }
+    },
+    {
+      "query_id": "q085",
+      "language": "en",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_management_6d1e777f8347"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_management_6d1e777f8347",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.96430015563965,
+          "retrieval": 1.018799901008606,
+          "total": 79.98310005664825
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_management_6d1e777f8347",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.18569993972778,
+          "retrieval": 0.9932000637054443,
+          "total": 80.17890000343323
+        }
+      }
+    },
+    {
+      "query_id": "q086",
+      "language": "hinglish",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_management_6d1e777f8347"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 87.0025999546051,
+          "retrieval": 0.9383001327514648,
+          "total": 87.94090008735657
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_management_6d1e777f8347",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_risk_factors_5562e761a667"
+        ],
+        "times": {
+          "translation": 562.7773000001907,
+          "embedding": 77.78490006923676,
+          "retrieval": 1.0184999704360962,
+          "total": 641.5807000398636
+        }
+      }
+    },
+    {
+      "query_id": "q087",
+      "language": "ta",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_management_6d1e777f8347"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_management_6d1e777f8347",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a"
+        ],
+        "times": {
+          "translation": 548.890900015831,
+          "embedding": 78.13269996643066,
+          "retrieval": 0.9847999811172485,
+          "total": 628.0083999633789
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_management_6d1e777f8347",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_risk_factors_5562e761a667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 82.13709998130798,
+          "retrieval": 0.9853999614715576,
+          "total": 83.12249994277954
+        }
+      }
+    },
+    {
+      "query_id": "q088",
+      "language": "en",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_overview_bf0c261a2136"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.9941999912262,
+          "retrieval": 0.9948999881744385,
+          "total": 81.98909997940063
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 83.58509993553162,
+          "retrieval": 1.0421000719070435,
+          "total": 84.62720000743866
+        }
+      }
+    },
+    {
+      "query_id": "q089",
+      "language": "hi",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_overview_bf0c261a2136"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 414.44920003414154,
+          "embedding": 81.11300015449524,
+          "retrieval": 1.010299801826477,
+          "total": 496.57249999046326
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_risk_factors_5562e761a667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.60339999198914,
+          "retrieval": 1.0297999382019043,
+          "total": 80.63319993019104
+        }
+      }
+    },
+    {
+      "query_id": "q090",
+      "language": "ta",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_overview_bf0c261a2136"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_risk_factors_5562e761a667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 82.56690001487732,
+          "retrieval": 1.0748000144958496,
+          "total": 83.64170002937317
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_prevention_c54be83dd9eb"
+        ],
+        "times": {
+          "translation": 413.6841000318527,
+          "embedding": 76.98400008678436,
+          "retrieval": 1.1110999584197998,
+          "total": 491.7792000770569
+        }
+      }
+    },
+    {
+      "query_id": "q091",
+      "language": "en",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_prevention_c54be83dd9eb"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.82019996643066,
+          "retrieval": 1.0213000774383545,
+          "total": 86.84150004386902
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.75999999046326,
+          "retrieval": 1.0163999795913696,
+          "total": 79.77639997005463
+        }
+      }
+    },
+    {
+      "query_id": "q092",
+      "language": "hinglish",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_prevention_c54be83dd9eb"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.048299908638,
+          "retrieval": 1.0261000394821167,
+          "total": 78.07439994812012
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a"
+        ],
+        "times": {
+          "translation": 365.8351001739502,
+          "embedding": 81.79519999027252,
+          "retrieval": 0.9706999063491821,
+          "total": 448.6010000705719
+        }
+      }
+    },
+    {
+      "query_id": "q093",
+      "language": "ta",
+      "disease": "diabetes",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "diabetes_prevention_c54be83dd9eb"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_causes_fd69a206d29a"
+        ],
+        "times": {
+          "translation": 572.2063001394272,
+          "embedding": 79.6900999546051,
+          "retrieval": 1.0347000360488892,
+          "total": 652.9311001300812
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_overview_bf0c261a2136",
+          "malaria_vector_control_f814bfa18295"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.18309998512268,
+          "retrieval": 1.0399999618530273,
+          "total": 82.22309994697571
+        }
+      }
+    },
+    {
+      "query_id": "q094",
+      "language": "en",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_symptoms_354db00bb35e"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.74219989776611,
+          "retrieval": 1.0084000825881958,
+          "total": 78.75059998035431
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.81630003452301,
+          "retrieval": 0.9570000171661377,
+          "total": 78.77330005168915
+        }
+      }
+    },
+    {
+      "query_id": "q095",
+      "language": "hi",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_symptoms_354db00bb35e"
+      ],
+      "translated": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 640.2520000934601,
+          "embedding": 79.21850001811981,
+          "retrieval": 0.9851000308990479,
+          "total": 720.4556001424789
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.9563000202179,
+          "retrieval": 1.0611000061035156,
+          "total": 79.01740002632141
+        }
+      }
+    },
+    {
+      "query_id": "q096",
+      "language": "ta",
+      "disease": "diabetes",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "diabetes_symptoms_354db00bb35e"
+      ],
+      "direct": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_when_to_seek_help_0a52f8660e61"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 83.19860005378723,
+          "retrieval": 1.107800006866455,
+          "total": 84.30640006065369
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_symptoms_354db00bb35e",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 818.5970001220703,
+          "embedding": 76.9617999792099,
+          "retrieval": 0.9603999853134155,
+          "total": 896.5192000865936
+        }
+      }
+    },
+    {
+      "query_id": "q097",
+      "language": "en",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_overview_b29c31f3e58d"
+      ],
+      "translated": {
+        "ids": [
+          "fever_overview_b29c31f3e58d",
+          "fever_prevention_26b816441e69",
+          "fever_symptoms_066dc0fb813e",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_transmission_b024937099cd"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.1039000749588,
+          "retrieval": 0.9820998907089233,
+          "total": 77.08599996566772
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_overview_b29c31f3e58d",
+          "fever_prevention_26b816441e69",
+          "fever_symptoms_066dc0fb813e",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_transmission_b024937099cd"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.51730000972748,
+          "retrieval": 1.0154000520706177,
+          "total": 77.5327000617981
+        }
+      }
+    },
+    {
+      "query_id": "q098",
+      "language": "hi",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_overview_b29c31f3e58d"
+      ],
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "malaria_overview_be0caf42a568",
+          "fever_overview_b29c31f3e58d",
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.78480005264282,
+          "retrieval": 1.1165999174118042,
+          "total": 74.90139997005463
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "fever_prevention_26b816441e69",
+          "fever_overview_b29c31f3e58d",
+          "fever_symptoms_066dc0fb813e",
+          "fever_transmission_b024937099cd"
+        ],
+        "times": {
+          "translation": 454.8823000192642,
+          "embedding": 73.54359996318817,
+          "retrieval": 0.9687000513076782,
+          "total": 529.3946000337601
+        }
+      }
+    },
+    {
+      "query_id": "q099",
+      "language": "ta",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_overview_b29c31f3e58d"
+      ],
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "fever_prevention_26b816441e69",
+          "fever_overview_b29c31f3e58d",
+          "fever_symptoms_066dc0fb813e",
+          "fever_transmission_b024937099cd"
+        ],
+        "times": {
+          "translation": 469.6526999473572,
+          "embedding": 74.28450012207031,
+          "retrieval": 1.2662999629974365,
+          "total": 545.2035000324249
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "dengue_overview_1e9e3f470089",
+          "fever_symptoms_066dc0fb813e",
+          "fever_risk_factors_2bba9a7f5f79"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.63120007514954,
+          "retrieval": 1.0503000020980835,
+          "total": 82.68150007724762
+        }
+      }
+    },
+    {
+      "query_id": "q100",
+      "language": "en",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_symptoms_066dc0fb813e"
+      ],
+      "direct": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_risk_factors_2bba9a7f5f79",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.30789995193481,
+          "retrieval": 0.995400071144104,
+          "total": 79.30330002307892
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_risk_factors_2bba9a7f5f79",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.50730013847351,
+          "retrieval": 1.0484999418258667,
+          "total": 80.55580008029938
+        }
+      }
+    },
+    {
+      "query_id": "q101",
+      "language": "hinglish",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_symptoms_066dc0fb813e"
+      ],
+      "translated": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "dengue_symptoms_a4389dbd7beb",
+          "malaria_symptoms_e5fb5722bd30",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 708.2577999830246,
+          "embedding": 84.30299997329712,
+          "retrieval": 1.0764000415802002,
+          "total": 793.6371999979019
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "tb_symptoms_b6b1cc6af2c2",
+          "malaria_symptoms_e5fb5722bd30",
+          "dengue_symptoms_a4389dbd7beb",
+          "malaria_onset_c9abc9e9cc6e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.28050005435944,
+          "retrieval": 0.9833999872207642,
+          "total": 79.2639000415802
+        }
+      }
+    },
+    {
+      "query_id": "q102",
+      "language": "ta",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_symptoms_066dc0fb813e"
+      ],
+      "direct": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "dengue_symptoms_a4389dbd7beb",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.97270011901855,
+          "retrieval": 0.9909999370574951,
+          "total": 81.96370005607605
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "dengue_symptoms_a4389dbd7beb",
+          "malaria_symptoms_e5fb5722bd30",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 839.273600101471,
+          "embedding": 79.11419999599457,
+          "retrieval": 0.9447999000549316,
+          "total": 919.3325999975204
+        }
+      }
+    },
+    {
+      "query_id": "q103",
+      "language": "en",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_prevention_26b816441e69"
+      ],
+      "translated": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "fever_management_926f39b5646c",
+          "fever_risk_factors_2bba9a7f5f79",
+          "dengue_home_prevention_5675b29dea4a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 84.02899980545044,
+          "retrieval": 1.0186001062393188,
+          "total": 85.04759991168976
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "fever_management_926f39b5646c",
+          "fever_risk_factors_2bba9a7f5f79",
+          "dengue_home_prevention_5675b29dea4a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.3095999956131,
+          "retrieval": 0.9495999813079834,
+          "total": 81.25919997692108
+        }
+      }
+    },
+    {
+      "query_id": "q104",
+      "language": "hi",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_prevention_26b816441e69"
+      ],
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "tb_prevention_9a1c8319c476",
+          "fever_transmission_b024937099cd",
+          "dengue_home_prevention_5675b29dea4a",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.80939996242523,
+          "retrieval": 0.9699000120162964,
+          "total": 79.77929997444153
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "fever_management_926f39b5646c",
+          "dengue_home_prevention_5675b29dea4a",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 468.0072001218796,
+          "embedding": 75.43400001525879,
+          "retrieval": 0.9635000228881836,
+          "total": 544.4047001600266
+        }
+      }
+    },
+    {
+      "query_id": "q105",
+      "language": "ta",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_prevention_26b816441e69"
+      ],
+      "translated": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "fever_management_926f39b5646c",
+          "dengue_home_prevention_5675b29dea4a",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 539.1474999189377,
+          "embedding": 90.11789989471436,
+          "retrieval": 1.3113000392913818,
+          "total": 630.5766998529434
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "dengue_home_prevention_5675b29dea4a",
+          "fever_management_926f39b5646c",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 116.79639995098114,
+          "retrieval": 1.5731000900268555,
+          "total": 118.369500041008
+        }
+      }
+    },
+    {
+      "query_id": "q106",
+      "language": "en",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_risk_factors_2bba9a7f5f79"
+      ],
+      "direct": {
+        "ids": [
+          "fever_risk_factors_2bba9a7f5f79",
+          "fever_transmission_b024937099cd",
+          "malaria_risk_factors_245ce57c402a",
+          "fever_prevention_26b816441e69",
+          "fever_when_to_seek_help_0488f2860553"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 87.52160012722015,
+          "retrieval": 1.1267999410629272,
+          "total": 88.64840006828308
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_risk_factors_2bba9a7f5f79",
+          "fever_transmission_b024937099cd",
+          "malaria_risk_factors_245ce57c402a",
+          "fever_prevention_26b816441e69",
+          "fever_when_to_seek_help_0488f2860553"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.10729992389679,
+          "retrieval": 1.0547000169754028,
+          "total": 81.16199994087219
+        }
+      }
+    },
+    {
+      "query_id": "q107",
+      "language": "hinglish",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_risk_factors_2bba9a7f5f79"
+      ],
+      "translated": {
+        "ids": [
+          "fever_risk_factors_2bba9a7f5f79",
+          "malaria_risk_factors_245ce57c402a",
+          "dengue_risk_factors_e2bd6a804872",
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69"
+        ],
+        "times": {
+          "translation": 710.2125998735428,
+          "embedding": 83.95200002193451,
+          "retrieval": 1.0499000549316406,
+          "total": 795.2144999504089
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "malaria_onset_c9abc9e9cc6e",
+          "dengue_management_7804eba135f1",
+          "fever_risk_factors_2bba9a7f5f79",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 82.97449994087219,
+          "retrieval": 1.1339000463485718,
+          "total": 84.10839998722076
+        }
+      }
+    },
+    {
+      "query_id": "q108",
+      "language": "ta",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_risk_factors_2bba9a7f5f79"
+      ],
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_risk_factors_2bba9a7f5f79",
+          "fever_transmission_b024937099cd",
+          "fever_management_926f39b5646c",
+          "fever_symptoms_066dc0fb813e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.77369999885559,
+          "retrieval": 1.0230001211166382,
+          "total": 80.79670011997223
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_risk_factors_2bba9a7f5f79",
+          "fever_prevention_26b816441e69",
+          "fever_management_926f39b5646c",
+          "dengue_overview_1e9e3f470089",
+          "fever_transmission_b024937099cd"
+        ],
+        "times": {
+          "translation": 491.78079998493195,
+          "embedding": 77.48780012130737,
+          "retrieval": 1.185499906539917,
+          "total": 570.4541000127792
+        }
+      }
+    },
+    {
+      "query_id": "q109",
+      "language": "en",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_transmission_b024937099cd"
+      ],
+      "translated": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "dengue_overview_1e9e3f470089",
+          "fever_risk_factors_2bba9a7f5f79",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.91299998760223,
+          "retrieval": 1.0539000034332275,
+          "total": 78.96689999103546
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "dengue_overview_1e9e3f470089",
+          "fever_risk_factors_2bba9a7f5f79",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.80930006504059,
+          "retrieval": 0.989300012588501,
+          "total": 78.79860007762909
+        }
+      }
+    },
+    {
+      "query_id": "q110",
+      "language": "hi",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_transmission_b024937099cd"
+      ],
+      "direct": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "dengue_overview_1e9e3f470089",
+          "malaria_transmission_d6e1b12c9d72",
+          "tb_transmission_456aa1afd569"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.78449988365173,
+          "retrieval": 0.9844001531600952,
+          "total": 78.76890003681183
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "dengue_overview_1e9e3f470089",
+          "malaria_transmission_d6e1b12c9d72",
+          "dengue_transmission_2ff597d88cb4"
+        ],
+        "times": {
+          "translation": 363.43510007858276,
+          "embedding": 75.8698000907898,
+          "retrieval": 0.9241999387741089,
+          "total": 440.22910010814667
+        }
+      }
+    },
+    {
+      "query_id": "q111",
+      "language": "ta",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_transmission_b024937099cd"
+      ],
+      "translated": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "dengue_overview_1e9e3f470089",
+          "malaria_transmission_d6e1b12c9d72",
+          "dengue_transmission_2ff597d88cb4"
+        ],
+        "times": {
+          "translation": 369.39079999923706,
+          "embedding": 75.68779993057251,
+          "retrieval": 0.9826000928878784,
+          "total": 446.06120002269745
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "dengue_overview_1e9e3f470089",
+          "tb_transmission_456aa1afd569",
+          "dengue_transmission_2ff597d88cb4"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.7632999420166,
+          "retrieval": 1.0083999633789062,
+          "total": 79.77169990539551
+        }
+      }
+    },
+    {
+      "query_id": "q112",
+      "language": "en",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_management_926f39b5646c"
+      ],
+      "direct": {
+        "ids": [
+          "fever_management_926f39b5646c",
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "fever_symptoms_066dc0fb813e",
+          "fever_overview_b29c31f3e58d"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 89.89370012283325,
+          "retrieval": 0.9716999530792236,
+          "total": 90.86540007591248
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_management_926f39b5646c",
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "fever_symptoms_066dc0fb813e",
+          "fever_overview_b29c31f3e58d"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 83.75099992752075,
+          "retrieval": 1.0875000953674316,
+          "total": 84.83850002288818
+        }
+      }
+    },
+    {
+      "query_id": "q113",
+      "language": "hinglish",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_management_926f39b5646c"
+      ],
+      "translated": {
+        "ids": [
+          "fever_management_926f39b5646c",
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "fever_symptoms_066dc0fb813e",
+          "fever_risk_factors_2bba9a7f5f79"
+        ],
+        "times": {
+          "translation": 937.7283999919891,
+          "embedding": 83.27509999275208,
+          "retrieval": 0.9677001237869263,
+          "total": 1021.9712001085281
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "fever_symptoms_066dc0fb813e",
+          "fever_management_926f39b5646c",
+          "fever_risk_factors_2bba9a7f5f79"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.42319989204407,
+          "retrieval": 1.017300009727478,
+          "total": 82.44049990177155
+        }
+      }
+    },
+    {
+      "query_id": "q114",
+      "language": "ta",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_management_926f39b5646c"
+      ],
+      "direct": {
+        "ids": [
+          "fever_management_926f39b5646c",
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "fever_symptoms_066dc0fb813e",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 84.78509998321533,
+          "retrieval": 1.1155999898910522,
+          "total": 85.90069997310638
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_management_926f39b5646c",
+          "fever_transmission_b024937099cd",
+          "tb_prevention_9a1c8319c476",
+          "fever_symptoms_066dc0fb813e"
+        ],
+        "times": {
+          "translation": 704.1126999855042,
+          "embedding": 79.50789988040924,
+          "retrieval": 1.0966001749038696,
+          "total": 784.7172000408173
+        }
+      }
+    },
+    {
+      "query_id": "q115",
+      "language": "en",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_prevention_26b816441e69"
+      ],
+      "translated": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_management_926f39b5646c",
+          "fever_transmission_b024937099cd",
+          "fever_risk_factors_2bba9a7f5f79",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.28020000457764,
+          "retrieval": 1.1274000406265259,
+          "total": 79.40760004520416
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_management_926f39b5646c",
+          "fever_transmission_b024937099cd",
+          "fever_risk_factors_2bba9a7f5f79",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.78310000896454,
+          "retrieval": 1.017300009727478,
+          "total": 80.80040001869202
+        }
+      }
+    },
+    {
+      "query_id": "q116",
+      "language": "hi",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_prevention_26b816441e69"
+      ],
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "dengue_home_prevention_5675b29dea4a",
+          "tb_prevention_9a1c8319c476",
+          "malaria_vector_control_f814bfa18295",
+          "fever_transmission_b024937099cd"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.40760004520416,
+          "retrieval": 0.9907000064849854,
+          "total": 79.39830005168915
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "dengue_home_prevention_5675b29dea4a",
+          "tb_prevention_9a1c8319c476",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 575.7542999982834,
+          "embedding": 74.64759993553162,
+          "retrieval": 1.016700029373169,
+          "total": 651.4185999631882
+        }
+      }
+    },
+    {
+      "query_id": "q117",
+      "language": "ta",
+      "disease": "fever",
+      "split": "dev",
+      "relevant_chunk_ids": [
+        "fever_prevention_26b816441e69"
+      ],
+      "translated": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "dengue_home_prevention_5675b29dea4a",
+          "fever_transmission_b024937099cd",
+          "tb_prevention_9a1c8319c476",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 485.8047000169754,
+          "embedding": 77.46309995651245,
+          "retrieval": 1.0882000923156738,
+          "total": 564.3560000658035
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "dengue_home_prevention_5675b29dea4a",
+          "tb_prevention_9a1c8319c476",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.7137999534607,
+          "retrieval": 1.0460000038146973,
+          "total": 80.75979995727539
+        }
+      }
+    },
+    {
+      "query_id": "q118",
+      "language": "en",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_symptoms_066dc0fb813e"
+      ],
+      "direct": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_overview_b29c31f3e58d",
+          "fever_management_926f39b5646c",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.73780000209808,
+          "retrieval": 1.041700005531311,
+          "total": 80.7795000076294
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_overview_b29c31f3e58d",
+          "fever_management_926f39b5646c",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 84.03310000896454,
+          "retrieval": 0.9542999267578125,
+          "total": 84.98739993572235
+        }
+      }
+    },
+    {
+      "query_id": "q119",
+      "language": "hinglish",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_symptoms_066dc0fb813e"
+      ],
+      "translated": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "malaria_symptoms_e5fb5722bd30",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 472.9412000179291,
+          "embedding": 79.15329992771149,
+          "retrieval": 1.249000072479248,
+          "total": 553.3435000181198
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_onset_c9abc9e9cc6e",
+          "fever_prevention_26b816441e69",
+          "dengue_overview_1e9e3f470089",
+          "fever_symptoms_066dc0fb813e",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.34540009498596,
+          "retrieval": 1.0129998922348022,
+          "total": 82.35839998722076
+        }
+      }
+    },
+    {
+      "query_id": "q120",
+      "language": "ta",
+      "disease": "fever",
+      "split": "test",
+      "relevant_chunk_ids": [
+        "fever_symptoms_066dc0fb813e"
+      ],
+      "direct": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "fever_prevention_26b816441e69",
+          "fever_transmission_b024937099cd",
+          "malaria_symptoms_e5fb5722bd30",
+          "tb_symptoms_b6b1cc6af2c2"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.17269992828369,
+          "retrieval": 0.9494000673294067,
+          "total": 82.1220999956131
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_symptoms_066dc0fb813e",
+          "malaria_symptoms_e5fb5722bd30",
+          "dengue_symptoms_a4389dbd7beb",
+          "tb_symptoms_b6b1cc6af2c2",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "times": {
+          "translation": 910.9731999635696,
+          "embedding": 78.53320002555847,
+          "retrieval": 1.014299988746643,
+          "total": 990.5206999778748
+        }
+      }
+    },
+    {
+      "query_id": "q121",
+      "language": "en",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "fever_overview_b29c31f3e58d",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_management_926f39b5646c",
+          "tb_management_9b429c8ca25a",
+          "fever_risk_factors_2bba9a7f5f79"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.9828999042511,
+          "retrieval": 1.123900055885315,
+          "total": 82.10679996013641
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_overview_b29c31f3e58d",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_management_926f39b5646c",
+          "tb_management_9b429c8ca25a",
+          "fever_risk_factors_2bba9a7f5f79"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.61360001564026,
+          "retrieval": 0.9936999082565308,
+          "total": 86.60729992389679
+        }
+      }
+    },
+    {
+      "query_id": "q122",
+      "language": "hi",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_overview_b29c31f3e58d",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_onset_c9abc9e9cc6e",
+          "fever_management_926f39b5646c"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.20739996433258,
+          "retrieval": 1.0186001062393188,
+          "total": 80.2260000705719
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_overview_b29c31f3e58d",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_management_926f39b5646c",
+          "fever_prevention_26b816441e69",
+          "malaria_when_to_seek_help_fc2b381c88ee"
+        ],
+        "times": {
+          "translation": 481.6241999864578,
+          "embedding": 77.64249992370605,
+          "retrieval": 1.0680999755859375,
+          "total": 560.3347998857498
+        }
+      }
+    },
+    {
+      "query_id": "q123",
+      "language": "hinglish",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_prevention_6e9367594b31",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "fever_management_926f39b5646c",
+          "malaria_vector_control_f814bfa18295"
+        ],
+        "times": {
+          "translation": 411.59819996356964,
+          "embedding": 75.22449994087219,
+          "retrieval": 1.0109999179840088,
+          "total": 487.83369982242584
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_vector_control_f814bfa18295",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_prevention_6e9367594b31",
+          "dengue_management_7804eba135f1",
+          "dengue_prevention_3ec38be9f8a5"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.6191999912262,
+          "retrieval": 1.000999927520752,
+          "total": 81.62019991874695
+        }
+      }
+    },
+    {
+      "query_id": "q124",
+      "language": "ta",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "fever_prevention_26b816441e69",
+          "fever_management_926f39b5646c",
+          "dengue_home_prevention_5675b29dea4a",
+          "fever_symptoms_066dc0fb813e",
+          "fever_overview_b29c31f3e58d"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.74609982967377,
+          "retrieval": 1.0662001371383667,
+          "total": 78.81229996681213
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_overview_b29c31f3e58d",
+          "fever_management_926f39b5646c",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_prevention_26b816441e69",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 367.3358999490738,
+          "embedding": 78.68870007991791,
+          "retrieval": 1.0102999210357666,
+          "total": 447.03489995002747
+        }
+      }
+    },
+    {
+      "query_id": "q125",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "fever_overview_b29c31f3e58d",
+          "fever_management_926f39b5646c",
+          "fever_when_to_seek_help_0488f2860553",
+          "tb_management_9b429c8ca25a",
+          "fever_prevention_26b816441e69"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 84.15109992027283,
+          "retrieval": 0.9938000440597534,
+          "total": 85.14489996433258
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_overview_b29c31f3e58d",
+          "fever_management_926f39b5646c",
+          "fever_when_to_seek_help_0488f2860553",
+          "tb_management_9b429c8ca25a",
+          "fever_prevention_26b816441e69"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 87.16119992733002,
+          "retrieval": 1.0937000513076782,
+          "total": 88.2548999786377
+        }
+      }
+    },
+    {
+      "query_id": "q126",
+      "language": "hinglish",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "dengue_management_7804eba135f1",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_transmission_2ff597d88cb4"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.49539995193481,
+          "retrieval": 1.0390000343322754,
+          "total": 76.53439998626709
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_recovery_80e5b3d92667",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_overview_1e9e3f470089"
+        ],
+        "times": {
+          "translation": 355.6119999885559,
+          "embedding": 76.56480002403259,
+          "retrieval": 1.1920000314712524,
+          "total": 433.36880004405975
+        }
+      }
+    },
+    {
+      "query_id": "q127",
+      "language": "hi",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_management_9b429c8ca25a",
+          "tb_prevention_9a1c8319c476",
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e"
+        ],
+        "times": {
+          "translation": 305.64279997348785,
+          "embedding": 104.35800015926361,
+          "retrieval": 1.074199914932251,
+          "total": 411.0750000476837
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_prevention_9a1c8319c476",
+          "tb_management_9b429c8ca25a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.89829993247986,
+          "retrieval": 1.0153999328613281,
+          "total": 76.91369986534119
+        }
+      }
+    },
+    {
+      "query_id": "q128",
+      "language": "ta",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_transmission_d6e1b12c9d72",
+          "malaria_overview_be0caf42a568",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 76.11909997463226,
+          "retrieval": 1.0079998970031738,
+          "total": 77.12709987163544
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_overview_be0caf42a568",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 306.7059999704361,
+          "embedding": 74.04299998283386,
+          "retrieval": 1.0489000082015991,
+          "total": 381.79789996147156
+        }
+      }
+    },
+    {
+      "query_id": "q129",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "malaria_vector_control_f814bfa18295",
+          "tb_management_9b429c8ca25a",
+          "diabetes_complications_f6f04ee12a5a",
+          "diabetes_overview_bf0c261a2136",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.91069996356964,
+          "retrieval": 1.0210999250411987,
+          "total": 79.93179988861084
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_vector_control_f814bfa18295",
+          "tb_management_9b429c8ca25a",
+          "diabetes_complications_f6f04ee12a5a",
+          "diabetes_overview_bf0c261a2136",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.45650005340576,
+          "retrieval": 0.9980000257492065,
+          "total": 79.45450007915497
+        }
+      }
+    },
+    {
+      "query_id": "q130",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "tb_management_9b429c8ca25a",
+          "tb_prevention_9a1c8319c476",
+          "general_when_to_seek_help_e59631b836d5",
+          "fever_prevention_26b816441e69",
+          "tb_testing_099ec5d2b347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 83.31700003147125,
+          "retrieval": 0.9579000473022461,
+          "total": 84.2749000787735
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_management_9b429c8ca25a",
+          "tb_prevention_9a1c8319c476",
+          "general_when_to_seek_help_e59631b836d5",
+          "fever_prevention_26b816441e69",
+          "tb_testing_099ec5d2b347"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 84.87599992752075,
+          "retrieval": 1.0676000118255615,
+          "total": 85.94359993934631
+        }
+      }
+    },
+    {
+      "query_id": "q131",
+      "language": "en",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 114.24659991264343,
+          "retrieval": 1.0901000499725342,
+          "total": 115.33669996261597
+        }
+      },
+      "direct": {
+        "ids": [
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_risk_factors_5562e761a667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 88.67309999465942,
+          "retrieval": 1.158500075340271,
+          "total": 89.8316000699997
+        }
+      }
+    },
+    {
+      "query_id": "q132",
+      "language": "en",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "malaria_management_267bdf39010a",
+          "malaria_prevention_6e9367594b31",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_overview_be0caf42a568",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.98030006885529,
+          "retrieval": 1.0328999757766724,
+          "total": 81.01320004463196
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_management_267bdf39010a",
+          "malaria_prevention_6e9367594b31",
+          "malaria_onset_c9abc9e9cc6e",
+          "malaria_overview_be0caf42a568",
+          "malaria_symptoms_e5fb5722bd30"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 88.93180000782013,
+          "retrieval": 1.0795999765396118,
+          "total": 90.01139998435974
+        }
+      }
+    },
+    {
+      "query_id": "q133",
+      "language": "en",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "fever_overview_b29c31f3e58d",
+          "fever_when_to_seek_help_0488f2860553",
+          "diabetes_when_to_seek_help_0a52f8660e61"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.23009991645813,
+          "retrieval": 1.086400032043457,
+          "total": 76.31649994850159
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_overview_1f71a4e5cd1e",
+          "tb_transmission_456aa1afd569",
+          "fever_overview_b29c31f3e58d",
+          "fever_when_to_seek_help_0488f2860553",
+          "diabetes_when_to_seek_help_0a52f8660e61"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 93.08719992637634,
+          "retrieval": 1.050300121307373,
+          "total": 94.13750004768372
+        }
+      }
+    },
+    {
+      "query_id": "q134",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "tb_prevention_9a1c8319c476",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 99.65880012512207,
+          "retrieval": 0.9721999168395996,
+          "total": 100.63100004196167
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "tb_prevention_9a1c8319c476",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_home_prevention_5675b29dea4a",
+          "malaria_prevention_6e9367594b31"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 94.95899999141693,
+          "retrieval": 1.1469999551773071,
+          "total": 96.10599994659424
+        }
+      }
+    },
+    {
+      "query_id": "q135",
+      "language": "hi",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "malaria_symptoms_e5fb5722bd30",
+          "diabetes_symptoms_354db00bb35e",
+          "fever_symptoms_066dc0fb813e",
+          "dengue_symptoms_a4389dbd7beb"
+        ],
+        "times": {
+          "translation": 470.3339000940323,
+          "embedding": 118.97880005836487,
+          "retrieval": 1.0476999282836914,
+          "total": 590.3604000806808
+        }
+      },
+      "direct": {
+        "ids": [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "malaria_symptoms_e5fb5722bd30",
+          "tb_symptoms_b6b1cc6af2c2",
+          "dengue_symptoms_a4389dbd7beb",
+          "malaria_when_to_seek_help_fc2b381c88ee"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 94.71510004997253,
+          "retrieval": 0.9843999147415161,
+          "total": 95.69949996471405
+        }
+      }
+    },
+    {
+      "query_id": "q136",
+      "language": "ta",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "malaria_transmission_d6e1b12c9d72",
+          "dengue_overview_1e9e3f470089",
+          "fever_prevention_26b816441e69"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 98.82700002193451,
+          "retrieval": 1.0471999645233154,
+          "total": 99.87419998645782
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "malaria_transmission_d6e1b12c9d72",
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69"
+        ],
+        "times": {
+          "translation": 316.68740010261536,
+          "embedding": 145.6767998933792,
+          "retrieval": 2.010300040245056,
+          "total": 464.3745000362396
+        }
+      }
+    },
+    {
+      "query_id": "q137",
+      "language": "hinglish",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "fever_transmission_b024937099cd",
+          "fever_prevention_26b816441e69",
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 503.76460003852844,
+          "embedding": 89.71150004863739,
+          "retrieval": 1.057399868965149,
+          "total": 594.533499956131
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_onset_c9abc9e9cc6e",
+          "dengue_overview_1e9e3f470089",
+          "dengue_recovery_80e5b3d92667",
+          "dengue_transmission_2ff597d88cb4",
+          "malaria_transmission_d6e1b12c9d72"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.12849998474121,
+          "retrieval": 1.0210000276565552,
+          "total": 79.14950001239777
+        }
+      }
+    },
+    {
+      "query_id": "q138",
+      "language": "en",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.99870002269745,
+          "retrieval": 1.0148000717163086,
+          "total": 76.01350009441376
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_management_6d1e777f8347",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_causes_fd69a206d29a",
+          "diabetes_overview_bf0c261a2136"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.9708000421524,
+          "retrieval": 1.0857999324798584,
+          "total": 80.05659997463226
+        }
+      }
+    },
+    {
+      "query_id": "q139",
+      "language": "en",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "fever_overview_b29c31f3e58d",
+          "fever_prevention_26b816441e69",
+          "malaria_overview_be0caf42a568",
+          "dengue_home_prevention_5675b29dea4a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.93819999694824,
+          "retrieval": 1.0791000127792358,
+          "total": 75.01730000972748
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_overview_1e9e3f470089",
+          "fever_overview_b29c31f3e58d",
+          "fever_prevention_26b816441e69",
+          "malaria_overview_be0caf42a568",
+          "dengue_home_prevention_5675b29dea4a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 72.41159999370575,
+          "retrieval": 0.9724000692367554,
+          "total": 73.3840000629425
+        }
+      }
+    },
+    {
+      "query_id": "q140",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.06180012226105,
+          "retrieval": 1.0872998237609863,
+          "total": 78.14909994602203
+        }
+      },
+      "translated": {
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "malaria_onset_c9abc9e9cc6e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 80.05810010433197,
+          "retrieval": 1.0984998941421509,
+          "total": 81.15659999847412
+        }
+      }
+    },
+    {
+      "query_id": "q141",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.75049996376038,
+          "retrieval": 1.067500114440918,
+          "total": 74.8180000782013
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_overview_1e9e3f470089",
+          "dengue_transmission_2ff597d88cb4",
+          "dengue_prevention_3ec38be9f8a5",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.84460008144379,
+          "retrieval": 0.9837000370025635,
+          "total": 75.82830011844635
+        }
+      }
+    },
+    {
+      "query_id": "q142",
+      "language": "hinglish",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_testing_099ec5d2b347",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_management_9b429c8ca25a"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 71.88950002193451,
+          "retrieval": 1.0709999799728394,
+          "total": 72.96050000190735
+        }
+      },
+      "translated": {
+        "ids": [
+          "tb_transmission_456aa1afd569",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_testing_099ec5d2b347",
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_management_9b429c8ca25a"
+        ],
+        "times": {
+          "translation": 261.74489986896515,
+          "embedding": 74.62510001659393,
+          "retrieval": 0.9854999780654907,
+          "total": 337.3554998636246
+        }
+      }
+    },
+    {
+      "query_id": "q143",
+      "language": "en",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "general_when_to_seek_help_e59631b836d5",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "fever_when_to_seek_help_0488f2860553"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.13629996776581,
+          "retrieval": 1.1288000345230103,
+          "total": 80.26510000228882
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "general_when_to_seek_help_e59631b836d5",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "fever_when_to_seek_help_0488f2860553"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.07969999313354,
+          "retrieval": 1.070199966430664,
+          "total": 86.14989995956421
+        }
+      }
+    },
+    {
+      "query_id": "q144",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "fever_when_to_seek_help_0488f2860553",
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.94660007953644,
+          "retrieval": 1.0995999574661255,
+          "total": 87.04620003700256
+        }
+      },
+      "translated": {
+        "ids": [
+          "fever_when_to_seek_help_0488f2860553",
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 85.13969993591309,
+          "retrieval": 1.2484999895095825,
+          "total": 86.38819992542267
+        }
+      }
+    },
+    {
+      "query_id": "q145",
+      "language": "ta",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          "malaria_when_to_seek_help_fc2b381c88ee",
+          "tb_prevention_9a1c8319c476",
+          "fever_when_to_seek_help_0488f2860553"
+        ],
+        "times": {
+          "translation": 496.97440004348755,
+          "embedding": 80.2749000787735,
+          "retrieval": 1.1096999645233154,
+          "total": 578.3590000867844
+        }
+      },
+      "direct": {
+        "ids": [
+          "fever_risk_factors_2bba9a7f5f79",
+          "fever_prevention_26b816441e69",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_overview_1f71a4e5cd1e",
+          "tb_prevention_9a1c8319c476"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 79.22339999675751,
+          "retrieval": 1.0723999738693237,
+          "total": 80.29579997062683
+        }
+      }
+    },
+    {
+      "query_id": "q146",
+      "language": "hi",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_overview_b29c31f3e58d",
+          "fever_prevention_26b816441e69",
+          "general_when_to_seek_help_e59631b836d5"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.25120007991791,
+          "retrieval": 1.100000023841858,
+          "total": 82.35120010375977
+        }
+      },
+      "translated": {
+        "ids": [
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          "fever_when_to_seek_help_0488f2860553",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "tb_prevention_9a1c8319c476",
+          "fever_overview_b29c31f3e58d"
+        ],
+        "times": {
+          "translation": 751.3549000024796,
+          "embedding": 80.67260003089905,
+          "retrieval": 1.0951999425888062,
+          "total": 833.1226999759674
+        }
+      }
+    },
+    {
+      "query_id": "q147",
+      "language": "hinglish",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "diabetes_when_to_seek_help_0a52f8660e61",
+          "fever_when_to_seek_help_0488f2860553",
+          "fever_management_926f39b5646c",
+          "tb_prevention_9a1c8319c476",
+          "general_when_to_seek_help_e59631b836d5"
+        ],
+        "times": {
+          "translation": 970.7684000730515,
+          "embedding": 81.29799997806549,
+          "retrieval": 0.9732999801635742,
+          "total": 1053.0397000312805
+        }
+      },
+      "direct": {
+        "ids": [
+          "malaria_vector_control_f814bfa18295",
+          "tb_testing_099ec5d2b347",
+          "malaria_management_267bdf39010a",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "dengue_management_7804eba135f1"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 77.96680009365082,
+          "retrieval": 1.0923998355865479,
+          "total": 79.05919992923737
+        }
+      }
+    },
+    {
+      "query_id": "q148",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "general_when_to_seek_help_e59631b836d5",
+          "fever_when_to_seek_help_0488f2860553",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "fever_overview_b29c31f3e58d",
+          "malaria_when_to_seek_help_fc2b381c88ee"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 74.45299994945526,
+          "retrieval": 0.9973000288009644,
+          "total": 75.45029997825623
+        }
+      },
+      "translated": {
+        "ids": [
+          "general_when_to_seek_help_e59631b836d5",
+          "fever_when_to_seek_help_0488f2860553",
+          "tb_when_to_seek_help_fa11e3d71f04",
+          "fever_overview_b29c31f3e58d",
+          "malaria_when_to_seek_help_fc2b381c88ee"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 73.6997001171112,
+          "retrieval": 0.9729999303817749,
+          "total": 74.67270004749298
+        }
+      }
+    },
+    {
+      "query_id": "q149",
+      "language": "en",
+      "disease": null,
+      "split": "dev",
+      "relevant_chunk_ids": [],
+      "translated": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_management_7804eba135f1",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 78.80229985713959,
+          "retrieval": 0.9589000940322876,
+          "total": 79.76119995117188
+        }
+      },
+      "direct": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "dengue_symptoms_a4389dbd7beb",
+          "dengue_management_7804eba135f1",
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_recovery_80e5b3d92667"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 75.06370007991791,
+          "retrieval": 0.9758000373840332,
+          "total": 76.03950011730194
+        }
+      }
+    },
+    {
+      "query_id": "q150",
+      "language": "en",
+      "disease": null,
+      "split": "test",
+      "relevant_chunk_ids": [],
+      "direct": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "tb_management_9b429c8ca25a",
+          "general_when_to_seek_help_e59631b836d5",
+          "dengue_symptoms_a4389dbd7beb",
+          "fever_symptoms_066dc0fb813e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 82.52349996566772,
+          "retrieval": 1.036600112915039,
+          "total": 83.56010007858276
+        }
+      },
+      "translated": {
+        "ids": [
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "tb_management_9b429c8ca25a",
+          "general_when_to_seek_help_e59631b836d5",
+          "dengue_symptoms_a4389dbd7beb",
+          "fever_symptoms_066dc0fb813e"
+        ],
+        "times": {
+          "translation": 0,
+          "embedding": 81.2347000837326,
+          "retrieval": 0.9939999580383301,
+          "total": 82.22870004177094
+        }
+      }
+    }
+  ]
+}
