@@ -1,0 +1,192 @@
+{
+  "travel": {
+    "title": "Dengue | CDC Yellow Book™",
+    "revision": "2025-04-23",
+    "retrieved": "2026-12-21",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/dengue.html",
+    "sha256": "22cdf7168eb081643fe7e58ec5c2dd7f51c370f88fa2982aa91dd1cbdadc9cb1",
+    "format": "html",
+    "rights": "CDC agency material rules. Local use only. No endorsement.",
+    "sections": {
+      "dengue_immunity_6c515c4e2042": "6c515c4e2042800c4243e4c803373e808b30874b3b7df54697a7cd1da80a0957"
+    },
+    "spans": {
+      "dengue_immunity_6c515c4e2042": [
+        45,
+        45
+      ]
+    }
+  },
+  "diabetes_signs": {
+    "title": "Symptoms of Diabetes | Diabetes | CDC",
+    "revision": "2024-05-15",
+    "retrieved": "2026-12-21",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/diabetes/signs-symptoms/",
+    "sha256": "7c51016f9e054397304483eb4832e88c1078c9fd8128db996d9c1a21d6889d23",
+    "format": "html",
+    "rights": "CDC agency material rules. Local use only. No endorsement.",
+    "sections": {
+      "diabetes_asymptomatic_790ba154ce84": "790ba154ce848be90b808e18230f11ed4531d4e76935c235ad4e9f8316f07df6"
+    },
+    "spans": {
+      "diabetes_asymptomatic_790ba154ce84": [
+        51,
+        51
+      ]
+    }
+  },
+  "care": {
+    "title": "Living with Diabetes | Diabetes | CDC",
+    "revision": "2026-01-02",
+    "retrieved": "2026-12-21",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/diabetes/living-with/",
+    "sha256": "9cd1003c89e9b5bbd2e1e4b9b02f15b39e44d2232800109b6e7ef7da48f79759",
+    "format": "html",
+    "rights": "CDC agency material rules. Local use only. No endorsement.",
+    "sections": {
+      "diabetes_daily_care_7fcd9c798beb": "7fcd9c798beb5c0af7d5a469470d934e16d19431821c2341ff5a6cf43da85c0d"
+    },
+    "spans": {
+      "diabetes_daily_care_7fcd9c798beb": [
+        55,
+        57
+      ]
+    }
+  },
+  "dengueqa": {
+    "title": "Dengue and severe dengue · Q&A",
+    "revision": "2 October 2024",
+    "retrieved": "2026-12-21",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue",
+    "sha256": "e1ecb584b15c67063b38fc3442f1b77e8900fc20b34b85127687407c246e4a72",
+    "format": "html",
+    "rights": "Publisher terms apply. Local extraction only.",
+    "sections": {
+      "dengue_biting_90ae0039a1b0": "90ae0039a1b048e27cb3e8808860ee47c711676e419f34c3ad0215ca30f464ca",
+      "dengue_contact_1064e6163d74": "1064e6163d74bf09de3f548b95886a88bfe58daead798c5f4ee6b9405d3102e0"
+    },
+    "spans": {
+      "dengue_biting_90ae0039a1b0": [
+        373,
+        373
+      ],
+      "dengue_contact_1064e6163d74": [
+        374,
+        374
+      ]
+    }
+  },
+  "dengue": {
+    "title": "Dengue",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "revision": "21 August 2025",
+    "retrieved": "2026-12-20",
+    "sha256": "450619c5ffb305338bd8f95019826f599ba00668e4252ef7b47efc52fdf6b96d",
+    "format": "html",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "dengue_course_9454756591c5": "9454756591c520d0e3e8a30c0a928e0b6c2b95be788db3abcc845964b8a2987b",
+      "dengue_exceptions_e586977eb930": "e586977eb9308ea423b921c45dabc5b80ecd52dcb27206a393f7889f384e29e6",
+      "dengue_bite_protection_6afc76395bd1": "6afc76395bd12c4e33cd08ad6188ba2f2b1e2fcba0ea5b0782881c14708d52be"
+    },
+    "spans": {
+      "dengue_course_9454756591c5": [
+        14,
+        14
+      ],
+      "dengue_exceptions_e586977eb930": [
+        57,
+        59
+      ],
+      "dengue_bite_protection_6afc76395bd1": [
+        67,
+        70
+      ]
+    }
+  },
+  "tb": {
+    "title": "Tuberculosis",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "revision": "12 November 2026",
+    "retrieved": "2026-12-20",
+    "sha256": "7fa101bb7ef189b9ceeb239324ea61176724802555ee127f6da009d0d6ff872b",
+    "format": "html",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "tb_progression_445ab4c9a539": "445ab4c9a53994099a2d2c4095c458951e350c080808a3cd7ea42fbf52f5bc70"
+    },
+    "spans": {
+      "tb_progression_445ab4c9a539": [
+        21,
+        22
+      ]
+    }
+  },
+  "diabetes": {
+    "title": "Diabetes",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+    "revision": "11 November 2026",
+    "retrieved": "2026-12-20",
+    "sha256": "b0ac67e4f884766953ef73b025c19bb09430cf7a7f2ebe17381f286144bc68cc",
+    "format": "html",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "diabetes_noncommunicable_630609ddb6f7": "630609ddb6f758dcdf987bc9c13401d9c4f9ce78e2115268826a6332fec36ad1",
+      "diabetes_long_term_2c167bda6ea7": "2c167bda6ea7cbe349ee0826177de4c9dcafd99f2350e2ad8d1b932866f4fd27",
+      "diabetes_delayed_signs_cc1f11c10be1": "cc1f11c10be16210ddf6410c8892030a5b805c96c93553001943dd31d4bec520"
+    },
+    "spans": {
+      "diabetes_noncommunicable_630609ddb6f7": [
+        12,
+        12
+      ],
+      "diabetes_long_term_2c167bda6ea7": [
+        29,
+        29
+      ],
+      "diabetes_delayed_signs_cc1f11c10be1": [
+        32,
+        32
+      ]
+    }
+  },
+  "malaria": {
+    "title": "Malaria",
+    "organization": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "revision": "9 December 2026",
+    "retrieved": "2026-12-20",
+    "sha256": "f9c9a2fd72e99351463647338291dbd84db38eadfa40d41e56a65b7a055ad355",
+    "format": "html",
+    "rights": "Publisher terms apply. Local extraction only, no raw redistribution.",
+    "status": "extracted",
+    "verification": "official URL and selected passages checked",
+    "sections": {
+      "malaria_mild_infection_0802dd35b32a": "0802dd35b32a155bb40d5b5975758490a54f8cc4725c9c5204d9eb91e1359bd4",
+      "malaria_parasites_596b9dc0ccfa": "596b9dc0ccfa85c9bcc91d7a637a1fed39ebbd4afb5df71761dab49efbc40651"
+    },
+    "spans": {
+      "malaria_mild_infection_0802dd35b32a": [
+        16,
+        16
+      ],
+      "malaria_parasites_596b9dc0ccfa": [
+        12,
+        12
+      ]
+    }
+  }
+}

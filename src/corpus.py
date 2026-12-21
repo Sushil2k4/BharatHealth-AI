@@ -67,6 +67,9 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
         "biting",
         "bite_protection",
         "progression",
+        "immunity",
+        "asymptomatic",
+        "daily_care",
         "course",
         "noncommunicable",
         "mild_infection",
@@ -87,7 +90,9 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
     @model_validator(mode="after")
     def validate_source(self):
         if self.source_url != (
-            DENGUE_QA if self.source_id == "dengueqa" else URLS.get(self.source_id)
+            DENGUE_QA
+            if self.source_id == "dengueqa"
+            else CDC.get(self.source_id, URLS.get(self.source_id))
         ) or self.organization != OWNERS.get(self.source_id, "WHO"):
             raise ValueError("Unapproved source")
         if re.search(
@@ -112,7 +117,16 @@ URLS.update(
     vector="https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&lid=3724&linkid=442",
     diabqa="https://www.who.int/news-room/questions-and-answers/item/diabetes",
 )
-OWNERS = {"tb_india": "Central TB Division, MoHFW", "vector": "NCVBDC, MoHFW"}
+CDC = {
+    "travel": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/dengue.html",
+    "diabetes_signs": "https://www.cdc.gov/diabetes/signs-symptoms/",
+    "care": "https://www.cdc.gov/diabetes/living-with/",
+}
+OWNERS = {
+    **dict.fromkeys(CDC, "CDC"),
+    "tb_india": "Central TB Division, MoHFW",
+    "vector": "NCVBDC, MoHFW",
+}
 
 
 def page_for(key, disease):

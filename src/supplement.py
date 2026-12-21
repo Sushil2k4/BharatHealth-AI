@@ -1,14 +1,17 @@
-"""Phase 5 overlay. Keep the original corpus and Chroma release intact."""
+"""Phase 6 overlay. Keep the original corpus and Chroma release intact."""
 
 import json
 import urllib.request
 from pathlib import Path
 from bs4 import BeautifulSoup
-from src.corpus import LOCK, Chunk, extract, download, digest, DENGUE_QA
+from src.corpus import CDC, LOCK, Chunk, extract, download, digest, DENGUE_QA
 
-MANIFEST = Path("data/phase5.json")
-CACHE = Path("data/processed/phase5.json")
+MANIFEST = Path("data/phase6.json")
+CACHE = Path("data/processed/phase6.json")
 SPANS = {
+    "travel": [("dengue", "immunity", 45, 45)],
+    "diabetes_signs": [("diabetes", "asymptomatic", 51, 51)],
+    "care": [("diabetes", "daily_care", 55, 57)],
     "dengueqa": [("dengue", "biting", 373, 373), ("dengue", "contact", 374, 374)],
     "dengue": [
         ("dengue", "course", 14, 14),
@@ -30,7 +33,29 @@ def prepare():
     manifest = {}
     chunks = []
     for key, spans in SPANS.items():
-        if key == "dengueqa":
+        if key in CDC:
+            url = CDC[key]
+            file = Path(".local") / f"{key}6.html"
+            if not file.exists():
+                file.parent.mkdir(parents=True, exist_ok=True)
+                with urllib.request.urlopen(url, timeout=25) as r:
+                    if r.url != url:
+                        raise ValueError("Review CDC redirect")
+                    file.write_bytes(r.read(3000000))
+            raw = file.read_bytes()
+            soup = BeautifulSoup(raw, "html.parser")
+            nodes = [" ".join(p.text.split()) for p in soup.select("p,li")]
+            meta = dict(
+                title=soup.title.text.strip(),
+                revision=soup.time["datetime"][:10],
+                retrieved="2026-12-21",
+                organization="CDC",
+                url=url,
+                sha256=digest(raw),
+                format="html",
+                rights="CDC agency material rules. Local use only. No endorsement.",
+            )
+        elif key == "dengueqa":
             file = Path(".local/dengueqa.html")
             if not file.exists():
                 file.parent.mkdir(exist_ok=True)
@@ -63,6 +88,7 @@ def prepare():
                 disease=d,
                 section=section,
                 source_id=key,
+                organization=meta["organization"],
                 source_title=meta["title"],
                 source_url=meta["url"],
                 publication_date=meta["revision"],

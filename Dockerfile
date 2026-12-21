@@ -13,7 +13,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 USER app
 COPY --chown=app src/__init__.py src/corpus.py src/supplement.py src/search.py src/
-COPY --chown=app data/manifest.json data/phase4.json data/phase5.json data/
+COPY --chown=app data/manifest.json data/phase4.json data/phase5.json data/phase6.json data/
 RUN python -m src.corpus && python -m src.supplement && python -m src.search
 COPY --chown=app src src
 COPY --chown=app reports reports

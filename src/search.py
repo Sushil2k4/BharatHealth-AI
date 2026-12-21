@@ -187,6 +187,9 @@ class Index:
                 )
         extra_keys, added, db = self.extended
         terms = {
+            "immunity": "four serotypes long term immunity short protection",
+            "asymptomatic": "start with few or no symptoms",
+            "daily_care": "healthy food activity blood sugar testing",
             "noncommunicable": "noncommunicable diseases",
             "course": "most people mild or no symptoms recover weeks",
             "mild_infection": "previous infection mild symptoms early testing",
