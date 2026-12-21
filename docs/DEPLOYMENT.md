@@ -28,6 +28,10 @@ If a source no longer matches, inspect the publisher and the selected section. D
 
 No publicly reachable service or billed resource was provisioned. An owner-authorized free host capable of the full container, clinical review, source rights clearance, TLS, provider privacy review and deployment-level abuse controls remain outstanding.
 
+## Phase 7 evidence upgrade
+
+Run `python -m src.supplement` using the prepared local cache before starting the current build. This checks `data/phase7.json` and writes a separate processed overlay. Keep prior manifests and indexes for historical replays. The [Phase 7 study](PHASE7.md) used the private developer profile. Its research driver explicitly opts in and makes real calls. Keep it separate from automated CI.
+
 ## Optional CPU translation
 
 Prepare the pinned cache using the authenticated [Phase 5 instructions](PHASE5.md) including the Windows toolkit and offline translation experiment. Set `$env:BH_LOCAL_TRANSLATION="on"` in the server shell before starting Uvicorn to allow local fallback on eligible retrieval misses. Leave it unset to skip this stage. The application does not download weights. Missing resources, timeout and busy workers leave local handling available. See [measured worker costs](PHASE6.md#reliability-and-performance).

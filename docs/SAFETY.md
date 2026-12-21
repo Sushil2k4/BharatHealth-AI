@@ -1,5 +1,7 @@
 # Architecture and safety case
 
+See the [Phase 7 precedence matrix and limitations](PHASE7.md#precedence-for-valid-chat-requests) and [critical regression trace](PHASE7_AUDIT.md). The original corpus table below describes historical coverage.
+
 ## Trust boundaries
 
 `src/corpus.py` fetches a fixed set of WHO and Indian government URLs and disallows redirects in the accepted response. It isolates HTML article nodes and bounded, page-specific PDF passages. The manifest records raw SHA-256, title, retrieval date, revision when available, and the selected text hashes. HTML boilerplate may change. Only an exact release match on selected passages and metadata enables ingestion. A second fetch reproduced the release, including new Indian sources. The WHO workbook uses physical pages 11 and 89. The TB flyer uses page 2. No PDF date was inferred from filenames. No OCR, arbitrary table parsing, general-purpose heading inference or automatic splitting of oversized warnings is attempted. Manual source adapters keep prescribing protocols out of the patient index. Review every proposed change including titles and excerpts before regenerating a lock.

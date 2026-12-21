@@ -1,5 +1,9 @@
 # Research design and dataset card
 
+## Phase 7
+
+[Safety, conversational and provider results](PHASE7.md) · [Frozen annotations](../eval/dialog7.tsv) · [Scoring report](../reports/study7.json) · [Independent review instructions](REVIEW7.md). The 58-passage ranking comparison uses prior development inputs. The new frozen study measures 24 application actions and 16 expected evidence sets. Preserve historical reports and the direct index.
+
 ## Phase 6
 
 [Study design, six research questions and results](PHASE6.md) · [Frozen families](../eval/dialog6.tsv) · [Ranking results](../reports/adaptive6.json) · [Conversation results](../reports/usefulness6.json) · [Safety and provider failures](../reports/resilience6.json) · [Worker replay](../reports/worker6.json)

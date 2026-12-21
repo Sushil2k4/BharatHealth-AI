@@ -2,7 +2,9 @@
 
 Read [the verified status](PROGRESS.md) and check `git status -sb` and `git log -1`. Native service uses port 8000. Do not retry the large Docker build without storage headroom. Keep the original experiment snapshots.
 
-Start with the [Phase 6 limitations](PHASE6.md). Preserve the 5d275dc split and the 22109a2 and 6bde1c1 results. Arrange independent multilingual review of the private claim rows, especially medical qualifiers and simplification. Collect fresh conversation families for broad requests, topic returns, feedback, Tamil inflection and coordinated negatives. Measure natural translation misses, tail latency and memory pressure on private CPU hosts before expanding its use. Keep external composition disabled without eligibility and informed consent.
+Start with [Phase 7](PHASE7.md) and the [review protocol](REVIEW7.md). Keep the 7eeac92 labels and 0d56191 scoring snapshot unchanged. Have clinicians review the fever boundary and direct-spread answers. Use new development families for timing, progression, complications, ordered references, unsupported entities and negation scope. Investigate Tamil semantic drift and compare combined ranking on a fresh split before adopting it. Recheck provider eligibility and billing before any additional live test.
+
+Earlier work includes the [Phase 6 limitations](PHASE6.md). Preserve the 5d275dc split and the 22109a2 and 6bde1c1 results. Arrange independent multilingual review of the private claim rows, especially medical qualifiers and simplification. Collect fresh conversation families for broad requests, topic returns, feedback, Tamil inflection and coordinated negatives. Measure natural translation misses, tail latency and memory pressure on private CPU hosts before expanding its use. Keep external composition disabled without eligibility and informed consent.
 
 Phase 5 findings are in the [historical report](PHASE5.md). Preserve all split assignments and held-out outcomes. Prioritize independent review of negated symptoms and incomplete multi-section responses on new development samples.
 

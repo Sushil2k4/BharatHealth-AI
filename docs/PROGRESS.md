@@ -1,6 +1,10 @@
 # BharatHealth AI implementation tracker
 
-## Current release · Phase 6 · 21 December 2026
+## Current release · Phase 7 · 21 December 2026
+
+[Results and commits](PHASE7.md) · [Failure audit](PHASE7_AUDIT.md) · [Paired replays](PHASE7_CASES.md). Edge verified the critical emergency and 112 action. The 77 safety probes had no misses or false alarms. Frozen action agreement 23/24, complete evidence 13/16 below target. Four live Gemini responses validated, 1,988 tokens, ₹0. Translation remains conditional. Review pending. 58 passages across 14 documents. 210 backend and eight frontend tests passed, plus production build and browser checks.
+
+## Historical release · Phase 6 · 21 December 2026
 
 [Report and reproduction](PHASE6.md) · [Browser evidence](PHASE6_CASES.md) · [Initial audit](PHASE6_ROOT_CAUSE.md)
 

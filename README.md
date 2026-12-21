@@ -2,6 +2,8 @@
 
 **Understand your health, in your language.**
 
+[Phase 7 safety and live results](docs/PHASE7.md) · [23 before-and-after cases](docs/PHASE7_CASES.md) · [Research dashboard](assets/phase7/study.png)
+
 [Phase 6 results](docs/PHASE6.md) · [Browser comparisons](docs/PHASE6_CASES.md) · [Routing audit](docs/PHASE6_ROOT_CAUSE.md) · [Dashboard](assets/phase6/study.png)
 
 [Phase 5 findings](docs/PHASE5.md) · [Translation benchmark](reports/paired5.json) · [Research dashboard](assets/phase5/study.png)

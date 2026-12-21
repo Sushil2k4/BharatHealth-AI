@@ -1,6 +1,6 @@
 # Web architecture and API
 
-The React single page app is built by Vite. FastAPI serves the distribution and JSON on one origin. Tailwind and semantic CSS variables define light and dark themes. Radix provides the mobile dialog. Motion respects reduced motion. The research view lazy-loads Recharts. The keyboard-accessible branch inspector reads only the last response trace. Missing stages show as skipped when a real trace exists. New conversation removes the trace.
+The [Phase 7 precedence and architecture notes](PHASE7.md) cover scope notices, ordered references, conditional CPU translation and variant validation. The React single page app is built by Vite. FastAPI serves the distribution and JSON on one origin. Tailwind and semantic CSS variables define light and dark themes. Radix provides the mobile dialog. Motion respects reduced motion. The research view lazy-loads Recharts. The keyboard-accessible branch inspector reads only the last response trace. Missing stages show as skipped when a real trace exists. New conversation removes the trace.
 
 `src/api.py` owns Pydantic contracts and uses synchronous endpoints with an initialization lock. A single process reuses one CPU encoder, which serializes inference. `src/conversation.py` runs emergency and refusal checks before conversational adjustments. The last answered disease is optional. Safe short anaphora can reuse it, while explicit changes and unresolved references cannot inherit it automatically. A small normalization layer handles informal TB wording, Roman Hindi, sugar and care questions. It can still misinterpret novel terms. `src/pipeline.py` rechecks safety and validates the retrieved topic, warning and exact claim. Direct offline experiments call the underlying pipeline without conversation rewriting.
 
@@ -9,7 +9,7 @@ The React single page app is built by Vite. FastAPI serves the distribution and 
 | GET /api/health | Process status, index loaded flag and configured provider name or null. No inference or key disclosure. |
 | POST /api/chat | JSON with text (1–600 characters), optional language (en, hi, hinglish, ta), optional previous (dengue, malaria, tb, diabetes, fever), optional memory, external boolean default false. |
 | GET /api/library | Release sources and locked passages with translated summaries. |
-| GET /api/report/{filename} | Allowlisted offline results, including adaptive6.json, usefulness6.json, paired5.json, study5.json, guards5.json, phase3.json, emergency.json, summary.json, traces.json, cases.csv, components.json, audit.json and RESULTS.md. |
+| GET /api/report/{filename} | Allowlisted offline results, including study7.json, provider7.json, safety7.json, adaptive6.json, usefulness6.json, paired5.json, study5.json, guards5.json, phase3.json, emergency.json, summary.json, traces.json, cases.csv, components.json, audit.json and RESULTS.md. |
 | GET /openapi.json | Generated service schemas. |
 
 ```json
