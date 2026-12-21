@@ -2,7 +2,9 @@
 
 Read [the verified status](PROGRESS.md) and check `git status -sb` and `git log -1`. Native service uses port 8000. Do not retry the large Docker build without storage headroom. Keep the original experiment snapshots.
 
-Phase 5 findings are in the [current report](PHASE5.md). Preserve all split assignments and held-out outcomes. Prioritize independent review of negated symptoms and incomplete multi-section responses on new development samples.
+Start with the [Phase 6 limitations](PHASE6.md). Preserve the 5d275dc split and the 22109a2 and 6bde1c1 results. Arrange independent multilingual review of the private claim rows, especially medical qualifiers and simplification. Collect fresh conversation families for broad requests, topic returns, feedback, Tamil inflection and coordinated negatives. Measure natural translation misses, tail latency and memory pressure on private CPU hosts before expanding its use. Keep external composition disabled without eligibility and informed consent.
+
+Phase 5 findings are in the [historical report](PHASE5.md). Preserve all split assignments and held-out outcomes. Prioritize independent review of negated symptoms and incomplete multi-section responses on new development samples.
 
 Phase 4 results and outstanding review are in the [evidence report](PHASE4.md). Preserve the split frozen at 77bacac. Arrange independent scoring of the 45 claim rows in `.local/phase4-review.csv`. Obtain separate human-authored scenarios for future iterations. Prioritize fever evidence and test new paraphrases on development data.
 

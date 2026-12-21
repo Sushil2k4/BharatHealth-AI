@@ -1,6 +1,14 @@
 # BharatHealth AI implementation tracker
 
-## Current release · Phase 5
+## Current release · Phase 6 · 21 December 2026
+
+[Report and reproduction](PHASE6.md) · [Browser evidence](PHASE6_CASES.md) · [Initial audit](PHASE6_ROOT_CAUSE.md)
+
+Frozen cases 5d275dc, sources 7458530, provider gate 3de79a2, planner 6ddbb8b, context 01e97b8, development selection 0e2ed9f, retrieval 22109a2, runtime c577d33, simplification 31c0b0f, conversation snapshot 6bde1c1, development refinements 8b0b442, resilience 7f8d0f4, Edge e5bd910 and worker f2334a8.
+
+57 passages in 14 documents. Held-out normalized Recall@3 .7292 on 12 answerable turns. Application agreement 16/22 and complete coverage 6/12. Safety development probes 72/72. CPU worker recovered 3/3 injected misses. Local tests passed for 181 Python and eight frontend tests, production build, Ruff and Edge. No live generation calls or spending. Native app at http://127.0.0.1:8000.
+
+## Historical release · Phase 5
 
 [Report and reproduction](PHASE5.md) · [Browser lab](../assets/phase5/study.png). Model adapter 9210311, paired study ef66d1a, frozen split 1058411, overlay 7ab1d8c, provider validation 71cf1c6, conversation 1bb415d, ranking fcfa2f4, calibration 17070fe, held-out evaluation 1d17fba, safety dd471e6, Roman input f2cde3e, dashboard e04af32, Windows build bc1009a and historical replay 53e0160.
 

@@ -1,5 +1,11 @@
 # Research design and dataset card
 
+## Phase 6
+
+[Study design, six research questions and results](PHASE6.md) · [Frozen families](../eval/dialog6.tsv) · [Ranking results](../reports/adaptive6.json) · [Conversation results](../reports/usefulness6.json) · [Safety and provider failures](../reports/resilience6.json) · [Worker replay](../reports/worker6.json)
+
+The new multi-label experiment and end-to-end replay have different denominators. The ranking test uses 12 answerable turns. Application action agreement includes all 22 test turns. Preserve earlier single-label scores independently. Human review is pending.
+
 ## Phase 5
 
 [Current research and reproduction](PHASE5.md) covers the real IndicTrans2 run, exact retrieval replay, challenge splits, safety ablations and research limitations. Earlier access and experimental status below describe historical releases.

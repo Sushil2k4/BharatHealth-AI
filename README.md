@@ -2,6 +2,8 @@
 
 **Understand your health, in your language.**
 
+[Phase 6 results](docs/PHASE6.md) · [Browser comparisons](docs/PHASE6_CASES.md) · [Routing audit](docs/PHASE6_ROOT_CAUSE.md) · [Dashboard](assets/phase6/study.png)
+
 [Phase 5 findings](docs/PHASE5.md) · [Translation benchmark](reports/paired5.json) · [Research dashboard](assets/phase5/study.png)
 
 [Phase 4 findings](docs/PHASE4.md) · [Nine browser examples](docs/PHASE4_CASES.md) · [Side-by-side comparison](assets/phase4/D.png)
@@ -55,7 +57,7 @@ flowchart LR
  V --> O[Localized response with warning]
 ```
 
-The browser keeps ten turns in memory. Only the immediately preceding answered topic can carry over. Gemini is the default external provider. Only vocabulary-checked single-section educational questions on the private loopback server support opt-in developer experiments. The provider receives a topic, language, public excerpts and localized facts. Free-form questions remain with the app. See [configuration and terms](docs/DEPLOYMENT.md#optional-developer-experiments). The default path selects a localized summary bound to a verified passage. Explore conditions, filter the evidence library or inspect sanitized traces without disabling safety checks. [API and architecture](docs/API.md) · [Safety and limitations](docs/SAFETY.md) · [Source manifest](data/manifest.json).
+The browser keeps ten turns in memory. Only bounded metadata such as topic labels and public evidence IDs can carry over to the local server. External research mode requires `BH_DEVELOPER_MODE=free-research` and explicit opt-in under Trust & safety. Gemini is the default external provider. Only vocabulary-checked single-section educational questions on the private loopback server support opt-in developer experiments. The provider receives a topic, language, public excerpts and localized facts. Free-form questions remain with the app. See [configuration and terms](docs/DEPLOYMENT.md#optional-developer-experiments). The default path selects a localized summary bound to a verified passage. Explore conditions, filter the evidence library or inspect sanitized traces without disabling safety checks. [API and architecture](docs/API.md) · [Safety and limitations](docs/SAFETY.md) · [Source manifest](data/manifest.json).
 
 ## What we measured
 
