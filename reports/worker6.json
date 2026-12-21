@@ -1,0 +1,35 @@
+{
+  "initial_miss": "injected",
+  "rows": [
+    {
+      "language": "hi",
+      "matched": true,
+      "retrieval_route": "translation_fallback",
+      "reformulated": true,
+      "translation": "cold",
+      "translation_ms": 15657.24,
+      "embedding_ms": 1160.0628999294713,
+      "search_ms": 37.74539998266846
+    },
+    {
+      "language": "ta",
+      "matched": true,
+      "retrieval_route": "translation_fallback",
+      "reformulated": true,
+      "translation": "warm",
+      "translation_ms": 1942.09,
+      "embedding_ms": 270.27340000495315,
+      "search_ms": 2.8321000281721354
+    },
+    {
+      "language": "hinglish",
+      "matched": true,
+      "retrieval_route": "translation_fallback",
+      "reformulated": true,
+      "translation": "warm",
+      "translation_ms": 2515.97,
+      "embedding_ms": 278.64819997921586,
+      "search_ms": 1.8782999832183123
+    }
+  ]
+}
