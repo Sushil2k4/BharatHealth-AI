@@ -44,7 +44,7 @@ INABILITY = re.compile(
     r"|\b(?:not|isn['’]?t) breathing\b"
 )
 CHEST = (
-    r"\b(?:chest|seen[ae]|sin[ae]|chh?ati|chhaati|सीने|छाती)\s*(?:(?:mein|mai?n?|me|m|में|मे|ke beech|is|bahut|tez|severe|kaafi)\s+){0,3}(?:pain|dard|दर्द|दबाव|jalan|pressure|tightness|hurts?|discomfort)"
+    r"\b(?:chest|seen[ae]|sin[ae]|chh?ati|chhaati|सीने|छाती)\s*(?:(?:mein|mai?n?|me|m|में|मे|ke beech|is|bahut|tez|तेज|तेज़|बहुत|गंभीर|severe|kaafi)\s+){0,3}(?:pain|dard|दर्द|दबाव|jalan|pressure|tightness|hurts?|discomfort)"
     r"|(?:pain|pressure|tightness|दर्द) (?:in )?(?:my |the |his |her )?(?:chest|seene|सीने)"
     r"|(?:நெஞ்சு|மார்பு|மார்பில்|நெஞ்சில்)\s*(?:கடும் |கடுமையான )?வலி"
     r"|\b(?:breathing|breath) (?:issue|problem|difficulty|trouble)s?"

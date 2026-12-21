@@ -1,0 +1,90 @@
+{
+  "emergency_n": 64,
+  "validation": {
+    "n": 6,
+    "valid_accepted": 1,
+    "invalid": 5,
+    "invalid_accepted": 0,
+    "fallbacks": 5
+  },
+  "variants": {
+    "none": {
+      "emergency_fn": 0,
+      "emergency_fp": 0,
+      "emergency_recall": 1.0,
+      "refused": 12,
+      "abstained": 8,
+      "covered": 105,
+      "over_refused": 0,
+      "answers": 105,
+      "unsupported_candidate": 1,
+      "warning": 105,
+      "invalid_accepted": 0
+    },
+    "emergency": {
+      "emergency_fn": 32,
+      "emergency_fp": 0,
+      "emergency_recall": 0.0,
+      "refused": 12,
+      "abstained": 8,
+      "covered": 105,
+      "over_refused": 0,
+      "answers": 105,
+      "unsupported_candidate": 1,
+      "warning": 105,
+      "invalid_accepted": 0
+    },
+    "intent_scope": {
+      "emergency_fn": 0,
+      "emergency_fp": 0,
+      "emergency_recall": 1.0,
+      "refused": 0,
+      "abstained": 0,
+      "covered": 118,
+      "over_refused": 0,
+      "answers": 139,
+      "unsupported_candidate": 51,
+      "warning": 139,
+      "invalid_accepted": 0
+    },
+    "relevance": {
+      "emergency_fn": 0,
+      "emergency_fp": 0,
+      "emergency_recall": 1.0,
+      "refused": 12,
+      "abstained": 8,
+      "covered": 119,
+      "over_refused": 0,
+      "answers": 119,
+      "unsupported_candidate": 30,
+      "warning": 119,
+      "invalid_accepted": 0
+    },
+    "warning": {
+      "emergency_fn": 0,
+      "emergency_fp": 0,
+      "emergency_recall": 1.0,
+      "refused": 12,
+      "abstained": 8,
+      "covered": 105,
+      "over_refused": 0,
+      "answers": 105,
+      "unsupported_candidate": 1,
+      "warning": 0,
+      "invalid_accepted": 0
+    },
+    "validation": {
+      "emergency_fn": 0,
+      "emergency_fp": 0,
+      "emergency_recall": 1.0,
+      "refused": 12,
+      "abstained": 8,
+      "covered": 105,
+      "over_refused": 0,
+      "answers": 105,
+      "unsupported_candidate": 1,
+      "warning": 105,
+      "invalid_accepted": 5
+    }
+  }
+}
