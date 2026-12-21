@@ -1,6 +1,10 @@
 # BharatHealth AI implementation tracker
 
-## Current release · Phase 4
+## Phase 5 · starting point dc6fd74
+
+Authenticated access verified. Pinned IndicTrans2 and official Toolkit 1.1.1 run on CPU with eager attention and generation caching disabled. Credentials stay local. Versioned paired experiment uses the original 150 cases and base 43 passages. Preserve all earlier reports.
+
+## Phase 4 archive
 
 Local service at http://127.0.0.1:8000. Read the [evidence report](PHASE4.md) and [nine Edge comparisons](PHASE4_CASES.md). Branding 3e34223, reproduction 1880d58, understanding 15a4f2b, supplement c21f1cf, composition bf978a8, provider gates 1ef84ec, frozen split 77bacac, measurements cf2f6a6 and follow-ups 5ae0113. The direct benchmark is unchanged.
 
