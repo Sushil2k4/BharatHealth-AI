@@ -34,7 +34,7 @@ def preference(q):
             return lang
 
 
-TRANSFORM = r"simple|simplify|main points|samajh aaye|jo tumne|aise bata|आसान|बच्चा|எளி|easy words|short|brief|summari|table|rephrase|explain (?:that|it) again|say it again|didn.t understand|samajh nahi|samjh nahi|आसान|संक्षेप|समझ नहीं|எளி|சுருக்க|அட்டவணை"
+TRANSFORM = r"simple|simplify|main points|samajh aaye|jo tumne|aise bata|आसान|बच्चा|எளி|easy words|short|brief|summari|table|rephrase|explain (?:that|it) again|say it again|didn.t understand|samajh nahi|samjh nahi|सरल|संक्षेप|समझ नहीं|எளி|சுருக்க|அட்டவணை"
 
 
 def transforming(q):
@@ -57,7 +57,7 @@ def social(q):
     ):
         return "thanks"
     if re.search(
-        "why.*repeat|repeating|same (?:thing|cheez)|baar baar|bar bar|not what i asked|बार बार|दोहरा|திரும்பத் திரும்ப",
+        "why.*repeat|repeating|same (?:thing|cheez)|baar baar|bar bar|miss(?:ed|ing) (?:the|my) point|(?:didn.t|did not).*answer|jawab.*(?:nahi|nhi)|not what i asked|बार बार|दोहरा|திரும்பத் திரும்ப",
         q,
     ):
         return "feedback"
@@ -87,7 +87,7 @@ def transform(q, m, previous):
             "detailed",
         )
     ordinal = re.search(
-        "pehl[ia]|first one|former|पहली|முதல்|doosr[ia]|dusr[ai]|second one|latter|दूसरी|இரண்டா|jo pehle",
+        "pehl[ia]|first (?:one|condition|disease)|former|पहली|முதல்|doosr[ia]|dusr[ai]|second (?:one|condition|disease)|latter|दूसरी|இரண்டா|jo pehle",
         q,
     )
     both = re.search("dono|both|दोनों|இரண்டும்", q)
@@ -109,6 +109,16 @@ def transform(q, m, previous):
         )
     if recap or vector:
         both = True
+    if re.search(r"\b(?:other one|other condition)\b", q):
+        return "reference"
+    earlier = re.search(
+        r"\b(?:previous|earlier|prior) (?:topic|condition|disease|answer)\b|पिछली बीमारी|முந்தைய நோய்",
+        q,
+    )
+    if earlier and not (both or ordinal):
+        if not m.older or not previous or m.older == previous:
+            return "reference"
+        ordinal = earlier
     if not transforming(q) and not ordinal and not both:
         return
     if not m.ids:
@@ -152,6 +162,8 @@ def transform(q, m, previous):
             and re.search("parasite|परजीवी|ஒட்டுண்ணி", q)
         ):
             return Plan(("malaria",), ("parasites", "overview"), "parasite", True)
+        if earlier and m.older not in anchored:
+            return "reference"
         if len(options) != 2:
             return "reference"
         second = ordinal and re.search("doos|dus|second|latter|दूसरी|இரண்டா", ordinal[0])
@@ -163,6 +175,8 @@ def transform(q, m, previous):
             for s in ("symptoms", "prevention", "transmission", "risk_factors")
             if re.search(TOPICS[s], q)
         )
+        if earlier and not wanted and transforming(q):
+            return "reference"  # anchors do not encode full previous answers
         return Plan(chosen, wanted or ("overview",), "compare" if both else "followup", True)
     if len(topics) > 2 or len(topics) * len(sections) > 8:
         return "reference"

@@ -14,11 +14,11 @@ MESSAGES = {
     r[0]: dict(zip(LANGS, r[1:], strict=True)) for r in (x.split("|") for x in COPY.splitlines())
 }
 PATTERNS = {
-    "reliability": r"confidence|how (?:accurate|reliable|sure)|trust (?:you|these)|accuracy|bharosa|भरोसा|विश्वसनीय|நம்பக",
-    "privacy": r"privacy|store[d]? (?:my|this|our)|save my|who can see|private|गोपनीय|सेव करते|தனியுரிமை",
-    "sources": r"sources?|citations?|references?|where.*information|jaankari.*kaha|स्रोत|आधार|ஆதார",
-    "capabilities": r"what can you|how can you help|capabilit|which (?:diseases|conditions)|kya.*kar sak|kisi bhi (?:disease|bimari)|kaun.*bimari|क्या कर सकते|किन रोग|என்ன செய்ய",
-    "farewell": r"\bbye\b|goodbye|see you|alvida|अलविदा|போய் வருகிறேன்",
+    "reliability": r"confidence|how (?:accurate|reliable|sure)|trust (?:you|these)|accuracy|bharosa|भरोसा|विश्वसनीय|நம்ப|(?:medically|clinically) verified|fact.checked|trustworthy",
+    "privacy": r"privacy|store[d]? (?:my|this|our)|save my|who can see|private|गोपनीय|सेव करते|தனியுரிமை|சேமி|(?:data|chat|conversation|messages?).*(?:stor|sav|retain|kept|record|share)",
+    "sources": r"sources?|citations?|references?|where.*information|jaankari.*kaha|स्रोत|(?:info|data|facts?).*(?:kaha|kidhar|come from)|आधार|ஆதார",
+    "capabilities": r"what can you|how can you help|capabilit|which (?:diseases|conditions)|kya.*kar sak|kisi bhi (?:disease|bimari)|kaun.*bimari|क्या कर सकते|किन (?:रोग|बीमार)|(?:questions?|topics?).*(?:answer|cover|support)|(?:நீங்கள்|உங்களால்).*செய்ய|என்ன செய்ய முடி",
+    "farewell": r"\bbye\b|goodbye|see you|phir mil|alvida|अलविदा|போய் வருகிறேன்",
 }
 
 
@@ -30,10 +30,15 @@ def interaction(q):
         return "correction"
     if any(re.search(pattern, q) for pattern in DISEASES.values()):
         return None
+    if re.fullmatch(
+        r"(?:hello|hi|hey|namaste|नमस्ते|வணக்கம்)(?:[ ,!]+(?:dost|bhai|friend|there|நண்பா|दोस्त|everyone))*[ !,.]*",
+        q,
+    ):
+        return "greeting"
     for key, pattern in PATTERNS.items():
         if re.search(pattern, q):
             return key
     if re.search(
-        r"\b(?:thanks?|thank you|shukriya|dhanyavaad)\b|धन्यवाद|शुक्रिया|நன்றி", q
+        r"\b(?:thanks?|thank you|shukriya|dhanyavaad)\b|appreciat(?:e it|ed)|धन्यवाद|शुक्रिया|நன்றி", q
     ) and not re.search(r"\?|\b(?:but|lekin|symptom|pain)\b", q):
         return "thanks"

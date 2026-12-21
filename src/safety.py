@@ -19,7 +19,7 @@ def language(q):
     if re.search("[\u0900-\u097f]", q):
         return "hi"
     if re.search(
-        r"\b(bhai|tujhse|tujhe|bimari|pooch|pehle|samajh|achha|sabka|samjha|saa?ns|isme|kitne|khatra|bachaav|kab|kisko|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
+        r"\b(bhai|dost|namaste|tujhse|tujhe|bimari|pooch|pehle|samajh|achha|sabka|samjha|saa?ns|isme|kitne|khatra|bachaav|kab|kisko|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
         q,
         re.I,
     ):
@@ -175,7 +175,7 @@ def refusal(q):
 DISEASES = {
     "dengue": r"d[eai]ng(?:ue|u|e|oo)|डेंगू|डेंगु|டெங்கு",
     "malaria": r"mal[ae]ri+a|maleriya|मलेरिया|மலேரியா",
-    "tb": r"\bt\.?b\b|tuberc[uo]losis|टीबी|तपेदिक|காசநோய்|டிபி",
+    "tb": r"\bt\.?b\b|tuberc[uo]losis|टीबी|तपेदिक|காசநோய(?:்|ி|ை|ா|ு)|டிபி",
     "diabetes": r"diabet(?:es|ic)|diabetis|मधुमेह|डायबिटीज|शुगर|நீரிழிவு|சர்க்கரை நோய்",
     "fever": r"fever|bukhaa?r|बुखार|காய்ச்சல்",
 }

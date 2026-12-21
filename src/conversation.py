@@ -27,6 +27,7 @@ FOLLOW = r"(?:and |aur |और |அது |அதன் )?(?:(?:how long|when sh
 # Only public condition labels can appear in a scope notice.
 OUTSIDE = {
     "common cold": r"\bcommon cold\b|\bsardi\b|zukam|जुकाम|सर्दी|சளி",
+    "eczema": r"\beczema\b",
     "cancer": r"\bcancer\b|कैंसर|புற்றுநோய்",
     "asthma": r"\basthma\b|दमा|ஆஸ்துமா",
     "COVID-19": r"\bcovid(?:[ -]?19)?\b|कोविड|கோவிட்",
@@ -92,7 +93,9 @@ def converse(
             "clarify",
             category.upper(),
             lang,
-            reply(category, lang) if category == "thanks" else conversational[category][lang],
+            reply(category, lang)
+            if category == "thanks"
+            else conversational["capabilities" if category == "greeting" else category][lang],
             trace=trace,
         )
     outside = [key for key, pattern in OUTSIDE.items() if re.search(pattern, low)]
@@ -166,10 +169,32 @@ def converse(
         return message("capabilities", "clarify")
     if not any(re.search(p, low) for p in DISEASES.values()):
         kind = social(low)
+        if (
+            not kind
+            and not memory
+            and re.fullmatch(
+                r"(?:please )?(?:summari[sz]e|simplify|translate|rephrase|shorter|more|संक्षेप में|சுருக்கமாக)[ !?.]*",
+                low,
+            )
+        ):
+            kind = "reference"
         if not kind and memory:
             if (transforming(low) or re.search("main points|sabka", low)) and not preference(low):
                 lang = selected or (detected if detected != "en" else memory.language) or detected
             kind = transform(low, memory, previous)
+        if (
+            not kind
+            and not previous
+            and re.search(
+                r"\b(?:that|this|it|other one|former|latter|iska|uska|isse|uske)\b|इसका|उसका|அதை|அதன்",
+                low,
+            )
+            and (
+                transforming(low)
+                or re.search(r"mean|matlab|which|what about|explain|मतलब|பொருள்", low)
+            )
+        ):
+            kind = "reference"
         if isinstance(kind, str):
             return Result(
                 "clarify",
@@ -265,6 +290,18 @@ def converse(
         context_used=resolved,
         reformulated=q != normalize(text) or bool(r.trace.get("expanded")),
     )
+    if r.reason == "MISSING_TOPIC" and len(named) == 1:
+        label = {"tb": "TB", "diabetes": "Type 2 diabetes"}.get(named[0], named[0].capitalize())
+        r.text = (
+            label
+            + " · "
+            + [
+                "Would you like symptoms, prevention or warning signs?",
+                "लक्षण, बचाव या खतरे के संकेत जानना चाहते हैं?",
+                "Lakshan, bachav ya warning signs ke baare mein jaanna hai?",
+                "அறிகுறிகள், தடுப்பு அல்லது எச்சரிக்கை அறிகுறிகள் பற்றி அறிய விரும்புகிறீர்களா?",
+            ][LANGS.index(lang)]
+        )
     if r.reason == "OUT_OF_SCOPE":
         r.text = MESSAGES["unsupported"][lang]
     elif r.reason in {

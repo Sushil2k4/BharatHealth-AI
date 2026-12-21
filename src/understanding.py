@@ -141,7 +141,7 @@ def resolve(raw, previous=None):
         and previous in DISEASES
         and bool(
             re.fullmatch(
-                r"(?:aur |and |और |அதன் )?(?:isse|iske|isme|yeh?|it[s]? |how (?:can|does)|bachne|bachav|prevention|symptoms|lakshan|detail|what about prevention|इसके|इससे|बचाव|लक्षण|அது|அதன்|தடுப்பு|அறிகுறி|விரிவ).{0,58}",
+                r"(?:aur |and |और |அதன் )?(?:isse|iske|isme|yeh?|it[s]? |how (?:can|does)|bachne|bachav|prevention|symptoms|lakshan|detail|what about prevention|इसके|इससे|बचाव|लक्षण|அது|அதை|அதன்|தடுப்பு|அறிகுறி|விரிவ).{0,58}",
                 q,
             )
         )
@@ -235,7 +235,10 @@ def resolve(raw, previous=None):
     ):
         return combined(("daily_care", "complications"), "care", "detailed")
     if d == "diabetes":
-        if re.search("contagious|catch it|infectious|chhoot|phail|failta|संक्रामक|फैल|பரவ|தொற்று", q):
+        if re.search(
+            "contagious|catch (?:it|(?:type ?2 )?diabetes)|infectious|chhoot|phail|failta|संक्रामक|फैल|பரவ|தொற்று",
+            q,
+        ):
             return Plan(topics, ("noncommunicable", "risk_factors"), "spread", context)
         if re.search("meetha|mitha|sweets|eating sugar|मीठा|இனிப்பு", raw.casefold()):
             return Plan(topics, ("risk_factors", "prevention"), "sweets", context)
