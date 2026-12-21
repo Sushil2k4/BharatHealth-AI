@@ -196,6 +196,16 @@ def ask(raw, get_index, selected=None, external=False, throttled=False, *, expan
         ):
             stages["validation"] = "failed"
             return finish("abstain", "UNSUPPORTED")
+        if (
+            expand
+            and d == "dengue"
+            and section == "when_to_seek_help"
+            and re.search("warn|sign|danger|khatre|खतर|चेतावनी|அறிகுறி|எச்சரிக்கை", low)
+        ):
+            from src.warnings8 import detailed_warning
+
+            full = detailed_warning(warning.chunk, lang)
+            return finish("answer", "VERIFIED_SECTION", full, full, [warning])
         refs = used if best.chunk.id == warning.chunk.id else [*used, warning]
         trace["sources"] = [h.chunk.source_id for h in refs]
         return finish("answer", "VERIFIED_SECTION", body, claim(warning.chunk, lang), refs)

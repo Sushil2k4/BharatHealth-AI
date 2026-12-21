@@ -68,7 +68,7 @@ export function Education({ r }: { r: Answer }) {
     ) : (
       <span aria-label="No comparable section">—</span>
     );
-  const compare = r.trace.intent === "compare" || r.trace.depth === "table";
+  const compare = r.trace.intent === "compare" || r.trace.intent === "recap" || r.trace.depth === "table";
   const topics = Array.from(new Set(blocks.map((b) => b.disease)));
   const sections = Array.from(new Set(blocks.map((b) => b.section)));
   return (

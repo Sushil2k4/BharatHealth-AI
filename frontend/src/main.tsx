@@ -129,7 +129,7 @@ function Reply({ r }: { r: Answer }) {
           )
         )}
         {r.warning && !r.blocks?.length && (
-          <div className="warning">
+          <div className="warning whitespace-pre-line">
             <strong>
               <TriangleAlert size={16} />
               {r.heading}

@@ -149,7 +149,7 @@ export function downloadTranscript(turns: Turn[]) {
 
 export function topic(turns: Turn[]) {
   const last = turns.at(-1)?.r;
-  return last?.action === "answer" && last.trace?.intent !== "compare"
+  return last?.action === "answer" && !["compare","recap"].includes(last.trace?.intent ?? "")
     ? last.citations[0]?.chunk.disease
     : undefined;
 }

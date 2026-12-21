@@ -82,6 +82,19 @@ def converse(
         if r.reason == "DIAGNOSIS_REQUEST":
             r.text = MESSAGES["diagnosis"][lang]
         return r
+    from src.interaction import interaction, MESSAGES as conversational
+
+    category = interaction(low)
+    if category:
+        trace = early_trace(detected, category.upper(), "clarify")
+        trace.update(intent=category, eligibility="local_only")
+        return Result(
+            "clarify",
+            category.upper(),
+            lang,
+            reply(category, lang) if category == "thanks" else conversational[category][lang],
+            trace=trace,
+        )
     outside = [key for key, pattern in OUTSIDE.items() if re.search(pattern, low)]
     if outside:
         from src.understanding import PERSONAL, Plan, COMPARE
@@ -104,6 +117,16 @@ def converse(
                 + "."
             )
             if supported and len(supported) <= 2 and not personal:
+                if re.search(COMPARE, low):
+                    note += (
+                        " "
+                        + [
+                            "I can only explain the covered topic. A full comparison is unavailable.",
+                            "पूरी तुलना उपलब्ध नहीं है। सिर्फ उपलब्ध विषय की जानकारी दे सकता हूँ।",
+                            "Puri tulna nahi kar sakta. Sirf covered topic samjha sakta hoon.",
+                            "முழுமையாக ஒப்பிட முடியாது. ஆதாரம் உள்ள தலைப்பை மட்டும் விளக்குகிறேன்.",
+                        ][LANGS.index(lang)]
+                    )
                 plan = resolve(cleaned, None)
                 if not plan and not re.search(
                     r"treat|cure|remedy|vaccine|pregnan|children", cleaned
@@ -144,8 +167,8 @@ def converse(
     if not any(re.search(p, low) for p in DISEASES.values()):
         kind = social(low)
         if not kind and memory:
-            if transforming(low) and not preference(low):
-                lang = selected or memory.language or detected
+            if (transforming(low) or re.search("main points|sabka", low)) and not preference(low):
+                lang = selected or (detected if detected != "en" else memory.language) or detected
             kind = transform(low, memory, previous)
         if isinstance(kind, str):
             return Result(

@@ -34,7 +34,7 @@ def preference(q):
             return lang
 
 
-TRANSFORM = r"simple|simplify|easy words|short|brief|summari|table|rephrase|explain (?:that|it) again|say it again|didn.t understand|samajh nahi|samjh nahi|आसान|संक्षेप|समझ नहीं|எளி|சுருக்க|அட்டவணை"
+TRANSFORM = r"simple|simplify|main points|samajh aaye|jo tumne|aise bata|आसान|बच्चा|எளி|easy words|short|brief|summari|table|rephrase|explain (?:that|it) again|say it again|didn.t understand|samajh nahi|samjh nahi|आसान|संक्षेप|समझ नहीं|எளி|சுருக்க|அட்டவணை"
 
 
 def transforming(q):
@@ -90,7 +90,25 @@ def transform(q, m, previous):
         "pehl[ia]|first one|former|पहली|முதல்|doosr[ia]|dusr[ai]|second one|latter|दूसरी|இரண்டா|jo pehle",
         q,
     )
-    both = re.search("in dono|both of|दोनों|இரண்டும்", q)
+    both = re.search("dono|both|दोनों|இரண்டும்", q)
+    recap = re.search("sabka|all of|everything so far|सभी|எல்லாம்", q) and re.search(
+        "summary|summari|सार|சுருக்க", q
+    )
+    vector = re.search("mach+h?|mosquito|मच्छर|கொசு", q) and re.search("pehl|earlier|पहले|முந்தைய", q)
+    if (
+        previous == "dengue"
+        and re.search("serious|severe|danger|gambhir", q)
+        and not re.search("mujhe|mere|my |i have", q)
+    ):
+        warning = bool(re.search("pata|sign|situation|kab|recognize", q))
+        return Plan(
+            ("dengue",),
+            ("course",) if warning else ("course", "risk_factors"),
+            "warning_detail" if warning else "severity",
+            True,
+        )
+    if recap or vector:
+        both = True
     if not transforming(q) and not ordinal and not both:
         return
     if not m.ids:
@@ -105,8 +123,16 @@ def transform(q, m, previous):
             for c in [*load(), *load_extra()]
             if c.source_id != "flu" and c.disease in DISEASES
         }
+        anchored = tuple(dict.fromkeys(chunks[i].disease for i in m.anchors))
         facts = [chunks[i] for i in m.ids if chunks[i].section != "when_to_seek_help"]
     except (ValueError, KeyError, OSError):
+        return "reference"
+    if recap and anchored:
+        return Plan(anchored, ("overview",), "recap", True, "short")
+    if vector:
+        chosen = tuple(d for d in anchored if d in ("dengue", "malaria"))
+        if len(chosen) == 2 and re.search("prevent|bach|बचाव|தட", q):
+            return Plan(chosen, ("prevention",), "compare", True)
         return "reference"
     if not facts:
         return "reference"
@@ -120,10 +146,18 @@ def transform(q, m, previous):
             if len(topics) == 2
             else tuple(dict.fromkeys(t for t in (m.older, previous) if t))
         )
+        if (
+            both
+            and set(options) == {"malaria", "dengue"}
+            and re.search("parasite|परजीवी|ஒட்டுண்ணி", q)
+        ):
+            return Plan(("malaria",), ("parasites", "overview"), "parasite", True)
         if len(options) != 2:
             return "reference"
         second = ordinal and re.search("doos|dus|second|latter|दूसरी|இரண்டா", ordinal[0])
         chosen = options if both else (options[int(bool(second))],)
+        if both and re.search("simple|आसान|எளி", q):
+            return Plan(chosen, ("overview",), "compare", True, "simple")
         wanted = tuple(
             s
             for s in ("symptoms", "prevention", "transmission", "risk_factors")
@@ -146,9 +180,12 @@ def transform(q, m, previous):
                 if extra
                 else "exhausted"
             )
-    short = re.search(r"short|brief|summari|संक्षेप|சுருக்க", q)
+    short = re.search(r"main points|short|brief|summari|संक्षेप|சுருக்க", q)
     depth = "table" if re.search(r"table|तालिका|அட்டவணை", q) else "short" if short else m.depth
-    if re.search(r"simple|simplify|easy|आसान|सरल|எளி|understand|samajh", q) and depth != "table":
+    if (
+        re.search(r"simple|simplify|easy|आसान|सरल|எளி|understand|बच्चा|samajh", q)
+        and depth != "table"
+    ):
         depth = "simple"
     if depth == "simple" and len(topics) == 2 and len(sections) > 2:
         sections = (

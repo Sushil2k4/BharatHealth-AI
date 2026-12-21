@@ -24,7 +24,7 @@ class Plan:
         from typing import get_args
 
         if (
-            len(self.topics) > 2
+            len(self.topics) > (5 if self.intent == "recap" else 2)
             or len(set(self.topics)) != len(self.topics)
             or not set(self.topics) <= DISEASES.keys()
         ):
@@ -173,6 +173,39 @@ def resolve(raw, previous=None):
                 return Plan(topics, primary + extra, "multiple", context, "detailed")
         return Plan(topics, primary, intent, context, depth)
 
+    if d == "diabetes":
+        if re.search("long.term|long run|untreated|manage nahi|complication|लंबे समय|दीर्घ|சிக்கல்", q):
+            return combined(("long_term", "outcomes"), "complications")
+        if re.search("always|hamesha|हमेशा|எப்போதும்", q) and re.search(TOPICS["symptoms"], q):
+            return Plan(topics, ("asymptomatic", "symptoms"), "not_always")
+    if (
+        d == "fever"
+        and re.search("viral|वायरल|வைரஸ்", q)
+        and re.search("bacter|symptom|lakshan|लक्षण|அறிகுறி", q)
+    ):
+        return Plan(topics, ("febrile_syndrome",), "fever_boundary")
+    if d == "tb" and re.search("lungs?|pheph|फेफ|நுரையீர", q) and re.search("only|sirf|ही|மட்டும்", q):
+        return Plan(topics, ("progression",), "organs")
+    if d == "malaria" and re.search("relaps|again|come back|dobar|dubar|phir|दोबारा|மீண்டும்", q):
+        return Plan(topics, ("relapse",), "relapse")
+    if d == "dengue":
+        if re.search("kis samay|किस समय|कब काट|what time|when do|எப்போது", q) and re.search(
+            "mach|mosquito|मच्छर|கொசு", q
+        ):
+            return Plan(topics, ("biting", "bite_protection"), "timing")
+        if re.search("serious|dangerous|severe|gambhir|गंभीर|தீவிர", q) and not re.search(
+            "warning|signs|symptom|risk factor", q
+        ):
+            return Plan(topics, ("course", "risk_factors"), "severity", context)
+    if (
+        re.search("baare|bare me|बारे|பற்றி", q)
+        and not re.search(DETAIL, q)
+        and not any(
+            re.search(TOPICS[k], q)
+            for k in ("symptoms", "transmission", "prevention", "risk_factors")
+        )
+    ):
+        return Plan(topics, ("overview", "symptoms"), "overview")
     if d == "tb" and re.search(
         "latent|inactive|active tb|dormant|supt|सुप्त|सक्रिय|மறைநிலை|செயலில்", q
     ):

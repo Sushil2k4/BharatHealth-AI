@@ -47,6 +47,8 @@ def educate(plan, index, lang, detected):
         )
         return Result(action, reason, lang, text, warning, refs or [], trace, blocks or [])
 
+    if plan.intent == "fever_boundary" and not index:
+        return done("abstain", "UNSPECIFIED_FEVER", copy("boundary", lang))
     if plan.intent == "cold_info":
         return done("abstain", "COLD_EDUCATION", copy("cold_info", lang))
     if not plan.topics:
@@ -55,7 +57,12 @@ def educate(plan, index, lang, detected):
         (d, s)
         for s in plan.sections
         for d in plan.topics
-        if not (d == "diabetes" and s == "transmission" or d == "fever" and s != "overview")
+        if not (
+            d == "diabetes"
+            and s == "transmission"
+            or d == "fever"
+            and s not in ("overview", "febrile_syndrome")
+        )
     ]
     missing = list(plan.missing) + [
         s for d in plan.topics for s in plan.sections if (d, s) not in pairs
@@ -111,6 +118,20 @@ def educate(plan, index, lang, detected):
 
         def render(chunk):
             if (
+                chunk.section == "when_to_seek_help"
+                and chunk.disease == "dengue"
+                and (
+                    plan.intent == "warning_detail"
+                    or (
+                        plan.intent == "detail"
+                        and chunk.id == "dengue_when_to_seek_help_67c3d9687fcf"
+                    )
+                )
+            ):
+                from src.warnings8 import detailed_warning
+
+                return detailed_warning(chunk, lang)
+            if (
                 plan.intent == "duration_transform"
                 and chunk.disease == "dengue"
                 and chunk.section == "symptoms"
@@ -140,7 +161,7 @@ def educate(plan, index, lang, detected):
 
         def join(parts):
             return "\n\n".join(
-                (b["disease"].upper() + " · " if plan.intent == "compare" else "")
+                (b["disease"].upper() + " · " if plan.intent in ("compare", "recap") else "")
                 + b["text"]
                 + " ["
                 + str(b["source"])
@@ -149,6 +170,28 @@ def educate(plan, index, lang, detected):
             )
 
         intro = copy(plan.intent, lang) if plan.intent in ("compare", "sweets") else ""
+        if plan.intent in ("not_always", "organs") and not missing:
+            intro = (
+                ["Not always. [1]", "हमेशा नहीं। [1]", "Hamesha nahi. [1]", "எப்போதும் இல்லை. [1]"]
+                if plan.intent == "not_always"
+                else [
+                    "No, other organs can be affected too. [1]",
+                    "नहीं, दूसरे अंग भी प्रभावित हो सकते हैं। [1]",
+                    "Nahi, TB doosre angon par bhi asar kar sakti hai. [1]",
+                    "இல்லை, மற்ற உறுப்புகளும் பாதிக்கப்படலாம். [1]",
+                ]
+            )[LANGS.index(lang)]
+        if plan.intent == "parasite":
+            intro = ["Malaria. [1]", "मलेरिया। [1]", "Malaria. [1]", "மலேரியா. [1]"][
+                LANGS.index(lang)
+            ]
+        if plan.intent == "severity" and not missing:
+            intro = [
+                "Most cases are mild or have no symptoms. Severe disease can be life-threatening. [1]",
+                "अक्सर लक्षण हल्के होते हैं या नहीं होते। गंभीर डेंगू जानलेवा हो सकता है। [1]",
+                "Har kisi ko severe dengue nahi hota. Lekin jab dengue gambhir ho, toh jaan ka khatra ho sakta hai. [1]",
+                "எல்லோருக்கும் கடுமையான டெங்கு வராது. கடுமையானால் உயிருக்கு ஆபத்து ஏற்படலாம். [1]",
+            ][LANGS.index(lang)]
         if plan.intent == "infection":
             intro = (
                 [
@@ -194,7 +237,7 @@ def educate(plan, index, lang, detected):
                 + ", ".join(s.replace("_", " ") for s in trace["missing"])
                 + "."
             )
-        if "fever" in plan.topics:
+        if "fever" in plan.topics and plan.intent != "fever_boundary":
             intro += " " + copy("boundary", lang)
         trace["introduction"] = intro
         return done(

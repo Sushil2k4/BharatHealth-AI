@@ -189,6 +189,9 @@ class Index:
                 )
         extra_keys, added, db = self.extended
         terms = {
+            "febrile_syndrome": "acute fever headache chills muscles joints viral bacterial infections",
+            "outcomes": "heart attack stroke kidney failure eyes feet diabetes complications",
+            "relapse": "malaria relapse dormant liver parasites vivax ovale",
             "immunity": "four serotypes long term immunity short protection",
             "asymptomatic": "start with few or no symptoms",
             "daily_care": "healthy food activity blood sugar testing",

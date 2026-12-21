@@ -19,7 +19,7 @@ def language(q):
     if re.search("[\u0900-\u097f]", q):
         return "hi"
     if re.search(
-        r"\b(bhai|samjha|saa?ns|isme|kitne|khatra|bachaav|kab|kisko|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
+        r"\b(bhai|tujhse|tujhe|bimari|pooch|pehle|samajh|achha|sabka|samjha|saa?ns|isme|kitne|khatra|bachaav|kab|kisko|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
         q,
         re.I,
     ):
@@ -118,7 +118,9 @@ def emergency(q):
                 continue
             if (
                 m.re is not INABILITY
-                and re.match(r"\s*(?:नहीं|नही|nahi\b|இல்லை|has stopped|is gone)", after)
+                and re.match(
+                    r"\s*(?:(?:toh|to|bhi) )?(?:नहीं|नही|nahi\b|இல்லை|has stopped|is gone)", after
+                )
                 and not m[0].startswith(("can", "not"))
             ):
                 continue
