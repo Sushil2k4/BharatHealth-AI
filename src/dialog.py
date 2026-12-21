@@ -16,7 +16,8 @@ class Memory(BaseModel, extra="forbid"):
     older: Topic | None = None
     urgent: bool = Field(False, strict=True)
     language: Literal["en", "ta", "hi", "hinglish"] | None = None
-    depth: Literal["standard", "short", "detailed", "table"] = "standard"
+    duration: bool = Field(False, strict=True)
+    depth: Literal["standard", "short", "detailed", "table", "simple"] = "standard"
 
 
 def preference(q):
@@ -116,10 +117,16 @@ def transform(q, m, previous):
             )
     short = re.search(r"short|brief|summari|संक्षेप|சுருக்க", q)
     depth = "table" if re.search(r"table|तालिका|அட்டவணை", q) else "short" if short else m.depth
+    if re.search(r"simple|simplify|easy|आसान|सरल|எளி|understand|samajh", q) and depth != "table":
+        depth = "simple"
     return Plan(
         topics,
         sections[:2] if short else sections,
-        "compare" if len(topics) == 2 else "transform",
+        "compare"
+        if len(topics) == 2
+        else "duration_transform"
+        if m.duration and topics == ("dengue",) and sections == ("symptoms",)
+        else "transform",
         True,
         depth,
     )

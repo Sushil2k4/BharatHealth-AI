@@ -150,6 +150,12 @@ function Reply({ r }: { r: Answer }) {
           </summary>
           <div className="detail">
             <p>{c.text}</p>
+            {c.organization === "CDC" && (
+              <small>
+                Source · CDC. Adapted educational summary. CDC and HHS do not
+                endorse this application or its translations.
+              </small>
+            )}
             <small>
               {c.organization} {c.page && "· PDF page " + c.page}{" "}
               {score !== null && "· Retrieval relevance " + score.toFixed(3)}

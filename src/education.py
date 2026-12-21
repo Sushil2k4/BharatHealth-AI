@@ -2,7 +2,7 @@
 
 import time
 from src.pipeline import Result
-from src.phrases import claim, phrase
+from src.phrases import claim, phrase, TEXT
 from src.safety import LANGS, threshold
 
 COPY = """
@@ -108,11 +108,27 @@ def educate(plan, index, lang, detected):
         step = "validation"
         if len({h.chunk.id for h in refs}) != len(refs):
             raise ValueError()
+
+        def render(chunk):
+            if (
+                plan.intent == "duration_transform"
+                and chunk.disease == "dengue"
+                and chunk.section == "symptoms"
+            ):
+                if chunk.source_id != "dengue" or "last for 2–7 days" not in chunk.text:
+                    raise ValueError()
+                trace["duration"] = True
+                return phrase("duration", lang)
+            key = f"easy_{chunk.disease}_{chunk.section}"
+            if plan.depth == "simple" and key in TEXT:
+                return phrase(key, lang)
+            return claim(chunk, lang)
+
         blocks = [
             dict(
                 disease=h.chunk.disease,
                 section=h.chunk.section,
-                text=claim(h.chunk, lang),
+                text=render(h.chunk),
                 source=i,
             )
             for i, h in enumerate(refs, 1)

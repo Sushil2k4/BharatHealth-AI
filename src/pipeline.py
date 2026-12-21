@@ -97,6 +97,7 @@ def ask(raw, get_index, selected=None, external=False, throttled=False, *, expan
         if d != "dengue":
             return finish("abstain", "UNSUPPORTED_DURATION")
         section = "symptoms"
+        trace["duration"] = True
     if not d:
         return finish("abstain", "OUT_OF_SCOPE")
     if not section:

@@ -121,7 +121,7 @@ export function Education({ r }: { r: Answer }) {
             {b.section === "when_to_seek_help" ? (
               <strong>{r.heading}</strong>
             ) : (
-              r.trace.depth === "detailed" && (
+              (r.trace.depth === "detailed" || r.trace.depth === "simple") && (
                 <strong>{title(b.section)}</strong>
               )
             )}

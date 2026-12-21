@@ -38,6 +38,7 @@ export type Answer = {
     detected: string;
     intent?: string;
     depth?: string;
+    duration?: boolean;
     introduction?: string;
     eligibility?: string;
     translation?: string;
@@ -100,6 +101,7 @@ export function memory(turns: Turn[]) {
   return {
     ids: last.citations.map((c) => c.id),
     language: last.language,
+    duration: last.trace.duration,
     depth: last.trace.depth ?? "standard",
     older: older ? topic([older]) : undefined,
   };
