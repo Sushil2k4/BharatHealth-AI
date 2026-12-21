@@ -2,6 +2,10 @@
 
 **Understand your health, in your language.**
 
+[Phase 9 results](docs/PHASE9.md) · [Current architecture](docs/FINAL_ARCHITECTURE.md) · [Research summary](docs/RESEARCH_CONSOLIDATION.md) · [Phase 10 interface](docs/FRONTEND_CONTRACT.md)
+
+Local research prototype with 61 passages from 16 documents. The new 48-turn synthetic test matched all expected actions and covered all 22 evidence targets. Raw-query Recall@3 was 68.18%. Independent clinical and multilingual review is pending. See the [evaluation limits](docs/EVALUATION_METHODOLOGY.md).
+
 [Phase 8 report](docs/PHASE8.md) · [Conversation architecture](docs/CONVERSATION_ARCHITECTURE.md) · [30 browser examples](docs/PHASE8_CASES.md) · [Evidence matrix](docs/COVERAGE8.md)
 
 [Phase 7 safety and live results](docs/PHASE7.md) · [23 before-and-after cases](docs/PHASE7_CASES.md) · [Research dashboard](assets/phase7/study.png)
@@ -38,7 +42,7 @@ python -m src.search
 python -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-On Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`. Open [BharatHealth AI](http://127.0.0.1:8000). No provider key required. See [deployment](docs/DEPLOYMENT.md) for Docker, Vite development, gated accounts and free hosting constraints. Streamlit remains a legacy internal view only. Native execution was verified. The Phase 2 Docker build was interrupted during image unpacking due to disk exhaustion.
+On Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`. Open [BharatHealth AI](http://127.0.0.1:8000). No provider key required. Use one worker. The health endpoint reports cold until the first retrieval, then loading and ready. Emergency escalation runs locally while retrieval initializes. See [deployment](docs/DEPLOYMENT.md) for Docker, Vite development, gated accounts and free hosting constraints. Streamlit remains a legacy internal view only. Native execution was verified. The Phase 2 Docker build was interrupted during image unpacking due to disk exhaustion.
 
 ## How it works
 
@@ -49,12 +53,12 @@ flowchart LR
  E -->|yes| U[Local escalation]
  E -->|no| I{Intent and scope}
  I -->|restricted| R[Refusal or clarification]
- I -->|allowed| Q[One-topic context]
+ I -->|allowed| Q[Bounded references and section planning]
  Q --> M[Multilingual E5 large]
- M --> C[Chroma cosine top three]
+ M --> C[Chroma top three or filtered section searches]
  C --> G{Relevance and section}
  G -->|missing| A[Abstain]
- G -->|match| W[Filtered warning lookup]
+ G -->|match| W[Validated condition warnings]
  W -->|missing| A
  W --> S[Local summary or opt-in Gemini or Groq composition]
  S --> V[Validate claim and citation]

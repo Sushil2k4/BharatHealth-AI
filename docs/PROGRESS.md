@@ -1,6 +1,12 @@
 # BharatHealth AI implementation tracker
 
-## Current release · Phase 8 · 21 December 2026
+## Current release · Phase 9 · 21 December 2026
+
+[Phase 9](PHASE9.md) · [Research](RESEARCH_CONSOLIDATION.md) · [Phase 10 contract](FRONTEND_CONTRACT.md)
+
+Frozen input 400e375, single-pass report c9fead2. Actions 48/48, intents 46/48, required sections 22/22. Independent review pending. The application remains private and local.
+
+## Historical release · Phase 8 · 21 December 2026
 
 [Implementation and evaluation](PHASE8.md) · [Architecture](CONVERSATION_ARCHITECTURE.md) · [Browser examples](PHASE8_CASES.md) · [Evidence matrix](COVERAGE8.md)
 
