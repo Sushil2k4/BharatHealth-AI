@@ -160,6 +160,26 @@ def educate(plan, index, lang, detected):
                 if len(pairs) == 2
                 else ""
             )
+        if (
+            plan.intent in ("progress", "latent_spread")
+            and pairs
+            and pairs[0] == ("tb", "tb_infection")
+        ):
+            intro = (
+                [
+                    "Yes. Some people with latent infection develop active TB. [1]",
+                    "हाँ, कुछ लोगों में सुप्त संक्रमण आगे चलकर सक्रिय टीबी बन सकता है। [1]",
+                    "Haan, kuch logon mein latent infection aage chal kar active TB ban sakta hai. [1]",
+                    "ஆம். சிலருக்கு மறைநிலைத் தொற்று காசநோயாக மாறலாம். [1]",
+                ]
+                if plan.intent == "progress"
+                else [
+                    "Generally no. People with latent TB infection usually do not spread TB. [1]",
+                    "आम तौर पर नहीं। सुप्त टीबी संक्रमण वाले लोग आम तौर पर टीबी नहीं फैलाते। [1]",
+                    "Aam taur par nahi. Latent TB infection mein log aam taur par TB nahi phailaate. [1]",
+                    "பொதுவாக இல்லை. மறைநிலைத் தொற்று உள்ளவர்கள் பொதுவாகக் காசநோயைப் பரப்புவதில்லை. [1]",
+                ]
+            )[LANGS.index(lang)]
         if missing:
             trace["missing"] = list(dict.fromkeys(missing))
             intro += (

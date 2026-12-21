@@ -88,12 +88,14 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   return r.json();
 }
 export function memory(turns: Turn[]) {
-  const last = turns.at(-1)?.r;
+  const last = turns.slice().reverse().find(({ r }) =>
+    !["THANKS", "FEEDBACK", "REFERENCE"].includes(r?.reason ?? ''),
+  )?.r;
   if (!last) return undefined;
   if (last.action === "escalate")
     return { urgent: true, language: last.language };
   if (last.action !== "answer") return undefined;
-  const current = topic(turns);
+  const current = last.trace.intent === "compare" ? undefined : last.citations[0]?.chunk.disease;
   const older = turns
     .slice(0, -1)
     .reverse()

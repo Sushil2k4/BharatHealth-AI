@@ -45,6 +45,11 @@ def transforming(q):
 
 def social(q):
     if re.fullmatch(
+        r"(?:(?:ach+h?a+|accha|samajh gaya|samajh aaya|got it|ok|okay|thanks?|thank you|bhai|yaar|shukriya)[ ,.!]*)+",
+        q,
+    ):
+        return "thanks"
+    if re.fullmatch(
         r"(?:thanks?(?: you)?|thank you|shukriya|dhanyavaad|धन्यवाद|(?:மிக்க )?நன்றி)[ !.]*", q
     ):
         return "thanks"
@@ -78,7 +83,12 @@ def transform(q, m, previous):
             True,
             "detailed",
         )
-    if not transforming(q):
+    ordinal = re.search(
+        "pehl[ia]|first one|former|पहली|முதல்|doosr[ia]|dusr[ai]|second one|latter|दूसरी|இரண்டா|jo pehle",
+        q,
+    )
+    both = re.search("in dono|both of|दोनों|இரண்டும்", q)
+    if not transforming(q) and not ordinal and not both:
         return
     if not m.ids:
         return "reference"
@@ -99,6 +109,24 @@ def transform(q, m, previous):
         return "reference"
     topics = tuple(dict.fromkeys(c.disease for c in facts))
     sections = tuple(dict.fromkeys(c.section for c in facts))
+    if ordinal or both:
+        from src.safety import TOPICS
+
+        options = (
+            topics
+            if len(topics) == 2
+            else tuple(dict.fromkeys(t for t in (m.older, previous) if t))
+        )
+        if len(options) != 2:
+            return "reference"
+        second = ordinal and re.search("doos|dus|second|latter|दूसरी|இரண்டா", ordinal[0])
+        chosen = options if both else (options[int(bool(second))],)
+        wanted = tuple(
+            s
+            for s in ("symptoms", "prevention", "transmission", "risk_factors")
+            if re.search(TOPICS[s], q)
+        )
+        return Plan(chosen, wanted or ("overview",), "compare" if both else "followup", True)
     if len(topics) > 2 or len(topics) * len(sections) > 8:
         return "reference"
     if len(topics) == 1 and (
@@ -119,9 +147,13 @@ def transform(q, m, previous):
     depth = "table" if re.search(r"table|तालिका|அட்டவணை", q) else "short" if short else m.depth
     if re.search(r"simple|simplify|easy|आसान|सरल|எளி|understand|samajh", q) and depth != "table":
         depth = "simple"
+    if depth == "simple" and len(topics) == 2 and len(sections) > 2:
+        sections = (
+            tuple(s for s in sections if s in ("overview", "symptoms", "prevention")) or sections
+        )
     return Plan(
         topics,
-        sections[:2] if short else sections,
+        sections[:1] if short else sections,
         "compare"
         if len(topics) == 2
         else "duration_transform"

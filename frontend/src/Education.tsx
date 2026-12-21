@@ -7,6 +7,7 @@ const headings: Record<string, string[]> = {
     "ஆபத்துக் காரணிகள்",
   ],
   recovery: ["Recovery", "ठीक होना", "Recovery", "மீட்பு"],
+  vector_infection: ["How mosquitoes get infected", "मच्छर में संक्रमण", "Machchhar ko infection kaise hota hai", "கொசுவுக்கு எப்படி தொற்று வருகிறது"],
   daily_care: [
     "Daily care",
     "रोज़ की देखभाल",

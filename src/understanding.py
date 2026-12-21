@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from src.safety import DISEASES, TOPICS, normalize
 
 COMPARE = r"\b(?:vs|versus|compare|comparison|differences?|different|far[aqk]+|fark|antar|farak|frk)\b|अंतर|फर्क|फ़र्क|तुलना|வேறுபா|வித்தியாச|ஒப்பிட"
-DETAIL = r"everything|all about|comprehensive|complete guide|sab kuch|sabkuch|poora|sari jankari|सब कुछ|सारी जानकारी|முழு|அனைத்தும்|detail|in depth|samjha|vistaar|vistar|poori|puri jaankari|विस्तार|पूरी जानकारी|விரிவ|விளக்கமாக"
+DETAIL = r"everything|walk me through|from scratch|full picture|complete overview|all about|comprehensive|complete guide|sab kuch|sabkuch|poora|sari jankari|सब कुछ|सारी जानकारी|முழு|அனைத்தும்|detail|in depth|samjha|vistaar|vistar|poori|puri jaankari|विस्तार|पूरी जानकारी|விரிவ|விளக்கமாக"
 PERSONAL = r"\b(?:i have|i am|my|me someone|mera|meri|mere|mujhe|mujko|symptoms hai|ho rah[ia]|father|mother|patient)\b|मुझे|मेरे|मेरा|எனக்கு|என் "
 EXCLUDE = r"cancer|covid|asthma|typhoid|hiv|chikungunya|cholera|flu\b|type ?1|pregnan|baby|infant|child|remedy|cure|vaccine|diet plan|medicine|tablet|drug|insulin dose|weather|कैंसर|புற்றுநோய்"
 
@@ -45,6 +45,19 @@ def resolve(raw, previous=None):
     q = re.sub(r"\b(?:shugar|sugar)(?: ki (?:bimari|beemari))?\b", "type 2 diabetes", q)
     q = re.sub(r"\b(?:lakshn|lakchan|symtoms|symptms)\b", "symptoms", q)
     q = re.sub(r"\b(?:btao|bta|btaie)\b", "batao", q)
+    q = re.sub(r"^(?:(?:ach+h?a+|accha|okay|ok|toh|so|then)\b[ ,]*)+", "", q)
+    vector = bool(
+        re.search("mach+h?|mosquito|मच्छर|கொசு", q)
+        and re.search("infect|virus.*get|संक्रमित|தொற்று", q)
+        and re.search("khud|itself|become|get infected|infected kaise|संक्रमित कैसे|எப்படி", q)
+    )
+    if (
+        vector
+        and previous == "dengue"
+        and not any(re.search(p, q) for p in DISEASES.values())
+        and not re.search(PERSONAL, q)
+    ):
+        return Plan(("dengue",), ("vector_infection",), "vector", True)
     named = sorted((m.start(), d) for d, p in DISEASES.items() if (m := re.search(p, q)))
     topics = tuple(d for _, d in named)
     simple = bool(re.search(r"\bsimpl(?:e|er|ify)|easy words|aasaan|aasan|आसान|सरल|எளி", q))
@@ -63,6 +76,20 @@ def resolve(raw, previous=None):
         and re.search(r"baare|bare me|के बारे|பற்றி|tell me", q)
     ):
         q = re.sub(r"\b(?:mujhe|mujko)\b|मुझे", "", q)
+    if (
+        len(topics) == 1
+        and re.search(
+            r"kya (?:cheez|chiz)|what exactly|what on earth|bilkul nahi pata|kuch bhi nahi pata", q
+        )
+        and not re.search("mujhe (?:dengue|malaria|tb|diabetes) hai|ho rah|i have|my ", q)
+    ):
+        return Plan(
+            topics,
+            ("overview", "transmission" if topics[0] != "diabetes" else "causes", "symptoms"),
+            "definition",
+            False,
+            "simple",
+        )
     if re.search(PERSONAL, q):
         if compare or len(topics) > 1:
             return Plan((), (), "personal")
@@ -83,7 +110,18 @@ def resolve(raw, previous=None):
         r"what|kya|क्या|என்ன|explain", q
     ):
         return Plan((), (), "cold_info")
-    if len(topics) == 2 and compare:
+    if topics == ("dengue",) and vector:
+        return Plan(topics, ("vector_infection",), "vector")
+    if len(topics) == 2 and (
+        compare
+        or (
+            re.search(r"\band\b|\baur\b|और|மற்றும்", q)
+            and (
+                any(re.search(p, q) for p in TOPICS.values())
+                or re.search("about|baare|बारे|பற்றி", q)
+            )
+        )
+    ):
         if re.search(r"which .*have|kaunsa hua|kaunsi bimari|मुझे|எனக்கு", q):
             return Plan((), (), "personal")
         if re.search("dose|treat|ilaaj|duration|how long|kitne din|इलाज", q):
@@ -138,7 +176,13 @@ def resolve(raw, previous=None):
     if d == "tb" and re.search(
         "latent|inactive|active tb|dormant|supt|सुप्त|सक्रिय|மறைநிலை|செயலில்", q
     ):
-        return Plan(topics, ("tb_infection", "progression"), "infection", context)
+        intent = "infection"
+        if not compare and not re.search("same|equal|ek hi", q):
+            if re.search("become|turn into|progress|active (?:bhi |ho)|सक्रिय हो|மாற", q):
+                intent = "progress"
+            elif re.search("spread|catch|doosr|dusr|contagious|फैल|பரவ", q):
+                intent = "latent_spread"
+        return Plan(topics, ("tb_infection", "progression"), intent, context)
     if d == "tb" and re.search(
         "without.*(?:cough|symptom)|no cough|bina.*(?:khansi|lakshan)|बिना|இல்லாம", q
     ):
@@ -146,7 +190,7 @@ def resolve(raw, previous=None):
     if d == "dengue" and re.search("immun|serotyp|प्रतिरक्षा|रोग प्रतिरोध|நோய் எதிர்ப்பு", q):
         return combined(("immunity", "risk_factors"), "immunity")
     if d == "diabetes" and re.search(
-        r"asymptomatic|no symptoms|without (?:any )?(?:signs|symptoms)|bina.*(?:symp|laksh)|बिना.*लक्षण|लक्षण.*बिना|அறிகுறி.*இல்லா",
+        r"asymptomatic|no symptoms|(?:symptoms?|lakshan) (?:bhi )?(?:nahi|nhi|nahin)|without (?:any )?(?:signs|symptoms)|bina.*(?:symp|laksh)|बिना.*लक्षण|लक्षण.*बिना|அறிகுறி.*இல்லா",
         q,
     ):
         return Plan(topics, ("asymptomatic", "management"), "asymptomatic", context)
@@ -166,7 +210,7 @@ def resolve(raw, previous=None):
         if re.search("utar|settle|fever.*(?:gone|break|drop|subsides)|उतर|குறைந்த", q):
             return Plan(topics, ("course",), "after_fever", context)
         if re.search("twice|again|reinfect|second time|dobar|dubar|phir se|दोबारा|फिर से|மீண்டும்", q):
-            return Plan(topics, ("risk_factors",), "repeat", context)
+            return Plan(topics, ("risk_factors", "immunity"), "repeat", context)
         if re.search(
             "asymptomatic|no symptoms|without symptoms|bina lakshan|बिना लक्षण|அறிகுறி.*இல்லா", q
         ):
