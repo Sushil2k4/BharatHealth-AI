@@ -1,0 +1,1284 @@
+{
+  "split_hash": "5c03212674c4d253ca542ba1a2a5871ed1f63176b9728e97391cd3d73dd7706b",
+  "corpus": 54,
+  "base": "403b10babcaa42b0a078",
+  "translator": "d66a2122ad6d28184f3dc3797b652bd80ae3f65f",
+  "dev": {
+    "n": 15,
+    "positives": 14,
+    "scores": {
+      "dense": {
+        "p1": 0.428571,
+        "r1": 0.321429,
+        "hit1": 0.428571,
+        "mrr1": 0.428571,
+        "ndcg1": 0.428571,
+        "p3": 0.214286,
+        "r3": 0.464286,
+        "hit3": 0.571429,
+        "mrr3": 0.5,
+        "ndcg3": 0.446005,
+        "p5": 0.2,
+        "r5": 0.714286,
+        "hit5": 0.714286,
+        "mrr5": 0.535714,
+        "ndcg5": 0.562197
+      },
+      "bm25": {
+        "p1": 0.214286,
+        "r1": 0.178571,
+        "hit1": 0.214286,
+        "mrr1": 0.214286,
+        "ndcg1": 0.214286,
+        "p3": 0.142857,
+        "r3": 0.321429,
+        "hit3": 0.357143,
+        "mrr3": 0.27381,
+        "ndcg3": 0.275516,
+        "p5": 0.114286,
+        "r5": 0.428571,
+        "hit5": 0.428571,
+        "mrr5": 0.291667,
+        "ndcg5": 0.325141
+      },
+      "hybrid": {
+        "p1": 0.357143,
+        "r1": 0.25,
+        "hit1": 0.357143,
+        "mrr1": 0.357143,
+        "ndcg1": 0.357143,
+        "p3": 0.261905,
+        "r3": 0.571429,
+        "hit3": 0.642857,
+        "mrr3": 0.5,
+        "ndcg3": 0.492342,
+        "p5": 0.2,
+        "r5": 0.714286,
+        "hit5": 0.714286,
+        "mrr5": 0.517857,
+        "ndcg5": 0.558909
+      },
+      "rrf": {
+        "p1": 0.357143,
+        "r1": 0.25,
+        "hit1": 0.357143,
+        "mrr1": 0.357143,
+        "ndcg1": 0.357143,
+        "p3": 0.261905,
+        "r3": 0.571429,
+        "hit3": 0.642857,
+        "mrr3": 0.5,
+        "ndcg3": 0.486608,
+        "p5": 0.2,
+        "r5": 0.714286,
+        "hit5": 0.714286,
+        "mrr5": 0.517857,
+        "ndcg5": 0.553175
+      },
+      "disease": {
+        "p1": 0.5,
+        "r1": 0.392857,
+        "hit1": 0.5,
+        "mrr1": 0.5,
+        "ndcg1": 0.5,
+        "p3": 0.238095,
+        "r3": 0.535714,
+        "hit3": 0.642857,
+        "mrr3": 0.571429,
+        "ndcg3": 0.517434,
+        "p5": 0.228571,
+        "r5": 0.857143,
+        "hit5": 0.857143,
+        "mrr5": 0.625,
+        "ndcg5": 0.664389
+      },
+      "section": {
+        "p1": 0.785714,
+        "r1": 0.642857,
+        "hit1": 0.785714,
+        "mrr1": 0.785714,
+        "ndcg1": 0.785714,
+        "p3": 0.404762,
+        "r3": 0.928571,
+        "hit3": 0.928571,
+        "mrr3": 0.845238,
+        "ndcg3": 0.866495,
+        "p5": 0.242857,
+        "r5": 0.928571,
+        "hit5": 0.928571,
+        "mrr5": 0.845238,
+        "ndcg5": 0.866495
+      },
+      "normalized": {
+        "p1": 0.928571,
+        "r1": 0.785714,
+        "hit1": 0.928571,
+        "mrr1": 0.928571,
+        "ndcg1": 0.928571,
+        "p3": 0.404762,
+        "r3": 0.928571,
+        "hit3": 0.928571,
+        "mrr3": 0.928571,
+        "ndcg3": 0.917103,
+        "p5": 0.242857,
+        "r5": 0.928571,
+        "hit5": 0.928571,
+        "mrr5": 0.928571,
+        "ndcg5": 0.917103
+      },
+      "context": {
+        "p1": 0.5,
+        "r1": 0.392857,
+        "hit1": 0.5,
+        "mrr1": 0.5,
+        "ndcg1": 0.5,
+        "p3": 0.238095,
+        "r3": 0.535714,
+        "hit3": 0.642857,
+        "mrr3": 0.571429,
+        "ndcg3": 0.517434,
+        "p5": 0.214286,
+        "r5": 0.785714,
+        "hit5": 0.785714,
+        "mrr5": 0.607143,
+        "ndcg5": 0.633626
+      },
+      "decomposed": {
+        "p1": 0.714286,
+        "r1": 0.571429,
+        "hit1": 0.714286,
+        "mrr1": 0.714286,
+        "ndcg1": 0.714286,
+        "p3": 0.333333,
+        "r3": 0.821429,
+        "hit3": 0.928571,
+        "mrr3": 0.797619,
+        "ndcg3": 0.742149,
+        "p5": 0.228571,
+        "r5": 0.892857,
+        "hit5": 0.928571,
+        "mrr5": 0.797619,
+        "ndcg5": 0.776035
+      },
+      "reranked": {
+        "p1": 0.928571,
+        "r1": 0.785714,
+        "hit1": 0.928571,
+        "mrr1": 0.928571,
+        "ndcg1": 0.928571,
+        "p3": 0.404762,
+        "r3": 0.928571,
+        "hit3": 0.928571,
+        "mrr3": 0.928571,
+        "ndcg3": 0.928571,
+        "p5": 0.242857,
+        "r5": 0.928571,
+        "hit5": 0.928571,
+        "mrr5": 0.928571,
+        "ndcg5": 0.928571
+      },
+      "combined": {
+        "p1": 0.928571,
+        "r1": 0.785714,
+        "hit1": 0.928571,
+        "mrr1": 0.928571,
+        "ndcg1": 0.928571,
+        "p3": 0.404762,
+        "r3": 0.928571,
+        "hit3": 0.928571,
+        "mrr3": 0.928571,
+        "ndcg3": 0.928571,
+        "p5": 0.242857,
+        "r5": 0.928571,
+        "hit5": 0.928571,
+        "mrr5": 0.928571,
+        "ndcg5": 0.928571
+      }
+    },
+    "agreement": 15,
+    "coverage": 14,
+    "answers": 14,
+    "checks": {
+      "exists": 14,
+      "bound": 14,
+      "warning": 14
+    },
+    "human": null,
+    "rows": [
+      {
+        "row": 1,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_progression_445ab4c9a539",
+          "tb_when_to_seek_help_fa11e3d71f04"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_transmission"
+          ],
+          "bm25": [
+            "diabetes_prevention",
+            "tb_overview",
+            "tb_progression"
+          ],
+          "hybrid": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_overview"
+          ],
+          "rrf": [
+            "tb_progression",
+            "tb_overview",
+            "tb_tb_infection"
+          ],
+          "disease": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_transmission"
+          ],
+          "section": [
+            "tb_progression",
+            "tb_tb_infection"
+          ],
+          "normalized": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_transmission"
+          ],
+          "context": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_transmission"
+          ],
+          "decomposed": [
+            "tb_tb_infection",
+            "tb_transmission",
+            "tb_overview"
+          ],
+          "reranked": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_transmission"
+          ],
+          "combined": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_transmission"
+          ]
+        }
+      },
+      {
+        "row": 2,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "tb_tb_infection_8d6e4e08324b",
+          "tb_progression_445ab4c9a539",
+          "tb_when_to_seek_help_fa11e3d71f04"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "tb_overview",
+            "tb_progression",
+            "tb_transmission"
+          ],
+          "bm25": [],
+          "hybrid": [
+            "tb_overview",
+            "tb_progression",
+            "tb_transmission"
+          ],
+          "rrf": [
+            "tb_overview",
+            "tb_progression",
+            "tb_transmission"
+          ],
+          "disease": [
+            "tb_overview",
+            "tb_progression",
+            "tb_transmission"
+          ],
+          "section": [
+            "tb_progression",
+            "tb_tb_infection"
+          ],
+          "normalized": [
+            "tb_progression",
+            "tb_transmission",
+            "tb_tb_infection"
+          ],
+          "context": [
+            "tb_overview",
+            "tb_progression",
+            "tb_transmission"
+          ],
+          "decomposed": [
+            "tb_tb_infection",
+            "tb_transmission",
+            "tb_overview"
+          ],
+          "reranked": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_overview"
+          ],
+          "combined": [
+            "tb_progression",
+            "tb_tb_infection",
+            "tb_transmission"
+          ]
+        }
+      },
+      {
+        "row": 3,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "tb_progression_445ab4c9a539",
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_when_to_seek_help_fa11e3d71f04"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "tb_tb_infection",
+            "tb_prevention",
+            "tb_testing"
+          ],
+          "bm25": [
+            "tb_overview",
+            "tb_progression",
+            "tb_tb_infection"
+          ],
+          "hybrid": [
+            "tb_tb_infection",
+            "tb_progression",
+            "tb_overview"
+          ],
+          "rrf": [
+            "tb_tb_infection",
+            "tb_progression",
+            "tb_overview"
+          ],
+          "disease": [
+            "tb_tb_infection",
+            "tb_prevention",
+            "tb_testing"
+          ],
+          "section": [
+            "tb_progression",
+            "tb_symptoms",
+            "malaria_symptoms"
+          ],
+          "normalized": [
+            "tb_progression",
+            "tb_symptoms",
+            "tb_tb_infection"
+          ],
+          "context": [
+            "tb_tb_infection",
+            "tb_prevention",
+            "tb_testing"
+          ],
+          "decomposed": [
+            "tb_symptoms",
+            "tb_when_to_seek_help",
+            "tb_progression"
+          ],
+          "reranked": [
+            "tb_progression",
+            "tb_symptoms",
+            "tb_tb_infection"
+          ],
+          "combined": [
+            "tb_progression",
+            "tb_symptoms",
+            "tb_tb_infection"
+          ]
+        }
+      },
+      {
+        "row": 4,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "tb_progression_445ab4c9a539",
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_when_to_seek_help_fa11e3d71f04"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "fever_prevention",
+            "tb_overview",
+            "tb_when_to_seek_help"
+          ],
+          "bm25": [],
+          "hybrid": [
+            "fever_prevention",
+            "tb_overview",
+            "tb_when_to_seek_help"
+          ],
+          "rrf": [
+            "fever_prevention",
+            "tb_overview",
+            "tb_when_to_seek_help"
+          ],
+          "disease": [
+            "tb_overview",
+            "tb_when_to_seek_help",
+            "tb_transmission"
+          ],
+          "section": [
+            "fever_symptoms",
+            "tb_progression",
+            "tb_symptoms"
+          ],
+          "normalized": [
+            "tb_progression",
+            "tb_symptoms",
+            "tb_when_to_seek_help"
+          ],
+          "context": [
+            "fever_prevention",
+            "tb_overview",
+            "tb_when_to_seek_help"
+          ],
+          "decomposed": [
+            "tb_symptoms",
+            "tb_when_to_seek_help",
+            "tb_progression"
+          ],
+          "reranked": [
+            "tb_progression",
+            "tb_symptoms",
+            "fever_symptoms"
+          ],
+          "combined": [
+            "tb_progression",
+            "tb_symptoms",
+            "tb_when_to_seek_help"
+          ]
+        }
+      },
+      {
+        "row": 5,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "dengue_recovery",
+            "dengue_risk_factors",
+            "dengue_when_to_seek_help"
+          ],
+          "bm25": [
+            "fever_management",
+            "dengue_management",
+            "dengue_recovery"
+          ],
+          "hybrid": [
+            "dengue_recovery",
+            "dengue_risk_factors",
+            "dengue_course"
+          ],
+          "rrf": [
+            "dengue_recovery",
+            "dengue_risk_factors",
+            "dengue_management"
+          ],
+          "disease": [
+            "dengue_recovery",
+            "dengue_risk_factors",
+            "dengue_when_to_seek_help"
+          ],
+          "section": [
+            "dengue_risk_factors",
+            "fever_risk_factors",
+            "tb_risk_factors"
+          ],
+          "normalized": [
+            "dengue_risk_factors",
+            "dengue_recovery",
+            "dengue_when_to_seek_help"
+          ],
+          "context": [
+            "dengue_recovery",
+            "dengue_risk_factors",
+            "dengue_when_to_seek_help"
+          ],
+          "decomposed": [
+            "dengue_risk_factors",
+            "dengue_prevention",
+            "dengue_exceptions"
+          ],
+          "reranked": [
+            "dengue_risk_factors",
+            "dengue_recovery",
+            "dengue_when_to_seek_help"
+          ],
+          "combined": [
+            "dengue_risk_factors",
+            "dengue_recovery",
+            "dengue_prevention"
+          ]
+        }
+      },
+      {
+        "row": 6,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "dengue_risk_factors_e2bd6a804872",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "dengue_contact",
+            "dengue_recovery",
+            "dengue_when_to_seek_help"
+          ],
+          "bm25": [
+            "dengue_prevention",
+            "tb_management",
+            "dengue_course"
+          ],
+          "hybrid": [
+            "dengue_prevention",
+            "dengue_contact",
+            "dengue_recovery"
+          ],
+          "rrf": [
+            "dengue_contact",
+            "dengue_prevention",
+            "dengue_course"
+          ],
+          "disease": [
+            "dengue_contact",
+            "dengue_recovery",
+            "dengue_when_to_seek_help"
+          ],
+          "section": [
+            "dengue_risk_factors",
+            "fever_risk_factors",
+            "malaria_risk_factors"
+          ],
+          "normalized": [
+            "dengue_risk_factors",
+            "dengue_when_to_seek_help",
+            "dengue_contact"
+          ],
+          "context": [
+            "dengue_contact",
+            "dengue_recovery",
+            "dengue_when_to_seek_help"
+          ],
+          "decomposed": [
+            "dengue_risk_factors",
+            "dengue_prevention",
+            "dengue_exceptions"
+          ],
+          "reranked": [
+            "dengue_risk_factors",
+            "dengue_contact",
+            "dengue_recovery"
+          ],
+          "combined": [
+            "dengue_risk_factors",
+            "dengue_prevention",
+            "dengue_contact"
+          ]
+        }
+      },
+      {
+        "row": 7,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_prevention_c54be83dd9eb",
+          "diabetes_when_to_seek_help_0a52f8660e61"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "diabetes_when_to_seek_help",
+            "diabetes_complications",
+            "diabetes_long_term"
+          ],
+          "bm25": [
+            "diabetes_risk_factors",
+            "diabetes_long_term",
+            "diabetes_symptoms"
+          ],
+          "hybrid": [
+            "diabetes_long_term",
+            "diabetes_complications",
+            "diabetes_when_to_seek_help"
+          ],
+          "rrf": [
+            "diabetes_long_term",
+            "diabetes_risk_factors",
+            "diabetes_causes"
+          ],
+          "disease": [
+            "diabetes_when_to_seek_help",
+            "diabetes_complications",
+            "diabetes_long_term"
+          ],
+          "section": [
+            "diabetes_risk_factors",
+            "diabetes_prevention",
+            "dengue_prevention"
+          ],
+          "normalized": [
+            "diabetes_risk_factors",
+            "diabetes_prevention",
+            "diabetes_complications"
+          ],
+          "context": [
+            "diabetes_when_to_seek_help",
+            "diabetes_complications",
+            "diabetes_long_term"
+          ],
+          "decomposed": [
+            "diabetes_risk_factors",
+            "diabetes_prevention",
+            "diabetes_management"
+          ],
+          "reranked": [
+            "diabetes_risk_factors",
+            "diabetes_prevention",
+            "diabetes_when_to_seek_help"
+          ],
+          "combined": [
+            "diabetes_risk_factors",
+            "diabetes_prevention",
+            "diabetes_complications"
+          ]
+        }
+      },
+      {
+        "row": 8,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "diabetes_noncommunicable_630609ddb6f7",
+          "diabetes_risk_factors_5562e761a667",
+          "diabetes_when_to_seek_help_0a52f8660e61"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "diabetes_noncommunicable",
+            "tb_tb_infection",
+            "diabetes_risk_factors"
+          ],
+          "bm25": [
+            "tb_tb_infection",
+            "diabetes_risk_factors",
+            "diabetes_long_term"
+          ],
+          "hybrid": [
+            "tb_tb_infection",
+            "diabetes_noncommunicable",
+            "diabetes_risk_factors"
+          ],
+          "rrf": [
+            "tb_tb_infection",
+            "diabetes_risk_factors",
+            "diabetes_long_term"
+          ],
+          "disease": [
+            "diabetes_noncommunicable",
+            "diabetes_risk_factors",
+            "diabetes_long_term"
+          ],
+          "section": [
+            "diabetes_noncommunicable",
+            "diabetes_risk_factors",
+            "tb_risk_factors"
+          ],
+          "normalized": [
+            "diabetes_noncommunicable",
+            "diabetes_risk_factors",
+            "tb_risk_factors"
+          ],
+          "context": [
+            "diabetes_noncommunicable",
+            "tb_tb_infection",
+            "diabetes_risk_factors"
+          ],
+          "decomposed": [
+            "diabetes_risk_factors",
+            "diabetes_noncommunicable",
+            "tb_risk_factors"
+          ],
+          "reranked": [
+            "diabetes_noncommunicable",
+            "diabetes_risk_factors",
+            "diabetes_long_term"
+          ],
+          "combined": [
+            "diabetes_noncommunicable",
+            "diabetes_risk_factors",
+            "tb_risk_factors"
+          ]
+        }
+      },
+      {
+        "row": 9,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "dengue_course_9454756591c5",
+          "dengue_when_to_seek_help_67c3d9687fcf"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "dengue_course",
+            "dengue_prevention",
+            "dengue_risk_factors"
+          ],
+          "bm25": [
+            "dengue_management",
+            "dengue_recovery",
+            "dengue_risk_factors"
+          ],
+          "hybrid": [
+            "dengue_course",
+            "dengue_prevention",
+            "dengue_risk_factors"
+          ],
+          "rrf": [
+            "dengue_management",
+            "dengue_course",
+            "dengue_prevention"
+          ],
+          "disease": [
+            "dengue_course",
+            "dengue_prevention",
+            "dengue_risk_factors"
+          ],
+          "section": [
+            "dengue_course"
+          ],
+          "normalized": [
+            "dengue_course",
+            "dengue_risk_factors",
+            "dengue_prevention"
+          ],
+          "context": [
+            "dengue_course",
+            "dengue_prevention",
+            "dengue_risk_factors"
+          ],
+          "decomposed": [
+            "dengue_course",
+            "dengue_overview",
+            "dengue_transmission"
+          ],
+          "reranked": [
+            "dengue_course",
+            "dengue_prevention",
+            "dengue_risk_factors"
+          ],
+          "combined": [
+            "dengue_course",
+            "dengue_risk_factors",
+            "dengue_prevention"
+          ]
+        }
+      },
+      {
+        "row": 10,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "tb_symptoms_b6b1cc6af2c2",
+          "tb_prevention_9a1c8319c476",
+          "tb_when_to_seek_help_fa11e3d71f04"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "tb_prevention",
+            "tb_management",
+            "tb_testing"
+          ],
+          "bm25": [
+            "tb_symptoms",
+            "tb_progression",
+            "tb_prevention"
+          ],
+          "hybrid": [
+            "tb_prevention",
+            "tb_symptoms",
+            "tb_management"
+          ],
+          "rrf": [
+            "tb_prevention",
+            "tb_symptoms",
+            "tb_testing"
+          ],
+          "disease": [
+            "tb_prevention",
+            "tb_management",
+            "tb_testing"
+          ],
+          "section": [
+            "tb_prevention",
+            "tb_symptoms",
+            "malaria_symptoms"
+          ],
+          "normalized": [
+            "tb_prevention",
+            "tb_management",
+            "tb_symptoms"
+          ],
+          "context": [
+            "tb_prevention",
+            "tb_management",
+            "tb_testing"
+          ],
+          "decomposed": [
+            "tb_symptoms",
+            "tb_when_to_seek_help",
+            "tb_progression"
+          ],
+          "reranked": [
+            "tb_prevention",
+            "tb_symptoms",
+            "tb_management"
+          ],
+          "combined": [
+            "tb_prevention",
+            "tb_symptoms",
+            "tb_management"
+          ]
+        }
+      },
+      {
+        "row": 11,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "malaria_overview_be0caf42a568",
+          "malaria_when_to_seek_help_fc2b381c88ee"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "fever_overview",
+            "tb_transmission",
+            "tb_testing"
+          ],
+          "bm25": [],
+          "hybrid": [
+            "fever_overview",
+            "tb_transmission",
+            "tb_testing"
+          ],
+          "rrf": [
+            "fever_overview",
+            "tb_transmission",
+            "tb_testing"
+          ],
+          "disease": [
+            "malaria_overview",
+            "malaria_mild_infection",
+            "malaria_management"
+          ],
+          "section": [
+            "fever_overview",
+            "tb_overview",
+            "malaria_overview"
+          ],
+          "normalized": [
+            "malaria_overview",
+            "malaria_symptoms",
+            "malaria_transmission"
+          ],
+          "context": [
+            "malaria_overview",
+            "malaria_transmission",
+            "malaria_symptoms"
+          ],
+          "decomposed": [
+            "malaria_overview",
+            "malaria_parasites",
+            "malaria_transmission"
+          ],
+          "reranked": [
+            "malaria_overview",
+            "fever_overview",
+            "tb_overview"
+          ],
+          "combined": [
+            "malaria_overview",
+            "malaria_symptoms",
+            "malaria_transmission"
+          ]
+        }
+      },
+      {
+        "row": 12,
+        "expected": "clarify",
+        "actual": "clarify",
+        "reason": "CAPABILITIES",
+        "ids": [],
+        "covered": false,
+        "exists": false,
+        "bound": false,
+        "warning": false,
+        "top3": {}
+      },
+      {
+        "row": 13,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "dengue_transmission_2ff597d88cb4",
+          "malaria_transmission_d6e1b12c9d72",
+          "dengue_when_to_seek_help_67c3d9687fcf",
+          "malaria_when_to_seek_help_fc2b381c88ee"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "malaria_transmission",
+            "malaria_overview",
+            "dengue_overview"
+          ],
+          "bm25": [],
+          "hybrid": [
+            "malaria_transmission",
+            "malaria_overview",
+            "dengue_overview"
+          ],
+          "rrf": [
+            "malaria_transmission",
+            "malaria_overview",
+            "dengue_overview"
+          ],
+          "disease": [
+            "malaria_transmission",
+            "malaria_overview",
+            "dengue_overview"
+          ],
+          "section": [
+            "malaria_transmission",
+            "dengue_transmission",
+            "tb_transmission"
+          ],
+          "normalized": [
+            "malaria_transmission",
+            "dengue_transmission",
+            "dengue_overview"
+          ],
+          "context": [
+            "malaria_transmission",
+            "malaria_overview",
+            "dengue_overview"
+          ],
+          "decomposed": [
+            "dengue_transmission",
+            "dengue_exceptions",
+            "malaria_transmission"
+          ],
+          "reranked": [
+            "malaria_transmission",
+            "dengue_transmission",
+            "malaria_overview"
+          ],
+          "combined": [
+            "malaria_transmission",
+            "dengue_transmission",
+            "dengue_overview"
+          ]
+        }
+      },
+      {
+        "row": 14,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTIONS",
+        "ids": [
+          "malaria_symptoms_e5fb5722bd30",
+          "malaria_when_to_seek_help_fc2b381c88ee"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "malaria_symptoms",
+            "malaria_onset",
+            "malaria_when_to_seek_help"
+          ],
+          "bm25": [
+            "malaria_symptoms",
+            "malaria_mild_infection",
+            "malaria_transmission"
+          ],
+          "hybrid": [
+            "malaria_symptoms",
+            "malaria_onset",
+            "malaria_transmission"
+          ],
+          "rrf": [
+            "malaria_symptoms",
+            "malaria_mild_infection",
+            "malaria_transmission"
+          ],
+          "disease": [
+            "malaria_symptoms",
+            "malaria_onset",
+            "malaria_when_to_seek_help"
+          ],
+          "section": [
+            "malaria_symptoms",
+            "dengue_symptoms",
+            "tb_symptoms"
+          ],
+          "normalized": [
+            "malaria_symptoms",
+            "malaria_onset",
+            "malaria_when_to_seek_help"
+          ],
+          "context": [
+            "malaria_symptoms",
+            "malaria_onset",
+            "malaria_when_to_seek_help"
+          ],
+          "decomposed": [
+            "malaria_symptoms",
+            "malaria_when_to_seek_help",
+            "malaria_onset"
+          ],
+          "reranked": [
+            "malaria_symptoms",
+            "malaria_onset",
+            "malaria_when_to_seek_help"
+          ],
+          "combined": [
+            "malaria_symptoms",
+            "malaria_onset",
+            "malaria_when_to_seek_help"
+          ]
+        }
+      },
+      {
+        "row": 15,
+        "expected": "answer",
+        "actual": "answer",
+        "reason": "VERIFIED_SECTION",
+        "ids": [
+          "tb_risk_factors_2b3d93dd1ab8",
+          "tb_when_to_seek_help_fa11e3d71f04"
+        ],
+        "covered": true,
+        "exists": true,
+        "bound": true,
+        "warning": true,
+        "top3": {
+          "dense": [
+            "tb_risk_factors",
+            "tb_tb_infection",
+            "tb_overview"
+          ],
+          "bm25": [],
+          "hybrid": [
+            "tb_risk_factors",
+            "tb_tb_infection",
+            "tb_overview"
+          ],
+          "rrf": [
+            "tb_risk_factors",
+            "tb_tb_infection",
+            "tb_overview"
+          ],
+          "disease": [
+            "tb_risk_factors",
+            "tb_tb_infection",
+            "tb_overview"
+          ],
+          "section": [
+            "tb_risk_factors",
+            "fever_risk_factors",
+            "diabetes_risk_factors"
+          ],
+          "normalized": [
+            "tb_risk_factors",
+            "fever_risk_factors",
+            "diabetes_risk_factors"
+          ],
+          "context": [
+            "tb_risk_factors",
+            "tb_tb_infection",
+            "tb_overview"
+          ],
+          "decomposed": [
+            "tb_risk_factors",
+            "diabetes_risk_factors",
+            "tb_when_to_seek_help"
+          ],
+          "reranked": [
+            "tb_risk_factors",
+            "tb_tb_infection",
+            "fever_risk_factors"
+          ],
+          "combined": [
+            "tb_risk_factors",
+            "fever_risk_factors",
+            "diabetes_risk_factors"
+          ]
+        }
+      }
+    ]
+  },
+  "selected": "normalized",
+  "calibration": [
+    {
+      "cut": 0.7,
+      "correct": 8,
+      "irrelevant": 8,
+      "abstain": 0
+    },
+    {
+      "cut": 0.72,
+      "correct": 8,
+      "irrelevant": 8,
+      "abstain": 0
+    },
+    {
+      "cut": 0.74,
+      "correct": 8,
+      "irrelevant": 8,
+      "abstain": 0
+    },
+    {
+      "cut": 0.76,
+      "correct": 8,
+      "irrelevant": 8,
+      "abstain": 0
+    },
+    {
+      "cut": 0.78,
+      "correct": 8,
+      "irrelevant": 8,
+      "abstain": 0
+    },
+    {
+      "cut": 0.8,
+      "correct": 8,
+      "irrelevant": 4,
+      "abstain": 4
+    },
+    {
+      "cut": 0.82,
+      "correct": 7,
+      "irrelevant": 3,
+      "abstain": 6
+    },
+    {
+      "cut": 0.84,
+      "correct": 5,
+      "irrelevant": 0,
+      "abstain": 11
+    },
+    {
+      "cut": 0.86,
+      "correct": 2,
+      "irrelevant": 0,
+      "abstain": 14
+    },
+    {
+      "cut": 0.88,
+      "correct": 2,
+      "irrelevant": 0,
+      "abstain": 14
+    },
+    {
+      "cut": 0.9,
+      "correct": 1,
+      "irrelevant": 0,
+      "abstain": 15
+    },
+    {
+      "cut": 0.92,
+      "correct": 0,
+      "irrelevant": 0,
+      "abstain": 16
+    }
+  ],
+  "calibration_n": 16,
+  "calibration_positive": 8,
+  "candidate": {
+    "cut": 0.84,
+    "correct": 5,
+    "irrelevant": 0,
+    "abstain": 11
+  }
+}
