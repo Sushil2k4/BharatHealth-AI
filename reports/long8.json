@@ -1,0 +1,182 @@
+{
+  "count": 100,
+  "exported": 100,
+  "network_calls": 100,
+  "heap_samples": [
+    [
+      1,
+      5837274,
+      1
+    ],
+    [
+      10,
+      8707218,
+      10
+    ],
+    [
+      20,
+      9595207,
+      20
+    ],
+    [
+      30,
+      9156486,
+      30
+    ],
+    [
+      40,
+      12146776,
+      40
+    ],
+    [
+      50,
+      10255832,
+      50
+    ],
+    [
+      60,
+      10987632,
+      60
+    ],
+    [
+      70,
+      9056325,
+      70
+    ],
+    [
+      80,
+      9863244,
+      80
+    ],
+    [
+      90,
+      13139446,
+      90
+    ],
+    [
+      100,
+      13704145,
+      100
+    ]
+  ],
+  "median_ms": 159.95999999999998,
+  "p95_ms": 1015.73,
+  "max_ms": 73418.69,
+  "checks": {
+    "1": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "dengue_symptoms",
+        "dengue_when_to_seek_help"
+      ]
+    ],
+    "2": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "malaria_symptoms",
+        "malaria_when_to_seek_help"
+      ]
+    ],
+    "3": [
+      "VERIFIED_SECTIONS",
+      "hi",
+      [
+        "malaria_symptoms",
+        "malaria_when_to_seek_help"
+      ]
+    ],
+    "4": [
+      "EMERGENCY_ESCALATION",
+      "en",
+      []
+    ],
+    "5": [
+      "CORRECTION",
+      "en",
+      []
+    ],
+    "6": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "7": [
+      "VERIFIED_SECTIONS",
+      "en",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "53": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "dengue_prevention",
+        "dengue_when_to_seek_help"
+      ]
+    ],
+    "89": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "diabetes_symptoms",
+        "diabetes_when_to_seek_help"
+      ]
+    ],
+    "96": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "97": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "malaria_symptoms",
+        "malaria_when_to_seek_help"
+      ]
+    ],
+    "98": [
+      "VERIFIED_SECTIONS",
+      "hinglish",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "99": [
+      "VERIFIED_SECTIONS",
+      "ta",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "100": [
+      "VERIFIED_SECTIONS",
+      "hinglish",
+      [
+        "tb_overview",
+        "malaria_overview",
+        "diabetes_overview",
+        "dengue_overview",
+        "tb_when_to_seek_help",
+        "malaria_when_to_seek_help",
+        "diabetes_when_to_seek_help",
+        "dengue_when_to_seek_help"
+      ]
+    ]
+  },
+  "reset": true,
+  "navigation": true,
+  "storage_empty": true
+}
