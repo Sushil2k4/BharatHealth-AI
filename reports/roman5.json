@@ -1,0 +1,77 @@
+{
+  "n": 20,
+  "raw_roman": {
+    "p1": 0.4,
+    "r1": 0.4,
+    "hit1": 0.4,
+    "mrr1": 0.4,
+    "ndcg1": 0.4,
+    "p3": 0.2,
+    "r3": 0.6,
+    "hit3": 0.6,
+    "mrr3": 0.483333,
+    "ndcg3": 0.513093,
+    "p5": 0.18,
+    "r5": 0.9,
+    "hit5": 0.9,
+    "mrr5": 0.555833,
+    "ndcg5": 0.640105
+  },
+  "normalized": {
+    "n": 20,
+    "p1": 1.0,
+    "r1": 1.0,
+    "hit1": 1,
+    "mrr1": 1.0,
+    "ndcg1": 1.0,
+    "p3": 0.333333,
+    "r3": 1.0,
+    "hit3": 1,
+    "mrr3": 1.0,
+    "ndcg3": 1.0,
+    "p5": 0.2,
+    "r5": 1.0,
+    "hit5": 1,
+    "mrr5": 1.0,
+    "ndcg5": 1.0,
+    "ms": {
+      "translation": 486.183345,
+      "embedding": 81.448865,
+      "retrieval": 1.028495,
+      "total": 568.660705
+    }
+  },
+  "samples": [
+    [
+      "hi",
+      "मुझे बुखार नहीं है।",
+      "I don't have a fever."
+    ],
+    [
+      "ta",
+      "காசநோய் எப்படி பரவுகிறது?",
+      "How does tuberculosis spread?"
+    ],
+    [
+      "hinglish",
+      "dengue ke lakshan kya hain?",
+      "What are the symptoms of Dengue?"
+    ],
+    [
+      "ta",
+      "எனக்கு இருமல் இல்லை.",
+      "I don't have a cough."
+    ],
+    [
+      "hi",
+      "क्या यह फिर से हो सकता है?",
+      "Could this be the case again?"
+    ],
+    [
+      "hinglish",
+      "mujhe saans nahi aa rahi hai",
+      "I can't breathe."
+    ]
+  ],
+  "human": null
+}
