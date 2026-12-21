@@ -1,6 +1,6 @@
 split	group	lang	previous	action	gold	question
-dev	latent	hinglish	-	answer	tb_latent,tb_progression	Latent TB aur active TB mein kya difference hai?
-dev	latent	hi	-	answer	tb_latent,tb_progression	सुप्त और सक्रिय टीबी में क्या अंतर है?
+dev	latent	hinglish	-	answer	tb_tb_infection,tb_progression	Latent TB aur active TB mein kya difference hai?
+dev	latent	hi	-	answer	tb_tb_infection,tb_progression	सुप्त और सक्रिय टीबी में क्या अंतर है?
 dev	silent	hinglish	-	answer	tb_progression	Kya TB bina khansi ke bhi ho sakta hai?
 dev	silent	ta	-	answer	tb_progression	இருமல் இல்லாமலும் காசநோய் இருக்குமா?
 dev	repeat	hinglish	-	answer	dengue_risk_factors	Dengue se recover hone ke baad dobara dengue ho sakta hai?

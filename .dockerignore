@@ -14,6 +14,7 @@ frontend/dist/
 !data/
 !data/manifest.json
 !data/phase4.json
+!data/phase5.json
 !reports/
 !reports/*.json
 !reports/*.csv
