@@ -187,6 +187,9 @@ class Index:
                 )
         extra_keys, added, db = self.extended
         terms = {
+            "noncommunicable": "noncommunicable diseases",
+            "course": "most people mild or no symptoms recover weeks",
+            "mild_infection": "previous infection mild symptoms early testing",
             "biting": "Aedes mosquito daytime peak biting periods",
             "bite_protection": "avoid mosquito bites clothing screens nets",
             "contact": "direct person to person spread by contact",

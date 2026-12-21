@@ -30,6 +30,7 @@ def resolve(raw, previous=None):
     q = re.sub(r"\b(?:btao|bta|btaie)\b", "batao", q)
     named = sorted((m.start(), d) for d, p in DISEASES.items() if (m := re.search(p, q)))
     topics = tuple(d for _, d in named)
+    simple = bool(re.search(r"\bsimpl(?:e|er|ify)|easy words|aasaan|aasan|आसान|सरल|எளி", q))
     compare = bool(re.search(COMPARE, q))
     if (
         compare
@@ -43,6 +44,18 @@ def resolve(raw, previous=None):
         if compare or len(topics) > 1:
             return Plan((), (), "personal")
         return None
+    if (
+        not topics
+        and previous in DISEASES
+        and simple
+        and re.fullmatch(
+            r"(?:(?:bhai|thoda|please|in|language|words|simple|simpler|explain|samjha|samjhao|it|again|make|aasan|mein|easy|आसान|भाषा|में|समझाओ|सरल|எளிதாக|சொல்லுங்கள்)[ ?.!]*)+",
+            q,
+        )
+    ):
+        return Plan((previous,), ("overview",), "simple", True, "short")
+    if set(topics) == {"dengue", "fever"} and not compare and "viral" not in q:
+        topics = ("dengue",)
     if re.search(r"common cold|\bsardi\b|जुकाम|சளி", q) and re.search(
         r"what|kya|क्या|என்ன|explain", q
     ):
@@ -54,7 +67,8 @@ def resolve(raw, previous=None):
             return Plan((), (), "unsupported")
         return Plan(
             topics,
-            ("overview", "transmission", "symptoms", "prevention"),
+            tuple(s for s in ("transmission", "symptoms", "prevention") if re.search(TOPICS[s], q))
+            or ("overview", "transmission", "symptoms", "prevention"),
             "compare",
             len(named) == 1,
             "detailed",
@@ -78,6 +92,32 @@ def resolve(raw, previous=None):
     d = topics[0]
     if re.search(r"food|water|paani|khaana|खाने|உணவு", q) and re.search(TOPICS["transmission"], q):
         return Plan((), (), "unsupported")
+    if d == "tb" and re.search(
+        "latent|inactive|active tb|dormant|supt|सुप्त|सक्रिय|மறைநிலை|செயலில்", q
+    ):
+        return Plan(topics, ("tb_infection", "progression"), "infection", context)
+    if d == "tb" and re.search(
+        "without.*(?:cough|symptom)|no cough|bina.*(?:khansi|lakshan)|बिना|இல்லாம", q
+    ):
+        return Plan(topics, ("progression", "symptoms"), "silent", context)
+    if d == "diabetes":
+        if re.search("contagious|catch it|infectious|chhoot|phail|failta|संक्रामक|फैल|பரவ|தொற்று", q):
+            return Plan(topics, ("noncommunicable", "risk_factors"), "spread", context)
+        if re.search("meetha|mitha|sweets|eating sugar|मीठा|இனிப்பு", raw.casefold()):
+            return Plan(topics, ("risk_factors", "prevention"), "sweets", context)
+    if d == "malaria" and re.search("mild|halke|हल्के|லேசான", q):
+        return Plan(topics, ("mild_infection", "symptoms"), "severity", context)
+    if d == "dengue":
+        if re.search("utar|settle|fever.*(?:gone|break|drop|subsides)|उतर|குறைந்த", q):
+            return Plan(topics, ("course",), "after_fever", context)
+        if re.search("twice|again|reinfect|second time|dobar|dubar|phir se|दोबारा|फिर से|மீண்டும்", q):
+            return Plan(topics, ("risk_factors",), "repeat", context)
+        if re.search(
+            "asymptomatic|no symptoms|without symptoms|bina lakshan|बिना लक्षण|அறிகுறி.*இல்லா", q
+        ):
+            return Plan(topics, ("course",), "course", context)
+    if simple and d != "fever" and not any(re.search(p, q) for p in TOPICS.values()):
+        return Plan(topics, ("overview",), "simple", context, "short")
     if d == "dengue":
         if re.search(
             r"person.to.person|person to another|directly|contact|touch|insaa?n|aadmi|chhu|छू|व्यक्ति|इंसान|மனித|ஒருவர",

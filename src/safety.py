@@ -19,7 +19,7 @@ def language(q):
     if re.search("[\u0900-\u097f]", q):
         return "hi"
     if re.search(
-        r"\b(saa?ns|isme|kitne|khatra|bachaav|kab|kisko|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
+        r"\b(bhai|samjha|saa?ns|isme|kitne|khatra|bachaav|kab|kisko|seene|hosh|dard|nhi|rhi|khoon|ulti|kya|hai[n]?|hota|kaise|kaisa|kaunsi|karu|mujhe|mein|bukha?r|bukhaar|kitni|goli|lakshan|saans|bachav|batao|saans band|behosh|dabai|dawa|khansi|se|aur|ke|ki|ka)\b",
         q,
         re.I,
     ):

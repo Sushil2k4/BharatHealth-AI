@@ -6,6 +6,7 @@ from src.phrases import claim, phrase
 from src.safety import LANGS, threshold
 
 COPY = """
+sweets|The sources here do not establish sweets alone as the cause of type 2 diabetes.|इन स्रोतों से यह साबित नहीं होता कि केवल मीठा खाने से टाइप 2 मधुमेह होता है।|Sirf meetha khane se type 2 diabetes hoti hai, aisa in sources se nahi keh sakte.|இனிப்பு சாப்பிடுவது மட்டுமே வகை 2 நீரிழிவுக்குக் காரணம் என்று இந்த ஆதாரங்களிலிருந்து கூற முடியாது.
 compare|These differences cannot diagnose an illness. Symptoms can overlap.|इस तुलना से निदान नहीं होता। लक्षण मिलते-जुलते हो सकते हैं।|Kuch lakshan ek jaise ho sakte hain. Sirf inka farq dekhkar bimari ki pushti nahi hoti.|அறிகுறிகள் ஒத்திருக்கலாம். இந்த ஒப்பீட்டால் நோயை உறுதி செய்ய முடியாது.
 cold_info|I don’t have a verified source for the common cold. I can explain fever separately.|मेरे पास जुकाम के बारे में प्रमाणित स्रोत नहीं है। बुखार की जानकारी दे सकता हूँ।|Common cold yaani sardi-zukaam par mere paas verified source nahi hai. Bukhar ke baare mein alag se bata sakta hoon.|சளி பற்றிய உறுதியான ஆதாரம் என்னிடம் இல்லை. காய்ச்சல் பற்றி தனியாக விளக்க முடியும்.
 missing|I couldn’t verify all the requested details. Try asking about one aspect at a time.|सभी पहलुओं की पुष्टि नहीं हो पाई। एक बार में एक पहलू पूछें।|Saari baaton ke liye bharosemand saboot nahi mile. Ek baar mein ek pehlu poochhein.|கேட்ட அனைத்து விவரங்களுக்கும் ஆதாரம் இல்லை. ஒரு பகுதியைப் பற்றி மட்டும் கேளுங்கள்.
@@ -122,7 +123,7 @@ def educate(plan, index, lang, detected):
                 for b in parts
             )
 
-        intro = copy("compare", lang) if plan.intent == "compare" else ""
+        intro = copy(plan.intent, lang) if plan.intent in ("compare", "sweets") else ""
         if "fever" in plan.topics:
             intro += " " + copy("boundary", lang)
         trace["introduction"] = intro
