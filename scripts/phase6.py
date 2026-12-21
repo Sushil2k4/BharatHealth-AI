@@ -1,6 +1,8 @@
 """Reproduce the owner's development examples through the local interface."""
 
-import json, sys, os
+import json
+import sys
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 

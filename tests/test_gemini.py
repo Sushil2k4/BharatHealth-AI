@@ -122,6 +122,7 @@ def test_server_enforces_research_boundary(client, monkeypatch, peer, opt_in, ex
     from fastapi.testclient import TestClient
     from src import api
 
+    monkeypatch.setenv("BH_DEVELOPER_MODE", "free-research")
     monkeypatch.setattr(api, "index", Dummy)
     monkeypatch.setattr(api, "limited", lambda ip: False)
     client.models.generate_content.side_effect = TimeoutError()

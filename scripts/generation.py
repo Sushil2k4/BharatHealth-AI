@@ -31,6 +31,11 @@ with sync_playwright() as pw:
     p.goto("http://127.0.0.1:8000")
     p.wait_for_selector("textarea")
 
+    if live:
+        p.get_by_role("button", name="Trust & safety", exact=True).first.click()
+        p.get_by_role("button", name="I meet these conditions", exact=False).click(timeout=5000)
+        p.get_by_role("button", name="Health assistant", exact=True).first.click()
+
     def shot(name):
         p.wait_for_timeout(350)
         p.screenshot(path=folder / (name + ".png"))
@@ -39,8 +44,7 @@ with sync_playwright() as pw:
         if not follow:
             p.get_by_role("button", name="New conversation", exact=True).first.click()
         p.locator("textarea").fill(q)
-        if opt:
-            p.get_by_role("checkbox").check(timeout=5000)
+        assert not p.get_by_role("checkbox").count()
         start = time.perf_counter()
         with p.expect_response("**/api/chat", timeout=145000) as req:
             p.locator("textarea").press("Enter")

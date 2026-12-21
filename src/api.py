@@ -1,6 +1,7 @@
 """Same-origin HTTP facade. Session state stays in the browser."""
 
 import json
+import os
 from src.providers import configured
 import time
 from collections import deque, OrderedDict
@@ -18,7 +19,7 @@ from src.phrases import claim, phrase
 from src.safety import LANGS
 from src.search import Index
 
-app = FastAPI(title="BharatHealth AI", version="4.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="BharatHealth AI", version="6.0", docs_url=None, redoc_url=None)
 mutex = Lock()
 engine = None
 clients = OrderedDict()
@@ -84,7 +85,7 @@ class Question(BaseModel, extra="forbid"):
     text: str = Field(min_length=1, max_length=600, pattern=r"\S")
     language: Literal["en", "hi", "ta", "hinglish"] | None = None
     previous: Literal["dengue", "malaria", "tb", "diabetes", "fever"] | None = None
-    external: bool = False
+    external: bool = Field(False, strict=True)
 
 
 class Citation(BaseModel):
@@ -106,12 +107,17 @@ class Answer(BaseModel):
     blocks: list[dict]
 
 
+def developer():
+    return os.getenv("BH_DEVELOPER_MODE") == "free-research"
+
+
 @app.get("/api/health")
 def health():
     return {
         "status": "ok",
         "loaded": engine is not None,
         "provider": configured(),
+        "developer": developer(),
     }
 
 
@@ -122,7 +128,10 @@ def chat(q: Question, request: Request) -> Answer:
         index,
         q.language,
         q.previous,
-        q.external and request.client is not None and request.client.host in ("127.0.0.1", "::1"),
+        q.external
+        and developer()
+        and request.client is not None
+        and request.client.host in ("127.0.0.1", "::1"),
         limited(request.client.host if request.client else "unknown"),
     )
     mode = r.trace.get("mode", r.action)

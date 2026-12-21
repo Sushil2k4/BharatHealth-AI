@@ -235,9 +235,9 @@ function App() {
   const controller = useRef<AbortController | null>(null),
     field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    api<{ provider: string | null }>("health")
+    api<{ provider: string | null; developer: boolean }>("health")
       .then((d) => {
-        enable(d.provider);
+        enable(d.developer ? d.provider : null);
       })
       .catch(() => {});
   }, []);
@@ -256,13 +256,13 @@ function App() {
     update([]);
     write("");
     busy(false);
-    consent(false);
+
     navigate(0);
     requestAnimationFrame(() => field.current?.focus());
   }
   function fill(q: string) {
     navigate(0);
-    consent(false);
+
     write(q);
     requestAnimationFrame(() => {
       field.current?.focus();
@@ -277,7 +277,7 @@ function App() {
     controller.current = c;
     write("");
     busy(true);
-    consent(false);
+
     next({ q });
     const timer = setTimeout(() => c.abort("timeout"), 120000);
     const scroll = () =>
@@ -385,7 +385,6 @@ function App() {
         value={text}
         onChange={(e) => {
           write(e.target.value);
-          consent(false);
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.nativeEvent.isComposing && !e.shiftKey) {
@@ -431,19 +430,6 @@ function App() {
           </button>
         )}
       </div>
-      {provider && !loading && text.trim().length > 0 && (
-        <label className="block text-sm mt-3">
-          <input
-            type="checkbox"
-            checked={external}
-            onChange={(e) => consent(e.target.checked)}
-          />{" "}
-          I'm an adult developer. Use{" "}
-          {provider === "gemini" ? "Gemini" : "Groq"} for eligible general
-          education only. Sends public facts, topic and language only. Free
-          services may retain and review data.
-        </label>
-      )}
     </form>
   );
   return (
@@ -622,7 +608,32 @@ function App() {
                   initial={lang === "auto" ? "en" : (lang as Lang)}
                 />
               ) : page === 5 ? (
-                <Trust />
+                <>
+                  <Trust />
+                  {provider && (
+                    <section className="panel">
+                      <h2>Private developer research</h2>
+                      <p>
+                        Only for professional developers aged 18 or older on an
+                        unbilled free project. Eligible educational examples
+                        send a public topic, language and published evidence to{" "}
+                        {provider}. Unpaid services may retain and review these
+                        data. No personal details, clinical use or medical
+                        advice. This choice applies to this tab until you turn
+                        it off or reload.
+                      </p>
+                      <button
+                        className="underline"
+                        aria-pressed={external}
+                        onClick={() => consent(!external)}
+                      >
+                        {external
+                          ? "Disable research mode"
+                          : "I meet these conditions and enable research mode"}
+                      </button>
+                    </section>
+                  )}
+                </>
               ) : page === 6 ? (
                 <About />
               ) : (
