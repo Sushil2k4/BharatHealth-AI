@@ -1,5 +1,9 @@
 # Research design and dataset card
 
+## Phase 8
+
+See [methodology and limitations](PHASE8.md), [frozen challenge](../eval/challenge8.tsv), [owner development conversations](../eval/owner8.txt), [coverage matrix](COVERAGE8.md) and [architecture](CONVERSATION_ARCHITECTURE.md). Use the commit c5b6a24 family split with the scorer frozen in 51e83d6. Keep private review rows local. Avoid modifying historical reports in a shared checkout.
+
 ## Phase 7
 
 [Safety, conversational and provider results](PHASE7.md) · [Frozen annotations](../eval/dialog7.tsv) · [Scoring report](../reports/study7.json) · [Independent review instructions](REVIEW7.md). The 58-passage ranking comparison uses prior development inputs. The new frozen study measures 24 application actions and 16 expected evidence sets. Preserve historical reports and the direct index.

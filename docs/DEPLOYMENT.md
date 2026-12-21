@@ -28,9 +28,9 @@ If a source no longer matches, inspect the publisher and the selected section. D
 
 No publicly reachable service or billed resource was provisioned. An owner-authorized free host capable of the full container, clinical review, source rights clearance, TLS, provider privacy review and deployment-level abuse controls remain outstanding.
 
-## Phase 7 evidence upgrade
+## Phase 8 evidence upgrade
 
-Run `python -m src.supplement` using the prepared local cache before starting the current build. This checks `data/phase7.json` and writes a separate processed overlay. Keep prior manifests and indexes for historical replays. The [Phase 7 study](PHASE7.md) used the private developer profile. Its research driver explicitly opts in and makes real calls. Keep it separate from automated CI.
+Run `python -m src.supplement` using the prepared local cache before starting the current build. This checks `data/phase8.json` and writes a separate processed overlay. Keep prior manifests and indexes for historical replays. The [Phase 7 study](PHASE7.md) used the private developer profile. Its research driver explicitly opts in and makes real calls. Keep it separate from automated CI.
 
 ## Optional CPU translation
 
@@ -49,4 +49,4 @@ The ordinary composer has no provider checkbox. Eligible single-topic educationa
 
 ## Optional IndicTrans2
 
-Sign in and review the [checkpoint terms](https://huggingface.co/ai4bharat/indictrans2-indic-en-dist-200M). Submit the publisher's request form and wait for granted access. Generate a read-only token at [Hugging Face settings](https://huggingface.co/settings/tokens) restricted to this model. Set HF_TOKEN for the isolated research process through a secret manager or masked terminal input. Use the verified [Phase 5 workflow](PHASE5.md#reproduction) for local offline translation. Review the pinned remote code before executing. Never put either token in browser code, screenshots, version control or chat. The project-root ignored .env was used for the Phase 5 model download. The app does not serve translation.
+Sign in and review the [checkpoint terms](https://huggingface.co/ai4bharat/indictrans2-indic-en-dist-200M). Submit the publisher's request form and wait for granted access. Generate a read-only token at [Hugging Face settings](https://huggingface.co/settings/tokens) restricted to this model. Set HF_TOKEN for the isolated research process through a secret manager or masked terminal input. Use the verified [Phase 5 workflow](PHASE5.md#reproduction) for local offline translation. Review the pinned remote code before executing. Never put either token in browser code, screenshots, version control or chat. The project-root ignored .env was used for the Phase 5 model download. The app can use local query translation on eligible misses with the CPU switch enabled. It never exposes a translation endpoint.

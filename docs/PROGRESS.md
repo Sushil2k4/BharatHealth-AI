@@ -1,6 +1,12 @@
 # BharatHealth AI implementation tracker
 
-## Current release · Phase 7 · 21 December 2026
+## Current release · Phase 8 · 21 December 2026
+
+[Implementation and evaluation](PHASE8.md) · [Architecture](CONVERSATION_ARCHITECTURE.md) · [Browser examples](PHASE8_CASES.md) · [Evidence matrix](COVERAGE8.md)
+
+All 100 turns retained and exported. 61 passages from 16 documents. Action agreement 79/100, below target. Evidence coverage 38/42. The frozen study is a432339. Known safety replay 40/40 positives, 37/37 negatives, 8/8 refusals. Clinical and translation assessment pending.
+
+## Historical release · Phase 7 · 21 December 2026
 
 [Results and commits](PHASE7.md) · [Failure audit](PHASE7_AUDIT.md) · [Paired replays](PHASE7_CASES.md). Edge verified the critical emergency and 112 action. The 77 safety probes had no misses or false alarms. Frozen action agreement 23/24, complete evidence 13/16 below target. Four live Gemini responses validated, 1,988 tokens, ₹0. Translation remains conditional. Review pending. 58 passages across 14 documents. 210 backend and eight frontend tests passed, plus production build and browser checks.
 

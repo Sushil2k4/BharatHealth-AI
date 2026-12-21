@@ -2,6 +2,8 @@
 
 **Understand your health, in your language.**
 
+[Phase 8 report](docs/PHASE8.md) · [Conversation architecture](docs/CONVERSATION_ARCHITECTURE.md) · [30 browser examples](docs/PHASE8_CASES.md) · [Evidence matrix](docs/COVERAGE8.md)
+
 [Phase 7 safety and live results](docs/PHASE7.md) · [23 before-and-after cases](docs/PHASE7_CASES.md) · [Research dashboard](assets/phase7/study.png)
 
 [Phase 6 results](docs/PHASE6.md) · [Browser comparisons](docs/PHASE6_CASES.md) · [Routing audit](docs/PHASE6_ROOT_CAUSE.md) · [Dashboard](assets/phase6/study.png)
@@ -59,7 +61,7 @@ flowchart LR
  V --> O[Localized response with warning]
 ```
 
-The browser keeps ten turns in memory. Only bounded metadata such as topic labels and public evidence IDs can carry over to the local server. External research mode requires `BH_DEVELOPER_MODE=free-research` and explicit opt-in under Trust & safety. Gemini is the default external provider. Only vocabulary-checked single-section educational questions on the private loopback server support opt-in developer experiments. The provider receives a topic, language, public excerpts and localized facts. Free-form questions remain with the app. See [configuration and terms](docs/DEPLOYMENT.md#optional-developer-experiments). The default path selects a localized summary bound to a verified passage. Explore conditions, filter the evidence library or inspect sanitized traces without disabling safety checks. [API and architecture](docs/API.md) · [Safety and limitations](docs/SAFETY.md) · [Source manifest](data/manifest.json).
+The browser keeps all turns in tab memory until reset or reload. Export downloads a private JSON file. Only bounded metadata such as topic labels and public evidence IDs can carry over to the local server. External research mode requires `BH_DEVELOPER_MODE=free-research` and explicit opt-in under Trust & safety. Gemini is the default external provider. Only vocabulary-checked single-section educational questions on the private loopback server support opt-in developer experiments. The provider receives a topic, language, public excerpts and localized facts. Free-form questions remain with the app. See [configuration and terms](docs/DEPLOYMENT.md#optional-developer-experiments). The default path selects a localized summary bound to a verified passage. Explore conditions, filter the evidence library or inspect sanitized traces without disabling safety checks. [API and architecture](docs/API.md) · [Safety and limitations](docs/SAFETY.md) · [Source manifest](data/manifest.json).
 
 ## What we measured
 
