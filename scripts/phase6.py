@@ -52,4 +52,23 @@ with sync_playwright() as pw:
         (out / "rows.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), "utf8")
         p.wait_for_timeout(330)
         p.screenshot(path=out / (name + ".png"))
+    if not before:
+        by = {row["name"]: row for row in rows}
+        for key in "ABCDEJKL":
+            assert by[key]["action"] == "answer" and by[key]["warning"]
+        assert len(by["E"]["ids"]) == 6 and len(by["A"]["ids"]) >= 7
+        assert by["B"]["ids"][0].startswith("dengue_immunity")
+        assert by["D"]["ids"][0].startswith("diabetes_asymptomatic")
+        assert by["F"]["reason"] == "NEGATED" and by["I"]["reason"] == "FEEDBACK"
+        assert by["G"]["action"] == by["H"]["action"] == "escalate"
+        assert "112" in by["H"]["text"] and by["H"]["language"] == "hi"
+        assert by["K"]["ids"] == by["L"]["ids"] and by["L"]["language"] == "hi"
+        p.get_by_role("button", name="Research lab", exact=True).first.click()
+        panel = p.get_by_role("heading", name="Phase 6 · Dialogue and retrieval").locator("..")
+        panel.wait_for()
+        assert "16/22" in panel.inner_text()
+        panel.screenshot(path=out / "study.png")
+        p.get_by_role("button", name="Trust & safety", exact=True).first.click()
+        if p.request.get("http://127.0.0.1:8000/api/health").json()["developer"]:
+            p.get_by_role("button", name="I meet these conditions", exact=False).wait_for()
     b.close()

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { followUp, label, topic, modes, type Answer } from "./api";
+import { memory, followUp, label, topic, modes, type Answer } from "./api";
 test("send only a last answered topic", () => {
   const r = {
     action: "answer",
@@ -41,6 +41,49 @@ test("suggest only an uncovered section after a single topic", () => {
     citations: [{ chunk: { disease: "tb", section: "prevention" } }],
   } as Answer;
   expect(followUp(r)).toContain("lakshan");
-  expect(followUp({ ...r, trace: { detected: "hinglish", intent: "compare" } })).toBeUndefined();
+  expect(
+    followUp({ ...r, trace: { detected: "hinglish", intent: "compare" } }),
+  ).toBeUndefined();
   expect(followUp({ ...r, action: "escalate" })).toBeUndefined();
+});
+
+test("transform metadata excludes text and discards refused turns", () => {
+  const r = {
+    action: "answer",
+    language: "en",
+    text: "old body",
+    trace: { depth: "detailed" },
+    citations: [{ id: "tb_123", chunk: { disease: "tb", text: "old source" } }],
+  } as Answer;
+  const prev = { q: "private question", r };
+  const m = memory([prev]);
+  expect(m?.ids).toEqual(["tb_123"]);
+  expect(JSON.stringify(m)).not.toMatch(/old|private/);
+  expect(
+    memory([prev, { q: "x", r: { ...r, action: "refuse" } }]),
+  ).toBeUndefined();
+  expect(memory([prev, { q: "x", r: { ...r, action: "escalate" } }])).toEqual({
+    urgent: true,
+    language: "en",
+  });
+});
+test("cross-topic comparison uses a distinct older disease", () => {
+  const r = {
+    action: "answer",
+    language: "en",
+    trace: {},
+    citations: [{ id: "a", chunk: { disease: "tb" } }],
+  } as Answer;
+  const now = {
+    ...r,
+    citations: [{ id: "b", chunk: { disease: "dengue" } }],
+  } as Answer;
+  expect(
+    memory([
+      { q: "a", r },
+      { q: "b", r: now },
+      { q: "c", r: now },
+    ])?.older,
+  ).toBe("tb");
+  expect(memory([])).toBeUndefined();
 });
