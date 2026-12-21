@@ -57,6 +57,9 @@ def educate(plan, index, lang, detected):
         for d in plan.topics
         if not (d == "diabetes" and s == "transmission" or d == "fever" and s != "overview")
     ]
+    missing = list(plan.missing) + [
+        s for d in plan.topics for s in plan.sections if (d, s) not in pairs
+    ]
     if not pairs or len(pairs) > 8:
         return done("abstain", "UNSUPPORTED", copy("missing", lang))
     step = "index"
@@ -74,6 +77,7 @@ def educate(plan, index, lang, detected):
             top3=[(h.chunk.id, h.score) for group in groups for h in group],
         )
         refs = []
+        supported = []
         for (d, s), hits in zip(pairs, groups, strict=True):
             valid = [
                 h
@@ -86,8 +90,13 @@ def educate(plan, index, lang, detected):
             if len(valid) != 1:
                 trace["missing_section"] = s
                 stages[step] = "triggered"
-                return done("abstain", "INSUFFICIENT_SECTIONS", copy("missing", lang))
+                missing.append(s)
+                continue
             refs.append(valid[0])
+            supported.append((d, s))
+        if not refs or set(d for d, _ in supported) != set(plan.topics):
+            return done("abstain", "INSUFFICIENT_SECTIONS", copy("missing", lang))
+        pairs = supported
         step = "warning"
         for d in plan.topics:
             h = ix.warning(d)
@@ -124,6 +133,31 @@ def educate(plan, index, lang, detected):
             )
 
         intro = copy(plan.intent, lang) if plan.intent in ("compare", "sweets") else ""
+        if plan.intent == "infection":
+            intro = (
+                [
+                    "No. Latent TB infection and active TB disease are different. [1] [2]",
+                    "नहीं, सुप्त संक्रमण और सक्रिय टीबी रोग अलग हैं। [1] [2]",
+                    "Nahi, latent TB infection aur active TB ki bimari ek cheez nahi hain. [1] [2]",
+                    "இல்லை. மறைநிலை தொற்றும் செயல்படும் காசநோயும் வேறுபட்டவை. [1] [2]",
+                ][LANGS.index(lang)]
+                if len(pairs) == 2
+                else ""
+            )
+        if missing:
+            trace["missing"] = list(dict.fromkeys(missing))
+            intro += (
+                " "
+                + [
+                    "I could not verify",
+                    "इसकी पुष्टि नहीं हुई",
+                    "Iski pushti nahi hui",
+                    "உறுதிப்படுத்த முடியவில்லை",
+                ][LANGS.index(lang)]
+                + " · "
+                + ", ".join(s.replace("_", " ") for s in trace["missing"])
+                + "."
+            )
         if "fever" in plan.topics:
             intro += " " + copy("boundary", lang)
         trace["introduction"] = intro

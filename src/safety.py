@@ -68,6 +68,12 @@ RED = re.compile(
 def emergency(q):
     q = safety_text(q)
     q = re.sub(r",\s*(?=resolved\b|fine now\b)", " ", q)
+    # Limit coordinated negation to a closed list of symptom nouns.
+    q = re.sub(
+        r"\bno (chest pain|breathlessness|shortness of breath) (?:or|nor) (chest pain|breathlessness|shortness of breath)\b",
+        r"no \1, no \2",
+        q,
+    )
     for clause in re.split(r"[,;.!?।]|\b(?:but|lekin|लेकिन|ஆனால்)\b", q):
         for m in [*INABILITY.finditer(clause), *RED.finditer(clause)]:
             before, after = clause[: m.start()], clause[m.end() :]
@@ -77,6 +83,8 @@ def emergency(q):
                 and not re.search(r"again|now have|currently", clause)
             ):
                 continue
+            if re.search(r"\b(?:not without|not no|never said (?:i have )?no)\s*$", before):
+                return True
             if (
                 m.re is not INABILITY
                 and re.search(

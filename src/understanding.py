@@ -5,20 +5,37 @@ from dataclasses import dataclass
 from src.safety import DISEASES, TOPICS, normalize
 
 COMPARE = r"\b(?:vs|versus|compare|comparison|differences?|different|far[aqk]+|fark|antar|farak|frk)\b|अंतर|फर्क|फ़र्क|तुलना|வேறுபா|வித்தியாச|ஒப்பிட"
-DETAIL = (
-    r"detail|in depth|samjha|vistaar|vistar|poori|puri jaankari|विस्तार|पूरी जानकारी|விரிவ|விளக்கமாக"
-)
+DETAIL = r"everything|all about|comprehensive|complete guide|sab kuch|sabkuch|poora|sari jankari|सब कुछ|सारी जानकारी|முழு|அனைத்தும்|detail|in depth|samjha|vistaar|vistar|poori|puri jaankari|विस्तार|पूरी जानकारी|விரிவ|விளக்கமாக"
 PERSONAL = r"\b(?:i have|i am|my|me someone|mera|meri|mere|mujhe|mujko|symptoms hai|ho rah[ia]|father|mother|patient)\b|मुझे|मेरे|मेरा|எனக்கு|என் "
 EXCLUDE = r"cancer|covid|asthma|typhoid|hiv|chikungunya|cholera|flu\b|type ?1|pregnan|baby|infant|child|remedy|cure|vaccine|diet plan|medicine|tablet|drug|insulin dose|weather|कैंसर|புற்றுநோய்"
 
 
 @dataclass(frozen=True)
 class Plan:
-    topics: tuple
-    sections: tuple
+    topics: tuple[str, ...]
+    sections: tuple[str, ...]
     intent: str
     context: bool = False
     depth: str = "standard"
+    missing: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        from src.corpus import Chunk
+        from typing import get_args
+
+        if (
+            len(self.topics) > 2
+            or len(set(self.topics)) != len(self.topics)
+            or not set(self.topics) <= DISEASES.keys()
+        ):
+            raise ValueError("Invalid topics")
+        allowed = set(get_args(Chunk.model_fields["section"].annotation)) - {"when_to_seek_help"}
+        if (
+            len(self.sections) > 8
+            or len(set(self.sections)) != len(self.sections)
+            or not set(self.sections) <= allowed
+        ):
+            raise ValueError("Invalid sections")
 
 
 def resolve(raw, previous=None):
@@ -40,6 +57,12 @@ def resolve(raw, previous=None):
         and re.search(r"\bit\b|isse|issey|इससे|அதனுடன்", q)
     ):
         topics = (previous, *topics)
+    if (
+        len(topics) == 1
+        and re.search(DETAIL, q)
+        and re.search(r"baare|bare me|के बारे|பற்றி|tell me", q)
+    ):
+        q = re.sub(r"\b(?:mujhe|mujko)\b|मुझे", "", q)
     if re.search(PERSONAL, q):
         if compare or len(topics) > 1:
             return Plan((), (), "personal")
@@ -100,6 +123,18 @@ def resolve(raw, previous=None):
         "without.*(?:cough|symptom)|no cough|bina.*(?:khansi|lakshan)|बिना|இல்லாம", q
     ):
         return Plan(topics, ("progression", "symptoms"), "silent", context)
+    if d == "dengue" and re.search("immun|serotyp|प्रतिरक्षा|रोग प्रतिरोध|நோய் எதிர்ப்பு", q):
+        return Plan(topics, ("immunity", "risk_factors"), "immunity", context)
+    if d == "diabetes" and re.search(
+        r"asymptomatic|no symptoms|without (?:any )?(?:signs|symptoms)|bina.*(?:symp|laksh)|बिना.*लक्षण|लक्षण.*बिना|அறிகுறி.*இல்லா",
+        q,
+    ):
+        return Plan(topics, ("asymptomatic", "management"), "asymptomatic", context)
+    if d == "diabetes" and re.search(
+        "precaution|daily care|day.to.day|manage|dekhbhal|dhyan|savdhani|सावधानी|देखभाल|கவனிக்க|பராமரிப்பு",
+        q,
+    ):
+        return Plan(topics, ("daily_care", "complications"), "care", context, "detailed")
     if d == "diabetes":
         if re.search("contagious|catch it|infectious|chhoot|phail|failta|संक्रामक|फैल|பரவ|தொற்று", q):
             return Plan(topics, ("noncommunicable", "risk_factors"), "spread", context)
@@ -128,6 +163,25 @@ def resolve(raw, previous=None):
             r"daytime|night|dusk|bite.*when|when.*bite|\bdin (?:me|mein)|raat|दिन में|रात|பகல்|இரவு", q
         ) and re.search("mosquito|mach|kaat|bite|मच्छर|काट|கொசு", q):
             return Plan(topics, ("biting", "bite_protection"), "timing", context)
+    if d != "fever" and not re.search(DETAIL, q):
+        aspects = tuple(
+            s
+            for s in (
+                "symptoms",
+                "transmission",
+                "prevention",
+                "risk_factors",
+                "recovery",
+                "complications",
+                "testing",
+            )
+            if re.search(TOPICS[s], q)
+        )
+        gap = ("duration",) if re.search(r"how long|duration|kitne din|कितने दिन|எத்தனை", q) else ()
+        if len(aspects) > 1 or (
+            aspects and gap and d != "dengue" and not re.search(TOPICS["onset"], q)
+        ):
+            return Plan(topics, aspects, "multiple", context, "detailed", gap)
     if re.search(
         "how long|duration|kitne din|कितने दिन|எத்தனை|warning|danger|khatre|doctor|hospital|डॉक्टर|மருத்துவர",
         q,
@@ -187,7 +241,15 @@ def resolve(raw, previous=None):
     if re.search(DETAIL, q):
         return Plan(
             topics,
-            ("overview", "transmission", "symptoms", "prevention", "management"),
+            (
+                "overview",
+                "transmission",
+                "symptoms",
+                "risk_factors",
+                "prevention",
+                "management",
+                "recovery",
+            ),
             "detail",
             context,
             "detailed",
