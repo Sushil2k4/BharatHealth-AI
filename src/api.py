@@ -164,6 +164,9 @@ def library():
 def report(
     filename: Literal[
         "phase3.json",
+        "paired5.json",
+        "study5.json",
+        "guards5.json",
         "emergency.json",
         "summary.json",
         "traces.json",

@@ -1,3 +1,4 @@
+import Study5 from "./Study5";
 import { useState, useEffect } from "react";
 import {
   AreaChart,
@@ -323,8 +324,8 @@ function Report() {
         <a href="https://github.com/Sushil2k4/BharatHealth-AI/tree/3c36b89/reports">
           32-passage pilot
         </a>{" "}
-        reached 94.7% recall. Adding evidence changed rankings. The current
-        release indexes 43 passages from 10 documents.{" "}
+        reached 94.7% recall. Adding evidence changed rankings. This historical
+        run indexes 43 passages from 10 documents.{" "}
         {variant
           ? "Conversational retrieval expands the inferred topic. Stricter fever rules reduce coverage. Offline ranking includes raw searches for questions stopped before retrieval."
           : "Direct retrieval embeds each original question."}
@@ -544,9 +545,9 @@ function Report() {
         <small>
           Checks intended IDs and warning presence only. Independent
           faithfulness and clinical review pending.{" "}
-          {!d.translated && "IndicTrans2 pending access."}
         </small>
       </section>
+      <Study5 />
       <section className="panel">
         <h2>Reproduce this run</h2>
         <p>
@@ -561,6 +562,9 @@ function Report() {
         </p>
         <div className="tabs">
           {[
+            "paired5.json",
+            "study5.json",
+            "guards5.json",
             "phase3.json",
             "emergency.json",
             "summary.json",
