@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Download,
   BookOpen,
   ShieldCheck,
   Plus,
@@ -43,6 +44,8 @@ import {
   languages,
   label,
   type Answer,
+  downloadTranscript,
+  unresolved,
   type Turn,
   type Lang,
 } from "./api";
@@ -268,6 +271,7 @@ function App() {
     controller.current?.abort();
     controller.current = null;
     update([]);
+    choose("auto");
     write("");
     busy(false);
 
@@ -284,9 +288,9 @@ function App() {
     });
   }
   async function send(q: string, retry = false) {
-    if (!q.trim() || loading) return;
+    if (!q.trim() || loading || controller.current) return;
     const before = retry ? turns.slice(0, -1) : turns;
-    const next = (t: Turn) => update([...before, t].slice(-10));
+    const next = (t: Turn) => update([...before, t]);
     const c = new AbortController();
     controller.current = c;
     write("");
@@ -383,6 +387,7 @@ function App() {
       </small>
     </>
   );
+  const urgent = unresolved(turns);
   const welcome = turns.length === 0;
   const composer = (
     <form
@@ -477,6 +482,11 @@ function App() {
           <span className="mobile">BharatHealth AI</span>
           <div className="grow" />
           {!welcome && (
+            <button className="icon" title="Export conversation locally. The file includes all messages." aria-label="Export conversation" disabled={loading} onClick={() => downloadTranscript(turns)}>
+              <Download />
+            </button>
+          )}
+          {!welcome && (
             <button
               className="icon"
               title="New conversation"
@@ -563,6 +573,9 @@ function App() {
                 </>
               ) : (
                 <div className="thread">
+                  {urgent && turns.at(-1)?.r !== urgent && (
+                    <a className="block font-semibold text-red-700 dark:text-red-300" href="tel:112">{urgent.text}</a>
+                  )}
                   {turns.map(({ q, r, error }, i) => (
                     <article key={i}>
                       <div className="bubble">{q}</div>

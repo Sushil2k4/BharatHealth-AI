@@ -87,27 +87,66 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     );
   return r.json();
 }
-export function memory(turns: Turn[]) {
-  const last = turns.slice().reverse().find(({ r }) =>
-    !["THANKS", "FEEDBACK", "REFERENCE"].includes(r?.reason ?? ''),
+// Projection only. Never use a window to update the visible transcript.
+export function unresolved(turns: Turn[]) {
+  for (let i = turns.length - 1; i >= 0; --i) {
+    const reply = turns[i].r;
+    if (reply?.reason === "CORRECTION") return;
+    if (reply?.action === "escalate") return reply;
+  }
+}
+
+type Context = {
+  ids?: string[]; anchors?: string[]; older?: Disease;
+  language: Lang; depth?: string; duration?: boolean; urgent?: boolean;
+};
+export function memory(turns: Turn[]): Context | undefined {
+  const recent = turns.slice(-10);
+  const last = recent.reverse().find(({ r }) =>
+    !["THANKS", "FEEDBACK", "REFERENCE", "RELIABILITY", "SOURCES", "PRIVACY"].includes(r?.reason ?? ""),
   )?.r;
-  if (!last) return undefined;
-  if (last.action === "escalate")
-    return { urgent: true, language: last.language };
-  if (last.action !== "answer") return undefined;
+  const alert = unresolved(turns);
+  if (last?.action !== "answer")
+    return alert ? { urgent: true, language: alert.language } : undefined;
   const current = last.trace.intent === "compare" ? undefined : last.citations[0]?.chunk.disease;
-  const older = turns
-    .slice(0, -1)
-    .reverse()
-    .find((t) => topic([t]) && topic([t]) !== current);
+  const discussed = new Map<Disease, string>();
+  for (let i = turns.length - 1; i >= 0 && discussed.size < 5; --i) {
+    const r = turns[i].r;
+    if (r?.action !== "answer") continue;
+    for (const c of r.citations) {
+      const d = c.chunk.disease;
+      if (d !== "general" && c.chunk.section !== "when_to_seek_help" && !discussed.has(d))
+        discussed.set(d, c.id);
+    }
+  }
   return {
     ids: last.citations.map((c) => c.id),
     language: last.language,
     duration: last.trace.duration,
     depth: last.trace.depth ?? "standard",
-    older: older ? topic([older]) : undefined,
+    older: [...discussed.keys()].find((d) => d !== current),
+    anchors: [...discussed.values()],
+    ...(alert ? { urgent: true } : {}),
   };
 }
+
+export function transcript(turns: Turn[]) {
+  return JSON.stringify(turns.map(({ q, r, error }, index) => ({
+    turn: index + 1, question: q, answer: r?.text, warning: r?.warning,
+    language: r?.language, mode: r?.mode, error,
+    sources: r?.citations.map(({ id, chunk }) => ({ id, url: chunk.source_url })),
+  })), null, 2);
+}
+
+export function downloadTranscript(turns: Turn[]) {
+  const url = URL.createObjectURL(new Blob([transcript(turns)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "BharatHealth-conversation.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function topic(turns: Turn[]) {
   const last = turns.at(-1)?.r;
   return last?.action === "answer" && last.trace?.intent !== "compare"

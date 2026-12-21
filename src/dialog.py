@@ -13,6 +13,9 @@ class Memory(BaseModel, extra="forbid"):
     ids: list[Annotated[str, Field(pattern=r"^[a-z_]{3,58}_[0-9a-f]{12}$")]] = Field(
         default_factory=list, max_length=10
     )
+    anchors: list[Annotated[str, Field(pattern=r"^[a-z_]{3,58}_[0-9a-f]{12}$")]] = Field(
+        default_factory=list, max_length=5
+    )
     older: Topic | None = None
     urgent: bool = Field(False, strict=True)
     language: Literal["en", "ta", "hi", "hinglish"] | None = None

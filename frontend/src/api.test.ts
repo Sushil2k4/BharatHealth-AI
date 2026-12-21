@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { memory, followUp, label, topic, modes, type Answer } from "./api";
+import { transcript, unresolved, memory, followUp, label, topic, modes, type Answer } from "./api";
 test("send only a last answered topic", () => {
   const r = {
     action: "answer",
@@ -86,4 +86,20 @@ test("cross-topic comparison uses a distinct older disease", () => {
     ])?.older,
   ).toBe("tb");
   expect(memory([])).toBeUndefined();
+});
+
+test("full export and bounded metadata remain independent", () => {
+  const r = {action:"answer",text:"answer",warning:"warning",trace:{},citations:[{id:"dengue_test",chunk:{ disease:"dengue",text:"private excerpt" }}]} as Answer;
+  const turns = Array.from({length: 115}, (_,i) => ({q:"private "+i, r}));
+  const exported = JSON.parse(transcript(turns));
+  expect(exported).toHaveLength(115);
+  expect(exported[0].question).toBe("private 0");
+  expect(exported[114].warning).toBe("warning");
+  expect(JSON.stringify(memory(turns))).not.toMatch(/private|answer|warning/);
+  expect(memory(turns)?.anchors).toHaveLength(1);
+  const alert = {...r,action:"escalate"};
+  const later = [{q:"help",r:alert}, ...turns];
+  expect(unresolved(later)).toBe(alert);
+  expect(memory(later)?.urgent).toBe(true);
+  expect(unresolved([...later,{q:"test",r:{...r,reason:"CORRECTION"}}])).toBeUndefined();
 });
