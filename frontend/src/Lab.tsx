@@ -1,3 +1,4 @@
+import Study6 from "./Study6";
 import Study5 from "./Study5";
 import { useState, useEffect } from "react";
 import {
@@ -547,6 +548,7 @@ function Report() {
           faithfulness and clinical review pending.{" "}
         </small>
       </section>
+      <Study6 />
       <Study5 />
       <section className="panel">
         <h2>Reproduce this run</h2>
@@ -562,6 +564,8 @@ function Report() {
         </p>
         <div className="tabs">
           {[
+            "adaptive6.json",
+            "usefulness6.json",
             "paired5.json",
             "study5.json",
             "guards5.json",
