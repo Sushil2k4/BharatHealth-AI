@@ -20,7 +20,8 @@ def main():
         def shot(name):
             p.wait_for_timeout(650)
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), name
-            p.screenshot(path=out / (name + ".png"))
+            if not os.getenv("BH_CHECK_ONLY"):
+                p.screenshot(path=out / (name + ".png"))
             print(name, flush=True)
 
         def button(name):
@@ -139,6 +140,9 @@ def main():
         p.wait_for_selector("textarea")
         assert not p.locator(".reply").count()
         assert not errors, errors
+        if os.getenv("BH_CHECK_ONLY"):
+            browser.close()
+            return
         contact = browser.new_page(viewport=dict(width=1320, height=1180))
         gallery = Path(".local/gallery.html")
         gallery.parent.mkdir(exist_ok=True)

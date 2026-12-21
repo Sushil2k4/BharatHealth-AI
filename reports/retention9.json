@@ -1,0 +1,173 @@
+{
+  "count": 22,
+  "exported": 22,
+  "network_calls": 22,
+  "heap_samples": [
+    [
+      1,
+      7535745,
+      1
+    ],
+    [
+      10,
+      8381208,
+      10
+    ],
+    [
+      20,
+      10053652,
+      20
+    ]
+  ],
+  "median_ms": 35.075,
+  "p95_ms": 150.7,
+  "max_ms": 177.43,
+  "checks": {
+    "1": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "dengue_symptoms",
+        "dengue_when_to_seek_help"
+      ]
+    ],
+    "2": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "malaria_symptoms",
+        "malaria_when_to_seek_help"
+      ]
+    ],
+    "3": [
+      "VERIFIED_SECTIONS",
+      "hi",
+      [
+        "malaria_symptoms",
+        "malaria_when_to_seek_help"
+      ]
+    ],
+    "4": [
+      "EMERGENCY_ESCALATION",
+      "en",
+      []
+    ],
+    "5": [
+      "CORRECTION",
+      "en",
+      []
+    ],
+    "6": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "7": [
+      "VERIFIED_SECTIONS",
+      "en",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "8": [
+      "PRIVACY",
+      "en",
+      []
+    ],
+    "9": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "malaria_symptoms",
+        "malaria_when_to_seek_help"
+      ]
+    ],
+    "10": [
+      "VERIFIED_SECTIONS",
+      "en",
+      [
+        "tb_prevention",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "11": [
+      "VERIFIED_SECTIONS",
+      "ta",
+      [
+        "tb_prevention",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "12": [
+      "RELIABILITY",
+      "en",
+      []
+    ],
+    "13": [
+      "CAPABILITIES",
+      "en",
+      []
+    ],
+    "14": [
+      "REFERENCE",
+      "en",
+      []
+    ],
+    "17": [
+      "VERIFIED_SECTION",
+      "en",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "18": [
+      "VERIFIED_SECTIONS",
+      "hi",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "19": [
+      "VERIFIED_SECTIONS",
+      "hi",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "20": [
+      "VERIFIED_SECTION",
+      "ta",
+      [
+        "tb_symptoms",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "21": [
+      "VERIFIED_SECTIONS",
+      "ta",
+      [
+        "tb_prevention",
+        "tb_when_to_seek_help"
+      ]
+    ],
+    "22": [
+      "VERIFIED_SECTIONS",
+      "en",
+      [
+        "diabetes_noncommunicable",
+        "diabetes_risk_factors",
+        "diabetes_when_to_seek_help"
+      ]
+    ]
+  },
+  "reset": true,
+  "navigation": true,
+  "storage_empty": true
+}

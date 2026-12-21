@@ -1,6 +1,7 @@
 """One private Edge tab, real HTTP and unmodified ordinary rate limit."""
 
 import json
+import math
 import os
 import time
 import statistics
@@ -38,11 +39,30 @@ with sync_playwright() as pw:
         99: "Ab Tamil mein samjha",
         100: "In sabka short summary bana",
     }
+    compact = os.getenv("BH_RETENTION_CHECK") == "compact"
+    if compact:
+        questions.update(
+            {
+                8: "Who can see my chat?",
+                9: "What are the symptoms of malaria?",
+                10: "Prevention for the previous condition?",
+                11: "தமிழில் சொல்லுங்கள்",
+                12: "How accurate are you?",
+                13: "How can you help?",
+                14: "What about the other one?",
+                17: "TB symptoms",
+                18: "Explain in Hindi",
+                19: "सरल भाषा में फिर बताइए",
+                20: "காசநோயின் அறிகுறிகள் என்ன?",
+                21: "அதைத் தடுக்க என்ன செய்யலாம்?",
+                22: "Can somebody catch type 2 diabetes from a friend?",
+            }
+        )
     prompts = []
     times = []
     heap = []
     checks = {}
-    for i in range(1, 101):
+    for i in range(1, 23 if compact else 101):
         if i > 1 and i % 12 == 1:
             p.wait_for_timeout(61500)
         q = questions.get(
@@ -75,7 +95,16 @@ with sync_playwright() as pw:
                 ]
             )
             print(heap[-1], flush=True)
-        if i == 52:
+        if compact and i in (10, 19, 20, 21, 22):
+            expected = {
+                10: "tb_prevention",
+                19: "tb_symptoms",
+                20: "tb_symptoms",
+                21: "tb_prevention",
+                22: "diabetes_noncommunicable",
+            }
+            assert expected[i] in checks[i][2], checks[i]
+        if i == (15 if compact else 52):
             button("Evidence library").click()
             button("Health assistant").click()
             p.locator(".thread article").nth(i - 1).wait_for()
@@ -93,7 +122,8 @@ with sync_playwright() as pw:
     records = json.loads(download.value.path().read_bytes())
     assert [x["question"] for x in records] == prompts and all(x.get("answer") for x in records)
     assert "112" in records[3]["answer"]
-    p.screenshot(path=".local/long8.png")
+    if not compact:
+        p.screenshot(path=".local/long8.png")
     button("New conversation").click()
     assert not p.locator(".thread article").count() and not button("Export conversation").count()
     p.locator("textarea").fill("Hello")
@@ -106,12 +136,14 @@ with sync_playwright() as pw:
         network_calls=len(requests) - 1,
         heap_samples=heap,
         median_ms=statistics.median(times),
-        p95_ms=sorted(times)[94],
+        p95_ms=sorted(times)[math.ceil(0.95 * len(times)) - 1],
         max_ms=max(times),
         checks=checks,
         reset=True,
         navigation=True,
         storage_empty=True,
     )
-    Path("reports/long8.json").write_text(json.dumps(report, indent=2) + "\n")
+    Path("reports/retention9.json" if compact else "reports/long8.json").write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
     b.close()
