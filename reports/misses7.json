@@ -1,0 +1,367 @@
+[
+  {
+    "query": "Dengue se bachne ke liye cooler ka kya karein?",
+    "language": "hinglish",
+    "gold": "dengue_home_prevention",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "dengue",
+      "home_prevention"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "Dengue se recover hone ke baad bhi thakan rehti hai kya?",
+    "language": "hinglish",
+    "gold": "dengue_recovery",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "dengue",
+      "recovery"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "Malaria ke machhar ke kaatne ke kitne din baad bukhar aa sakta hai?",
+    "language": "hinglish",
+    "gold": "malaria_onset",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "malaria",
+      "onset"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "மழைக்காலத்தில் மலேரியாவிலிருந்து காக்க கொசுவலை உதவுமா?",
+    "language": "ta",
+    "gold": "malaria_vector_control",
+    "direct": false,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "malaria",
+      "vector_control"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true,
+    "translation": "cold",
+    "translation_ms": 16851.98,
+    "translation_text": "Can it help protect mosquitoes from malaria during the rainy season?",
+    "mt_match": false,
+    "scope_match": false
+  },
+  {
+    "query": "टीबी की जांच के लिए कौन से टेस्ट होते हैं?",
+    "language": "hi",
+    "gold": "tb_testing",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "tb",
+      "testing"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "காசநோய் பரிசோதனை ஏன் அவசியம்?",
+    "language": "ta",
+    "gold": "tb_testing",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "tb",
+      "testing"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "डायबिटीज की नियमित जाँच से क्या फायदा है?",
+    "language": "hi",
+    "gold": "diabetes_management",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "diabetes",
+      "management"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "मधुमेह का जोखिम किन्हें ज्यादा होता है?",
+    "language": "hi",
+    "gold": "diabetes_risk_factors",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "diabetes",
+      "risk_factors"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "Malaria se bachav kaise karein?",
+    "language": "hinglish",
+    "gold": "malaria_prevention",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "malaria",
+      "prevention"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "टीबी फैलती कैसे है?",
+    "language": "hi",
+    "gold": "tb_transmission",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "tb",
+      "transmission"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "டெங்கு எப்படி பரவுகிறது?",
+    "language": "ta",
+    "gold": "dengue_transmission",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "dengue",
+      "transmission"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "மலேரியாவின் ஆரம்ப அறிகுறிகள் என்ன?",
+    "language": "ta",
+    "gold": "malaria_symptoms",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "malaria",
+      "symptoms"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "डेंगू से बचाव कैसे करें?",
+    "language": "hi",
+    "gold": "dengue_prevention",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "dengue",
+      "prevention"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "Diabetes ke aam lakshan kya hain?",
+    "language": "hinglish",
+    "gold": "diabetes_symptoms",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "diabetes",
+      "symptoms"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "टीबी के सामान्य लक्षण क्या हैं?",
+    "language": "hi",
+    "gold": "tb_symptoms",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "tb",
+      "symptoms"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "டெங்குவின் பொதுவான அறிகுறிகள் என்ன?",
+    "language": "ta",
+    "gold": "dengue_symptoms",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "dengue",
+      "symptoms"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "Malaria kaise failta hai?",
+    "language": "hinglish",
+    "gold": "malaria_transmission",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "malaria",
+      "transmission"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "TB se bachne ke liye kya karna chahiye?",
+    "language": "hinglish",
+    "gold": "tb_prevention",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "tb",
+      "prevention"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "டெங்குவில் யாருக்கு அதிக அபாயம்?",
+    "language": "ta",
+    "gold": "dengue_risk_factors",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "dengue",
+      "risk_factors"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "मलेरिया होने का खतरा किसे है?",
+    "language": "hi",
+    "gold": "malaria_risk_factors",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "malaria",
+      "risk_factors"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "TB ka khatra kisko zyada hota hai?",
+    "language": "hinglish",
+    "gold": "tb_risk_factors",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "tb",
+      "risk_factors"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "मधुमेह क्यों होता है?",
+    "language": "hi",
+    "gold": "diabetes_causes",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "diabetes",
+      "causes"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "மலேரியா பற்றி சொல்லுங்க",
+    "language": "ta",
+    "gold": "malaria_overview",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "malaria",
+      "overview"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  },
+  {
+    "query": "Dengue mein care kaise karein?",
+    "language": "hinglish",
+    "gold": "dengue_management",
+    "direct": true,
+    "normalized": true,
+    "action": "answer",
+    "scope": [
+      "dengue",
+      "management"
+    ],
+    "route": "normalized",
+    "runtime": null,
+    "served": true
+  }
+]
