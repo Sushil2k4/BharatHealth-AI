@@ -573,12 +573,14 @@ function App() {
                 </>
               ) : (
                 <div className="thread">
-                  {urgent && turns.at(-1)?.r !== urgent && (
-                    <a className="block font-semibold text-red-700 dark:text-red-300" href="tel:112">{urgent.text}</a>
-                  )}
                   {turns.map(({ q, r, error }, i) => (
                     <article key={i}>
                       <div className="bubble">{q}</div>
+                      {i === turns.length - 1 && urgent && r !== urgent && (
+                        <a className="block font-semibold text-red-700 dark:text-red-300" href="tel:112">
+                          {urgent.text}
+                        </a>
+                      )}
                       {r ? (
                         <>
                           <Reply r={r} />

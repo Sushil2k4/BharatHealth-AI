@@ -56,7 +56,7 @@ export function Education({ r }: { r: Answer }) {
   const show = (b?: Block) =>
     b ? (
       <>
-        {b.text}{" "}
+        <span className="whitespace-pre-line">{b.text}</span>{" "}
         <a
           target="_blank"
           rel="noreferrer"
