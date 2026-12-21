@@ -7,7 +7,7 @@ from src.dialog import Memory
 from src.safety import emergency
 
 
-def run():
+def run(destination="reports/safety7.json"):
     cases = []
     for path in ("emergency.tsv", "emergency5.tsv"):
         for line in Path("eval", path).read_text("utf8").splitlines():
@@ -74,7 +74,7 @@ def run():
         refusals=refusals,
     )
     print(out)
-    Path("reports/safety7.json").write_text(json.dumps(out, indent=2) + "\n")
+    Path(destination).write_text(json.dumps(out, indent=2) + "\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,329 @@
+{
+  "source": "dengue_when_to_seek_help_67c3d9687fcf",
+  "concepts": 10,
+  "short": 12,
+  "detailed": 40,
+  "human_review": null,
+  "rows": [
+    {
+      "language": "en",
+      "anchor": "severe abdominal pain",
+      "rendered": "severe abdominal pain",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "persistent vomiting",
+      "rendered": "persistent vomiting",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "rapid breathing",
+      "rendered": "rapid breathing",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "bleeding gums or nose",
+      "rendered": "bleeding gums or nose",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "fatigue",
+      "rendered": "fatigue",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "restlessness",
+      "rendered": "restlessness",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "blood in vomit or stool",
+      "rendered": "blood in vomit or stool",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "being very thirsty",
+      "rendered": "being very thirsty",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "pale and cold skin",
+      "rendered": "pale and cold skin",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "en",
+      "anchor": "feeling weak",
+      "rendered": "feeling weak",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "severe abdominal pain",
+      "rendered": "पेट में बहुत तेज़ दर्द",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "persistent vomiting",
+      "rendered": "लगातार उल्टी",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "rapid breathing",
+      "rendered": "तेज़ साँस",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "bleeding gums or nose",
+      "rendered": "मसूड़ों या नाक से खून",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "fatigue",
+      "rendered": "थकान",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "restlessness",
+      "rendered": "बेचैनी",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "blood in vomit or stool",
+      "rendered": "उल्टी या मल में खून",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "being very thirsty",
+      "rendered": "बहुत प्यास",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "pale and cold skin",
+      "rendered": "त्वचा का फीका और ठंडा होना",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hi",
+      "anchor": "feeling weak",
+      "rendered": "कमज़ोरी",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "severe abdominal pain",
+      "rendered": "pet mein bahut tez dard",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "persistent vomiting",
+      "rendered": "lagatar ulti",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "rapid breathing",
+      "rendered": "tez saans",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "bleeding gums or nose",
+      "rendered": "masoodon ya naak se khoon",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "fatigue",
+      "rendered": "thakaan",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "restlessness",
+      "rendered": "bechaini",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "blood in vomit or stool",
+      "rendered": "ulti ya mal mein khoon",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "being very thirsty",
+      "rendered": "bahut pyaas",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "pale and cold skin",
+      "rendered": "twacha ka rang feeka padna aur thandi hona",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "hinglish",
+      "anchor": "feeling weak",
+      "rendered": "kamzori",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "severe abdominal pain",
+      "rendered": "கடுமையான வயிற்று வலி",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "persistent vomiting",
+      "rendered": "தொடர்ந்து வாந்தி",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "rapid breathing",
+      "rendered": "வேகமான சுவாசம்",
+      "short_match": true,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "bleeding gums or nose",
+      "rendered": "ஈறு அல்லது மூக்கில் ரத்தம்",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "fatigue",
+      "rendered": "சோர்வு",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "restlessness",
+      "rendered": "அமைதியின்மை",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "blood in vomit or stool",
+      "rendered": "வாந்தி அல்லது மலத்தில் ரத்தம்",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "being very thirsty",
+      "rendered": "அதிக தாகம்",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "pale and cold skin",
+      "rendered": "வெளிறிய குளிர்ந்த தோல்",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    },
+    {
+      "language": "ta",
+      "anchor": "feeling weak",
+      "rendered": "பலவீனம்",
+      "short_match": false,
+      "explicit_match": true,
+      "review": null
+    }
+  ]
+}

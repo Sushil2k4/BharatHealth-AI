@@ -7,7 +7,8 @@ import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-if sys.argv[1:] != ["--free-project"]:
+phase8 = sys.argv[1:] == ["--free-project", "--phase8"]
+if not phase8 and sys.argv[1:] != ["--free-project"]:
     raise SystemExit("Verify unbilled project and research eligibility first")
 cases = [
     "What are the common symptoms of dengue?",
@@ -19,7 +20,15 @@ cases = [
     "Is diabetes contagious?",
     "Explain the previous answer in Hindi",
 ]
-out = Path("reports/provider7.json")
+if phase8:
+    cases[:4] = [
+        "How can malaria be prevented?",
+        "डेंगू के सामान्य लक्षण क्या हैं?",
+        "TB kaise failta hai?",
+        "டெங்குவின் பொதுவான அறிகுறிகள் என்ன?",
+    ]
+study = "provider8" if phase8 else "provider7"
+out = Path(f"reports/{study}.json")
 if out.exists():
     raise SystemExit("Preserve existing study")
 rows = []
@@ -73,7 +82,7 @@ with sync_playwright() as pw:
         if r["mode"] == "gemini":
             assert i < 4 and r["warning"] and "Gemini" in p.locator(".reply").last.inner_text()
         p.wait_for_timeout(500)
-        p.screenshot(path=f".local/provider7-{i + 1}.png")
+        p.screenshot(path=f".local/{study}-{i + 1}.png")
         if t.get("provider_error") in ("rate_limit", "credentials", "unavailable", "timeout"):
             break
         if i < 4:
