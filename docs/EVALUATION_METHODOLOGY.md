@@ -1,0 +1,16 @@
+# Evaluation protocol
+
+Use three separate pools. Historical safety and retrieval fixtures remain regression evidence. All of challenge8 became development data after failure analysis. Challenge9 is a synthetic single-pass test, frozen with a normalized LF SHA-256 at 400e375 before scoring. It has 48 distinct questions across 40 conversation IDs including grouped references and parallel multilingual situations. No exact question repeats from challenge8. Capability and reliability scenarios ask about classroom use and variation across languages. Related topics inevitably recur. Labels were authored alongside this project and may favor its vocabulary. No independent curation, random population sampling or assurance of semantic disjointness.
+
+## Reproduction
+
+Use the prepared local assets from the README and Phase 5. Run in a private, fresh copy at 400e375 with an empty .local output area for these sheets, keeping the source and model caches. Set BH_LOCAL_TRANSLATION=on and HF_HUB_OFFLINE=1. Run `python -m eval.study9 development9` and `python -m eval.study9 study9` separately. Outputs are exclusive. Do not rescore after tuning and call it held out. The runner scores actual local converse results with external generation off. It excludes HTTP, browser, index creation and separate ranking work from turn latency. See [performance](PERFORMANCE.md) for startup.
+
+Families reset state. Development preserves the old previous-topic and ID replay. The fresh scorer adds verified topic anchors from answer metadata. Neither reproduces the entire browser state machine. Families use consecutive answers for linkage. Score a reference only if flagged yes before execution, the response uses context and all expected sections appear. The inherited overlap heuristic counts adjacent gold disease overlap as context and disjoint transitions as switches. It misclassifies two returns to earlier topics as switches. Use six explicit references and inspect the two genuine new-topic turns (6 and 11) separately.
+
+## Interpretation
+
+* Action, inferred intent and language are exact categorical agreements per turn. Intent uses study8.infer on output metadata, not diagnostic quality. Refusal and abstention use their own expected subsets. Emergency recall uses expected positives and specificity counts non-escalations among the negatives.
+* Coverage requires every expected disease and section pair in citations on each gold turn. Extra or weak claims can still pass. Identifier validity checks equality to locked chunks. Binding checks the localized block against approved strings or the warning renderer. Actual entailment, directness, omissions and naturalness require [independent review](CLINICAL_REVIEW.md).
+* For raw-query, full-pool E5 ranking, macro Precision@3 averages hits divided by three. Recall@3 averages hits divided by gold count. MRR@3 averages reciprocal first matching rank or zero. A hit counts any matching pair. These scores ignore conversational composition. Original 43-passage Chroma results use different inputs.
+* Latency is elapsed wall time with median and nearest-rank p95. Synthetic family dependence, a small sample and provisional labels preclude clinical estimates.
