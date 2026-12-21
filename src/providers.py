@@ -133,6 +133,13 @@ def groq(data, key):
     return r.json()["choices"][0]["message"]["content"]
 
 
+def unique_fields(fields):
+    obj = dict(fields)
+    if len(obj) != len(fields):
+        raise ValueError("Duplicate field")
+    return obj
+
+
 def compose(hits, lang, trace):
     primary = hits[0].chunk
     safe = claim(primary, lang)
@@ -156,12 +163,13 @@ def compose(hits, lang, trace):
         raw = gemini(payload, key, trace) if name == "gemini" else groq(payload, key)
         if not isinstance(raw, str) or len(raw) > 3000:
             raise ValueError()
-        draft = Draft.model_validate_json(raw, strict=True)
+        draft = Draft.model_validate(json.loads(raw, object_pairs_hook=unique_fields), strict=True)
         if draft.status == "abstain":
             return None, "insufficient", []
         refs = hits[: len(draft.citation_ids)]
         if (
             refs
+            and len(set(draft.citation_ids)) == len(refs)
             and draft.language == lang
             and draft.citation_ids == [h.chunk.id for h in refs]
             and draft.text == "\n\n".join(claim(h.chunk, lang) for h in refs)

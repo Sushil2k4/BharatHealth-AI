@@ -32,6 +32,7 @@ def client(monkeypatch):
         "timeout",
         "truncated",
         "junk",
+        "duplicate",
         "abstain",
     ],
 )
@@ -61,6 +62,8 @@ def test_gemini(client, kind, monkeypatch):
         ),
         candidates=[SimpleNamespace(finish_reason="MAX_TOKENS" if kind == "truncated" else "STOP")],
     )
+    if kind == "duplicate":
+        generate.return_value.text = '{"language":"ta",' + json.dumps(response)[1:]
     if kind == "network":
         generate.side_effect = ConnectionError()
     if kind in ("429", "403"):
