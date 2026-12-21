@@ -194,6 +194,13 @@ function Reply({ r }: { r: Answer }) {
             {r.trace.eligibility &&
               label(r.trace.eligibility) + " · "}Detected {r.trace.detected} ·{" "}
             {label(r.reason.toLowerCase())}{" "}
+            {r.trace.retrieval_route && " · " + label(r.trace.retrieval_route)}
+            {r.trace.translation &&
+              " · IndicTrans2 " +
+                r.trace.translation +
+                " " +
+                (r.trace.translation_ms ?? 0).toFixed(0) +
+                " ms"}
             {r.trace.reformulated && " · Wording normalized"}
             {r.trace.context_used && " · Previous topic used"}{" "}
             {r.trace.total_ms !== undefined &&

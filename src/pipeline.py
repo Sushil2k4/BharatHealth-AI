@@ -111,7 +111,18 @@ def ask(raw, get_index, selected=None, external=False, throttled=False, *, expan
         query = retrieval_query(q, d, "duration" if duration else section) if expand else q
         trace["expanded"] = query != q
         stage = "embedding"
-        hits = index.search(query, trace)
+        if (
+            expand
+            and getattr(index, "runtime", False) is True
+            and detected != "en"
+            and not duration
+            and section != "when_to_seek_help"
+        ):
+            from src.localmt import adaptive
+
+            hits = adaptive(index, q, d, section, detected, tau, trace)
+        else:
+            hits = index.search(query, trace)
         stages.update(embedding="ran", retrieval="ran", gate="ran")
         stage = "gate"
         trace.update(threshold=tau, top3=[(h.chunk.id, h.score) for h in hits])

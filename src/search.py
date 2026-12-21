@@ -106,6 +106,8 @@ class Index:
         db = chromadb.PersistentClient(path="data/vectorstore")
         self.client = db
         self.extra_lock = Lock()
+        self.section_vectors = {}
+        self.runtime = False
         self.extended = None
         name = "e5-" + self.version
         meta = {"hnsw:space": "cosine", "revision": REV, "model": MODEL}
@@ -206,10 +208,20 @@ class Index:
         }
         t = time.perf_counter()
         names = {"diabetes": "Type 2 diabetes", "tb": "Tuberculosis (TB)", "fever": "Acute fever"}
-        vectors = self.encoder.encode(
-            [names.get(d, d) + " " + terms.get(s, s.replace("_", " ")) for d, s in pairs],
-            query=True,
-        )
+        # Only cache fixed section prompts derived from locked public metadata.
+        with self.extra_lock:
+            missing = [pair for pair in pairs if pair not in self.section_vectors]
+            trace["cached_sections"] = len(pairs) - len(missing)
+            if missing:
+                embedded = self.encoder.encode(
+                    [names.get(d, d) + " " + terms.get(s, s.replace("_", " ")) for d, s in missing],
+                    query=True,
+                )
+                for pair, v in zip(missing, embedded, strict=True):
+                    if len(self.section_vectors) >= 80:
+                        self.section_vectors.pop(next(iter(self.section_vectors)))
+                    self.section_vectors[pair] = v
+            vectors = [self.section_vectors[pair] for pair in pairs]
         mid = time.perf_counter()
         trace.update(embedding_ms=(mid - t) * 1000)
         groups = []

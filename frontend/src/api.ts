@@ -40,6 +40,9 @@ export type Answer = {
     depth?: string;
     introduction?: string;
     eligibility?: string;
+    translation?: string;
+    translation_ms?: number;
+    retrieval_route?: string;
     queries?: number;
     stages?: Record<string, string>;
     action?: string;

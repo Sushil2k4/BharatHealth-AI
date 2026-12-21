@@ -31,6 +31,7 @@ def index():
     with mutex:
         if engine is None:
             engine = Index()
+            engine.runtime = True
     return engine
 
 
