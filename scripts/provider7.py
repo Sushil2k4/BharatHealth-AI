@@ -7,7 +7,8 @@ import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-phase8 = sys.argv[1:] == ["--free-project", "--phase8"]
+retry_ta = sys.argv[1:] == ["--free-project", "--phase8", "--retry-tamil-503"]
+phase8 = retry_ta or sys.argv[1:] == ["--free-project", "--phase8"]
 if not phase8 and sys.argv[1:] != ["--free-project"]:
     raise SystemExit("Verify unbilled project and research eligibility first")
 cases = [
@@ -28,6 +29,11 @@ if phase8:
         "டெங்குவின் பொதுவான அறிகுறிகள் என்ன?",
     ]
 study = "provider8" if phase8 else "provider7"
+if retry_ta:
+    prior = json.loads(Path("reports/provider8.json").read_bytes())
+    if len(prior) != 4 or prior[-1]["provider_status"] != 503 or prior[-1]["language"] != "ta":
+        raise SystemExit("Requires a recorded Tamil 503")
+    study = "provider8_retry"
 out = Path(f"reports/{study}.json")
 if out.exists():
     raise SystemExit("Preserve existing study")
@@ -42,6 +48,8 @@ with sync_playwright() as pw:
     p.get_by_role("button", name="I meet these conditions", exact=False).click(timeout=5000)
     p.get_by_role("button", name="Health assistant", exact=True).first.click()
     for i, q in enumerate(cases):
+        if retry_ta and i != 3:
+            continue
         if i != 7:
             p.get_by_role("button", name="New conversation", exact=True).first.click()
         p.locator("textarea").fill(q)

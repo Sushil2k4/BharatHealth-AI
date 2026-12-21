@@ -1,0 +1,27 @@
+[
+  {
+    "case": 4,
+    "language": "ta",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 6578,
+    "ids": [
+      "dengue_symptoms_a4389dbd7beb",
+      "dengue_overview_1e9e3f470089",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": null,
+    "provider_variant": "standard",
+    "provider_error": null,
+    "tokens": {
+      "prompt_token_count": 388,
+      "candidates_token_count": 118,
+      "total_token_count": 506
+    },
+    "total_ms": 6433.9,
+    "generation_ms": 6080.4695000406355,
+    "eligibility": "educational"
+  }
+]

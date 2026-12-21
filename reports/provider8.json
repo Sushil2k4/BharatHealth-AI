@@ -1,0 +1,97 @@
+[
+  {
+    "case": 1,
+    "language": "en",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 96562,
+    "ids": [
+      "malaria_prevention_6e9367594b31",
+      "malaria_overview_be0caf42a568",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": null,
+    "provider_variant": "standard",
+    "provider_error": null,
+    "tokens": {
+      "prompt_token_count": 358,
+      "candidates_token_count": 108,
+      "total_token_count": 466
+    },
+    "total_ms": 96368.86,
+    "generation_ms": 2878.2912000315264,
+    "eligibility": "educational"
+  },
+  {
+    "case": 2,
+    "language": "hi",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 1922,
+    "ids": [
+      "dengue_symptoms_a4389dbd7beb",
+      "dengue_overview_1e9e3f470089",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": null,
+    "provider_variant": "plain",
+    "provider_error": null,
+    "tokens": {
+      "prompt_token_count": 380,
+      "candidates_token_count": 123,
+      "total_token_count": 503
+    },
+    "total_ms": 1822.05,
+    "generation_ms": 1592.0463999500498,
+    "eligibility": "educational"
+  },
+  {
+    "case": 3,
+    "language": "hinglish",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 1515,
+    "ids": [
+      "tb_transmission_456aa1afd569",
+      "tb_overview_1f71a4e5cd1e",
+      "tb_when_to_seek_help_fa11e3d71f04"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": null,
+    "provider_variant": "standard",
+    "provider_error": null,
+    "tokens": {
+      "prompt_token_count": 343,
+      "candidates_token_count": 127,
+      "total_token_count": 470
+    },
+    "total_ms": 1448.93,
+    "generation_ms": 1194.5657000178471,
+    "eligibility": "educational"
+  },
+  {
+    "case": 4,
+    "language": "ta",
+    "mode": "fallback",
+    "reason": "VERIFIED_SECTION",
+    "browser_ms": 1859,
+    "ids": [
+      "dengue_symptoms_a4389dbd7beb",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "warning": true,
+    "provider": "gemini",
+    "provider_status": 503,
+    "provider_variant": null,
+    "provider_error": "unavailable",
+    "tokens": null,
+    "total_ms": 1769.17,
+    "generation_ms": 1507.0915999822319,
+    "eligibility": "educational"
+  }
+]

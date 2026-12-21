@@ -1,0 +1,33 @@
+{
+  "model": "ai4bharat/indictrans2-indic-en-dist-200M@d66a2122ad6d28184f3dc3797b652bd80ae3f65f",
+  "init_ms": 15628.61,
+  "rows": [
+    {
+      "language": "ta",
+      "query": "மழைக்காலத்தில் மலேரியாவிலிருந்து காக்க கொசுவலை உதவுமா?",
+      "translated": "Can it help protect mosquitoes from malaria during the rainy season?",
+      "features": false,
+      "scope_match": false,
+      "translation": "offline",
+      "translation_ms": 2630.32
+    },
+    {
+      "language": "hi",
+      "query": "डेंगू के सामान्य लक्षण क्या हैं?",
+      "translated": "What are the common symptoms of dengue?",
+      "features": true,
+      "scope_match": true,
+      "translation": "offline",
+      "translation_ms": 2044.78
+    },
+    {
+      "language": "hinglish",
+      "query": "TB kaise failta hai?",
+      "translated": "How does TB spread?",
+      "features": true,
+      "scope_match": true,
+      "translation": "offline",
+      "translation_ms": 953.07
+    }
+  ]
+}
