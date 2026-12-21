@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from src.safety import emergency, refusal, scope, language, normalize, threshold, LANGS
 from src.phrases import claim, phrase
 from src.search import Hit
-from src.providers import compose, educational, configured
+from src.providers import compose, educational, configured, renderings
 
 
 @dataclass
@@ -184,7 +184,16 @@ def ask(raw, get_index, selected=None, external=False, throttled=False, *, expan
             stages["local"] = "ran"
         stages["validation"] = "ran"
         trace.update(generation_ms=(time.perf_counter() - start) * 1000, mode=mode)
-        if not body or not used or used[0] != best or body != "\n\n".join(bound(h) for h in used):
+        if (
+            not body
+            or not used
+            or used[0] != best
+            or (
+                body not in renderings(used, lang)
+                if mode in ("gemini", "groq")
+                else body != "\n\n".join(bound(h) for h in used)
+            )
+        ):
             stages["validation"] = "failed"
             return finish("abstain", "UNSUPPORTED")
         refs = used if best.chunk.id == warning.chunk.id else [*used, warning]

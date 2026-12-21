@@ -162,3 +162,22 @@ def test_canonical_vocabulary(q):
 )
 def test_private_wording(q):
     assert not providers.educational(q)
+
+
+def test_plain_alignment(client, monkeypatch):
+    h = hit("symptoms")
+    monkeypatch.setattr(Dummy, "search", lambda *_: [h])
+    draft = dict(
+        status="answered",
+        language="en",
+        citation_ids=[h.chunk.id],
+        text=providers.renderings([h], "en")[1],
+    )
+    for suffix in ("", " This proves you are infected."):
+        client.models.generate_content.return_value = SimpleNamespace(
+            text=json.dumps({**draft, "text": draft["text"] + suffix}),
+            candidates=[SimpleNamespace(finish_reason="STOP")],
+        )
+        r = ask("What are the common symptoms of dengue?", Dummy, external=True)
+        assert r.warning and r.trace["mode"] == ("fallback" if suffix else "gemini")
+        assert r.text == (claim(h.chunk, "en") if suffix else draft["text"])
