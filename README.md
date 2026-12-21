@@ -2,6 +2,8 @@
 
 **Understand your health, in your language.**
 
+[Phase 4 findings](docs/PHASE4.md) · [Nine browser examples](docs/PHASE4_CASES.md) · [Side-by-side comparison](assets/phase4/D.png)
+
 Ask questions in English, Hindi, Hinglish or Tamil. Explore cited public health passages about dengue, malaria, tuberculosis, type 2 diabetes and acute fever. Source excerpts remain in English. Fever alone cannot establish a viral cause. Seasonal influenza is one qualified example.
 
 ![BharatHealth AI assistant](assets/product/welcome.png)
@@ -51,7 +53,7 @@ flowchart LR
  V --> O[Localized response with warning]
 ```
 
-The browser keeps ten turns in memory. Only the immediately preceding answered topic can carry over. Gemini is the default external provider. Only fixed educational examples on the private loopback server support opt-in developer experiments. The provider receives a topic, language, public excerpts and localized facts. Free-form questions remain with the app. See [configuration and terms](docs/DEPLOYMENT.md#optional-developer-experiments). The default path selects a localized summary bound to a verified passage. Explore conditions, filter the evidence library or inspect sanitized traces without disabling safety checks. [API and architecture](docs/API.md) · [Safety and limitations](docs/SAFETY.md) · [Source manifest](data/manifest.json).
+The browser keeps ten turns in memory. Only the immediately preceding answered topic can carry over. Gemini is the default external provider. Only vocabulary-checked single-section educational questions on the private loopback server support opt-in developer experiments. The provider receives a topic, language, public excerpts and localized facts. Free-form questions remain with the app. See [configuration and terms](docs/DEPLOYMENT.md#optional-developer-experiments). The default path selects a localized summary bound to a verified passage. Explore conditions, filter the evidence library or inspect sanitized traces without disabling safety checks. [API and architecture](docs/API.md) · [Safety and limitations](docs/SAFETY.md) · [Source manifest](data/manifest.json).
 
 ## What we measured
 

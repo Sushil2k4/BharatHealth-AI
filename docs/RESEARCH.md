@@ -1,5 +1,9 @@
 # Research design and dataset card
 
+## Phase 4
+
+See the [separate conversation study](PHASE4.md) for the supplemental corpus, retrieval budgets, frozen split, raw metrics, claim review protocol and current provider boundaries. The studies below retain their original scope.
+
 ## Design
 
 The primary run asks whether multilingual dense retrieval finds an English clinical section from the original query. No translation or query expansion enters the direct baseline. The secondary comparison varies the passage boundary. A planned comparison changes only query translation. The pilot measures exact section retrieval and routing behavior. It cannot establish medical effectiveness.

@@ -1,6 +1,12 @@
 # BharatHealth AI implementation tracker
 
-## Current release · Phase 3
+## Current release · Phase 4
+
+Local service at http://127.0.0.1:8000. Read the [evidence report](PHASE4.md) and [nine Edge comparisons](PHASE4_CASES.md). Branding 3e34223, reproduction 1880d58, understanding 15a4f2b, supplement c21f1cf, composition bf978a8, provider gates 1ef84ec, frozen split 77bacac, measurements cf2f6a6 and follow-ups 5ae0113. The direct benchmark is unchanged.
+
+153 Python and six frontend tests passed, along with Ruff and production build. Edge product and urgent checks passed in separate rate windows. Captures and transcripts are at 7c7a7a0. The separate safety set covered 48 synthetic turns. Frozen actions matched 23/24. Preserve the T21 miss. Review the 45 private claim rows before making quality claims. One targeted developer call used 447 tokens. No paid services, Docker build or public deployment.
+
+## Phase 3 archive
 
 Native app at http://127.0.0.1:8000. Emergency routing ee2eab6, research providers 5bfb6e5, conversational retrieval 3a8ce5a and product acceptance c342ab0. See the Phase 3 entries below for root causes, validation and experiment limitations. Remaining gates are listed in [next steps](NEXT_STEPS.md). No billing, Docker rebuild or public deployment.
 
