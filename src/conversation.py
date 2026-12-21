@@ -24,6 +24,21 @@ MESSAGES = {
 FOLLOW = r"(?:and |aur |और |அது |அதன் )?(?:(?:how long|when should|when to|isme|kitne din|कब|कितने|इसमें|எப்போது|எத்தனை|how (?:does (?:it|this)|can (?:it|i))|what about|what are (?:its|the)|is (?:it|this)|yeh?|woh?|iske|isse|uske|यह|ये|इससे|इसके|कैसे|எப்படி).{0,65}|(?:symptoms?|prevention|transmission|warning signs|lakshan|bachav|लक्षण|बचाव|அறிகுறிகள்|தடுப்பு|kaise failta hai)[?। ]*)"
 
 
+# Only public condition labels can appear in a scope notice.
+OUTSIDE = {
+    "common cold": r"\bcommon cold\b|\bsardi\b|zukam|जुकाम|सर्दी|சளி",
+    "cancer": r"\bcancer\b|कैंसर|புற்றுநோய்",
+    "asthma": r"\basthma\b|दमा|ஆஸ்துமா",
+    "COVID-19": r"\bcovid(?:[ -]?19)?\b|कोविड|கோவிட்",
+    "typhoid": r"typhoid|टाइफाइड|டைபாய்டு",
+    "cholera": r"cholera|हैजा|காலரா",
+    "chikungunya": r"chikungunya|चिकनगुनिया|சிக்குன்குனியா",
+    "HIV": r"\bhiv\b|एचआईवी",
+    "type 1 diabetes": r"type ?1 diabetes|टाइप 1 मधुमेह",
+    "influenza": r"\b(?:influenza|flu)\b",
+}
+
+
 def converse(
     text, index, selected=None, previous=None, external=False, throttled=False, memory=None
 ):
@@ -67,6 +82,56 @@ def converse(
         if r.reason == "DIAGNOSIS_REQUEST":
             r.text = MESSAGES["diagnosis"][lang]
         return r
+    outside = [key for key, pattern in OUTSIDE.items() if re.search(pattern, low)]
+    if outside:
+        from src.understanding import PERSONAL, Plan, COMPARE
+
+        cleaned = low
+        for key in outside:
+            cleaned = re.sub(OUTSIDE[key], " ", cleaned)
+        supported = tuple(d for d, pattern in DISEASES.items() if re.search(pattern, cleaned))
+        personal = bool(re.search(PERSONAL, low))
+        if not (outside == ["common cold"] and not supported and personal):
+            note = (
+                [
+                    "Outside the verified library",
+                    "इन विषयों पर सत्यापित जानकारी नहीं है",
+                    "In topics par verified jaankari nahi hai",
+                    "இவற்றுக்குச் சரிபார்க்கப்பட்ட தகவல் இல்லை",
+                ][LANGS.index(lang)]
+                + " · "
+                + ", ".join(outside)
+                + "."
+            )
+            if supported and len(supported) <= 2 and not personal:
+                plan = resolve(cleaned, None)
+                if not plan and not re.search(
+                    r"treat|cure|remedy|vaccine|pregnan|children", cleaned
+                ):
+                    from src.safety import TOPICS
+
+                    sections = tuple(
+                        k
+                        for k in ("symptoms", "transmission", "prevention", "risk_factors")
+                        if re.search(TOPICS[k], cleaned)
+                    )
+                    if sections or re.search(
+                        COMPARE + "|about|baare|explain|tell|what|क्या|बारे|பற்றி", cleaned
+                    ):
+                        plan = Plan(
+                            supported,
+                            sections or ("overview",),
+                            "compare" if len(supported) == 2 else "education",
+                        )
+                if plan and plan.topics:
+                    r = educate(plan, index, lang, detected)
+                    r.trace["introduction"] = (note + " " + r.trace.get("introduction", "")).strip()
+                    r.text = note + "\n\n" + r.text
+                    return r
+            reason = "COLD_EDUCATION" if outside == ["common cold"] else "OUT_OF_SCOPE"
+            return Result(
+                "abstain", reason, lang, note, trace=early_trace(detected, reason, "abstain")
+            )
     if re.search(
         r"weather|cricket|football|stock price|capital of|write (a |some )?code|मौसम|வானிலை", low
     ):
