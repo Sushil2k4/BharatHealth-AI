@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { label, topic, modes, type Answer } from "./api";
+import { followUp, label, topic, modes, type Answer } from "./api";
 test("send only a last answered topic", () => {
   const r = {
     action: "answer",
@@ -31,4 +31,16 @@ test("emergency clears inherited condition", () => {
       { q: "urgent", r: { action: "escalate" } as Answer },
     ]),
   ).toBeUndefined();
+});
+
+test("suggest only an uncovered section after a single topic", () => {
+  const r = {
+    action: "answer",
+    language: "hinglish",
+    trace: {},
+    citations: [{ chunk: { disease: "tb", section: "prevention" } }],
+  } as Answer;
+  expect(followUp(r)).toContain("lakshan");
+  expect(followUp({ ...r, trace: { detected: "hinglish", intent: "compare" } })).toBeUndefined();
+  expect(followUp({ ...r, action: "escalate" })).toBeUndefined();
 });

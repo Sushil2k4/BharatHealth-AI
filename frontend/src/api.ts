@@ -104,3 +104,24 @@ export const modes: Record<string, string> = {
   service: "Service unavailable",
   insufficient: "Insufficient evidence",
 };
+
+export function followUp(r: Answer) {
+  if (r.action !== "answer" || r.trace.intent === "compare") return;
+  const disease = r.citations[0]?.chunk.disease;
+  if (!disease || disease === "general" || disease === "fever") return;
+  const covered = new Set(r.citations.map(({ chunk }) => chunk.section));
+  if (!covered.has("prevention"))
+    return {
+      en: "How can it be prevented?",
+      hi: "इससे कैसे बच सकते हैं?",
+      hinglish: "Aur isse kaise bach sakte hain?",
+      ta: "எப்படி இதைத் தடுப்பது?",
+    }[r.language];
+  if (!covered.has("symptoms"))
+    return {
+      en: "What are its common symptoms?",
+      hi: "इसके आम लक्षण क्या हैं?",
+      hinglish: "Iske aam lakshan kya hain?",
+      ta: "அதன் அறிகுறிகள் என்ன?",
+    }[r.language];
+}

@@ -37,6 +37,7 @@ import Markdown from "react-markdown";
 import {
   api,
   topic,
+  followUp,
   modes,
   languages,
   label,
@@ -565,7 +566,17 @@ function App() {
                     <article key={i}>
                       <div className="bubble">{q}</div>
                       {r ? (
-                        <Reply r={r} />
+                        <>
+                          <Reply r={r} />
+                          {i === turns.length - 1 && followUp(r) && (
+                            <button
+                              className="mt-3 text-sm underline"
+                              onClick={() => fill(followUp(r)!)}
+                            >
+                              {followUp(r)}
+                            </button>
+                          )}
+                        </>
                       ) : error ? (
                         <p role="alert">{error}</p>
                       ) : (
