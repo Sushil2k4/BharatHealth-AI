@@ -2,6 +2,8 @@
 
 **Understand your health, in your language.**
 
+[Phase 5 findings](docs/PHASE5.md) · [Translation benchmark](reports/paired5.json) · [Research dashboard](assets/phase5/study.png)
+
 [Phase 4 findings](docs/PHASE4.md) · [Nine browser examples](docs/PHASE4_CASES.md) · [Side-by-side comparison](assets/phase4/D.png)
 
 Ask questions in English, Hindi, Hinglish or Tamil. Explore cited public health passages about dengue, malaria, tuberculosis, type 2 diabetes and acute fever. Source excerpts remain in English. Fever alone cannot establish a viral cause. Seasonal influenza is one qualified example.
@@ -61,6 +63,7 @@ The browser keeps ten turns in memory. Only the immediately preceding answered t
 |---|---:|---:|---:|---:|
 | [Original 32 passages](https://github.com/Sushil2k4/BharatHealth-AI/tree/3c36b89/reports) |75|31.56%|94.67%|.8756|
 | 43 passages, section aware |75|30.22%|90.67%|.8467|
+| [IndicTrans2 then E5, 43 passages](reports/paired5.json) |75|32.89%|98.67%|.9556|
 | 44 fixed windows |75|26.22%|78.67%|.6267|
 | [43 conversational](reports/phase3.json) |75|31.56%|94.67%|.9000|
 
@@ -68,7 +71,7 @@ The conversational variant retrieved 71/75 assigned sections and answered 60/75.
 
 Under the new guardrails the [isolated direct replay](reports/phase3-direct.json) answered 57/75 with unchanged rankings. The following figures describe the historical Phase 2 run.
 
-The expanded collection retrieved the single labeled passage for 68 questions. The complete direct pipeline answered 65 and abstained on 10. All 19 held-out challenge actions matched expectations, including six emergencies. The synthetic benchmark uses one relevant passage per positive, so precision@3 cannot exceed 33.33%. These are retrieval and routing results only. Translation and independent semantic faithfulness results are pending. [Research design](docs/RESEARCH.md) · [Case outcomes](reports/cases.csv) · [Release status](docs/PROGRESS.md).
+The expanded collection retrieved the single labeled passage for 68 questions. The complete direct pipeline answered 65 and abstained on 10. All 19 held-out challenge actions matched expectations, including six emergencies. The synthetic benchmark uses one relevant passage per positive, so precision@3 cannot exceed 33.33%. These are retrieval and routing results only. The separate local translation-first run retrieved 74/75. Independent semantic faithfulness review remains pending. [Research design](docs/RESEARCH.md) · [Case outcomes](reports/cases.csv) · [Release status](docs/PROGRESS.md).
 
 ## Verification
 

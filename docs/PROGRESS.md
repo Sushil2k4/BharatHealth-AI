@@ -1,6 +1,12 @@
 # BharatHealth AI implementation tracker
 
-## Phase 5 · starting point dc6fd74
+## Current release · Phase 5
+
+[Report and reproduction](PHASE5.md) · [Browser lab](../assets/phase5/study.png). Model adapter 9210311, paired study ef66d1a, frozen split 1058411, overlay 7ab1d8c, provider validation 71cf1c6, conversation 1bb415d, ranking fcfa2f4, calibration 17070fe, held-out evaluation 1d17fba, safety dd471e6, Roman input f2cde3e, dashboard e04af32, Windows build bc1009a and historical replay 53e0160.
+
+Direct 68/75 and translation-first 74/75 test hits. Normalization selected in the separate synthetic challenge. Application agreement 13/18 with one false escalation and 5/11 complete section sets. Keep the .76 threshold. No tuning on frozen cases. Reuse the private review sheets. 158 Python and six frontend tests passed with production build, Ruff and Edge checks. No paid or live generation calls. Native app at http://127.0.0.1:8000.
+
+### Starting point dc6fd74
 
 Authenticated access verified. Pinned IndicTrans2 and official Toolkit 1.1.1 run on CPU with eager attention and generation caching disabled. Credentials stay local. Versioned paired experiment uses the original 150 cases and base 43 passages. Preserve all earlier reports.
 

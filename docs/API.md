@@ -9,7 +9,7 @@ The React single page app is built by Vite. FastAPI serves the distribution and 
 | GET /api/health | Process status, index loaded flag and configured provider name or null. No inference or key disclosure. |
 | POST /api/chat | JSON with text (1–600 characters), optional language (en, hi, hinglish, ta), optional previous (dengue, malaria, tb, diabetes, fever), external boolean default false. |
 | GET /api/library | Release sources and locked passages with translated summaries. |
-| GET /api/report/{filename} | Allowlisted offline results, including phase3.json, emergency.json, summary.json, traces.json, cases.csv, components.json, audit.json and RESULTS.md. |
+| GET /api/report/{filename} | Allowlisted offline results, including paired5.json, study5.json, guards5.json, phase3.json, emergency.json, summary.json, traces.json, cases.csv, components.json, audit.json and RESULTS.md. |
 | GET /openapi.json | Generated service schemas. |
 
 ```json

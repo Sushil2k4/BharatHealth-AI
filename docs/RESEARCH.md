@@ -1,5 +1,9 @@
 # Research design and dataset card
 
+## Phase 5
+
+[Current research and reproduction](PHASE5.md) covers the real IndicTrans2 run, exact retrieval replay, challenge splits, safety ablations and research limitations. Earlier access and experimental status below describe historical releases.
+
 ## Phase 4
 
 See the [separate conversation study](PHASE4.md) for the supplemental corpus, retrieval budgets, frozen split, raw metrics, claim review protocol and current provider boundaries. The studies below retain their original scope.
