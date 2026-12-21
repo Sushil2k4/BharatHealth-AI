@@ -1,0 +1,23 @@
+[
+  {
+    "case": "canonical",
+    "lang": "en",
+    "mode": "gemini",
+    "reason": "VERIFIED_SECTION",
+    "elapsed_ms": 13051,
+    "generation_ms": 4039,
+    "tokens": {
+      "prompt_token_count": 338,
+      "candidates_token_count": 109,
+      "total_token_count": 447
+    },
+    "error": null,
+    "status": null,
+    "context": false,
+    "sections": [
+      "symptoms",
+      "overview",
+      "when_to_seek_help"
+    ]
+  }
+]

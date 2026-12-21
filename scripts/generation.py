@@ -20,6 +20,9 @@ examples = [
 ]
 live = "--free-project" in sys.argv
 folder = Path(".local") / ("live" if live else "offline")
+if "--canonical" in sys.argv:
+    examples = [("canonical", "Please explain common symptoms of dengue?")]
+    folder = folder / "phase4"
 folder.mkdir(exist_ok=True, parents=True)
 rows = []
 with sync_playwright() as pw:
