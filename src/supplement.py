@@ -1,4 +1,4 @@
-"""Phase 7 overlay. Keep the original corpus and Chroma release intact."""
+"""Phase 8 overlay. Keep the original corpus and Chroma release intact."""
 
 import json
 import urllib.request
@@ -6,9 +6,11 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from src.corpus import CDC, LOCK, Chunk, extract, download, digest, DENGUE_QA
 
-MANIFEST = Path("data/phase7.json")
-CACHE = Path("data/processed/phase7.json")
+MANIFEST = Path("data/phase8.json")
+CACHE = Path("data/processed/phase8.json")
 SPANS = {
+    "ncdc": [("fever", "febrile_syndrome", 33, 33)],
+    "relapse_cdc": [("malaria", "relapse", 89, 89)],
     "travel": [("dengue", "immunity", 45, 45)],
     "diabetes_signs": [("diabetes", "asymptomatic", 51, 51)],
     "care": [("diabetes", "daily_care", 55, 57)],
@@ -22,6 +24,7 @@ SPANS = {
     "tb": [("tb", "progression", 21, 22)],
     "diabetes": [
         ("diabetes", "noncommunicable", 12, 12),
+        ("diabetes", "outcomes", 21, 24),
         ("diabetes", "long_term", 29, 29),
         ("diabetes", "delayed_signs", 32, 32),
     ],
@@ -34,9 +37,40 @@ def prepare():
     manifest = {}
     chunks = []
     for key, spans in SPANS.items():
-        if key in CDC:
+        if key == "ncdc":
+            from src.corpus import NCDC, OWNERS
+            from pypdf import PdfReader
+
+            file = Path(".local/source80")
+            url = NCDC
+            if not file.exists():
+                file.parent.mkdir(exist_ok=True)
+                with urllib.request.urlopen(url, timeout=25) as r:
+                    if r.url != url:
+                        raise ValueError("Review NCDC redirect")
+                    file.write_bytes(r.read(10000000))
+            raw = file.read_bytes()
+            page = " ".join(PdfReader(file).pages[32].extract_text().split())
+            start = page.index("Acute febrile syndrome presents")
+            end = page.index("Timing of blood tests", start)
+            nodes = [""] * 33 + [page[start:end].strip()]
+            meta = dict(
+                title="National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+                revision="Version 2.0, November 2025",
+                retrieved="2026-12-21",
+                organization=OWNERS[key],
+                url=url,
+                sha256=digest(raw),
+                format="pdf",
+                rights="MoHFW 2025. Local extraction only.",
+                heading="3. Febrile Syndromes",
+                page=33,
+            )
+        elif key in CDC:
             url = CDC[key]
-            file = Path(".local") / f"{key}6.html"
+            file = (
+                Path(".local/source81") if key == "relapse_cdc" else Path(".local") / f"{key}6.html"
+            )
             if not file.exists():
                 file.parent.mkdir(parents=True, exist_ok=True)
                 with urllib.request.urlopen(url, timeout=25) as r:
@@ -89,6 +123,7 @@ def prepare():
                 disease=d,
                 section=section,
                 source_id=key,
+                page=meta.get("page"),
                 organization=meta["organization"],
                 source_title=meta["title"],
                 source_url=meta["url"],
@@ -113,6 +148,8 @@ def load_extra():
         raise ValueError("Missing supplemental evidence")
     for c in chunks:
         s = m[c.source_id]
+        if c.page != s.get("page"):
+            raise ValueError("Page mismatch")
         if (s["sections"].get(c.id), s["title"], s["revision"], s["url"]) != (
             c.content_hash,
             c.source_title,

@@ -10,6 +10,7 @@ from typing import Literal
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field, model_validator
 
+NCDC = "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf"
 DENGUE_QA = "https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue"
 BASE = "https://www.who.int/news-room/fact-sheets/detail/"
 PAGES = {
@@ -69,6 +70,9 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
         "progression",
         "immunity",
         "asymptomatic",
+        "relapse",
+        "outcomes",
+        "febrile_syndrome",
         "daily_care",
         "vector_infection",
         "course",
@@ -93,6 +97,8 @@ class Chunk(BaseModel, frozen=True, extra="forbid"):
         if self.source_url != (
             DENGUE_QA
             if self.source_id == "dengueqa"
+            else NCDC
+            if self.source_id == "ncdc"
             else CDC.get(self.source_id, URLS.get(self.source_id))
         ) or self.organization != OWNERS.get(self.source_id, "WHO"):
             raise ValueError("Unapproved source")
@@ -121,10 +127,12 @@ URLS.update(
 CDC = {
     "travel": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/dengue.html",
     "diabetes_signs": "https://www.cdc.gov/diabetes/signs-symptoms/",
+    "relapse_cdc": "https://www.cdc.gov/malaria/hcp/clinical-features/index.html",
     "care": "https://www.cdc.gov/diabetes/living-with/",
 }
 OWNERS = {
     **dict.fromkeys(CDC, "CDC"),
+    "ncdc": "NCDC and ICMR, MoHFW",
     "tb_india": "Central TB Division, MoHFW",
     "vector": "NCVBDC, MoHFW",
 }
