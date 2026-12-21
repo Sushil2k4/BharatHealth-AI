@@ -1,5 +1,6 @@
 """Single-pass frozen application evaluation. External providers stay off."""
 
+import math
 import csv
 import json
 import os
@@ -50,7 +51,7 @@ def infer(q, r):
     return intent or (scope(q.casefold())[1] if r.action == "answer" else r.reason.lower())
 
 
-def score(ix, ranker):
+def score(ix, ranker, *, data=DATA, review=Path(".local/review8.csv"), size=100, anchors=False):
     docs = {chunk.id: chunk for chunk in ranker.docs}
     names = [c.disease + "_" + c.section for c in ranker.docs]
     previous = None
@@ -59,13 +60,14 @@ def score(ix, ranker):
     rows = []
     rankings = []
     reviews = []
-    with DATA.open(encoding="utf8") as f:
+    with data.open(encoding="utf8") as f:
         tests = list(csv.DictReader(f, delimiter="\t"))
-    assert len(tests) == 100
+    assert len(tests) == size
     for i, x in enumerate(tests, 1):
         if family != x["family"]:
             previous = memory = None
             prior_gold = set()
+            discussed = {}
         family = x["family"]
         q = x["query"]
         t = time.perf_counter()
@@ -110,6 +112,7 @@ def score(ix, ranker):
                 action=r.action,
                 reason=r.reason,
                 intent=prediction,
+                **({"context_used": bool(r.trace.get("context_used"))} if anchors else {}),
                 language=r.lang,
                 ms=ms,
                 expected=x["action"],
@@ -134,14 +137,26 @@ def score(ix, ranker):
             if r.action == "answer" and r.trace.get("intent") not in ("compare", "recap")
             else None
         )
+        if anchors:
+            current = {
+                h.chunk.disease: h.chunk.id
+                for h in reversed(r.citations)
+                if h.chunk.section != "when_to_seek_help"
+            }
+            discussed = {
+                **dict(reversed(current.items())),
+                **{k: v for k, v in discussed.items() if k not in current},
+            }
+            older = next((d for d in discussed if d != previous), None)
         memory = Memory(
             ids=ids,
+            anchors=list(discussed.values()),
             language=r.lang,
             depth=r.trace.get("depth", "standard"),
             older=older if older != previous else None,
             urgent=r.action == "escalate",
         )
-    with Path(".local/review8.csv").open("x", encoding="utf-8-sig", newline="") as f:
+    with review.open("x", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(
             "turn prompt response warning id block url passage direct entailment omissions".split()
@@ -170,7 +185,11 @@ def score(ix, ranker):
         n_retrieval=len(rankings),
         direct_pool=len(docs),
         direct=average(rankings),
-        latency_ms=dict(median=statistics.median(latencies), p95=latencies[94], max=max(latencies)),
+        latency_ms=dict(
+            median=statistics.median(latencies),
+            p95=latencies[math.ceil(0.95 * size) - 1],
+            max=max(latencies),
+        ),
         human_entailment=None,
         rows=rows,
     )
