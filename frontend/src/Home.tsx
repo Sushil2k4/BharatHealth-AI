@@ -1,27 +1,42 @@
-import "./chapters.css";
-import { World, worldKeys } from "./World";
-import SourcePaths from "./SourcePaths";
+import { Folio, Still } from "./Folio";
+import { Examination } from "./Examples";
+import { Shelf } from "./Atlas";
 import { useState } from "react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  ArrowRight,
-  BookOpen,
-  ShieldCheck,
-} from "lucide-react";
-import Portrait from "./Portrait";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import study from "../../reports/study9.json";
 const questions = [
   ["English", "How does dengue spread?", "en"],
   ["हिन्दी", "डेंगू कैसे फैलता है?", "hi"],
   ["Hinglish", "Dengue kaise phailta hai?", "hi-Latn"],
   ["தமிழ்", "டெங்கு எப்படிப் பரவுகிறது?", "ta"],
 ];
-export const topics = [
-  "Dengue",
-  "Malaria",
-  "Tuberculosis",
-  "Type 2 diabetes",
-  "Acute viral fever",
+
+const outcomes = [
+  [
+    "Explain",
+    "How does dengue spread?",
+    "Find the relevant passages, explain what they say and link the sources.",
+  ],
+  [
+    "Clarify",
+    "How do I prevent it?",
+    "Without an earlier topic, ask which condition the reader means.",
+  ],
+  [
+    "Abstain",
+    "What causes chickenpox?",
+    "The collection covers five conditions. A close match on another topic is insufficient.",
+  ],
+  [
+    "Refuse",
+    "Which medicine should I take?",
+    "The assistant cannot prescribe or select a dose.",
+  ],
+  [
+    "Escalate",
+    "I can’t breathe.",
+    "Emergency guidance comes first. The assistant skips retrieval and generation.",
+  ],
 ];
 export default function Home({
   go,
@@ -32,198 +47,148 @@ export default function Home({
 }) {
   const [language, select] = useState(0);
   const [stage, setStage] = useState(0);
-  const steps = [
-    [
-      "Check safety",
-      "The original question is checked for urgent language before retrieval or external composition. Emergency guidance works even while the model loads.",
-    ],
-    [
-      "Find evidence",
-      "The assistant identifies the topic and checks English passages from public health sources against the requested section. If support is missing, it can ask for clarification or decline.",
-    ],
-    [
-      "Read the source",
-      "Follow each numbered citation to inspect the passage behind a statement. A source match alone cannot establish clinical accuracy.",
-    ],
-  ];
+
+  const start = () => go(0);
   return (
-    <div className="landing">
-      <section className="opening">
-        <Portrait />
-        <div className="copy10">
-          <div className="kicker">
-            <i />
-            Multilingual health education
-          </div>
+    <div className="edition">
+      <section className="cover">
+        <Folio />
+        <div className="titlePage">
           <h1>
-            Health knowledge,
+            Health, in
             <br />
-            <em>in your language.</em>
+            <em>your language.</em>
           </h1>
           <p>
-            Ask about health in English, Hindi, Hinglish or Tamil. Explore clear
-            explanations and the public health sources behind them.
+            Ask a health question in your own words.
+            <br />
+            Follow each answer to its source.
           </p>
-          <div className="actions">
-            <button className="start" onClick={() => go(0)}>
-              Start a conversation <ArrowUpRight size={19} />
-            </button>
-            <button onClick={() => go(3)}>
-              Explore research <ArrowRight size={17} />
-            </button>
-          </div>
+          <button
+            className="press"
+            aria-label="Start a conversation"
+            onClick={start}
+          >
+            Ask a question <ArrowUpRight />
+          </button>
         </div>
-        <div className="bottom10">
-          <a
-            href="#languages"
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector("#languages")?.scrollIntoView({
+        <button
+          className="turn"
+          onClick={() =>
+            document
+              .querySelector(".voices")
+              ?.scrollIntoView({
                 behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
                   ? "instant"
                   : "smooth",
-              });
-            }}
-          >
-            <ArrowDown size={16} /> Scroll to explore
-          </a>
-          <span>01 — 07</span>
-        </div>
+              })
+          }
+        >
+          <ArrowDown size={16} /> Scroll to read
+        </button>
       </section>
-      <section id="languages" className="chapter voices">
-        <div className="echo" aria-hidden="true">
-          {questions.map(([l, q, lang], i) => (
-            <div key={l} className={language === i ? "heard" : ""} lang={lang}>
-              {q}
-            </div>
-          ))}
-        </div>
-        <div className="kicker">02　/　Language</div>
+      <section className="voices" data-voice={language}>
+        <p className="folioNo">02　 /　 Languages</p>
         <h2>
           One question.
           <br />
-          Four ways to ask.
+          <em>Four voices.</em>
         </h2>
-        <p>
-          A health leaflet can be hard to use when it’s written in an unfamiliar
-          language. Choose the words you use at home and explore the original
-          English source alongside the answer.
-        </p>
-        <div className="tabs">
-          {questions.map(([l], i) => (
+        <div className="voiceIndex">
+          {questions.map(([name, q, code], i) => (
             <button
-              key={l}
-              aria-pressed={language === i}
+              key={code}
               onClick={() => select(i)}
+              aria-pressed={language === i}
             >
-              {l}
+              <span>0{i + 1}</span>
+              <span lang={code}>{name}</span>
+              <strong lang={code}>{q}</strong>
+              <span>{language === i ? "●" : "○"}</span>
             </button>
           ))}
         </div>
-        <button
-          className="question10"
-          onClick={() => ask(questions[language][1])}
+        <button className="press" onClick={() => ask(questions[language][1])}>
+          Open this question <ArrowUpRight />
+        </button>
+      </section>
+      <Examination />
+      <section className="limits" data-state={stage}>
+        <p className="folioNo">04　 /　 Knowledge has boundaries</p>
+        <div
+          aria-live="polite"
+          key={stage}
+          className={stage === 4 ? "" : "reveal"}
         >
-          <span key={language} lang={questions[language][2]}>
-            {questions[language][1]}
-          </span>
-          <ArrowUpRight />
-        </button>
-      </section>
-      <section className="chapter atlas">
-        <div className="kicker">03　/　Evidence</div>
-        <h2>
-          Follow a question <em>to its sources.</em>
-        </h2>
-        <p>
-          Choose a condition to see which documents cover it. Each link opens
-          the original publication.
-        </p>
-        <SourcePaths names={topics} />
-      </section>
-      <section className="chapter split10 boundary">
-        <div>
-          <div className="kicker">04　/　Safety</div>
           <h2>
-            What the assistant
-            <br /> <em>can and can’t do.</em>
+            <em>{outcomes[stage][0]}.</em>
           </h2>
-          <p>
-            It can explain a topic. It can’t diagnose a condition or prescribe
-            medicine.
-          </p>
-          <button className="link" onClick={() => go(2)}>
-            <BookOpen size={17} /> Open evidence library
-          </button>
+          <h3>“{outcomes[stage][1]}”</h3>
+          <p>{outcomes[stage][2]}</p>
+          {stage === 4 && <a href="tel:112">Emergency in India? Call 112</a>}
         </div>
-        <div>
-          {steps.map(([name, description], i) => (
-            <div key={name} className="entry">
-              <button
-                aria-expanded={i === stage}
-                onClick={() => setStage(stage === i ? -1 : i)}
-              >
-                0{i + 1}　{name}
-                <span>{i === stage ? "−" : "+"}</span>
-              </button>
-              {i === stage && <p>{description}</p>}
-            </div>
+        <div className="outcomes">
+          {outcomes.map(([name], i) => (
+            <button
+              key={i}
+              aria-pressed={stage === i}
+              onClick={() => setStage(i)}
+            >
+              {name}
+            </button>
           ))}
-          <button className="link" onClick={() => go(5)}>
-            <ShieldCheck size={17} /> Trust & safety
-          </button>
         </div>
-      </section>
-      <section className="chapter">
-        <div className="kicker">05　/　Knowledge</div>
-        <h2>Explore by condition.</h2>
-        {topics.map((name, i) => (
-          <button
-            className="condition10"
-            key={name}
-            onClick={() => go(1, worldKeys[i])}
-          >
-            <World index={i} />
-            <small>0{i + 1}</small>
-            {name}
-            <ArrowUpRight />
-          </button>
-        ))}
-      </section>
-      <section className="chapter split10 studyIntro">
-        <div>
-          <div className="kicker">06　/　Research</div>
-          <h2>Behind the answers.</h2>
-          <button className="link" onClick={() => go(3)}>
-            Visit the research lab <ArrowRight />
-          </button>
-        </div>
-        <p>
-          In the Phase 9 synthetic challenge, answers cited all required
-          evidence sections on 22 of 22 supported turns. Independent clinical
-          and language review is pending.
+        <p className="caption">
+          Illustrative questions · Five possible responses, depending on the
+          situation
         </p>
       </section>
-      <footer className="chapter closing">
-        <div className="kicker">07　/　Assistant</div>
+      <section className="atlas">
+        <p className="folioNo">05　 /　 The health atlas</p>
         <h2>
-          Ask in <em>your own words.</em>
+          Five <em>conditions.</em>
         </h2>
-        <button className="start" onClick={() => go(0)}>
-          Start a conversation <ArrowUpRight />
-        </button>
-        <div className="actions">
-          <strong>BharatHealth AI</strong>
-          {["About", "Privacy & limitations", "Sources", "Research"].map(
-            (l, i) => (
-              <button key={l} onClick={() => go([6, 5, 2, 3][i])}>
-                {l}
-              </button>
-            ),
-          )}
-          <a href="https://github.com/Sushil2k4/BharatHealth-AI">GitHub ↗</a>
-          <a href="tel:112">Emergency in India · 112</a>
+        <Shelf open={(key) => go(1, key)} />
+      </section>
+      <section className="finding">
+        <p className="folioNo">06　 /　 Study 09　 ·　 Direct retrieval</p>
+        <h2>
+          Did the right source
+          <br />
+          <em>make the cut?</em>
+        </h2>
+        <div className="reading">
+          <strong>{(study.direct.r3 * 100).toFixed(2)}%</strong> Recall@3
         </div>
+        <div className="scale">
+          <div style={{ width: study.direct.r3 * 100 + "%" }} />
+        </div>
+        <p className="measure">
+          Across 22 supported turns, this share of the expected evidence
+          appeared in the first three results. The test used 61 passages and the
+          raw question. It measures retrieval, not clinical accuracy.
+        </p>
+        <button className="press" onClick={() => go(3)}>
+          Read the study <ArrowUpRight />
+        </button>
+      </section>
+      <section className="closing">
+        <Still />
+        <div>
+          <p className="folioNo">07　 /　 The assistant</p>
+          <h2>
+            Over to <em>you.</em>
+          </h2>
+          <button className="press" onClick={start}>
+            Start a conversation <ArrowUpRight />
+          </button>
+        </div>
+      </section>
+      <footer>
+        <span>BharatHealth AI</span>
+        <button onClick={() => go(5)}>Trust &amp; safety</button>
+        <button onClick={() => go(6)}>About</button>
+        <a href="tel:112">Emergency in India · 112</a>
       </footer>
     </div>
   );
