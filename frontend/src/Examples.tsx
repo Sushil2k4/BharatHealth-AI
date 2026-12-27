@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, label, type Answer } from "./api";
-import { Education } from "./Education";
+import { AnswerBody } from "./Education";
 import { Citation } from "./Citation";
 
 export const samples = [
@@ -41,8 +41,13 @@ export function useExample() {
 export function Examination() {
   const { result: r, pending, error, run } = useExample();
   const [answer, show] = useState(false);
-  const block = r?.blocks?.[0];
-  const source = block && r?.citations[block.source - 1]?.chunk;
+  const index = r?.blocks?.[0]?.source ?? 1;
+  const source =
+    r?.action === "answer" &&
+    (!r.warning || r.citations.length > 1) &&
+    (!r.blocks?.length || r.blocks.every((b) => r.citations[b.source - 1]))
+      ? r.citations[index - 1]?.chunk
+      : undefined;
   return (
     <section className="examination">
       <div>
@@ -75,10 +80,10 @@ export function Examination() {
       <div className="proof" aria-live="polite">
         <div className="folioNo">01　 /　 Question</div>
         <h3>{samples[0]}</h3>
-        {r && source && r.blocks?.every((b) => r.citations[b.source - 1]) ? (
+        {r && source ? (
           <div className="reveal">
             <div className="folioNo">
-              02　 /　 {source.organization} <Citation r={r} n={block.source} />
+              02　 /　 {source.organization} <Citation r={r} n={index} />
             </div>
             <p>
               {source.source_title} · {label(source.section)}
@@ -89,7 +94,9 @@ export function Examination() {
             {answer ? (
               <div className="reveal">
                 <div className="folioNo">03　 /　 Explanation</div>
-                <Education r={r} />
+                <div className="explanation">
+                  <AnswerBody r={r} />
+                </div>
               </div>
             ) : (
               <button className="rule" onClick={() => show(true)}>

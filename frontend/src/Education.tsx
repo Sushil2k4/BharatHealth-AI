@@ -1,3 +1,5 @@
+import Markdown from "react-markdown";
+import { TriangleAlert } from "lucide-react";
 import { Citation } from "./Citation";
 import { label, type Answer } from "./api";
 const headings: Record<string, string[]> = {
@@ -132,6 +134,38 @@ export function Education({ r }: { r: Answer }) {
             <p>{show(b)}</p>
           </div>
         ))
+      )}
+    </div>
+  );
+}
+
+export function AnswerBody({ r }: { r: Answer }) {
+  const sources = r.citations;
+  const hasBody = sources.length > 1 || !r.warning;
+  return (
+    <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
+      {r.blocks?.length ? (
+        <Education r={r} />
+      ) : (
+        hasBody && (
+          <div className="prose">
+            {r.text.split("\n\n").map((paragraph, i) => (
+              <div key={i}>
+                <Markdown>{paragraph}</Markdown>
+                {sources[i] && <Citation r={r} n={i + 1} />}
+              </div>
+            ))}
+          </div>
+        )
+      )}
+      {r.warning && !r.blocks?.length && (
+        <div className="warning whitespace-pre-line">
+          <strong>
+            <TriangleAlert size={16} />
+            {r.heading}
+          </strong>
+          {r.warning} <Citation r={r} n={sources.length} />
+        </div>
       )}
     </div>
   );

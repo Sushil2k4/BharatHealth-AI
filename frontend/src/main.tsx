@@ -1,4 +1,3 @@
-import { Citation } from "./Citation";
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -19,7 +18,6 @@ import {
   LockKeyhole,
   Waypoints,
   ArrowUp,
-  TriangleAlert,
   MoveUpRight,
   LoaderCircle,
   Square,
@@ -31,7 +29,7 @@ import {
 } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion, MotionConfig } from "motion/react";
-import Markdown from "react-markdown";
+
 import {
   api,
   topic,
@@ -89,7 +87,7 @@ const examples = [
   ["நீரிழிவு நோயின் அறிகுறிகள் என்ன?", "தமிழ்"],
 ];
 
-import { Education } from "./Education";
+import { AnswerBody } from "./Education";
 import { Emergency } from "./Emergency";
 function Reply({ r }: { r: Answer }) {
   const [copied, set] = useState("");
@@ -116,31 +114,7 @@ function Reply({ r }: { r: Answer }) {
                     : modes[r.mode]}
         </small>
       </div>
-      <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
-        {r.blocks?.length ? (
-          <Education r={r} />
-        ) : (
-          hasBody && (
-            <div className="prose">
-              {r.text.split("\n\n").map((paragraph, i) => (
-                <div key={i}>
-                  <Markdown>{paragraph}</Markdown>
-                  {sources[i] && <Citation r={r} n={i + 1} />}
-                </div>
-              ))}
-            </div>
-          )
-        )}
-        {r.warning && !r.blocks?.length && (
-          <div className="warning whitespace-pre-line">
-            <strong>
-              <TriangleAlert size={16} />
-              {r.heading}
-            </strong>
-            {r.warning} <Citation r={r} n={sources.length} />
-          </div>
-        )}
-      </div>
+      <AnswerBody r={r} />
       {sources.map(({ chunk: c, id, score }, i) => (
         <details key={id}>
           <summary>
