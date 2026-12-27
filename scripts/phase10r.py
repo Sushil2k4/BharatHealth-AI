@@ -56,7 +56,7 @@ def layouts(b):
             if w in [1440, 390]:
                 capture(p, route + str(w))
         print("Checked", route, flush=True)
-    assert p.locator("canvas.leaves").is_hidden()
+    assert not p.locator("canvas.leaves").count()
     for v in ["voices", "examination", "limits", "atlas", "finding", "closing"]:
         p.evaluate("v=>document.querySelector('.'+v).scrollIntoView()", v)
         capture(p, v + "390")
@@ -102,6 +102,17 @@ def opening(b):
   new PerformanceObserver(r=>r.getEntries().forEach(e=>{if(!e.hadRecentInput)log.cls+=e.value})).observe({type:'layout-shift',buffered:true});
   new PerformanceObserver(r=>r.getEntries().forEach(e=>log.blocking+=Math.max(0,e.duration-50))).observe({type:'longtask',buffered:true});
   new MutationObserver(()=>{let node=document.querySelector('[role=progressbar]');if(node)log.progress.push(+node.getAttribute('aria-valuenow'))}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-valuenow']})""")
+
+        # Limit test instrumentation to this page. The shipping worker exposes no test hook.
+        def intercept(route):
+            response = route.fetch()
+            hook = """const original=OffscreenCanvas.prototype.getContext;
+            OffscreenCanvas.prototype.getContext=function(...a){
+              return self.testGl=original.apply(this,a)
+            };"""
+            route.fulfill(response=response, body=hook + response.text())
+
+        p.route("**/fold.worker-*.js", intercept)
         p.goto(BASE)
         p.wait_for_selector(".cover")
         p.wait_for_selector(".overture", state="detached")
@@ -115,10 +126,8 @@ def opening(b):
             p.mouse.move(110, 420)
             p.get_by_label("Pause animation").click()
             p.get_by_label("Play animation").click()
-            p.evaluate(
-                "document.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()"
-            )
-            p.wait_for_selector("canvas[hidden]", state="attached")
+            p.workers[0].evaluate("self.testGl.getExtension('WEBGL_lose_context').loseContext()")
+            p.wait_for_selector(".leafSlot[hidden]", state="attached")
             capture(p, "fallback" + str(w))
         else:
             errors.append("WebGL unavailable " + str(w))
