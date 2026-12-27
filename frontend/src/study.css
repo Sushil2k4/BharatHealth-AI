@@ -75,3 +75,214 @@
     font-size: 14px;
   }
 }
+
+.studyLead,
+.routeMap {
+  padding: clamp(26px, 4vw, 64px);
+  margin: 34px 0 20px;
+  background: #171613;
+  color: #fff5e2;
+  --focus: #ffd491;
+}
+.studyLead {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 5vw;
+}
+.studyLead .reading strong {
+  font-size: clamp(52px, 7.6vw, 128px);
+  color: #ffbf67;
+}
+.studyLead .scale {
+  background: #504d44;
+  color: #ffbf67;
+  height: 16px;
+}
+.studyLead .scale div {
+  transition: width 0.32s;
+}
+.studyLead .tabs button,
+.routeMap button {
+  border: 1px solid #ffffff66;
+  color: inherit;
+  background: none;
+  border-radius: 0;
+}
+.studyLead .tabs button[aria-pressed="true"],
+.studyLead .tabs button:hover {
+  background: #ffbd65;
+  color: #171411;
+}
+.studyLead small,
+.content .studyLead p,
+.content .routeMap p {
+  color: inherit;
+}
+.content .method,
+.dataAlternative {
+  border-radius: 0;
+  border: 0;
+  background: none;
+  padding: 14px 0;
+  font-size: 15px;
+}
+.content .method p {
+  max-width: 73ch;
+}
+.metric10 {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+.metric10:hover,
+.metric10[aria-pressed="true"] {
+  color: var(--accent);
+}
+.research .panel,
+.research .metrics > div,
+.notes10 {
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  box-shadow: none;
+}
+.research .metrics > div strong {
+  font: 450 clamp(30px, 3vw, 50px) var(--display);
+  margin-top: 14px;
+}
+.research .panel h2,
+.study10 h2 {
+  font: 500 clamp(27px, 2.5vw, 44px)/1.1 var(--display);
+}
+.research .panel {
+  min-width: 0;
+  overflow-x: auto;
+}
+.research table th {
+  font-weight: 550;
+  font-size: 13px;
+}
+.research table td {
+  font-variant-numeric: tabular-nums;
+}
+.routeMap {
+  background: #193731;
+  --focus: #fff;
+}
+.routeMap .examples,
+.routeLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.routeMap .examples {
+  margin: 20px 0 32px;
+}
+.routeMap button {
+  min-height: 44px;
+  padding: 8px 16px;
+  max-width: 100%;
+  text-align: left;
+}
+.routeMap button:hover,
+.routeMap button[aria-pressed="true"] {
+  background: #ffe2ae;
+  color: #16150f;
+}
+.routeLine button {
+  flex: 1 0 35px;
+  padding: 5px;
+  font: 14px var(--mono);
+}
+.routeLine button[data-status="ran"] {
+  background: #aee5d8;
+  color: #172f29;
+}
+.routeLine button[aria-pressed="true"] {
+  outline: 2px solid #ffe2ae;
+  outline-offset: 3px;
+}
+.routeMap .routeKey {
+  font-size: 14px;
+}
+.content .branchrow > button {
+  background: transparent;
+  min-height: 48px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.content .branchrow > button[aria-pressed="true"] {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+}
+.content .branchrow > button[data-state="skipped"] {
+  color: var(--sub);
+  opacity: 1;
+}
+.content .inspector.panel {
+  background: var(--paper);
+  border-top: 3px solid var(--accent);
+  padding: clamp(24px, 3vw, 46px);
+}
+.stageNumber {
+  font: 400 clamp(66px, 8vw, 147px)/1 var(--display);
+  letter-spacing: -0.07em;
+  color: var(--accent);
+  margin-top: 25px;
+}
+.pathOverview button {
+  padding: 22px 0;
+  text-align: left;
+  display: grid;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  grid-template-columns: 1fr 2fr 5fr 2fr;
+  justify-items: start;
+}
+.pathOverview b {
+  color: var(--accent);
+  font-weight: 500;
+}
+@media (max-width: 960px) {
+  .studyLead {
+    grid-template-columns: 1fr;
+  }
+  .studyLead .reading strong {
+    font-size: clamp(46px, 12vw, 90px);
+  }
+  .pathOverview button {
+    grid-template-columns: 1fr;
+  }
+  .walk .inspector.panel {
+    position: static;
+    grid-row: 1;
+  }
+  .walk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .studyLead .tabs {
+    gap: 3px;
+  }
+  .studyLead .tabs button {
+    padding: 8px;
+  }
+  .routeLine button {
+    flex-basis: 16%;
+  }
+  .studyLead .reading {
+    flex-wrap: wrap;
+  }
+  .metric10 {
+    grid-template-columns: minmax(112px, 1fr) 0.4fr 64px;
+  }
+  .routeMap button {
+    font-size: 14px;
+  }
+}

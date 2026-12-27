@@ -1,5 +1,6 @@
 import { Study9 } from "./Study9";
 import "./study.css";
+import { samples, useExample } from "./Examples";
 import Study7 from "./Study7";
 import Study6 from "./Study6";
 import Study5 from "./Study5";
@@ -110,7 +111,11 @@ const steps = [
     "",
   ],
 ];
-function Graph({ trace }: { trace?: Run }) {
+function Graph({ trace: latest }: { trace?: Run }) {
+  const { run, pending, error, result } = useExample();
+  const [choice, choose] = useState(-1);
+  const trace = choice === -1 ? latest : result?.trace;
+
   const [active, set] = useState(0);
   const [overview, simplify] = useState(false);
   const chapters = [
@@ -153,17 +158,72 @@ function Graph({ trace }: { trace?: Run }) {
           : undefined;
   return (
     <>
-      <p>
-        {trace?.stages
-          ? "Latest response in this tab · " +
-            label((trace.reason ?? "").toLowerCase())
-          : "Explore the decision branches. Send a question in Health assistant to see its actual route here."}
-      </p>
-      <p>
-        Safety rules check the question first. If the question is supported, the
-        assistant retrieves relevant passages and checks its wording and
-        citations. Select a stage to see how it works.
-      </p>
+      <section className="routeMap">
+        <p className="folioNo">Run a local example</p>
+        <div className="examples">
+          {samples.map((text, i) => (
+            <button
+              key={text}
+              disabled={pending}
+              aria-pressed={choice === i}
+              onClick={() => {
+                choose(i);
+                set(i === 2 ? 2 : i === 1 ? 3 : 7);
+                run(text);
+              }}
+            >
+              {text} ↗
+            </button>
+          ))}
+          {latest && (
+            <button
+              disabled={pending}
+              aria-pressed={choice === -1}
+              onClick={() => {
+                choose(-1);
+                set(0);
+              }}
+            >
+              Latest assistant response
+            </button>
+          )}
+        </div>
+        <p role="status">
+          {pending
+            ? "Checking this example…"
+            : error ||
+              (trace?.stages
+                ? (choice === -1
+                    ? "Latest response in this tab"
+                    : "Local example") +
+                  " · " +
+                  label((trace.reason ?? "").toLowerCase())
+                : "Choose a question to see which stages ran. Only the selected example is submitted.")}
+        </p>
+        <div className="routeLine">
+          {steps.map(([id, title], i) => (
+            <button
+              key={id}
+              onClick={() => {
+                set(i);
+                simplify(false);
+              }}
+              aria-pressed={i === active}
+              title={title + " " + state(id)}
+              aria-label={"Inspect " + title + " " + state(id)}
+              data-status={state(id)}
+            >
+              {i + 1}
+            </button>
+          ))}
+        </div>
+        <p className="routeKey">
+          {trace?.stages
+            ? "Filled numbers ran. Outlined numbers were skipped. "
+            : ""}
+          Select a number to inspect the stage.
+        </p>
+      </section>
       <div className="tabs" aria-label="Architecture detail">
         <button aria-pressed={overview} onClick={() => simplify(true)}>
           Overview
@@ -213,16 +273,9 @@ function Graph({ trace }: { trace?: Run }) {
               {trace?.stages ? "Latest trace" : "Architecture"} · {active + 1} /{" "}
               {steps.length}
             </small>
-            <svg className="stageWave" viewBox="0 0 400 96" aria-hidden="true">
-              {Array.from({ length: 17 }, (_, i) => (
-                <path
-                  key={i}
-                  stroke={i < 8 ? "var(--sky)" : "var(--iris)"}
-                  d={`M0 ${8 + 5 * i} Q ${active * 19} ${128 - 10 * i} ${20 + active * 25} 48 T400 ${88 - i * 5}`}
-                />
-              ))}
-              <circle cx={20 + active * 25} cy="48" r="6" fill="var(--sun)" />
-            </svg>
+            <div className="stageNumber" aria-hidden="true">
+              {String(active + 1).padStart(2, "0")}
+            </div>
             <h2>{name}</h2>
             <strong>
               {state(key)}{" "}
@@ -262,6 +315,36 @@ function Graph({ trace }: { trace?: Run }) {
         </div>
       )}
     </>
+  );
+}
+function Values({ rows }: { rows: object[] }) {
+  const columns = Object.keys(rows[0] ?? {});
+  return (
+    <details className="dataAlternative">
+      <summary>View chart data</summary>
+      <div className="overflow-x-auto" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              {columns.map((v) => (
+                <th scope="col" key={v}>
+                  {v}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={i}>
+                {columns.map((v) => (
+                  <td key={v}>{String(Reflect.get(row, v) ?? "—")}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
   );
 }
 type Rates = {
@@ -358,6 +441,18 @@ function Report() {
     { method: "48 words", ...d.fixed },
     ...(d.translated ? [{ method: "Translated", ...d.translated }] : []),
   ];
+  const languageRows = lang.map((l, i) => ({
+    name: (
+      {
+        en: "English",
+        hi: "Hindi",
+        ta: "Tamil",
+        hinglish: "Hinglish",
+      } as Record<string, string>
+    )[l],
+    direct: d.language[l].recall3,
+    conversational: v.language[l].recall3,
+  }));
   const tip = (
     <Tooltip
       contentStyle={{
@@ -421,41 +516,45 @@ function Report() {
               <YAxis width={34} domain={[0, 1]} />
               {tip}
               <Legend />
-              <Bar dataKey="recall3" name="Recall" fill="var(--chart)" />
-              <Bar dataKey="mrr3" name="MRR" fill="var(--comparison)" />
-              <Bar dataKey="precision3" name="Precision" fill="var(--third)" />
+              <Bar
+                isAnimationActive={false}
+                dataKey="recall3"
+                name="Recall"
+                fill="var(--chart)"
+              />
+              <Bar
+                isAnimationActive={false}
+                dataKey="mrr3"
+                name="MRR"
+                fill="var(--comparison)"
+              />
+              <Bar
+                isAnimationActive={false}
+                dataKey="precision3"
+                name="Precision"
+                fill="var(--third)"
+              />
             </BarChart>
           </ResponsiveContainer>
+          <Values rows={series} />
         </section>
         <section className="panel">
           <h2>Recall by language</h2>
           <ResponsiveContainer width="100%" height={240}>
-            <BarChart
-              layout="vertical"
-              data={lang.map((l, i) => ({
-                name: (
-                  {
-                    en: "English",
-                    hi: "Hindi",
-                    ta: "Tamil",
-                    hinglish: "Hinglish",
-                  } as Record<string, string>
-                )[l],
-                direct: d.language[l].recall3,
-                conversational: v.language[l].recall3,
-              }))}
-            >
+            <BarChart layout="vertical" data={languageRows}>
               <XAxis type="number" domain={[0, 1]} />
               <YAxis type="category" dataKey="name" width={74} />
               {tip}
               <Legend />
               <Bar
+                isAnimationActive={false}
                 dataKey="direct"
                 name="Direct"
                 fill="var(--comparison)"
                 barSize={12}
               />
               <Bar
+                isAnimationActive={false}
                 dataKey="conversational"
                 name="Conversation"
                 fill="var(--chart)"
@@ -463,6 +562,7 @@ function Report() {
               />
             </BarChart>
           </ResponsiveContainer>
+          <Values rows={languageRows} />
         </section>
         <section className="panel">
           <h2>Development threshold</h2>
@@ -475,6 +575,7 @@ function Report() {
               <Legend />
               {["recall", "precision", "f1"].map((s, i) => (
                 <Area
+                  isAnimationActive={false}
                   key={s}
                   dataKey={s}
                   stroke={
@@ -486,6 +587,7 @@ function Report() {
               ))}
             </AreaChart>
           </ResponsiveContainer>
+          <Values rows={d.dev_curve} />
           <small>
             F1 selected {d.selected} · Runtime {d.threshold}
           </small>
@@ -497,9 +599,14 @@ function Report() {
               <XAxis dataKey="range" />
               <YAxis width={36} />
               {tip}
-              <Bar dataKey="requests" fill="var(--comparison)" />
+              <Bar
+                isAnimationActive={false}
+                dataKey="requests"
+                fill="var(--comparison)"
+              />
             </BarChart>
           </ResponsiveContainer>
+          <Values rows={hist} />
           <small>
             25 ms bins · Median {d.latency.total_ms.median.toFixed(1)} · p95{" "}
             {d.latency.total_ms.p95.toFixed(1)}
