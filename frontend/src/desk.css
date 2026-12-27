@@ -1,0 +1,131 @@
+.desk {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  grid-template-areas: "intro prompts" "form form";
+  width: min(89%, 1180px);
+  margin: clamp(46px, 9vh, 120px) auto 22px;
+  gap: 46px 6vw;
+  align-items: center;
+}
+.invitation {
+  grid-area: intro;
+}
+.desk h1 {
+  font-size: clamp(55px, 6vw, 94px);
+  margin: 32px 0 18px;
+}
+.invitation p:last-child {
+  max-width: 40ch;
+  color: var(--sub);
+  font-size: 18px;
+}
+.prompts {
+  grid-area: prompts;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+}
+.prompts .folioNo {
+  margin-bottom: 12px;
+}
+.prompt,
+.prompts .prompt,
+.content .prompt {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  gap: 10px;
+  text-align: left;
+}
+.prompts .prompt small {
+  display: block;
+  font-size: 12px;
+}
+.prompt:hover {
+  color: var(--accent);
+  box-shadow: none;
+}
+.desk .composer {
+  grid-area: form;
+}
+.composer,
+.pinned .composer {
+  border-radius: 4px;
+  box-shadow: 0 12px 30px #211d1110;
+  background: var(--paper);
+  padding: 20px 22px 12px;
+  border: 1px solid var(--line);
+}
+.composer textarea {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.composer textarea::placeholder {
+  color: var(--sub);
+}
+.composer .submit {
+  border-radius: 50%;
+}
+.composer select,
+.dark .composer select {
+  color: var(--ink);
+  background: var(--paper);
+}
+.thread {
+  width: min(89%, 820px);
+  max-width: none;
+}
+.thread article {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+}
+.bubble {
+  font: 450 clamp(26px, 3vw, 44px)/1.23 var(--display);
+  letter-spacing: -0.025em;
+  padding: 0;
+  max-width: 100%;
+  background: transparent;
+  margin: 14px 0 28px;
+}
+.reply {
+  font-size: 18px;
+  line-height: 1.72;
+}
+.pinned {
+  bottom: 0;
+  z-index: 2;
+}
+.notice {
+  line-height: 1.7;
+  padding-bottom: 22px;
+}
+@media (max-width: 820px) {
+  .desk {
+    grid-template-areas: "intro" "form" "prompts";
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .desk h1 {
+    font-size: clamp(42px, 10vw, 72px);
+  }
+  .invitation p:last-child {
+    font-size: 16px;
+  }
+  .composer,
+  .pinned .composer {
+    padding: 14px 14px 10px;
+  }
+  .reply {
+    font-size: 16px;
+  }
+}

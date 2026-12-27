@@ -21,10 +21,6 @@ import {
   ArrowUp,
   TriangleAlert,
   MoveUpRight,
-  Leaf,
-  Droplets,
-  Wind,
-  Activity,
   LoaderCircle,
   Square,
   Copy,
@@ -52,7 +48,8 @@ import {
 } from "./api";
 import { Browse, Trust, About } from "./Browse";
 import Home from "./Home";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/newsreader/standard-italic.css";
 import Overture from "./Overture";
 import "./overture.css";
 import "@fontsource-variable/dm-sans";
@@ -61,8 +58,8 @@ import "@fontsource/noto-sans-tamil/tamil-400.css";
 import "./style.css";
 import "./edition.css";
 import "./reading.css";
-import "./spectrum.css";
-import "./workspace.css";
+import "./publication.css";
+import "./desk.css";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
   "Health assistant",
@@ -90,7 +87,6 @@ const examples = [
   ["टीबी के सामान्य लक्षण क्या हैं?", "हिन्दी"],
   ["நீரிழிவு நோயின் அறிகுறிகள் என்ன?", "தமிழ்"],
 ];
-const promptIcons = [Droplets, Leaf, Wind, Activity];
 
 import { Education } from "./Education";
 import { Emergency } from "./Emergency";
@@ -289,7 +285,7 @@ function PendingResponse() {
 function App() {
   const [{ index: page, condition }, go] = useState(() => current()),
     [open, toggle] = useState(false),
-    [dark, theme] = useState(true);
+    [dark, theme] = useState(false);
   const [lang, choose] = useState<keyof typeof languages>("auto");
   const [exported, notifyExport] = useState(false);
   useEffect(() => {
@@ -535,8 +531,8 @@ function App() {
       >
         Skip to content
       </a>
-      {firstVisit && <Overture />}
-      <main>
+      {firstVisit && page === 7 && !urgent && <Overture />}
+      <main data-page={page}>
         <header>
           <Dialog.Root open={open} onOpenChange={toggle}>
             <Dialog.Trigger aria-label="Navigation" className="hamburger icon">
@@ -667,58 +663,38 @@ function App() {
             <>
               {welcome ? (
                 <>
-                  <div className="hero">
-                    <button
-                      className="chatMark"
-                      onClick={() => navigate(7)}
-                      aria-label="BharatHealth AI home"
-                    >
-                      <img src="/mark.svg" alt="" width="60" />
-                    </button>
-                    <div className="intro">
+                  <div className="desk">
+                    <div className="invitation">
+                      <p className="folioNo">01　 /　 Health assistant</p>
                       <h1>
-                        What would you like
+                        What would you
                         <br />
-                        <em>to understand?</em>
+                        like to <em>know?</em>
                       </h1>
                       <p>
-                        Explore dengue, malaria, TB, type 2 diabetes and fever
-                        with information from official health sources.
+                        Explore five conditions with information from public
+                        health sources.
                       </p>
                     </div>
-                  </div>
-                  <div className="home">
                     {composer}
-                    <div className="support">
-                      English <span>·</span> हिन्दी <span>·</span> Hinglish{" "}
-                      <span>·</span> தமிழ்
-                    </div>
-                    <div className="row">
-                      <h2>Try a question</h2>
-                      <button className="link" onClick={() => navigate(1)}>
-                        Explore conditions <ArrowRight size={15} />
+                    <div className="prompts">
+                      <p className="folioNo">Try a question</p>
+                      {examples.map(([q, l], i) => (
+                        <button
+                          className="prompt"
+                          key={q}
+                          onClick={() => fill(q)}
+                        >
+                          <span lang={["en", "hi-Latn", "hi", "ta"][i]}>
+                            {q}
+                            <small>{l}</small>
+                          </span>
+                          <MoveUpRight size={17} />
+                        </button>
+                      ))}
+                      <button className="rule" onClick={() => navigate(1)}>
+                        Explore conditions <ArrowRight size={16} />
                       </button>
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      {examples.map(([q, l], i) => {
-                        const Icon = promptIcons[i];
-                        return (
-                          <button
-                            key={q}
-                            className="prompt"
-                            onClick={() => fill(q)}
-                          >
-                            <span className={"tile t" + i}>
-                              <Icon />
-                            </span>
-                            <span>
-                              {q}
-                              <small>{l}</small>
-                            </span>
-                            <MoveUpRight size={16} />
-                          </button>
-                        );
-                      })}
                     </div>
                   </div>
                 </>
@@ -738,6 +714,9 @@ function App() {
                   )}
                   {turns.map(({ q, r, error }, i) => (
                     <article key={i}>
+                      <div className="folioNo">
+                        Question　 /　 {String(i + 1).padStart(2, "0")}
+                      </div>
                       <div className="bubble">{q}</div>
                       {i === turns.length - 1 && urgent && r !== urgent && (
                         <a
