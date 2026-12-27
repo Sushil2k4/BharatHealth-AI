@@ -1,6 +1,8 @@
 # Living Spectrum checkpoint
 
-Branch feat/living-spectrum from 0016127. A–D pushed through b0a2451. Reference review in CREATIVE_DIRECTION.md. Portrait, source map, five topic illustrations and chat are in place. E–F in review. Next verify Lab, Trust, the responsive browser matrix and the 100-turn test, update measurements and synchronize the branch. Keep the API, safety pipeline and research measurements unchanged. Run npm test --prefix frontend, npm run build --prefix frontend, python -m pytest and scripts/phase10.py in isolated traffic windows. Check git log before resuming.
+Branch feat/living-spectrum from 0016127. Implementation through 465b477 and gallery through 84f2d7e. Milestones A–G verified on loopback. See [delivery and commands](PHASE10.md), [reference study](CREATIVE_DIRECTION.md), [limitations](ACCESSIBILITY.md) and [measurements](FRONTEND_PERFORMANCE.md). The stable backend, private evidence, research reports and dependency lock are unchanged.
+
+Check the feature branch and open GitHub review before making any further changes. The earlier PR #1 covered the first two commits only. Retain the 0016127 checkpoint. Physical-device, assistive technology, clinical and multilingual review remain outstanding.
 
 # BharatHealth AI implementation tracker
 

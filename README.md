@@ -18,7 +18,11 @@ Local research prototype with 61 passages from 16 documents. The new 48-turn syn
 
 Ask questions in English, Hindi, Hinglish or Tamil. Explore cited public health passages about dengue, malaria, tuberculosis, type 2 diabetes and acute fever. Source excerpts remain in English. Fever alone cannot establish a viral cause. Seasonal influenza is one qualified example.
 
-![BharatHealth AI home](assets/phase10/home.jpg)
+![BharatHealth AI home](assets/spectrum/home.jpg)
+
+[Opening](assets/spectrum/opening.jpg) · [Mobile](assets/spectrum/mobile.jpg) · [Source map](assets/spectrum/network.jpg) · [Assistant](assets/spectrum/assistant.jpg) · [Research](assets/spectrum/research.jpg) · [Living Spectrum gallery](assets/spectrum)
+
+**Earlier Phase 10 captures**
 
 [Assistant](assets/phase10/assistant.jpg) · [Comparison](assets/phase10/comparison.jpg) · [Mobile](assets/phase10/mobile.jpg) · [Research](assets/phase10/research.jpg) · [All Phase 10 captures](assets/phase10)
 
@@ -97,6 +101,7 @@ ruff format --check .
 python -m pytest -q
 npm test --prefix frontend
 python -m scripts.smoke
+python scripts/spectrum.py
 python scripts/entry10.py
 python scripts/phase10.py
 # In a fresh rate window, set BH_CHECK_ONLY=1 to preserve earlier captures

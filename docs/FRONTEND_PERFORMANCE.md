@@ -1,5 +1,15 @@
 # Phase 10 browser performance
 
+## Living Spectrum
+
+Production build on the local FastAPI worker. The entry is 399.27 kB minified and 132.07 kB gzip. The separate renderer remains 526.97 kB and 130.61 kB gzip. Vite flags its size. The report module is 22.92 kB and 7.76 kB gzip. Recharts and markdown still have substantial shared costs. The homepage can request the renderer during startup.
+
+Headless Edge at 1440 × 900 on loopback measured first contentful paint at 128 ms with Escape and 272 ms in the final full opening run. The latter recorded a 272.8 ms load event and 1,726,137 bytes of resource transfers at sampling. An earlier run during simultaneous testing reached 2,040 ms. These timings include the early HTML shell and depend on host load and caching. They do not measure retrieval readiness or establish a speedup, field Core Web Vitals or frame rate.
+
+The [longer browser test](../reports/spectrum100.json) passed 100 synthetic turns, 100 matching chat requests, ordered export of all turns, in-tab navigation, empty local/session storage and reset. Median elapsed time through reply insertion was 346.77 ms, p95 1,422.29 ms and maximum 4,406.59 ms. Deliberate rate-window waits between batches are outside these measurements. Many turns were brief acknowledgements. Heap samples ranged from 7.26 MB at turn 1 to 12.00 MB at turn 100 with a higher sample at turn 80. Browser heap estimates do not establish absence of leaks.
+
+## Earlier Phase 10 measurements
+
 Production build served by FastAPI on loopback. Measurements are single Windows Edge observations. There was no successful pre-redesign Edge baseline. Phase 9's entry file was 378,609 bytes.
 
 | Production JavaScript | kB | gzip kB |
