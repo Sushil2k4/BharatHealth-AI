@@ -13,7 +13,7 @@ def main():
         p = browser.new_page(viewport=dict(width=1440, height=950))
         errors = []
         p.on("pageerror", lambda exc: errors.append(str(exc)))
-        p.goto("http://127.0.0.1:8000")
+        p.goto("http://127.0.0.1:8000/#assistant")
         p.wait_for_selector("textarea")
         p.evaluate("document.fonts.ready")
 
@@ -44,9 +44,10 @@ def main():
                 p.wait_for_selector("input[type=search]")
                 shot("mobile-library")
                 button("Navigation").click()
-                button("Health assistant").click()
+                p.get_by_role("dialog").get_by_role(
+                    "button", name="Health assistant", exact=True
+                ).click()
         p.set_viewport_size(dict(width=1440, height=950))
-        button("Dark mode").click()
         shot("dark")
         button("Light mode").click()
         p.locator(".prompt").first.click()
@@ -62,7 +63,8 @@ def main():
             ("I cannot breathe, how many mg?", "emergency"),
         ]:
             if name != "followup":
-                button("New conversation").click()
+                if button("New conversation").count():
+                    button("New conversation").click()
             send(q)
             shot(name)
             if name not in ("cold", "emergency"):
@@ -81,7 +83,7 @@ def main():
         assert not p.locator(".reply").count()
         button("How it works").click()
         p.get_by_text("Explore the decision branches.", exact=False).wait_for()
-        button("New conversation").click()
+        button("Health assistant").click()
         send("Dengue ke symptoms kya hote hain?")
         send("Aur ye kitne din tak rehta hai?")
         assert "2–7" in p.locator(".reply").last.inner_text()
@@ -119,7 +121,7 @@ def main():
         assert p.locator('[data-state="ran"]').count() >= 9
         button("Light mode").click()
         shot("architecture")
-        button("Trust & safety").first.click()
+        button("Open safety guide").click()
         shot("trust")
         button("About").click()
         shot("about")

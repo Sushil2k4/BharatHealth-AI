@@ -8,7 +8,7 @@ Path(".local").mkdir(exist_ok=True)
 with sync_playwright() as pw:
     b = pw.chromium.launch(channel="msedge" if os.name == "nt" else None)
     p = b.new_page(viewport=dict(width=1280, height=850))
-    p.goto("http://127.0.0.1:8000")
+    p.goto("http://127.0.0.1:8000/#assistant")
     p.locator("textarea").fill(
         "thodi tabiyat kharab lag rhi aur saans nhi aa raha, chest me pain hai"
     )
@@ -18,9 +18,9 @@ with sync_playwright() as pw:
     assert r["action"] == "escalate" and r["language"] == "hinglish"
     p.locator('[role="alert"] a[href="tel:112"]').wait_for()
     assert not p.locator(".prompt,.trace").count()
-    for mode in ("light", "dark"):
-        if mode == "dark":
-            p.get_by_role("button", name="Dark mode", exact=True).first.click()
+    for mode in ("dark", "light"):
+        if mode == "light":
+            p.get_by_role("button", name="Light mode", exact=True).first.click()
         for width in (1280, 390):
             p.set_viewport_size(dict(width=width, height=830))
             p.wait_for_timeout(500)
@@ -46,6 +46,6 @@ with sync_playwright() as pw:
         p.request.post("http://127.0.0.1:8000/api/chat", data={"text": "Weather?"})
     check("What is dengue?", "RATE_LIMIT")
     check("sans ni aa rhi", "EMERGENCY_ESCALATION")
-    p.locator("a[href='tel:112']").wait_for()
+    p.locator("[role=alert] a[href='tel:112']").wait_for()
     print("Verified refusal, unsupported topic, rate limit and emergency precedence")
     b.close()
