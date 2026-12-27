@@ -383,3 +383,19 @@
     font-weight: 700;
   }
 }
+
+.pending10 {
+  color: var(--sub);
+  line-height: 1.65;
+}
+.pending10 svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.pending10 a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 0;
+  font-size: 14px;
+  text-decoration: underline;
+}

@@ -247,6 +247,43 @@ function Reply({ r }: { r: Answer }) {
 import { paths, current } from "./navigation";
 const firstVisit = current().index === 7 && !history.state?.visited;
 history.replaceState({ visited: true }, "");
+function PendingResponse() {
+  const [loadingModel, setLoadingModel] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    let timer = window.setTimeout(check, 1500);
+    async function check() {
+      try {
+        const health = await api<{ retrieval?: string }>("health", {
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        setLoadingModel(health.retrieval === "loading");
+        if (health.retrieval === "ready") return;
+      } catch {
+        if (controller.signal.aborted) return;
+        setLoadingModel(false);
+      }
+      timer = window.setTimeout(check, 4000);
+    }
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
+  return (
+    <div className="pending10">
+      <div role="status" className="flex gap-2">
+        <LoaderCircle aria-hidden className="animate-spin" />
+        {loadingModel
+          ? "Loading the local evidence model. The first answer may take longer."
+          : "Waiting for a response…"}
+      </div>
+      <a href="tel:112">Emergency in India? Call 112 now</a>
+    </div>
+  );
+}
+
 function App() {
   const [{ index: page, condition }, go] = useState(() => current()),
     [open, toggle] = useState(false),
@@ -705,10 +742,7 @@ function App() {
                       ) : error ? (
                         <p role="alert">{error}</p>
                       ) : (
-                        <div role="status" className="flex gap-2">
-                          <LoaderCircle className="animate-spin" />
-                          Waiting for a response…
-                        </div>
+                        <PendingResponse />
                       )}
                       {i === turns.length - 1 &&
                         (error ||
