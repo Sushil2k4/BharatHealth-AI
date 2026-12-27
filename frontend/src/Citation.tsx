@@ -22,11 +22,13 @@ export function Citation({ r, n }: { r: Answer; n: number }) {
             {c.organization} · {label(c.section)}
             {c.page ? " · Page " + c.page : ""}
           </Dialog.Description>
+          {c.publication_date && <p>Published {c.publication_date}</p>}
           <blockquote lang="en">{c.text}</blockquote>
           {score != null && (
             <p>
-              Retrieval similarity {score.toFixed(3)} · This measures text
-              similarity only.
+              Retrieval similarity {score.toFixed(3)} · This score measures text
+              similarity. It cannot tell you whether a claim is medically
+              correct.
             </p>
           )}
           {c.organization === "CDC" && (

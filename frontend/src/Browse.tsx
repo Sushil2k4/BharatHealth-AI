@@ -448,6 +448,11 @@ export function Trust() {
             {h}
           </h3>
           <p>{t}</p>
+          {h === "In an emergency" && (
+            <a className="trustCall" href="tel:112">
+              Call 112 in India ↗
+            </a>
+          )}
         </section>
       ))}
     </>
@@ -460,7 +465,12 @@ export function About() {
         BharatHealth AI helps people explore official health information across
         languages.
       </p>
-      <section className="panel">
+      <section className="panel aboutStory">
+        <div className="scriptsArt" aria-hidden="true">
+          <span>Health</span>
+          <span lang="hi">स्वास्थ्य</span>
+          <span lang="ta">நலம்</span>
+        </div>
         <h2>Why multilingual retrieval?</h2>
         <p>
           A question in everyday Hindi or Tamil may need an answer from an
