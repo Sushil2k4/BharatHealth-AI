@@ -1,16 +1,6 @@
-import { World, worldKeys } from "./World";
+import { Print, Shelf, keys } from "./Atlas";
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  BookOpen,
-  Search,
-  ShieldCheck,
-  Leaf,
-  Droplets,
-  Activity,
-  Wind,
-  Thermometer,
-} from "lucide-react";
+import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import {
   api,
   label,
@@ -189,42 +179,68 @@ export function Browse({
     const ordered = part.sort(
       (a, b) => rank(a.chunk.section) - rank(b.chunk.section),
     );
+    const languageControl = (
+      <select
+        aria-label="Summary language"
+        value={lang}
+        onChange={(e) => select(e.target.value as Lang)}
+      >
+        {Object.entries(languages)
+          .slice(1)
+          .map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+      </select>
+    );
+    if (!condition)
+      return (
+        <>
+          <div className="indexLine">
+            <p>
+              Select a volume to read the summaries, warning signs and sources.
+            </p>
+            {languageControl}
+          </div>
+          <Shelf open={changeTopic} names={names[lang]} />
+        </>
+      );
+    const sectionsHere = Array.from(
+      new Set(ordered.map((item) => item.chunk.section)),
+    );
     return (
       <>
-        <p>Browse health topics and check the evidence behind each summary.</p>
-        <div className="tabs">
-          {diseases.map(([v], i) => {
-            const Icon = [Droplets, Leaf, Wind, Activity, Thermometer][i];
-            return (
-              <button
-                key={v}
-                aria-pressed={v === d}
-                onClick={() => changeTopic(v)}
-              >
-                <Icon size={17} />
-                {names[lang][i]}
-              </button>
-            );
-          })}
-        </div>
-        <div className="atlasArt" key={d}>
-          <World index={worldKeys.indexOf(d)} />
-        </div>
-        <div className="row">
-          <h2>{title}</h2>
-          <select
-            aria-label="Summary language"
-            value={lang}
-            onChange={(e) => select(e.target.value as Lang)}
-          >
-            {Object.entries(languages)
-              .slice(1)
-              .map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
+        <div className="frontispiece">
+          <div>
+            <button className="rule" onClick={() => changeTopic("")}>
+              ← All conditions
+            </button>
+            <div className="row">
+              <h2 lang={lang === "hinglish" ? "hi-Latn" : lang}>{title}</h2>
+              {languageControl}
+            </div>
+            <nav aria-label="In this volume">
+              {sectionsHere.map((section) => (
+                <button
+                  key={section}
+                  onClick={() => {
+                    const target = document.getElementById(
+                      "chapter-" + sectionsHere.indexOf(section),
+                    );
+                    target?.focus({ preventScroll: true });
+                    target?.scrollIntoView({ block: "start" });
+                  }}
+                >
+                  {headings[lang][sections.indexOf(section)] ??
+                    extra[lang][more.indexOf(section)] ??
+                    label(section)}{" "}
+                  ↘
+                </button>
               ))}
-          </select>
+            </nav>
+          </div>
+          <Print index={keys.indexOf(d)} />
         </div>
         {d === "fever" && (
           <p>
@@ -237,8 +253,14 @@ export function Browse({
           data-disease={d}
           lang={lang === "hinglish" ? "hi-Latn" : lang}
         >
-          {ordered.map(({ id, chunk: c, summary }) => (
+          {ordered.map(({ id, chunk: c, summary }, i) => (
             <section
+              tabIndex={-1}
+              id={
+                ordered.findIndex((x) => x.chunk.section === c.section) === i
+                  ? "chapter-" + sectionsHere.indexOf(c.section)
+                  : undefined
+              }
               className={
                 "entry " +
                 c.section +
@@ -360,13 +382,15 @@ export function Browse({
         </p>
       )}
       <div className="documents">
-        {ids.map((id) => {
+        {ids.map((id, i) => {
           const s = sources[id],
             items = matches.filter((p) => p.chunk.source_id === id);
           return (
             <details key={id} className="document">
               <summary>
-                <BookOpen />
+                <span className="folioNo">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span>
                   {s.title}
                   <small>
@@ -417,6 +441,9 @@ export function Trust() {
   return (
     <>
       <p>
+        <a className="urgentLink" href="tel:112">
+          Emergency in India? Call 112 ↗
+        </a>{" "}
         Health education in English, Hindi, Hinglish and Tamil. No clinical
         validation or institutional endorsement.
       </p>
@@ -431,7 +458,7 @@ export function Trust() {
         ],
         [
           "Where answers come from",
-          "We match your question with selected English WHO and Indian government passages. Localized summaries are project-authored and await clinical and language review. We withhold answers when evidence is missing.",
+          "We match your question with selected English WHO, CDC and Indian government passages. Localized summaries are project-authored and await clinical and language review. We withhold answers when evidence is missing.",
         ],
         [
           "What stays private",

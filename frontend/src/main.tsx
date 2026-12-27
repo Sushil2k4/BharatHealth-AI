@@ -60,6 +60,7 @@ import "./edition.css";
 import "./reading.css";
 import "./publication.css";
 import "./desk.css";
+import "./library.css";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
   "Health assistant",
@@ -771,8 +772,34 @@ function App() {
                 page === 3 || page === 4 ? "content research" : "content"
               }
             >
-              <div className="kicker">BharatHealth AI　 /　 0{page}</div>
-              <h1>{pages[page]}</h1>
+              <div className="folioNo">
+                0{page}　 /　 {pages[page]}
+              </div>
+              <h1 className={page === 1 && condition ? "sr-only" : ""}>
+                {
+                  [
+                    null,
+                    <>
+                      The health <em>atlas.</em>
+                    </>,
+                    <>
+                      Source <em>index.</em>
+                    </>,
+                    <>
+                      Can evidence cross <em>languages?</em>
+                    </>,
+                    <>
+                      Inside an <em>answer.</em>
+                    </>,
+                    <>
+                      Privacy &amp; <em>limits.</em>
+                    </>,
+                    <>
+                      Why <em>BharatHealth AI?</em>
+                    </>,
+                  ][page]
+                }
+              </h1>
               {page <= 2 ? (
                 <Browse
                   key={page}
