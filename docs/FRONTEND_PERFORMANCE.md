@@ -1,3 +1,20 @@
+# Publication measurements
+
+Production Vite build served by FastAPI at 127.0.0.1:8000 on the local Windows workstation. Desktop Edge in headless mode. No network or CPU throttling. A single browser process opened six fresh contexts, alternating 1440 × 900 and 390 × 842 CSS pixels at 1×. The latter simulates viewport size only. The first desktop visit includes cold browser costs. Run python scripts/edition_performance.py to repeat. [Captured samples](../reports/edition_performance.json).
+
+| Size | LCP in order, ms | Maximum shift sum | Longest main-thread task |
+|---|---|---|---|
+| 1440 | 1708, 224, 180 | 0.0192 | 83 ms |
+| 390 | 184, 172, 172 | 0.0535 | 68 ms |
+
+PerformanceObserver captured the latest largest contentful paint, all shifts excluding recent input and long tasks up to 2.2 seconds after the motion control appeared. The shift sum is a conservative bound on windowed CLS. An empty webgl array means the main document made no measured context calls. Worker activity is outside this observer. This is a local sample, not a field percentile, device benchmark or a measure of model loading.
+
+An earlier desktop run reached 2760 ms LCP. In a separate diagnostic visit the synchronous context call alone took 1383 ms. WebGL creation and drawing now run on a worker with SVG visible until the first frame. The drawing buffer is bounded and the renderer clips covered fragments. Moving route entrances to CSS brought entry JS from 391.43 kB to 268.04 kB (86.83 kB gzip). The five-print WebP is 752588 bytes. The chart bundle stays on research routes.
+
+The [100-turn run](../reports/retention10r-100.json) on the first integrated reading desk had a median browser send-to-render of 86.5 ms, p95 of 322.08 ms and max of 1926.85 ms. It includes many short acknowledgements. The hundred turns and exported records matched. Heap samples are observations only.
+
+## Previous edition archive
+
 # Phase 10 browser performance
 
 ## Living Spectrum
