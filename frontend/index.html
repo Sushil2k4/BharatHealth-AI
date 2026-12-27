@@ -3,14 +3,54 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="BharatHealth AI multilingual health education with cited sources" />
-    <meta name="theme-color" content="#061511"/>
+    <meta
+      name="description"
+      content="BharatHealth AI multilingual health education with cited sources"
+    />
+    <meta name="theme-color" content="#061511" />
     <title>BharatHealth AI · Health education</title>
-    <link rel="apple-touch-icon" href="/mark.svg"/>
+    <link rel="apple-touch-icon" href="/mark.svg" />
     <link rel="icon" href="/mark.svg" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        class="boot"
+        style="
+          position: fixed;
+          inset: 0;
+          padding: 5vw;
+          background: #061511;
+          color: #f1f7f1;
+          font: 16px system-ui;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          grid-template-rows: auto 1fr auto;
+          align-items: center;
+        "
+      >
+        <strong style="display: flex; align-items: center; gap: 10px"
+          ><img src="/mark.svg" width="34" height="34" alt="" />BharatHealth
+          AI</strong
+        >
+        <a href="#assistant" style="color: #b9f5df">Skip intro ↗</a>
+        <div
+          role="status"
+          style="
+            grid-column: 1/-1;
+            justify-self: center;
+            letter-spacing: 0.1em;
+            font: 14px monospace;
+          "
+        >
+          LOADING　0%
+        </div>
+        <a href="tel:112" style="color: #b9f5df; grid-column: 1/-1"
+          >Emergency in India · 112</a
+        >
+        <noscript>Enable JavaScript to open the assistant.</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
