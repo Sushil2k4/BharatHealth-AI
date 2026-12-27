@@ -24,7 +24,10 @@ export default function Overture() {
           y = xyz[j + 1],
           z = xyz[j + 2];
         if (y < -10) continue;
-        ctx.fillStyle = "rgba(150,237,216," + rgb[j + 1] * 0.48 + ")";
+        ctx.fillStyle =
+          (y > 12 && y < 30 ? "rgba(255,184,94," : "rgba(98,212,255,") +
+          rgb[j + 1] * 0.55 +
+          ")";
         ctx.fillRect(176 + 5 * x, 230 - y * 5, 1.7, 1.7);
         ctx.fillRect(480 + 6 * z, 230 - y * 5, 1.65, 1.65);
         if (y > 5) ctx.fillRect(790 + 6 * z, 146 + 5 * x, 1.6, 1.6);
