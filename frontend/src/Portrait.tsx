@@ -8,9 +8,11 @@ export default function Portrait() {
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const stopped = useRef(paused);
+  const wake = useRef(() => {});
   const [live, enable] = useState(false);
   useEffect(() => {
     stopped.current = paused;
+    wake.current();
   }, [paused]);
   useEffect(() => {
     const host = mount.current!;
@@ -156,7 +158,7 @@ export default function Portrait() {
         renderer.render(scene, camera);
       }
       function tick(now: number) {
-        if (gone || !visible) return;
+        if (gone || !visible || stopped.current || document.hidden) return;
         if (!stopped.current && now - last > 32) {
           t += Math.min(0.06, (now - last) / 1000);
           last = now;
@@ -179,12 +181,20 @@ export default function Portrait() {
       canvas.addEventListener("webglcontextlost", lost);
       host.addEventListener("pointermove", move);
       const ro = new ResizeObserver(resize);
+      function schedule() {
+        cancelAnimationFrame(frame);
+        if (visible && !document.hidden && !stopped.current && !gone)
+          frame = requestAnimationFrame(tick);
+      }
+      wake.current = schedule;
+      document.addEventListener("visibilitychange", schedule);
       const io = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        cancelAnimationFrame(frame);
-        if (visible) frame = requestAnimationFrame(tick);
+        schedule();
       });
       release = () => {
+        document.removeEventListener("visibilitychange", schedule);
+        wake.current = () => {};
         io.disconnect();
         ro.disconnect();
         host.removeEventListener("pointermove", move);
@@ -205,12 +215,18 @@ export default function Portrait() {
       ro.observe(host);
       io.observe(host);
     }
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => {
+      if (preference.matches) pause(true);
+    };
+    preference.addEventListener("change", change);
+    if (!preference.matches)
       setup().catch(() => {
         release();
         still.hidden = false;
       });
     return () => {
+      preference.removeEventListener("change", change);
       gone = true;
       release();
     };

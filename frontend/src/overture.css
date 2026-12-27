@@ -78,3 +78,19 @@
     transform: scale(0.4) rotate(-120deg);
   }
 }
+
+@media (max-width: 600px) {
+  .overture {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px 6px;
+  }
+  .overture [role="progressbar"] {
+    font-size: 24px;
+  }
+  .overture a {
+    max-width: 14ch;
+  }
+  .overture .brand10 {
+    font-size: 15px;
+  }
+}
