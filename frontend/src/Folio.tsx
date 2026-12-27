@@ -36,8 +36,9 @@ export function Still() {
 }
 export function Folio() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const freeze = useRef<((value: boolean) => void) | undefined>(undefined);
   const [paused, pause] = useState(false),
-    [staticOnly, still] = useState(false);
+    [staticOnly, still] = useState(true);
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     let dispose: (() => void) | undefined,
@@ -45,10 +46,12 @@ export function Folio() {
     function fallback() {
       dispose?.();
       dispose = undefined;
+      freeze.current = undefined;
+      pause(false);
       still(true);
     }
     function start() {
-      if (mq.matches || paused) {
+      if (mq.matches) {
         fallback();
         return;
       }
@@ -58,7 +61,8 @@ export function Folio() {
           const release = unfold(ref.current!, fallback);
           if (!release) fallback();
           else {
-            dispose = release;
+            dispose = release.dispose;
+            freeze.current = release.pause;
             still(false);
           }
         })
@@ -73,7 +77,7 @@ export function Folio() {
       mq.removeEventListener("change", start);
       dispose?.();
     };
-  }, [paused]);
+  }, []);
   return (
     <>
       <Still />
@@ -87,7 +91,10 @@ export function Folio() {
         <button
           className="pause"
           aria-label={paused ? "Play animation" : "Pause animation"}
-          onClick={() => pause(!paused)}
+          onClick={() => {
+            freeze.current?.(!paused);
+            pause(!paused);
+          }}
         >
           {paused ? <Play size={16} /> : <Pause size={16} />}
         </button>
