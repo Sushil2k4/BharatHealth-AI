@@ -35,7 +35,7 @@ export function Still() {
   );
 }
 export function Folio() {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const freeze = useRef<((value: boolean) => void) | undefined>(undefined);
   const [paused, pause] = useState(false),
     [staticOnly, still] = useState(true);
@@ -58,12 +58,11 @@ export function Folio() {
       import("./leaves")
         .then(({ unfold }) => {
           if (!alive || mq.matches) return;
-          const release = unfold(ref.current!, fallback);
+          const release = unfold(ref.current!, () => still(false), fallback);
           if (!release) fallback();
           else {
             dispose = release.dispose;
             freeze.current = release.pause;
-            still(false);
           }
         })
         .catch(() => {
@@ -81,10 +80,10 @@ export function Folio() {
   return (
     <>
       <Still />
-      <canvas
+      <div
+        className="leafSlot"
         aria-hidden="true"
         ref={ref}
-        className="leaves"
         hidden={staticOnly}
       />
       {(!staticOnly || paused) && (

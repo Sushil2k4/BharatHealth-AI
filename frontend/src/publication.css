@@ -173,7 +173,7 @@ button.primary:hover {
   z-index: -1;
   pointer-events: none;
 }
-.cover:has(canvas:not([hidden])) svg.leaves {
+.cover:has(.leafSlot:not([hidden])) svg.leaves {
   visibility: hidden;
 }
 .edition h1,
