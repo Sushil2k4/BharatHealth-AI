@@ -56,3 +56,13 @@
     margin-top: 20vh;
   }
 }
+
+.overture svg.leaves {
+  inset: auto 0 0;
+  height: 75%;
+}
+@media (max-width: 640px) {
+  .overture svg.leaves {
+    height: 50%;
+  }
+}

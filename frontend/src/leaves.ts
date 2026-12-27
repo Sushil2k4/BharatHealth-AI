@@ -10,17 +10,19 @@ void main(){
  float layer=float(gl_InstanceID/2)/29.;
  float arc=sin(s*3.14159);
  float turn=gesture.z*.16+gesture.x*side*.048+gesture.y*.018;
- float z=layer*.19+arc*.07+s*s*turn*.15-.18*(1.-h);
+ // Clip the buried part of each opaque leaf to limit fragment overdraw.
+ float visiblePart=layer>.999?1.:.17;
+ float z=layer*.19+arc*.07+s*s*turn*.15-.18*(1.-h)*visiblePart;
  float spine=mix(.17,.11,narrow);
  float height=mix(.75,.49,narrow)+turn;
  float reach=.82+layer*.47;
  float x=s*reach;
  float f=pow(1.-layer,.85);
  float y=spine+f*(height-spine)*s*s + .057*arc*(f-.42)
-           -layer*(.15+.12*s)-(.46+.28*s)*(1.-h);
+           -layer*(.15+.12*s)-(.46+.28*s)*(1.-h)*visiblePart;
  float w=1.-z;
  gl_Position=vec4(x*side,2.*y-w,-z,w);
- paper=vec3(s,h,layer);
+ paper=vec3(s,1.-(1.-h)*visiblePart,layer);
 }`;
 const fragment = `#version 300 es
 precision highp float;
