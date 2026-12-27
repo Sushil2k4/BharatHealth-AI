@@ -100,6 +100,12 @@ def main():
         width(390)
         p.wait_for_timeout(700)
         shot("mobile")
+        assert p.locator(".portrait").evaluate(
+            """el=>['::before','::after'].every(pseudo=>{
+                const style=getComputedStyle(el,pseudo);
+                return parseFloat(style.top) >= parseFloat(style.width)*.48;
+            })"""
+        )
         btn("Navigation").click()
         p.keyboard.press("Escape")
         width(1440)
@@ -123,10 +129,21 @@ def main():
         shot("emergency")
         assert send("That was only a test")["reason"] == "CORRECTION"
         btn("Explore conditions").click()
+
+        def check_topic(fragment, topic):
+            p.wait_for_url(URL + "#" + fragment)
+            p.wait_for_function(
+                """name => document.querySelector('.content .row h2')?.textContent === name""",
+                arg=topic,
+            )
+
+        check_topic("knowledge", "Dengue")
         btn("Malaria").click()
+        check_topic("knowledge/malaria", "Malaria")
         p.go_back()
+        check_topic("knowledge", "Dengue")
         p.go_forward()
-        assert p.url.endswith("knowledge/malaria")
+        check_topic("knowledge/malaria", "Malaria")
         btn("Health assistant").click()
         assert p.locator(".thread article").count() == 6
         with p.expect_download() as d:

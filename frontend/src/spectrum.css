@@ -99,6 +99,10 @@ header {
   background-size: cover;
   mask-image: linear-gradient(transparent, #000 30%, transparent);
 }
+/* Size the halo against both dimensions, including landscape viewports. */
+.portrait {
+  container-type: size;
+}
 .portrait:before,
 .portrait:after {
   content: "";
@@ -106,7 +110,7 @@ header {
   pointer-events: none;
   top: 30%;
   left: 50%;
-  width: 58%;
+  width: min(58%, 56cqh);
   aspect-ratio: 1;
   transform: translate(-50%, -48%);
   border: 1px solid #efb67755;
@@ -114,7 +118,7 @@ header {
   box-shadow: inset 0 0 70px #ffae6110;
 }
 .portrait:after {
-  width: 63%;
+  width: min(63%, 60cqh);
   border-color: #78cfff27;
   mask-image: linear-gradient(60deg, transparent, #000 42%, transparent 98%);
 }
@@ -133,8 +137,8 @@ header {
 @media (max-width: 800px) {
   .portrait:before,
   .portrait:after {
-    width: 55%;
-    top: 29%;
+    width: min(55%, 54cqh);
+    top: 30%;
   }
   .artControl {
     right: 7%;
