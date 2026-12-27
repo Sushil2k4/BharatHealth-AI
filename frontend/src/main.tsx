@@ -28,7 +28,6 @@ import {
   Shield,
 } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { motion, MotionConfig } from "motion/react";
 
 import {
   api,
@@ -495,7 +494,7 @@ function App() {
     </form>
   );
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a
         className="skip10"
         href="#mainContent"
@@ -618,19 +617,13 @@ function App() {
             {urgent.text}
           </a>
         )}
-        <motion.div
+        <div
           key={page}
           id="mainContent"
           tabIndex={-1}
-          initial={
-            page === 0 ||
-            urgent ||
-            matchMedia("(prefers-reduced-motion: reduce)").matches
-              ? false
-              : { opacity: 0, y: 4 }
+          className={
+            !urgent && page !== 0 && page !== 7 ? "pageTurn" : undefined
           }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22 }}
         >
           {page === 7 ? (
             <Home go={navigate} ask={fill} />
@@ -830,9 +823,9 @@ function App() {
               )}
             </div>
           )}
-        </motion.div>
+        </div>
       </main>
-    </MotionConfig>
+    </>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

@@ -671,3 +671,9 @@ button.primary:hover {
     opacity: 0.45;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pageTurn {
+    animation: enterPage 0.22s var(--ease);
+  }
+}
