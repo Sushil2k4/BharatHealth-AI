@@ -112,6 +112,34 @@ const steps = [
 ];
 function Graph({ trace }: { trace?: Run }) {
   const [active, set] = useState(0);
+  const [overview, simplify] = useState(false);
+  const chapters = [
+    [
+      "Ask",
+      "The server receives your question and a limited set of context labels. Previous messages stay in the tab.",
+      "input",
+    ],
+    [
+      "Check safety",
+      "Local rules look for emergencies before any search. They also limit requests for diagnosis or prescriptions.",
+      "emergency",
+    ],
+    [
+      "Find sources",
+      "For supported questions the assistant searches the local index. A translation may be used if the direct search needs help.",
+      "retrieval",
+    ],
+    [
+      "Check support",
+      "A close language match alone is insufficient. Missing support can lead to a clarification or no answer.",
+      "gate",
+    ],
+    [
+      "Read",
+      "Answers use local evidence with citations. External generation is restricted to eligible opt-in developer examples.",
+      "output",
+    ],
+  ];
   const [key, name, desc] = steps[active];
   const state = (id: string) =>
     trace?.stages ? (trace.stages[id] ?? "skipped") : "";
@@ -136,65 +164,103 @@ function Graph({ trace }: { trace?: Run }) {
         assistant retrieves relevant passages and checks its wording and
         citations. Select a stage to see how it works.
       </p>
-      <div className="walk">
-        <div className="branch">
-          {steps.map(([id, title, , exit], i) => (
-            <div key={id} className="branchrow">
-              <button
-                data-state={state(id)}
-                aria-pressed={active === i}
-                onClick={() => set(i)}
-              >
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                {title}
-                <small>{state(id)}</small>
-              </button>
-              {exit && <small>{exit}</small>}
-            </div>
-          ))}
-        </div>
-        <section className="panel inspector" aria-live="polite">
-          <small>
-            {trace?.stages ? "Latest trace" : "Architecture"} · {active + 1} /{" "}
-            {steps.length}
-          </small>
-          <h2>{name}</h2>
-          <strong>
-            {state(key)}{" "}
-            {timing !== undefined && " · " + timing.toFixed(1) + " ms"}
-          </strong>
-          <p>{desc}</p>
-          {key === "provider" && trace?.provider && (
-            <p>
-              {trace.provider}{" "}
-              {trace.provider_error && label(trace.provider_error)}
-            </p>
-          )}
-          {key === "gate" &&
-            trace?.top3?.map(([id, v]) => (
-              <p key={id}>
-                {id.slice(0, -13).replaceAll("_", " ")} · {v.toFixed(3)}
-              </p>
-            ))}
-          <div className="tabs">
-            <button disabled={!active} onClick={() => set(active - 1)}>
-              Back
-            </button>
-            <button
-              disabled={active === steps.length - 1}
-              onClick={() => set(active + 1)}
-            >
-              Next
-            </button>
-          </div>
-          {trace?.stages && (
-            <small>
-              {Object.keys(trace.stages).length} stages recorded · No message
-              text shown.
-            </small>
-          )}
-        </section>
+      <div className="tabs" aria-label="Architecture detail">
+        <button aria-pressed={overview} onClick={() => simplify(true)}>
+          Overview
+        </button>
+        <button aria-pressed={!overview} onClick={() => simplify(false)}>
+          Technical stages
+        </button>
       </div>
+      {overview ? (
+        <ol className="pathOverview">
+          {chapters.map(([title, description, target], i) => (
+            <li key={target}>
+              <button
+                onClick={() => {
+                  set(steps.findIndex(([id]) => id === target));
+                  simplify(false);
+                }}
+              >
+                <small>0{i + 1}</small>
+                <strong>{title}</strong>
+                <span>{description}</span>
+                <b>Inspect stage ↗</b>
+              </button>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div className="walk">
+          <div className="branch">
+            {steps.map(([id, title, , exit], i) => (
+              <div key={id} className="branchrow">
+                <button
+                  data-state={state(id)}
+                  aria-pressed={active === i}
+                  onClick={() => set(i)}
+                >
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {title}
+                  <small>{state(id)}</small>
+                </button>
+                {exit && <small>{exit}</small>}
+              </div>
+            ))}
+          </div>
+          <section className="panel inspector" aria-live="polite">
+            <small>
+              {trace?.stages ? "Latest trace" : "Architecture"} · {active + 1} /{" "}
+              {steps.length}
+            </small>
+            <svg className="stageWave" viewBox="0 0 400 96" aria-hidden="true">
+              {Array.from({ length: 17 }, (_, i) => (
+                <path
+                  key={i}
+                  stroke={i < 8 ? "var(--sky)" : "var(--iris)"}
+                  d={`M0 ${8 + 5 * i} Q ${active * 19} ${128 - 10 * i} ${20 + active * 25} 48 T400 ${88 - i * 5}`}
+                />
+              ))}
+              <circle cx={20 + active * 25} cy="48" r="6" fill="var(--sun)" />
+            </svg>
+            <h2>{name}</h2>
+            <strong>
+              {state(key)}{" "}
+              {timing !== undefined && " · " + timing.toFixed(1) + " ms"}
+            </strong>
+            <p>{desc}</p>
+            {key === "provider" && trace?.provider && (
+              <p>
+                {trace.provider}{" "}
+                {trace.provider_error && label(trace.provider_error)}
+              </p>
+            )}
+            {key === "gate" &&
+              trace?.top3?.map(([id, v]) => (
+                <p key={id}>
+                  {id.slice(0, -13).replaceAll("_", " ")} · {v.toFixed(3)}
+                </p>
+              ))}
+            <div className="tabs">
+              <button disabled={!active} onClick={() => set(active - 1)}>
+                Back
+              </button>
+              <button
+                disabled={active === steps.length - 1}
+                onClick={() => set(active + 1)}
+              >
+                Next
+              </button>
+            </div>
+            {trace?.stages && (
+              <small>
+                {Object.keys(trace.stages).length} stages recorded · No message
+                text shown.
+              </small>
+            )}
+          </section>
+        </div>
+      )}
     </>
   );
 }

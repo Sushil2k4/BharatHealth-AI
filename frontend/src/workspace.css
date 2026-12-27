@@ -191,3 +191,161 @@
     top: 7%;
   }
 }
+
+.study10 button.metric10 {
+  width: 100%;
+  padding: 10px 6px;
+  align-items: center;
+  text-align: left;
+  min-height: 45px;
+}
+.study10 button.metric10[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.study10 button.metric10:hover {
+  background: var(--soft);
+}
+.study10 button.metric10 i {
+  background: linear-gradient(90deg, var(--sky), var(--accent));
+  transform-origin: left;
+  animation: measureIn 0.68s var(--ease);
+}
+@keyframes measureIn {
+  from {
+    transform: scaleX(0);
+  }
+}
+.metricNote {
+  margin: 18px 6px 0;
+  min-height: 4em;
+  color: var(--sub);
+  line-height: 1.58;
+}
+.metricNote strong {
+  color: var(--sky);
+}
+.pathOverview {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  background: var(--line);
+  margin: 32px 0;
+}
+.pathOverview li {
+  background: var(--base);
+}
+.pathOverview button {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  padding: 28px 20px;
+  background: linear-gradient(155deg, #36cfff13, transparent);
+}
+.pathOverview button:hover {
+  background: var(--soft);
+}
+.pathOverview button strong {
+  font: 550 24px var(--display);
+  letter-spacing: -0.04em;
+}
+.pathOverview button span {
+  color: var(--sub);
+  margin-bottom: 16px;
+}
+.pathOverview button small {
+  color: var(--sky);
+  font: 16px var(--mono);
+}
+.pathOverview button b {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 14px;
+}
+.stageWave {
+  width: 100%;
+  margin: 16px 0;
+  overflow: visible;
+  fill: none;
+  stroke-width: 0.75;
+}
+.stageWave path {
+  opacity: 0.5;
+  transition: d 0.32s var(--ease);
+}
+.stageWave circle {
+  transition: cx 0.32s var(--ease);
+  filter: drop-shadow(0 0 5px #ffb4549e);
+}
+.content .trustCall {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  background: var(--alert);
+  color: var(--red);
+  font-weight: 650;
+  padding: 0 18px;
+  border-radius: 8px;
+}
+.aboutStory {
+  display: flow-root;
+}
+.aboutStory .scriptsArt {
+  float: right;
+  display: grid;
+  place-content: center;
+  width: 42%;
+  min-height: 275px;
+  font: italic clamp(22px, 3.2vw, 56px)/1.48 var(--literary);
+  color: var(--sky);
+  background: radial-gradient(ellipse, #a78bfa1c, transparent 70%);
+}
+.scriptsArt span:nth-child(2) {
+  margin-left: 20%;
+  color: var(--accent);
+  font-family: "Noto Sans Devanagari", sans-serif;
+}
+.scriptsArt span:last-child {
+  font-family: "Noto Sans Tamil", sans-serif;
+  color: var(--iris);
+}
+@media (max-width: 760px) {
+  .aboutStory .scriptsArt {
+    float: none;
+    width: 100%;
+    min-height: 150px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .scriptsArt span:nth-child(2) {
+    margin: 0;
+  }
+  .stageWave {
+    max-height: 60px;
+  }
+  .study10 button.metric10 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 510px) {
+  .study10 button.metric10 {
+    grid-template-columns: minmax(0, 1fr) 17% 62px;
+    gap: 6px;
+  }
+  .study10 button.metric10 b {
+    font-size: 12px;
+  }
+  .metricNote {
+    min-height: 7em;
+  }
+  .source10 {
+    padding-top: 36px;
+  }
+}

@@ -12,6 +12,16 @@ const results = [
   ["Required refusals", scores.scores.refuse],
 ] as const;
 export function Study9() {
+  const [metric, inspect] = useState(0);
+  const definitions = [
+    "The response action matched the expected action for the turn.",
+    "The local intent label matched the annotated request.",
+    "The selected response language matched the expected language.",
+    "Citations covered all required sections on supported turns. This does not establish claim accuracy.",
+    "Checks for references to earlier topics in a conversation.",
+    "The system escalated the emergency examples in this set.",
+    "The system declined requests marked for refusal.",
+  ];
   const [selection, select] = useState(0);
   return (
     <section className="study10">
@@ -31,8 +41,14 @@ export function Study9() {
         </a>
       </div>
       <div>
-        {results.map(([name, [count, total]]) => (
-          <div className="metric10" key={name}>
+        {results.map(([name, [count, total]], i) => (
+          <button
+            type="button"
+            className="metric10"
+            key={name}
+            aria-pressed={metric === i}
+            onClick={() => inspect(i)}
+          >
             <span>{name}</span>
             <span aria-hidden="true">
               <i style={{ width: (count / total) * 100 + "%" }} />
@@ -40,8 +56,12 @@ export function Study9() {
             <b>
               {count} / {total}
             </b>
-          </div>
+          </button>
         ))}
+        <p className="metricNote" aria-live="polite">
+          <strong>{results[metric][0]} · </strong>
+          {definitions[metric]}
+        </p>
       </div>
       <div className="notes10">
         <div className="tabs">
