@@ -1,106 +1,58 @@
 .overture {
   position: fixed;
   inset: 0;
-  z-index: 120;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto 1fr auto;
-  align-items: center;
-  background: radial-gradient(ellipse, #113657, #080c18 74%);
-  color: white;
-  padding: 5vw;
-  font: 13px var(--mono);
-}
-.overture:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(#abffe810 1px, transparent 1px),
-    linear-gradient(90deg, #abffe810 1px, transparent 1px);
-  background-size: 42px 42px;
-  pointer-events: none;
-}
-.overture canvas {
-  grid-column: 1/-1;
-  width: min(100%, 1100px);
-  margin: auto;
-  filter: drop-shadow(0 0 20px #36cfff44);
-  animation: reveal10 1s ease-out both;
-}
-.overture button,
-.overture a {
-  justify-self: start;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-}
-.overture button {
-  justify-self: end;
-  padding-inline: 10px;
-  border-radius: 6px;
+  z-index: 500;
+  background: #13120f;
+  color: #fff6df;
+  padding: var(--gutter);
+  transition: opacity 0.26s;
+  overflow: hidden;
 }
 .overture.resolved {
-  animation: fade10 0.53s ease-in both;
+  opacity: 0;
   pointer-events: none;
 }
 .overture [role="progressbar"] {
-  text-align: right;
-  font: italic clamp(36px, 6vw, 96px)/1 var(--literary);
-  letter-spacing: -0.045em;
-  color: #ffd18d;
+  position: relative;
+  font: 400 min(28vw, 35vh)/1 var(--display);
+  letter-spacing: -0.08em;
 }
 .overture [role="progressbar"] span {
-  font: 550 12px var(--mono);
-  letter-spacing: 0.14em;
-  margin-right: 1em;
-  vertical-align: middle;
+  display: block;
+  margin: 5vh 0 2vh;
+  font: 13px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
-@keyframes reveal10 {
+.overture .leaves {
+  animation: rise 0.85s var(--ease) both;
+  transform-origin: bottom;
+}
+@keyframes rise {
   from {
-    opacity: 0.2;
-    transform: scale(0.72);
-    clip-path: inset(0 0 84% 0);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.05);
-    clip-path: inset(0);
+    transform: scaleY(0.45);
   }
 }
-@keyframes fade10 {
-  to {
-    opacity: 0;
-    transform: scale(1.09);
-  }
+.overture button,
+.overture a {
+  position: absolute;
+  bottom: 4vh;
+  right: var(--gutter);
+  color: inherit;
+  background: #171411;
+  font-size: 14px;
+  padding: 12px;
 }
-
-.overture .brand10 img {
-  animation: bloom 1.25s var(--ease) both;
+.overture a {
+  left: var(--gutter);
+  right: auto;
 }
-@keyframes bloom {
-  from {
-    transform: scale(0.4) rotate(-120deg);
-  }
-}
-
-@media (max-width: 600px) {
-  .overture {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 16px 6px;
+@media (max-width: 480px) {
+  .overture button {
+    bottom: auto;
+    top: 14vh;
   }
   .overture [role="progressbar"] {
-    font-size: 30px;
-  }
-  .overture [role="progressbar"] span {
-    display: block;
-    margin: 0 0 0.4em;
-    font-size: 10px;
-  }
-  .overture a {
-    max-width: 14ch;
-  }
-  .overture .brand10 {
-    font-size: 15px;
+    margin-top: 20vh;
   }
 }

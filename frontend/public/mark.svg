@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
-<defs>
-<linearGradient id="light" x2=".78" y2="1"><stop stop-color="#ffc56e"/><stop offset=".4" stop-color="#4de8cb"/><stop offset="1" stop-color="#41a6ff"/></linearGradient>
-<path id="leaf" d="M28 34C8 24 22 7 35 4C43 17 37 26 28 34Z"/>
-</defs>
-<g stroke="url(#light)" stroke-linejoin="round" stroke-width="3.6">
-<use href="#leaf" transform="rotate(0 28 28)"/><use href="#leaf" transform="rotate(60 28 28)"/><use href="#leaf" transform="rotate(120 28 28)"/><use href="#leaf" transform="rotate(180 28 28)"/><use href="#leaf" transform="rotate(240 28 28)"/><use href="#leaf" transform="rotate(300 28 28)"/></g><circle cx="28" cy="28" r="3.8" fill="#ffbd64"/></svg>
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="2" fill="#f4ad42"/><g fill="#1a1611"><path d="M5 13q14 4 18 26L5 32zm38 0q-14 4-18 26l18-7z"/><circle cx="24" cy="13" r="6"/></g></svg>
