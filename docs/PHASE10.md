@@ -9,6 +9,8 @@ Baseline e429cd4 on main. Preserve the [Phase 9 contract](FRONTEND_CONTRACT.md),
 - [x] Homepage narrative, four language samples, response composer, inline citations and source inspector.
 - [x] Condition deep links, evidence filters, research challenge, pipeline, privacy and about screens.
 - [x] Frontend tests (12) and TypeScript production build.
-- [ ] Complete Edge QA, historical regression, Git synchronization and final verification.
+- [x] First nine commits landed on main through 8a95aec. Both GitHub jobs passed for that checkpoint.
+- [x] Native Python 3.11 verification passed 226 tests. Ruff passed and the historical 77-case safety replay had no errors. Cold live Edge emergency and throttling checks passed.
+- [ ] Complete final browser matrix and retention verification, then publish captures and final checks.
 
 For a restart, read [frontend architecture](FRONTEND_ARCHITECTURE.md) and check git status. Run the README build, serve the existing loopback FastAPI worker and run scripts/phase10.py. Keep separate traffic windows for scripts/urgent.py, scripts/product.py with BH_CHECK_ONLY=1 and scripts/long8.py with BH_RETENTION_CHECK=compact. Do not publish private review materials or pin downloads.

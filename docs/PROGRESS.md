@@ -1,6 +1,12 @@
 # BharatHealth AI implementation tracker
 
-## Current release · Phase 9 · 21 December 2026
+## Phase 10 · 27 December 2026
+
+[UI implementation and checks](PHASE10.md) · [Design system](DESIGN_SYSTEM.md) · [Frontend architecture](FRONTEND_ARCHITECTURE.md) · [Motion](MOTION_DESIGN.md)
+
+The private local interface now opens on Home. Use #assistant for direct conversation access. The Phase 9 backend and research data remain unchanged.
+
+## Historical release · Phase 9 · 21 December 2026
 
 [Phase 9](PHASE9.md) · [Research](RESEARCH_CONSOLIDATION.md) · [Phase 10 contract](FRONTEND_CONTRACT.md)
 
