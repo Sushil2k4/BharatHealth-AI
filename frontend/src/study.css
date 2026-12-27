@@ -1,0 +1,77 @@
+:root {
+  --comparison: #536aba;
+  --third: #955ba6;
+}
+.dark {
+  --comparison: #99bfff;
+  --third: #d0abd9;
+  --chart: #47cca7;
+}
+.study10 {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 32px 7%;
+  padding: 32px 0 44px;
+  border-block: 1px solid var(--line);
+  margin: 32px 0;
+}
+.study10 h2 {
+  font-size: clamp(25px, 2.5vw, 42px);
+  font-weight: 560;
+  line-height: 1.2;
+  margin-top: 20px;
+  letter-spacing: -0.05em;
+}
+.metric10 {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.25fr) 1fr 80px;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 15px;
+}
+.metric10 span:nth-child(2) {
+  background: var(--line);
+}
+.metric10 i {
+  display: block;
+  height: 5px;
+  background: var(--accent);
+}
+.metric10 b {
+  text-align: right;
+  font: 15px var(--mono);
+}
+.notes10 {
+  grid-column: 1/-1;
+  padding: 24px;
+  background: var(--paper);
+  border-left: 2px solid var(--accent);
+}
+.notes10 p {
+  margin-bottom: 0;
+  max-width: 90ch;
+}
+.inspector.panel {
+  border-top: 2px solid var(--accent);
+  background: linear-gradient(135deg, var(--paper), var(--soft));
+}
+.content .branchrow > button {
+  border-radius: 8px;
+}
+@media (max-width: 900px) {
+  .study10 {
+    grid-template-columns: 1fr;
+  }
+  .notes10 {
+    padding: 15px;
+  }
+  .metric10 {
+    grid-template-columns: minmax(140px, 1fr) 0.45fr 70px;
+    gap: 7px;
+    font-size: 14px;
+  }
+  .metric10 b {
+    font-size: 14px;
+  }
+}

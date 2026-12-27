@@ -1,3 +1,5 @@
+import { Study9 } from "./Study9";
+import "./study.css";
 import Study7 from "./Study7";
 import Study6 from "./Study6";
 import Study5 from "./Study5";
@@ -20,7 +22,7 @@ const steps = [
   [
     "input",
     "Question",
-    "The server accepts a single question and an optional topic from the last answered turn.",
+    "The server receives the current question with bounded topic and citation metadata. Earlier messages stay in this tab.",
     "",
   ],
   [
@@ -56,13 +58,13 @@ const steps = [
   [
     "embedding",
     "Multilingual E5",
-    "Encode the normalized question with multilingual-e5-large. English evidence is embedded offline.",
+    "E5 matches the question to English evidence across languages. Only eligible misses may use guarded local IndicTrans2 fallback.",
     "",
   ],
   [
     "retrieval",
     "Cosine search",
-    "Retrieve the top three English sections. Similarity is one minus cosine distance.",
+    "Single-topic search retrieves three candidates. Multi-section planning can search up to eight topic and section pairs. Similarity is one minus cosine distance.",
     "",
   ],
   [
@@ -128,6 +130,11 @@ function Graph({ trace }: { trace?: Run }) {
           ? "Latest response in this tab · " +
             label((trace.reason ?? "").toLowerCase())
           : "Explore the decision branches. Send a question in Health assistant to see its actual route here."}
+      </p>
+      <p>
+        Safety rules check the question first. If the question is supported, the
+        assistant retrieves relevant passages and checks its wording and
+        citations. Select a stage to see how it works.
       </p>
       <div className="walk">
         <div className="branch">
@@ -348,9 +355,9 @@ function Report() {
               <YAxis width={34} domain={[0, 1]} />
               {tip}
               <Legend />
-              <Bar dataKey="recall3" name="Recall" fill="#0e9582" />
-              <Bar dataKey="mrr3" name="MRR" fill="#7996d5" />
-              <Bar dataKey="precision3" name="Precision" fill="#db9542" />
+              <Bar dataKey="recall3" name="Recall" fill="var(--chart)" />
+              <Bar dataKey="mrr3" name="MRR" fill="var(--comparison)" />
+              <Bar dataKey="precision3" name="Precision" fill="var(--third)" />
             </BarChart>
           </ResponsiveContainer>
         </section>
@@ -376,11 +383,16 @@ function Report() {
               <YAxis type="category" dataKey="name" width={74} />
               {tip}
               <Legend />
-              <Bar dataKey="direct" name="Direct" fill="#7996d5" barSize={12} />
+              <Bar
+                dataKey="direct"
+                name="Direct"
+                fill="var(--comparison)"
+                barSize={12}
+              />
               <Bar
                 dataKey="conversational"
                 name="Conversation"
-                fill="#0e9582"
+                fill="var(--chart)"
                 barSize={12}
               />
             </BarChart>
@@ -399,7 +411,9 @@ function Report() {
                 <Area
                   key={s}
                   dataKey={s}
-                  stroke={["#0e9582", "#db9542", "#7996d5"][i]}
+                  stroke={
+                    ["var(--chart)", "var(--third)", "var(--comparison)"][i]
+                  }
                   fillOpacity={0}
                   strokeWidth={2}
                 />
@@ -417,7 +431,7 @@ function Report() {
               <XAxis dataKey="range" />
               <YAxis width={36} />
               {tip}
-              <Bar dataKey="requests" fill="#7996d5" />
+              <Bar dataKey="requests" fill="var(--comparison)" />
             </BarChart>
           </ResponsiveContainer>
           <small>
@@ -593,5 +607,12 @@ function Report() {
   );
 }
 export default function Lab({ graph, trace }: { graph: boolean; trace?: Run }) {
-  return graph ? <Graph trace={trace} /> : <Report />;
+  return graph ? (
+    <Graph trace={trace} />
+  ) : (
+    <>
+      <Study9 />
+      <Report />
+    </>
+  );
 }
