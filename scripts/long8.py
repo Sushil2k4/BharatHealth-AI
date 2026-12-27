@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     b = pw.chromium.launch(channel="msedge" if os.name == "nt" else None)
     p = b.new_page(viewport=dict(width=1360, height=960), accept_downloads=True)
-    p.goto("http://127.0.0.1:8000")
+    p.goto("http://127.0.0.1:8000/#assistant")
     p.wait_for_selector("textarea")
 
     def button(s):
@@ -143,7 +143,7 @@ with sync_playwright() as pw:
         navigation=True,
         storage_empty=True,
     )
-    Path("reports/retention9.json" if compact else "reports/long8.json").write_text(
+    Path("reports/retention10.json" if compact else "reports/long10.json").write_text(
         json.dumps(report, indent=2) + "\n"
     )
     b.close()
