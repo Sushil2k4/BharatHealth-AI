@@ -1,3 +1,9 @@
+# Edition artwork
+
+The five adjacent decorative prints in frontend/public/plates.webp were generated for this project with OpenAI ImageGen and encoded locally in WebP. No reference footage is bundled. The landscapes and crystals are metaphors, not scientific diagrams. Newsreader Variable is self-hosted from @fontsource-variable/newsreader under SIL OFL 1.1. The mark and procedural publication are original code.
+
+## Previous edition archive
+
 # Phase 10 assets
 
 The rosette SVG, analytical contour data, point geometry, shader code and UI compositions were created for this project. Pinterest references informed visual direction only. No pin files, scans, commercial models or third-party photography ship in the app.
