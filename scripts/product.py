@@ -48,6 +48,7 @@ def main():
                     "button", name="Health assistant", exact=True
                 ).click()
         p.set_viewport_size(dict(width=1440, height=950))
+        button("Dark mode").click()
         shot("dark")
         button("Light mode").click()
         p.locator(".prompt").first.click()
@@ -82,7 +83,7 @@ def main():
         button("New conversation").click()
         assert not p.locator(".reply").count()
         button("How it works").click()
-        p.get_by_text("Explore the decision branches.", exact=False).wait_for()
+        p.get_by_text("Choose a question to see which stages ran.", exact=False).wait_for()
         button("Health assistant").click()
         send("Dengue ke symptoms kya hote hain?")
         send("Aur ye kitne din tak rehta hai?")
