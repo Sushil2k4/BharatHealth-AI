@@ -201,7 +201,12 @@ button.primary:hover {
   margin: clamp(20px, 3vh, 42px) auto;
 }
 .titlePage {
-  animation: enterPage 0.72s var(--ease) both;
+  animation: unfoldTitle 0.62s var(--ease) both;
+}
+@keyframes unfoldTitle {
+  from {
+    transform: translateY(14px);
+  }
 }
 .pause,
 .turn {

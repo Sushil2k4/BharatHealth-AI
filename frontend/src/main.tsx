@@ -260,6 +260,10 @@ function App() {
   const [{ index: page, condition }, go] = useState(() => current()),
     [open, toggle] = useState(false),
     [dark, theme] = useState(false);
+  const [intro, allowIntro] = useState(firstVisit);
+  useEffect(() => {
+    if (page !== 7) allowIntro(false);
+  }, [page]);
   const [lang, choose] = useState<keyof typeof languages>("auto");
   const [exported, notifyExport] = useState(false);
   useEffect(() => {
@@ -505,7 +509,7 @@ function App() {
       >
         Skip to content
       </a>
-      {firstVisit && page === 7 && !urgent && <Overture />}
+      {intro && page === 7 && !urgent && <Overture />}
       <main data-page={page}>
         <header>
           <Dialog.Root open={open} onOpenChange={toggle}>
