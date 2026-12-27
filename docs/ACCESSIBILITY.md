@@ -1,3 +1,11 @@
+# Reading and operating the edition
+
+The skip link, mobile menu, subject jumps, language selection, expandable source text, local export, theme switch, privacy guidance and telephone link remain native controls. The source dialog has a labelled close control, keyboard dismissal and previous/next source navigation. The diagram exposes stage names and outcomes as text. Research has tabular views. Questions and translated passages have script-sensitive layout. Decorative covers and geometry are hidden from assistive technology.
+
+Edge checks include reduced motion, skipped opening, loss of WebGL, an actual Escape dismissal, a 360-pixel comparison, all routes across eight sizes and emergency calls in both themes. The assistant does not require WebGL. The browser checks do not certify WCAG conformance. Screen-reader review, real mobile devices, zoom, input methods and native-language reading still require human checks.
+
+## Previous edition archive
+
 # Phase 10 accessibility checks
 
 The opening offers a skip control and an India 112 telephone link. The static shell retains emergency access while JavaScript loads. The assistant requires JavaScript. Escape on the focused skip control dismisses the animated opening. Direct access via #assistant bypasses it.

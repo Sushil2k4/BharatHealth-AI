@@ -1,3 +1,15 @@
+# Publication implementation
+
+React and TypeScript keep hash routing, transcript, cancellation, consent and limited context projection in main.tsx. Overture handles visual readiness. Folio can be rendered without browser APIs using Still. The WebGL program runs on an OffscreenCanvas in fold.worker.ts only on the cover. Browsers without that API keep the SVG. Lab and charts stay in a separate bundle. Recharts exposes numerical alternatives, and its bar and area animations are disabled.
+
+Home, Atlas and Browse share a topic index. Browse uses the real library and summary language. The document inspector uses a Radix dialog with original passage, publication metadata, citation identifier and retrieval similarity where available. The warning remains part of the answer. A citation alone cannot verify a claim.
+
+Examples accepts a fixed set of educational and synthetic safety inputs. A click issues one local POST, without previous text or context, with external composition disabled. Leaving the view aborts a pending request. The source demo and chat share AnswerBody for both direct answers and structured sections. Lab switches between the last assistant trace and a local demonstration. The demo never edits the transcript.
+
+Run scripts/phase10r.py with the loopback production build. Optional arguments layouts, opening and live select groups. The earlier Phase 10 visual replay scripts describe superseded screens. Use product.py with BH_CHECK_ONLY=1, urgent.py and long8.py in separate rate windows for behavior. Preserve old evaluation artifacts.
+
+## Previous edition archive
+
 # React integration
 
 The FastAPI static mount serves the production build. Hash navigation supports #home, #assistant, #knowledge, #knowledge/tb, #evidence, #research, #architecture, #privacy and #about without backend rewrites. navigation.ts allowlists the five public IDs. The app component owns the transcript, pending request controller, consent, language and theme across route changes. No chat data enters history or persistent storage. A visited boolean in browser history controls intro replay on reload.

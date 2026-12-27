@@ -1,3 +1,13 @@
+# The open edition
+
+The cover pairs carbon (#141310) with ivory (#fff6e5) and apricot (#ffc172). A pale reading surface (#f5f1e8) carries the working pages. Amber identifies language choice. Blue-green marks a document under inspection. The dark botanical ground gathers the five prints. The research field uses a measured bar with exact numbers. The alternate reading theme uses warm charcoal. Emergency alerts keep their own red treatment and explicit call text.
+
+Newsreader Variable roman and italic carry large headings. The opening scales against both axes. DM Sans carries controls and body text. System monospace sets section numbers. Self-hosted Noto Sans Devanagari and Tamil handle native scripts. Both get extra leading and normal spacing. The narrow reading desk puts the composer before examples, and the library changes from a row of prints to a two-column index. Short title rules separate volumes and citations.
+
+See [visual targets](../assets/10r/targets.jpg) and [actual views](PHASE10R.md).
+
+## Previous edition archive
+
 # Interface system
 
 BharatHealth AI uses an original rosette of six intersecting loops. The same SVG supports the compact app icon, browser favicon, homepage wordmark and assistant home control. The opening projection and WebGL profile reuse the same point field. The imagery illustrates connected knowledge and never represents a person's health.
