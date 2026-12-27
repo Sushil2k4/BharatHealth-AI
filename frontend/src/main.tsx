@@ -61,6 +61,7 @@ import "@fontsource/noto-sans-tamil/tamil-400.css";
 import "./style.css";
 import "./edition.css";
 import "./reading.css";
+import "./spectrum.css";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
   "Health assistant",
