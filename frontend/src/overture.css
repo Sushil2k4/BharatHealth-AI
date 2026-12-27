@@ -25,14 +25,20 @@
   grid-column: 1/-1;
   width: min(100%, 1100px);
   margin: auto;
-  filter: drop-shadow(0 0 20px #8bffcf55);
+  filter: drop-shadow(0 0 20px #36cfff44);
   animation: reveal10 1s ease-out both;
 }
 .overture button,
 .overture a {
+  justify-self: start;
   min-height: 44px;
   display: flex;
   align-items: center;
+}
+.overture button {
+  justify-self: end;
+  padding-inline: 10px;
+  border-radius: 6px;
 }
 .overture.resolved {
   animation: fade10 0.53s ease-in both;
@@ -40,8 +46,15 @@
 }
 .overture [role="progressbar"] {
   text-align: right;
-  color: #9ffada;
-  font-size: clamp(13px, 1.6vw, 26px);
+  font: italic clamp(36px, 6vw, 96px)/1 var(--literary);
+  letter-spacing: -0.045em;
+  color: #ffd18d;
+}
+.overture [role="progressbar"] span {
+  font: 550 12px var(--mono);
+  letter-spacing: 0.14em;
+  margin-right: 1em;
+  vertical-align: middle;
 }
 @keyframes reveal10 {
   from {
@@ -62,14 +75,6 @@
   }
 }
 
-.overture canvas {
-  filter: drop-shadow(0 0 24px #36cfff44);
-}
-.overture [role="progressbar"] {
-  font: italic clamp(36px, 6vw, 96px)/1 var(--literary);
-  letter-spacing: -0.045em;
-  color: #ffd18d;
-}
 .overture .brand10 img {
   animation: bloom 1.25s var(--ease) both;
 }
@@ -85,7 +90,12 @@
     gap: 16px 6px;
   }
   .overture [role="progressbar"] {
-    font-size: 24px;
+    font-size: 30px;
+  }
+  .overture [role="progressbar"] span {
+    display: block;
+    margin: 0 0 0.4em;
+    font-size: 10px;
   }
   .overture a {
     max-width: 14ch;

@@ -95,7 +95,8 @@ export default function Overture() {
         aria-label="Loading visual assets"
         aria-valuenow={progress}
       >
-        LOADING　{progress}%
+        <span>LOADING</span>
+        {progress}%
       </div>
     </div>
   );
