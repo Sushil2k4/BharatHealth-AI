@@ -1,5 +1,7 @@
 # Next steps
 
+Start with the Living Spectrum checkpoint and [reference study](CREATIVE_DIRECTION.md). Preserve Phase 10 at 0016127 and keep the image galleries separate.
+
 Read [the verified status](PROGRESS.md) and check `git status -sb` and `git log -1`. Native service uses port 8000. Do not retry the large Docker build without storage headroom. Keep the original experiment snapshots.
 
 Review the [Phase 10 results](PHASE10.md). Compare motion with the two owner recordings once available. Keep the intro and WebGL motion independently adjustable and preserve the [frontend contract](FRONTEND_CONTRACT.md). Preserve emergency visibility, private export, bounded memory, source inspection and research consent. Keep the [Phase 9 test](PHASE9.md) frozen. Its results are now visible. For any further tuning, reserve new independently authored scenarios. Arrange [clinical and language review](CLINICAL_REVIEW.md) before any public release. Test long clinically dense threads and slow devices separately.

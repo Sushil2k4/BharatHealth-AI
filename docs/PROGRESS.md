@@ -1,6 +1,6 @@
 # Living Spectrum checkpoint
 
-Branch feat/living-spectrum from 0016127. A complete. Reference review in CREATIVE_DIRECTION.md. B in progress. Continue with the shared spectrum, portrait lighting and home chapters, then product pages, browser review and regression. Keep the API, safety pipeline and research measurements unchanged. Run npm test --prefix frontend, npm run build --prefix frontend, python -m pytest and scripts/phase10.py in isolated traffic windows. Check git log before resuming.
+Branch feat/living-spectrum from 0016127. A–D pushed through b0a2451. Reference review in CREATIVE_DIRECTION.md. Portrait, source map, five topic illustrations and chat are in place. E–F in review. Next verify Lab, Trust, the responsive browser matrix and the 100-turn test, update measurements and synchronize the branch. Keep the API, safety pipeline and research measurements unchanged. Run npm test --prefix frontend, npm run build --prefix frontend, python -m pytest and scripts/phase10.py in isolated traffic windows. Check git log before resuming.
 
 # BharatHealth AI implementation tracker
 

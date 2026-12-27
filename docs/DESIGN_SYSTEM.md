@@ -7,3 +7,9 @@ The homepage uses a dark green field with mint actions. The light theme swaps th
 Manrope sets editorial headings with fluid sizes. DM Sans sets the reading column. Noto Sans Devanagari and Tamil provide script coverage. Use ui-monospace and Consolas for metadata. Keep body leading generous and avoid Latin display tracking on Indic text. Use the slide-over source dialog and plain evidence excerpts to keep long text readable.
 
 The masthead becomes a modal drawer at 1150 CSS pixels. Story chapters stack below 800. Narrow screens place a shorter portrait above the copy and omit the scroll cue. Comparison tables stack labeled cells below 660 CSS pixels. The reading surface keeps the composer sticky with a capped growing textarea. Source inspection shifts to a bottom sheet at 700.
+
+## Living Spectrum revision
+
+The six leaves now overlap around an amber center. Use the same mark for the header, browser icon and assistant. Dark mode starts with midnight ink (#080c18), pale reading text (#f6f5ef) and jade actions (#4beac1). Light mode uses ivory (#f7f6ef) with dark teal actions. Cyan shows evidence connections, amber marks limitations, and violet separates research and context. The existing clinical warning and emergency tokens remain distinct.
+
+Pair Manrope with a short italic system serif phrase on editorial surfaces. Keep DM Sans and local Devanagari and Tamil faces for medical text. Use the existing compact mono labels for navigational context and measurements. Status and reading text never require the display font. A narrow layout places the document list below condition choices. The SVG paths disappear when the space would make their endpoints ambiguous.

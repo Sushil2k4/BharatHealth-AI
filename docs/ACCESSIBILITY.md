@@ -11,3 +11,7 @@ The visual field is decorative. Pause and Play have accessible names. Reduced mo
 - scripts/urgent.py exercised the emergency path under rate limiting. Browser tests checked the telephone action without calling emergency services.
 
 Viewport resizing cannot establish native keyboard behavior. Physical Android and iOS checks, screen reader review, keyboard focus order across all dialogs, zoom and independent contrast checks remain outstanding. No WCAG conformance claim.
+
+## Living Spectrum review protocol
+
+Use scripts/spectrum.py for keyboard-operable controls with text labels, score consistency and navigation from the high-level architecture. Verify buttons with Tab and Enter separately when assessing keyboard behavior. The diagram strokes, profile, echo text and landscapes are decorative. The source choices use pressed states and ordinary links. Study definitions update in a polite live region. Mobile readers get direct text lists. The urgent telephone link is available on the trust page as well as the existing emergency path. Independent assistive-technology and physical-device reviews are still needed.
