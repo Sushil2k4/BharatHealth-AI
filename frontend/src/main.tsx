@@ -1,3 +1,4 @@
+import { Citation } from "./Citation";
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -50,11 +51,16 @@ import {
   type Lang,
 } from "./api";
 import { Browse, Trust, About } from "./Browse";
-import Landscape from "./Landscape";
+import Home from "./Home";
+import "@fontsource-variable/manrope";
+import Overture from "./Overture";
+import "./overture.css";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/noto-sans-devanagari/devanagari-400.css";
 import "@fontsource/noto-sans-tamil/tamil-400.css";
 import "./style.css";
+import "./edition.css";
+import "./reading.css";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
   "Health assistant",
@@ -64,6 +70,7 @@ const pages = [
   "How it works",
   "Trust & safety",
   "About",
+  "Home",
 ];
 const icons = [
   MessageCircle,
@@ -73,6 +80,7 @@ const icons = [
   Waypoints,
   ShieldCheck,
   Info,
+  Compass,
 ];
 const examples = [
   ["What are the early symptoms of dengue?", "English"],
@@ -90,7 +98,7 @@ function Reply({ r }: { r: Answer }) {
   const sources = r.citations;
   const hasBody = sources.length > 1 || !r.warning;
   return (
-    <div className="reply">
+    <div className="reply" data-action={r.action}>
       <div className="flex gap-2 items-center mb-3">
         <img width="25" src="/mark.svg" alt="" />
         <strong>BharatHealth AI</strong>
@@ -100,7 +108,13 @@ function Reply({ r }: { r: Answer }) {
             ? "Outside current coverage"
             : r.reason === "RATE_LIMIT"
               ? "Limit reached · try again in a minute"
-              : modes[r.mode]}
+              : r.action === "clarify"
+                ? "Conversation"
+                : r.action === "refuse"
+                  ? "Safety boundary"
+                  : r.action === "abstain"
+                    ? "Limited evidence"
+                    : modes[r.mode]}
         </small>
       </div>
       <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
@@ -112,17 +126,7 @@ function Reply({ r }: { r: Answer }) {
               {r.text.split("\n\n").map((paragraph, i) => (
                 <div key={i}>
                   <Markdown>{paragraph}</Markdown>
-                  {sources[i] && (
-                    <a
-                      aria-label={"Source " + (i + 1)}
-                      href={sources[i].chunk.source_url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {" "}
-                      [{i + 1}]
-                    </a>
-                  )}
+                  {sources[i] && <Citation r={r} n={i + 1} />}
                 </div>
               ))}
             </div>
@@ -134,14 +138,7 @@ function Reply({ r }: { r: Answer }) {
               <TriangleAlert size={16} />
               {r.heading}
             </strong>
-            {r.warning}{" "}
-            <a
-              href={sources.at(-1)!.chunk.source_url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              [{sources.length}]
-            </a>
+            {r.warning} <Citation r={r} n={sources.length} />
           </div>
         )}
       </div>
@@ -198,6 +195,14 @@ function Reply({ r }: { r: Answer }) {
         {copied && <small role="status">{copied}</small>}
         <details className="trace">
           <summary>Research trace</summary>
+          <div className="trace10">
+            <span>Response</span>
+            <b>{r.mode}</b>
+            <span>Sources</span>
+            <b>{sources.length}</b>
+            <span>Context</span>
+            <b>{r.trace.context_used ? "Used" : "None"}</b>
+          </div>
           <small>
             {r.trace.queries && r.trace.queries + " section searches · "}
             {r.trace.eligibility &&
@@ -239,10 +244,13 @@ function Reply({ r }: { r: Answer }) {
   );
 }
 
+import { paths, current } from "./navigation";
+const firstVisit = current().index === 7 && !history.state?.visited;
+history.replaceState({ visited: true }, "");
 function App() {
-  const [page, go] = useState(0),
+  const [{ index: page, condition }, go] = useState(() => current()),
     [open, toggle] = useState(false),
-    [dark, theme] = useState(false);
+    [dark, theme] = useState(true);
   const [lang, choose] = useState<keyof typeof languages>("auto");
   const [turns, update] = useState<Turn[]>([]),
     [text, write] = useState(""),
@@ -261,11 +269,27 @@ function App() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
-  function navigate(i: number) {
-    toggle(false);
-    go(i);
+  useEffect(() => {
+    const route = () => {
+      history.replaceState({ visited: true }, "");
+      go(current());
+      toggle(false);
+    };
+    window.addEventListener("hashchange", route);
+    return () => window.removeEventListener("hashchange", route);
+  }, []);
+  useEffect(() => {
+    if (location.hash && document.activeElement?.tagName !== "TEXTAREA")
+      document.getElementById("mainContent")?.focus({ preventScroll: true });
+    document.title = pages[page] + " · BharatHealth AI";
     window.scrollTo(0, 0);
-    document.title = pages[i] + " · BharatHealth AI";
+  }, [page, condition]);
+  function navigate(i: number, d = "") {
+    toggle(false);
+    const hash = "#" + paths[i] + (d ? "/" + d : "");
+    if (location.hash !== hash) history.pushState({ visited: true }, "", hash);
+    go(current());
+    window.scrollTo(0, 0);
   }
   function reset() {
     controller.current?.abort();
@@ -320,6 +344,7 @@ function App() {
       const near =
         window.innerHeight + window.scrollY >= document.body.scrollHeight - 100;
       next({ q, r });
+      if (r.action === "escalate") toggle(false);
       if (near || r.action === "escalate")
         requestAnimationFrame(() =>
           Array.from(
@@ -430,6 +455,7 @@ function App() {
           <ChevronDown size={15} />
         </label>
         <span className="grow" />
+        <small className="keyboard10">Shift + Enter for a new line</small>
         {text.length > 450 && <small>{text.length}/600</small>}
         {loading ? (
           <button
@@ -454,7 +480,17 @@ function App() {
   );
   return (
     <MotionConfig reducedMotion="user">
-      <aside className="rail">{nav}</aside>
+      <a
+        className="skip10"
+        href="#mainContent"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("mainContent")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      {firstVisit && <Overture />}
       <main>
         <header>
           <Dialog.Root open={open} onOpenChange={toggle}>
@@ -478,11 +514,44 @@ function App() {
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
-          <span className="desktop">{pages[page]}</span>
-          <span className="mobile">BharatHealth AI</span>
+          <button
+            aria-label="BharatHealth AI home"
+            className="brand10"
+            onClick={() => navigate(7)}
+          >
+            <img src="/mark.svg" alt="" width="38" />
+            BharatHealth <b>AI</b>
+          </button>
+          <div className="bar10" role="navigation" aria-label="Primary">
+            {[7, 1, 2, 3, 4, 6].map((i, j) => (
+              <button
+                key={i}
+                aria-label={pages[i]}
+                aria-current={page === i ? "page" : undefined}
+                onClick={() => navigate(i)}
+              >
+                {
+                  [
+                    "Home",
+                    "Knowledge",
+                    "Evidence",
+                    "Research",
+                    "How it works",
+                    "About",
+                  ][j]
+                }
+              </button>
+            ))}
+          </div>
           <div className="grow" />
           {!welcome && (
-            <button className="icon" title="Export conversation locally. The file includes all messages." aria-label="Export conversation" disabled={loading} onClick={() => downloadTranscript(turns)}>
+            <button
+              className="icon"
+              title="Export conversation locally. The file includes all messages."
+              aria-label="Export conversation"
+              disabled={loading}
+              onClick={() => downloadTranscript(turns)}
+            >
               <Download />
             </button>
           )}
@@ -490,13 +559,14 @@ function App() {
             <button
               className="icon"
               title="New conversation"
-              aria-label="Start over"
+              aria-label="New conversation"
               onClick={reset}
             >
               <Plus />
             </button>
           )}
           <button
+            title="Trust & safety"
             aria-label="Open safety guide"
             className="trust"
             onClick={() => navigate(5)}
@@ -511,24 +581,48 @@ function App() {
           >
             {dark ? <Sun /> : <Moon />}
           </button>
+          {page !== 0 && (
+            <button
+              className="start small10"
+              aria-label="Health assistant"
+              onClick={() => navigate(0)}
+            >
+              Ask AI <ArrowUp size={16} />
+            </button>
+          )}
         </header>
+        {urgent && page !== 0 && (
+          <a className="urgent10" role="alert" href="tel:112">
+            {urgent.text}
+          </a>
+        )}
         <motion.div
           key={page}
+          id="mainContent"
+          tabIndex={-1}
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
         >
-          {page === 0 ? (
+          {page === 7 ? (
+            <Home go={navigate} ask={fill} />
+          ) : page === 0 ? (
             <>
               {welcome ? (
                 <>
                   <div className="hero">
-                    <Landscape />
+                    <button
+                      className="chatMark"
+                      onClick={() => navigate(7)}
+                      aria-label="BharatHealth AI home"
+                    >
+                      <img src="/mark.svg" alt="" width="60" />
+                    </button>
                     <div className="intro">
                       <h1>
-                        Understand your health,
+                        What would you like
                         <br />
-                        <em>in your language.</em>
+                        <em>to understand?</em>
                       </h1>
                       <p>
                         Explore dengue, malaria, TB, type 2 diabetes and fever
@@ -573,11 +667,26 @@ function App() {
                 </>
               ) : (
                 <div className="thread">
+                  {turns.length > 3 && (
+                    <button
+                      className="link"
+                      onClick={() =>
+                        document
+                          .querySelector(".thread article:last-of-type")
+                          ?.scrollIntoView()
+                      }
+                    >
+                      Jump to latest
+                    </button>
+                  )}
                   {turns.map(({ q, r, error }, i) => (
                     <article key={i}>
                       <div className="bubble">{q}</div>
                       {i === turns.length - 1 && urgent && r !== urgent && (
-                        <a className="block font-semibold text-red-700 dark:text-red-300" href="tel:112">
+                        <a
+                          className="block font-semibold text-red-700 dark:text-red-300"
+                          href="tel:112"
+                        >
                           {urgent.text}
                         </a>
                       )}
@@ -598,7 +707,7 @@ function App() {
                       ) : (
                         <div role="status" className="flex gap-2">
                           <LoaderCircle className="animate-spin" />
-                          Checking safety and available evidence…
+                          Waiting for a response…
                         </div>
                       )}
                       {i === turns.length - 1 &&
@@ -619,8 +728,8 @@ function App() {
               )}
               <div className="notice">
                 <Shield size={16} />
-                Educational use only · No clinical validation · For emergencies
-                in India, call 112
+                Educational use only · No clinical validation ·{" "}
+                <a href="tel:112">Emergency in India? Call 112</a>
               </div>
             </>
           ) : (
@@ -629,10 +738,13 @@ function App() {
                 page === 3 || page === 4 ? "content research" : "content"
               }
             >
+              <div className="kicker">BharatHealth AI　 /　 0{page}</div>
               <h1>{pages[page]}</h1>
               {page <= 2 ? (
                 <Browse
                   key={page}
+                  condition={condition}
+                  changeTopic={(v) => navigate(1, v)}
                   library={page === 2}
                   ask={fill}
                   initial={lang === "auto" ? "en" : (lang as Lang)}

@@ -120,10 +120,14 @@ const headings = {
 };
 export function Browse({
   library,
+  condition,
+  changeTopic,
   ask,
   initial,
 }: {
   library: boolean;
+  condition: string;
+  changeTopic: (value: string) => void;
   ask: (q: string) => void;
   initial: Lang;
 }) {
@@ -150,14 +154,8 @@ export function Browse({
   const { sources, passages } = data;
   const diseases = Object.entries(conditions);
   if (!library) {
-    const d = (cond || "dengue") as Disease;
-    const part = passages
-      .filter((p) => p.chunk.disease === d)
-      .sort(
-        (a, b) =>
-          ((sections.indexOf(a.chunk.section) + 10) % 10) -
-          ((sections.indexOf(b.chunk.section) + 10) % 10),
-      );
+    const d = (condition || "dengue") as Disease;
+    const part = passages.filter((p) => p.chunk.disease === d);
     const title = names[lang][Object.keys(conditions).indexOf(d)];
     const questions = {
       en: [
@@ -185,9 +183,10 @@ export function Browse({
       ...sections.slice(1),
       ...more,
     ];
+    const rank = (value: string) =>
+      priority.includes(value) ? priority.indexOf(value) : priority.length;
     const ordered = part.sort(
-      (a, b) =>
-        priority.indexOf(a.chunk.section) - priority.indexOf(b.chunk.section),
+      (a, b) => rank(a.chunk.section) - rank(b.chunk.section),
     );
     return (
       <>
@@ -196,7 +195,11 @@ export function Browse({
           {diseases.map(([v], i) => {
             const Icon = [Droplets, Leaf, Wind, Activity, Thermometer][i];
             return (
-              <button key={v} aria-pressed={v === d} onClick={() => change(v)}>
+              <button
+                key={v}
+                aria-pressed={v === d}
+                onClick={() => changeTopic(v)}
+              >
                 <Icon size={17} />
                 {names[lang][i]}
               </button>
@@ -225,7 +228,11 @@ export function Browse({
             cause.
           </p>
         )}
-        <div className="topics">
+        <div
+          className="topics"
+          data-disease={d}
+          lang={lang === "hinglish" ? "hi-Latn" : lang}
+        >
           {ordered.map(({ id, chunk: c, summary }) => (
             <section
               className={
@@ -466,12 +473,17 @@ export function About() {
       <div className="entry">
         <h2>Research team</h2>
         <p>
+          Sources include WHO, Indian public health and CDC materials. Their
+          inclusion does not imply endorsement.{" "}
+          <a href="https://github.com/Sushil2k4/BharatHealth-AI/blob/main/docs/RESEARCH_CONSOLIDATION.md">
+            Research methods and limitations ↗
+          </a>
+        </p>
+        <p>
           Divyansh Kumar Singh and Sushil Kumar Mishra, guided by Dr. S. Delsi
           Robinsha.
         </p>
-        <a href="https://github.com/Sushil2k4/BharatHealth-AI">
-          Source code and methodology ↗
-        </a>
+        <a href="https://github.com/Sushil2k4/BharatHealth-AI">Source code ↗</a>
       </div>
     </>
   );
