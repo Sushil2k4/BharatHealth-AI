@@ -1,3 +1,7 @@
+# Living Spectrum checkpoint
+
+Branch feat/living-spectrum from 0016127. A complete. Reference review in CREATIVE_DIRECTION.md. B in progress. Continue with the shared spectrum, portrait lighting and home chapters, then product pages, browser review and regression. Keep the API, safety pipeline and research measurements unchanged. Run npm test --prefix frontend, npm run build --prefix frontend, python -m pytest and scripts/phase10.py in isolated traffic windows. Check git log before resuming.
+
 # BharatHealth AI implementation tracker
 
 ## Phase 10 · 27 December 2026
