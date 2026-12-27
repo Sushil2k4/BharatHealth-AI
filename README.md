@@ -2,7 +2,7 @@
 
 **Understand your health, in your language.**
 
-[Phase 9 results](docs/PHASE9.md) · [Current architecture](docs/FINAL_ARCHITECTURE.md) · [Research summary](docs/RESEARCH_CONSOLIDATION.md) · [Phase 10 interface](docs/FRONTEND_CONTRACT.md)
+[Phase 9 results](docs/PHASE9.md) · [Current architecture](docs/FINAL_ARCHITECTURE.md) · [Research summary](docs/RESEARCH_CONSOLIDATION.md) · [Phase 10 interface and tests](docs/PHASE10.md)
 
 Local research prototype with 61 passages from 16 documents. The new 48-turn synthetic test matched all expected actions and covered all 22 evidence targets. Raw-query Recall@3 was 68.18%. Independent clinical and multilingual review is pending. See the [evaluation limits](docs/EVALUATION_METHODOLOGY.md).
 
@@ -18,7 +18,11 @@ Local research prototype with 61 passages from 16 documents. The new 48-turn syn
 
 Ask questions in English, Hindi, Hinglish or Tamil. Explore cited public health passages about dengue, malaria, tuberculosis, type 2 diabetes and acute fever. Source excerpts remain in English. Fever alone cannot establish a viral cause. Seasonal influenza is one qualified example.
 
-![BharatHealth AI assistant](assets/product/welcome.png)
+![BharatHealth AI home](assets/phase10/home.jpg)
+
+[Assistant](assets/phase10/assistant.jpg) · [Comparison](assets/phase10/comparison.jpg) · [Mobile](assets/phase10/mobile.jpg) · [Research](assets/phase10/research.jpg) · [All Phase 10 captures](assets/phase10)
+
+**Earlier interface archive**
 
 [Emergency alert](assets/product/emergency.png) · [Duration follow-up](assets/product/duration.png) · [Mobile](assets/product/mobile-chat.png) · [Conversation](assets/product/followup.png) · [Citations](assets/product/citations.png) · [Research lab](assets/product/research.png) · [Interactive architecture](assets/product/architecture.png) · [All captures](assets/product)
 
@@ -93,6 +97,9 @@ ruff format --check .
 python -m pytest -q
 npm test --prefix frontend
 python -m scripts.smoke
+python scripts/entry10.py
+python scripts/phase10.py
+# In a fresh rate window, set BH_CHECK_ONLY=1 to preserve earlier captures
 python scripts/product.py
 python -m eval.measure
 python -m eval.report
