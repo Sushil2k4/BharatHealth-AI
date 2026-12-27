@@ -25,7 +25,7 @@ export default function Portrait() {
       ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < sizes.length; i++) {
         const j = i * 3;
-        ctx.fillStyle = `rgba(112,255,215,${rgb[j + 1] * 0.78})`;
+        ctx.fillStyle = `rgba(99,209,255,${rgb[j + 1] * 0.78})`;
         ctx.fillRect(
           360 + xyz[j] * 7 + xyz[j + 2] * 1.6,
           334 - xyz[j + 1] * 7,
@@ -61,12 +61,22 @@ export default function Portrait() {
         transparent: true,
         blending: T.AdditiveBlending,
         depthWrite: false,
-        uniforms: { clock: { value: 0 }, scale: { value: 1 } },
-        vertexShader: `attribute float size;attribute vec3 tint;varying vec3 v;uniform float clock,scale;
+        uniforms: {
+          lightX: { value: 0 },
+          clock: { value: 0 },
+          scale: { value: 1 },
+        },
+        vertexShader: `attribute float size;attribute vec3 tint;varying vec3 v;uniform float lightX,clock,scale;
  void main(){
  vec4 p=modelViewMatrix*vec4(position,1.);
  float beam=pow(max(0.,cos(position.y*.12+clock*1.7+position.z*.05)),12.);
- v=tint*(1.0+.58*beam)*smoothstep(-200.,-110.,p.z);
+ vec3 n=normalize(position-vec3(0.,19.,0.));
+ float edge=pow(1.-abs(n.z),2.);
+ float key=clamp(dot(n,normalize(vec3(-.76+lightX,.7,.25))),0.,1.);
+ float core=1.-smoothstep(8.,21.,distance(position,vec3(2.,22.,0.)));
+ vec3 spectral=mix(vec3(.43,.26,1.),vec3(.07,.96,1.),key+.15);
+ spectral=mix(spectral,vec3(1.,.52,.11),max(core,smoothstep(.8,1.,tint.r/max(.001,tint.g))));
+ v=spectral*tint.g*(.48+.56*key+.74*edge+.58*beam)*smoothstep(-200.,-110.,p.z);
  gl_Position=projectionMatrix*p;
  gl_PointSize=max(1.,size*scale*150./-p.z);
  }`,
@@ -74,9 +84,47 @@ export default function Portrait() {
       });
       const points = new T.Points(geometry, material);
       scene.add(points);
+      // Curving stream below the face. Each strand occupies a different depth plane.
+      const stream = new T.BufferGeometry();
+      const beads: number[] = [];
+      const steps = compact ? 240 : 480;
+      for (let lane = 0; lane < (compact ? 24 : 52); lane++) {
+        for (let j = 0; j < steps; j++)
+          beads.push(
+            j / steps,
+            lane / (compact ? 24 : 52),
+            Math.sin(j * 117 + lane * 373),
+          );
+      }
+      stream.setAttribute("position", new T.Float32BufferAttribute(beads, 3));
+      const silk = new T.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: T.AdditiveBlending,
+        uniforms: material.uniforms,
+        vertexShader: `uniform float clock,scale;varying vec3 v;
+      void main(){
+      float u=position.x, h=position.y-.5;
+      float a=6.283*u+clock*.16;
+      vec3 pos=vec3(129.*u-64.,-22.+10.*sin(u*6.6+.5+h*.8)+h*12.*cos(a+u*4.),14.+15.*cos(a+2.*h));
+      pos.y+=2.*sin(h*7.+u*14.+clock*.4)+position.z*.1;
+      vec4 p=modelViewMatrix*vec4(pos,1.);
+      vec3 c=mix(vec3(.09,.98,.77),vec3(.18,.44,1.),smoothstep(.12,.6,u));
+      c=mix(c,vec3(.82,.36,1.),smoothstep(.5,.75,u));
+      float glint=pow(max(0.,sin(12.*u-clock*.65+h)),16.);
+      v=c*(.13+.12*position.z+.27*glint)*smoothstep(0.,.24,u)*(1.-smoothstep(.85,1.,u));
+      gl_Position=projectionMatrix*p;gl_PointSize=max(1.,scale*1.34);
+      }`,
+        fragmentShader: material.fragmentShader,
+      });
+      const ribbon = new T.Points(stream, silk);
+      ribbon.frustumCulled = false;
+      scene.add(ribbon);
       let t = 0,
         last = 0,
         frame = 0,
+        tx = 0,
+        ty = 0,
         x = 0,
         y = 0,
         visible = true;
@@ -94,6 +142,11 @@ export default function Portrait() {
       }
       function draw() {
         const scroll = stopped.current ? 0 : Math.min(1, scrollY / innerHeight);
+        x += (tx - x) * 0.085;
+        y += (ty - y) * 0.085;
+        ribbon.rotation.y = 0.1 - x * 0.34 + scroll * 0.62;
+        ribbon.position.y = scroll * 28;
+        material.uniforms.lightX.value = x;
         points.rotation.y =
           -0.37 + Math.sin(t * 0.38) * 0.14 + x * 0.37 - scroll * 0.6;
         points.rotation.x = 0.055 + y * 0.15;
@@ -114,8 +167,8 @@ export default function Portrait() {
       function move(e: PointerEvent) {
         if (e.pointerType !== "mouse" || stopped.current) return;
         const box = host.getBoundingClientRect();
-        x = (e.clientX - box.left) / box.width - 0.5;
-        y = (e.clientY - box.top) / box.height - 0.5;
+        tx = (e.clientX - box.left) / box.width - 0.5;
+        ty = (e.clientY - box.top) / box.height - 0.5;
       }
       function lost() {
         release();
@@ -138,6 +191,8 @@ export default function Portrait() {
         canvas.removeEventListener("webglcontextlost", lost);
         cancelAnimationFrame(frame);
         geometry.dispose();
+        stream.dispose();
+        silk.dispose();
         material.dispose();
         renderer.dispose();
         if (!context.isContextLost()) renderer.forceContextLoss();
