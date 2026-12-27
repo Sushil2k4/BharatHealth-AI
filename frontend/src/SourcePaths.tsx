@@ -55,7 +55,7 @@ export default function SourcePaths({ names }: { names: string[] }) {
             d={`M90 125 C135 125 125 ${((i + 0.5) * 250) / sources.length} 180 ${((i + 0.5) * 250) / sources.length}`}
           />
         ))}
-        <circle cx="90" cy="125" r="7" fill="var(--sun)" />
+        <circle cx="90" cy="125" r="5" fill="var(--sun)" />
       </svg>
       <div className="pathList" aria-live="polite">
         {sources.map((id) => {
