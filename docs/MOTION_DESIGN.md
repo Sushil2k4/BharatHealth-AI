@@ -1,3 +1,13 @@
+# Publication motion
+
+The static boot shell shows zero. On the first home entry, completed readiness checks advance the visual percentage. These cover the mark, two Newsreader faces, body type and the renderer module on motion-capable paths. A failed task counts as settled so fallbacks can take over. The 3.2-second safety timeout dismisses a stalled introduction without inventing 100%. Escape and Skip intro dismiss it. The emergency phone link is present throughout. Readiness says nothing about E5 or answer latency.
+
+The WebGL 2 vertex shader draws sixty curved strips from a binding using instancing and a perspective divide. Interior leaves clip buried fragments. The fragment shader uses a paper grain, a grazing highlight and thin edge lighting. Motion integrates mouse position, native scroll and elapsed time. A dedicated worker initializes WebGL and draws to a transferred canvas. At most one draw is in flight. The SVG stays visible until the first frame. Disposing the view terminates the worker. One animation loop targets about 30 updates per second. Buffer limits are 1.5 device pixels per CSS pixel, 1920 wide and 1280 tall. Page visibility, intersection, pause and unmount govern the loop. Static SVG handles reduced motion, context loss and unavailable WebGL.
+
+Native scroll drives headings, covers and the research bar where view timelines are available. Buttons handle voice choice, reading steps and alternate outcomes. There is no animated emergency outcome or autoplay through symptoms. See the [browser recording](../assets/10r/reading.webm).
+
+## Previous edition archive
+
 # Motion and references
 
 [Pin A](https://in.pinterest.com/pin/937241372473614966/) shows a central frontal view flanked by side and axial views against a technical grid. Overture.tsx projects an original point field into three planes. overture.css controls the clipped reveal, scale and exit. The palette shifts to jade to reserve red for safety. Four settled visual tasks bound the displayed progress (logo decode, two display font loads and the renderer module or reduced-motion alternative). A smoothed visual counter, skip action, 112 link and bounded exit keep the assistant accessible. No server readiness percentage is inferred.
