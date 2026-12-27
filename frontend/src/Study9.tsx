@@ -12,6 +12,8 @@ const results = [
   ["Required refusals", scores.scores.refuse],
 ] as const;
 export function Study9() {
+  const [depth, setDepth] = useState<1 | 3 | 5>(3);
+  const score = scores.direct[("r" + depth) as "r1" | "r3" | "r5"];
   const [metric, inspect] = useState(0);
   const definitions = [
     "The response action matched the expected action for the turn.",
@@ -24,69 +26,110 @@ export function Study9() {
   ];
   const [selection, select] = useState(0);
   return (
-    <section className="study10">
-      <div>
-        <div className="kicker">Phase 09　·　Challenge 9</div>
-        <h2>Conversation quality</h2>
+    <>
+      <section className="studyLead">
+        <div>
+          <div className="folioNo">Challenge 9　 /　 Direct E5</div>
+          <p>
+            How much of the expected evidence did a search in the original
+            language find? Change the number of passages to compare the same 22
+            supported turns.
+          </p>
+          <div className="tabs">
+            {([1, 3, 5] as const).map((n) => (
+              <button
+                key={n}
+                aria-pressed={depth === n}
+                onClick={() => setDepth(n)}
+              >
+                Top {n}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div aria-live="polite">
+          <div className="reading">
+            <strong>{(score * 100).toFixed(2)}%</strong>Recall@{depth}
+          </div>
+          <div className="scale">
+            <div style={{ width: 100 * score + "%" }} />
+          </div>
+          <small>61 passages · Synthetic queries · Raw question</small>
+        </div>
+      </section>
+      <details className="method">
+        <summary>Why does the earlier study show higher recall?</summary>
         <p>
-          48 synthetic turns across 40 conversations. These automated checks
-          test the research prototype. Independent clinical and language review
-          is pending.
+          The earlier benchmark used 43 passages and different questions. The
+          fresh direct result at three passages is lower. The two studies cannot
+          isolate the effect of the larger collection. Neither score measures
+          clinical accuracy.
         </p>
-        <a
-          className="link"
-          href="https://github.com/Sushil2k4/BharatHealth-AI/blob/main/docs/EVALUATION_METHODOLOGY.md"
-        >
-          Evaluation method <ArrowUpRight size={16} />
-        </a>
-      </div>
-      <div>
-        {results.map(([name, [count, total]], i) => (
-          <button
-            type="button"
-            className="metric10"
-            key={name}
-            aria-pressed={metric === i}
-            onClick={() => inspect(i)}
+      </details>
+      <section className="study10">
+        <div>
+          <div className="kicker">Phase 09　·　Challenge 9</div>
+          <h2>Conversation quality</h2>
+          <p>
+            48 synthetic turns across 40 conversations. These automated checks
+            test the research prototype. Independent clinical and language
+            review is pending.
+          </p>
+          <a
+            className="link"
+            href="https://github.com/Sushil2k4/BharatHealth-AI/blob/main/docs/EVALUATION_METHODOLOGY.md"
           >
-            <span>{name}</span>
-            <span aria-hidden="true">
-              <i style={{ width: (count / total) * 100 + "%" }} />
-            </span>
-            <b>
-              {count} / {total}
-            </b>
-          </button>
-        ))}
-        <p className="metricNote" aria-live="polite">
-          <strong>{results[metric][0]} · </strong>
-          {definitions[metric]}
-        </p>
-      </div>
-      <div className="notes10">
-        <div className="tabs">
-          {["Retrieval", "Intent experiment", "Translation"].map((t, i) => (
+            Evaluation method <ArrowUpRight size={16} />
+          </a>
+        </div>
+        <div>
+          {results.map(([name, [count, total]], i) => (
             <button
-              key={t}
-              aria-pressed={selection === i}
-              onClick={() => select(i)}
+              type="button"
+              className="metric10"
+              key={name}
+              aria-pressed={metric === i}
+              onClick={() => inspect(i)}
             >
-              {t}
+              <span>{name}</span>
+              <span aria-hidden="true">
+                <i style={{ width: (count / total) * 100 + "%" }} />
+              </span>
+              <b>
+                {count} / {total}
+              </b>
             </button>
           ))}
+          <p className="metricNote" aria-live="polite">
+            <strong>{results[metric][0]} · </strong>
+            {definitions[metric]}
+          </p>
         </div>
-        <p aria-live="polite">
-          {
-            [
-              "Direct E5 Recall@3 was " +
-                (scores.direct.r3 * 100).toFixed(2) +
-                "% across 22 supported turns and 61 passages. This ranking uses the raw query. The assistant can run additional section searches with context.",
-              "On Phase 8 development data, nearest E5 prototypes identified 13 of 20 dialogue intents but also routed 12 other turns to dialogue. The local router handled all 20 known examples. The prototype remains offline.",
-              "IndicTrans2 changed the meaning of a Tamil mosquito-net question. A local guard rejected the translation. The translation-first research arm is separate from conditional runtime fallback.",
-            ][selection]
-          }
-        </p>
-      </div>
-    </section>
+        <div className="notes10">
+          <div className="tabs">
+            {["Retrieval", "Intent experiment", "Translation"].map((t, i) => (
+              <button
+                key={t}
+                aria-pressed={selection === i}
+                onClick={() => select(i)}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite">
+            {
+              [
+                "Direct E5 Recall@3 was " +
+                  (scores.direct.r3 * 100).toFixed(2) +
+                  "% across 22 supported turns and 61 passages. This ranking uses the raw query. The assistant can run additional section searches with context.",
+                "On Phase 8 development data, nearest E5 prototypes identified 13 of 20 dialogue intents but also routed 12 other turns to dialogue. The local router handled all 20 known examples. The prototype remains offline.",
+                "IndicTrans2 changed the meaning of a Tamil mosquito-net question. A local guard rejected the translation. The translation-first research arm is separate from conditional runtime fallback.",
+              ][selection]
+            }
+          </p>
+        </div>
+      </section>
+    </>
   );
 }
