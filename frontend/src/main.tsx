@@ -62,6 +62,7 @@ import "./style.css";
 import "./edition.css";
 import "./reading.css";
 import "./spectrum.css";
+import "./workspace.css";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
   "Health assistant",
@@ -290,6 +291,12 @@ function App() {
     [open, toggle] = useState(false),
     [dark, theme] = useState(true);
   const [lang, choose] = useState<keyof typeof languages>("auto");
+  const [exported, notifyExport] = useState(false);
+  useEffect(() => {
+    if (!exported) return;
+    const id = setTimeout(() => notifyExport(false), 2400);
+    return () => clearTimeout(id);
+  }, [exported]);
   const [turns, update] = useState<Turn[]>([]),
     [text, write] = useState(""),
     [loading, busy] = useState(false),
@@ -588,9 +595,15 @@ function App() {
               title="Export conversation locally. The file includes all messages."
               aria-label="Export conversation"
               disabled={loading}
-              onClick={() => downloadTranscript(turns)}
+              onClick={() => {
+                downloadTranscript(turns);
+                notifyExport(true);
+              }}
             >
-              <Download />
+              {exported ? <Check /> : <Download />}
+              <span className="sr-only" role="status">
+                {exported ? "Download requested" : ""}
+              </span>
             </button>
           )}
           {!welcome && (
@@ -638,7 +651,13 @@ function App() {
           key={page}
           id="mainContent"
           tabIndex={-1}
-          initial={{ opacity: 0, y: 4 }}
+          initial={
+            page === 0 ||
+            urgent ||
+            matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? false
+              : { opacity: 0, y: 4 }
+          }
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
         >

@@ -1,0 +1,193 @@
+/* Ambient color ends at the reading surface. */
+.hero,
+.dark .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 40% 82% at 50% 0%, #36cfff24, transparent),
+    var(--base);
+}
+.hero:before,
+.hero:after {
+  position: absolute;
+  content: "";
+  width: 70%;
+  aspect-ratio: 1.8;
+  top: 20%;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(black, transparent 40%);
+  background: repeating-radial-gradient(
+      closest-side,
+      transparent 97%,
+      #36cfff50 98% 99%,
+      transparent
+    )
+    center/100% 100%;
+  border: 1px solid #36cfff42;
+  box-shadow:
+    0 -8px 24px #36cfff12,
+    0 -22px 0 -21px #36cfff6b,
+    0 -49px 0 -48px #36cfff45;
+}
+.hero:before {
+  left: -31%;
+  transform: rotate(19deg);
+}
+.hero:after {
+  right: -31%;
+  transform: rotate(-19deg);
+  filter: hue-rotate(55deg);
+}
+.chatMark {
+  filter: drop-shadow(0 0 18px #4beac13b);
+}
+.composer {
+  position: relative;
+  border-radius: 18px;
+  box-shadow: 0 20px 54px #020c1d0d;
+  transition: box-shadow 0.22s;
+}
+.dark .composer {
+  background: linear-gradient(115deg, #131f34, #0e1629);
+  box-shadow: 0 16px 50px #04081459;
+}
+.composer:focus-within {
+  box-shadow: 0 8px 55px #36cfff1a;
+  outline-width: 2px;
+}
+.submit:not(:disabled):active {
+  transform: scale(0.94);
+}
+.home .prompt {
+  padding: 20px 10px;
+  line-height: 1.45;
+}
+.home .prompt:hover {
+  background: linear-gradient(90deg, var(--soft), transparent);
+}
+.thread .reply:not(.emergency) {
+  line-height: 1.78;
+}
+.thread .bubble {
+  border-radius: 15px 15px 3px 15px;
+}
+.cite10 {
+  font-variant-numeric: tabular-nums;
+}
+.cite10:focus-visible {
+  outline-color: var(--sky);
+}
+.source10 {
+  border-left: 1px solid var(--line);
+  box-shadow: -24px 0 90px #04091c40;
+}
+.source10 h2 {
+  font-family: var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.source10 blockquote {
+  font-size: 17px;
+  line-height: 1.76;
+  padding: 20px;
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+}
+.source10[data-state="open"] {
+  animation: openSource 0.28s var(--ease);
+}
+@keyframes openSource {
+  from {
+    transform: translateX(28px);
+    opacity: 0.5;
+  }
+}
+.reply details[open] {
+  border-top-color: var(--sky);
+}
+.emergency.reply,
+.emergency.reply *,
+.urgent10 {
+  animation: none !important;
+  transition: none !important;
+}
+.content > .kicker {
+  color: var(--sky);
+}
+.content > h1 {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.content > h1:after {
+  display: block;
+  content: "";
+  position: relative;
+  top: 23px;
+  width: 92px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--sky), var(--iris));
+}
+.content > .entry {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: clamp(14px, 2vw, 36px);
+}
+.content > .entry:focus-within,
+.content > .entry:hover {
+  border-color: var(--sky);
+}
+.content > .entry h3 svg {
+  color: var(--accent);
+}
+.content .panel {
+  box-shadow: none;
+  border-color: var(--line);
+  border-radius: 12px;
+}
+.content > .panel:first-of-type,
+.content .inspector {
+  background: linear-gradient(125deg, #36cfff0c, transparent 64%), var(--paper);
+}
+.content .metrics {
+  border-block: 1px solid var(--line);
+  background: linear-gradient(95deg, #36cfff0c, #a78bfa0d);
+}
+.metrics b,
+.metrics strong {
+  font-variant-numeric: tabular-nums;
+}
+.content .charts h2,
+.content .panel h2 {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
+}
+.content .document[open] {
+  border-color: var(--sky);
+}
+.content .document summary:hover {
+  color: var(--accent);
+}
+.content .branch {
+  background:
+    radial-gradient(ellipse at 40% 50%, #36cfff13, transparent 66%),
+    var(--paper);
+}
+.branchrow button:focus-visible,
+.branchrow button[aria-pressed="true"] {
+  box-shadow: 0 0 24px #36cfff20;
+}
+@media (max-width: 640px) {
+  .hero .intro h1 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+  .source10 blockquote {
+    padding: 14px;
+    font-size: 16px;
+  }
+  .hero:before,
+  .hero:after {
+    top: 7%;
+  }
+}
