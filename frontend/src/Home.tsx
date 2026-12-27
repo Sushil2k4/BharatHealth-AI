@@ -75,13 +75,11 @@ export default function Home({
         <button
           className="turn"
           onClick={() =>
-            document
-              .querySelector(".voices")
-              ?.scrollIntoView({
-                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-                  ? "instant"
-                  : "smooth",
-              })
+            document.querySelector(".voices")?.scrollIntoView({
+              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "instant"
+                : "smooth",
+            })
           }
         >
           <ArrowDown size={16} /> Scroll to read
