@@ -34,6 +34,20 @@ def main():
         })""")
         )
         assert not errors, errors
+        # Hold the local renderer request for a slow-load screenshot. Keep
+        # this separate from the unthrottled navigation measurement.
+        capture = browser.new_page(viewport=dict(width=1440, height=900))
+        pending = []
+        capture.route("**/rendering-*.js", lambda route: pending.append(route))
+        capture.goto(URL, wait_until="domcontentloaded")
+        capture.locator(".overture canvas").wait_for()
+        capture.wait_for_timeout(1000)
+        assert pending and capture.locator(".overture").is_visible()
+        capture.screenshot(path="assets/phase10/opening.jpg", quality=86)
+        assert capture.locator(".overture").is_visible()
+        for route in pending:
+            route.continue_()
+        capture.locator(".overture").wait_for(state="detached")
         browser.close()
 
 

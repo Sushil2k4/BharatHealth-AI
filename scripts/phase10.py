@@ -65,8 +65,6 @@ def main():
         )
         p.goto(URL)
         p.locator(".overture").wait_for(state="attached")
-        p.wait_for_timeout(340)
-        shot("opening")
         p.locator(".overture").wait_for(state="detached")
         p.wait_for_timeout(450)
         print(
