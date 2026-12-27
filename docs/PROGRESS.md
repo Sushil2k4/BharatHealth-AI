@@ -1,3 +1,9 @@
+# Phase 10R · The open edition
+
+See [the delivery report](PHASE10R.md) for the seven chapters, assistant, atlas, inspection, research, real route demonstrations, three visual passes and captures. Renderer verified at 34e285a, worker regression at f2d7640, measurement record at 4ab5b69. Use git log for the latest handover commit. Preserve the offline baselines and all earlier reports.
+
+## Previous checkpoints
+
 # Living Spectrum checkpoint
 
 Branch feat/living-spectrum from 0016127. Implementation through 465b477 and gallery through 84f2d7e. Milestones A–G verified on loopback. See [delivery and commands](PHASE10.md), [reference study](CREATIVE_DIRECTION.md), [limitations](ACCESSIBILITY.md) and [measurements](FRONTEND_PERFORMANCE.md). The stable backend, private evidence, research reports and dependency lock are unchanged.

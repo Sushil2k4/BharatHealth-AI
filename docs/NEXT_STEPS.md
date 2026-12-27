@@ -1,3 +1,9 @@
+# After Phase 10R
+
+Resume on feat/phase-10r. See [completed work and verification](PHASE10R.md). Review the new branch before integration, since it contains the earlier unmerged implementation history. Prioritize physical-device and assistive-technology review, human clinical and multilingual validation, and performance on slower devices. Public deployment remains outside this phase.
+
+## Previous checkpoints
+
 # Next steps
 
 Start with the Living Spectrum checkpoint and [reference study](CREATIVE_DIRECTION.md). Preserve Phase 10 at 0016127 and keep the image galleries separate.
