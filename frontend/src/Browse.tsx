@@ -475,11 +475,6 @@ export function Trust() {
             {h}
           </h3>
           <p>{t}</p>
-          {h === "In an emergency" && (
-            <a className="trustCall" href="tel:112">
-              Call 112 in India ↗
-            </a>
-          )}
         </section>
       ))}
     </>

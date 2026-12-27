@@ -262,3 +262,43 @@ main[data-page="5"] .entry p {
     font-size: 17px;
   }
 }
+
+.documents .document summary > span.folioNo {
+  min-width: 0;
+  flex: 0 0 34px;
+  font: 14px var(--mono);
+  color: var(--sub);
+  margin-top: 6px;
+}
+.documents .document summary > span:nth-child(2) {
+  font-size: clamp(24px, 2vw, 31px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.documents .document .preview {
+  font-size: 16px;
+  margin-top: 12px;
+}
+.documents {
+  column-gap: 42px;
+}
+.frontispiece nav button {
+  border-radius: 0;
+}
+main[data-page="5"] .entry h3 {
+  font: 500 clamp(23px, 2.3vw, 35px)/1.16 var(--display);
+  letter-spacing: -0.035em;
+}
+main[data-page="5"] .entry svg {
+  width: 20px;
+}
+@media (max-width: 650px) {
+  .documents .document summary > span.folioNo {
+    flex-basis: 22px;
+  }
+  .documents .document summary > small {
+    width: 100%;
+    margin-left: 34px;
+  }
+}
