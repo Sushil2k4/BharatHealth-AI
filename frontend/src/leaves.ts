@@ -43,12 +43,13 @@ void main(){
  color=vec4(mix(base,trim,max(edge,tip))+.076*(grain-.5)+.065*line,1.);
 }`;
 export function unfold(canvas: HTMLCanvasElement, failed: () => void) {
-  const gl = canvas.getContext("webgl2", {
+  const context = canvas.getContext("webgl2", {
     alpha: true,
     antialias: true,
     depth: false,
   });
-  if (!gl) return;
+  if (!context) return;
+  const gl = context;
   const program = gl.createProgram()!;
   for (const [type, source] of [
     [gl.VERTEX_SHADER, vertex],

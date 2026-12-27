@@ -11,7 +11,7 @@ export default function Overture() {
     const asset = new Image();
     asset.src = "/mark.svg";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const tasks = [
+    const tasks: Promise<unknown>[] = [
       asset.decode(),
       document.fonts.load('400 80px "Newsreader Variable"'),
       document.fonts.load('italic 400 80px "Newsreader Variable"'),
