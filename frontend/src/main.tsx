@@ -718,7 +718,18 @@ function App() {
                       <div className="folioNo">
                         Question　 /　 {String(i + 1).padStart(2, "0")}
                       </div>
-                      <div className="bubble">{q}</div>
+                      <div
+                        className="bubble"
+                        lang={
+                          /[\u0b80-\u0bff]/.test(q)
+                            ? "ta"
+                            : /[\u0900-\u097f]/.test(q)
+                              ? "hi"
+                              : "en"
+                        }
+                      >
+                        {q}
+                      </div>
                       {i === turns.length - 1 && urgent && r !== urgent && (
                         <a
                           className="block font-semibold text-red-700 dark:text-red-300"

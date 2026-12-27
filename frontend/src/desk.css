@@ -129,3 +129,27 @@
     font-size: 16px;
   }
 }
+
+.composer .submit:disabled {
+  background: var(--soft);
+  color: var(--sub);
+}
+.desk h1 em {
+  color: var(--accent);
+}
+.composer .select {
+  border: 0;
+  background: none;
+}
+.desk .prompt:focus-visible {
+  outline-offset: 0;
+}
+.notice a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.thread .bubble:lang(ta),
+.thread .bubble:lang(hi) {
+  letter-spacing: 0;
+  line-height: 1.55;
+}
