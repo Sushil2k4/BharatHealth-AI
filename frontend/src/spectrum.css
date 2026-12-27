@@ -1,0 +1,21 @@
+/* Shared spectrum. Urgent and warning colors stay separate. */
+:root{
+ --base:#f7f6ef;--paper:#fffefa;--ink:#111e34;--sub:#485970;--line:#ccd5db;--soft:#e2f2ee;--accent:#00685c;--focus:#006ab0;
+ --sun:#935116;--sky:#006492;--iris:#6042ad;--mint:#4beac1;
+ --literary:Georgia,"Times New Roman",serif;
+}
+.dark{
+ --base:#080c18;--paper:#10182b;--ink:#f6f5ef;--sub:#b8c7da;--line:#2a364d;--soft:#153541;--accent:var(--mint);--focus:#ffd08b;
+ --sun:#ffbf73;--sky:#61d9ff;--iris:#bba3ff;
+}
+header{background:color-mix(in srgb,var(--base) 92%,transparent);backdrop-filter:blur(18px);border-color:var(--line)}
+.brand10{letter-spacing:-.049em}
+.brand10:hover img{transform:rotate(120deg)}
+.bar10 button{font-weight:550}
+.bar10 button:hover{color:var(--accent)}
+.start,.dark .start{color:#061e26;background:#54edc8;box-shadow:inset 0 1px 1px #ffffff87,0 5px 26px #22e6ad14}
+.start:hover,.dark .start:hover{background:#99f5dc;color:#061e26}
+.opening em,.intro em,.chapter em{font:italic 1.08em/.98 var(--literary);letter-spacing:-.055em;color:var(--accent)}
+.opening h1{font-weight:550;letter-spacing:-.063em}
+.kicker{letter-spacing:.15em}
+.kicker i{background:var(--sun);width:36px;box-shadow:0 0 11px #ffb45488}
