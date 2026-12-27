@@ -112,8 +112,8 @@ export default function Portrait() {
       vec3 c=mix(vec3(.09,.98,.77),vec3(.18,.44,1.),smoothstep(.12,.6,u));
       c=mix(c,vec3(.82,.36,1.),smoothstep(.5,.75,u));
       float glint=pow(max(0.,sin(12.*u-clock*.65+h)),16.);
-      v=c*(.13+.12*position.z+.27*glint)*smoothstep(0.,.24,u)*(1.-smoothstep(.85,1.,u));
-      gl_Position=projectionMatrix*p;gl_PointSize=max(1.,scale*1.34);
+      v=c*(.32+.14*position.z+.46*glint)*smoothstep(0.,.24,u)*(1.-smoothstep(.85,1.,u));
+      gl_Position=projectionMatrix*p;gl_PointSize=max(1.,scale*1.55);
       }`,
         fragmentShader: material.fragmentShader,
       });
