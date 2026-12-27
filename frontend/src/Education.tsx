@@ -1,3 +1,4 @@
+import { Citation } from "./Citation";
 import { label, type Answer } from "./api";
 const headings: Record<string, string[]> = {
   risk_factors: [
@@ -7,7 +8,12 @@ const headings: Record<string, string[]> = {
     "ஆபத்துக் காரணிகள்",
   ],
   recovery: ["Recovery", "ठीक होना", "Recovery", "மீட்பு"],
-  vector_infection: ["How mosquitoes get infected", "मच्छर में संक्रमण", "Machchhar ko infection kaise hota hai", "கொசுவுக்கு எப்படி தொற்று வருகிறது"],
+  vector_infection: [
+    "How mosquitoes get infected",
+    "मच्छर में संक्रमण",
+    "Machchhar ko infection kaise hota hai",
+    "கொசுவுக்கு எப்படி தொற்று வருகிறது",
+  ],
   daily_care: [
     "Daily care",
     "रोज़ की देखभाल",
@@ -57,18 +63,15 @@ export function Education({ r }: { r: Answer }) {
     b ? (
       <>
         <span className="whitespace-pre-line">{b.text}</span>{" "}
-        <a
-          target="_blank"
-          rel="noreferrer"
-          href={r.citations[b.source - 1].chunk.source_url}
-        >
-          [{b.source}]
-        </a>
+        <Citation r={r} n={b.source} />
       </>
     ) : (
       <span aria-label="No comparable section">—</span>
     );
-  const compare = r.trace.intent === "compare" || r.trace.intent === "recap" || r.trace.depth === "table";
+  const compare =
+    r.trace.intent === "compare" ||
+    r.trace.intent === "recap" ||
+    r.trace.depth === "table";
   const topics = Array.from(new Set(blocks.map((b) => b.disease)));
   const sections = Array.from(new Set(blocks.map((b) => b.section)));
   return (
@@ -102,7 +105,7 @@ export function Education({ r }: { r: Answer }) {
                 >
                   <th scope="row">{title(s)}</th>
                   {topics.map((d) => (
-                    <td key={d}>
+                    <td key={d} data-condition={name(d)}>
                       {show(
                         blocks.find((b) => b.section === s && b.disease === d),
                       )}
