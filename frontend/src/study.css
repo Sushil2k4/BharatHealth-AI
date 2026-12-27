@@ -286,3 +286,8 @@
     font-size: 14px;
   }
 }
+
+.routeLine button[data-status="triggered"] {
+  color: #1f1810;
+  background: #ffcd78;
+}

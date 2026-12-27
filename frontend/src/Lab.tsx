@@ -219,7 +219,7 @@ function Graph({ trace: latest }: { trace?: Run }) {
         </div>
         <p className="routeKey">
           {trace?.stages
-            ? "Filled numbers ran. Outlined numbers were skipped. "
+            ? "Filled stages ran or triggered. Outlined stages were skipped. "
             : ""}
           Select a number to inspect the stage.
         </p>
