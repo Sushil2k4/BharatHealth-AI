@@ -1,3 +1,6 @@
+import "./chapters.css";
+import { World, worldKeys } from "./World";
+import SourcePaths from "./SourcePaths";
 import { useState } from "react";
 import {
   ArrowDown,
@@ -84,11 +87,18 @@ export default function Home({
           >
             <ArrowDown size={16} /> Scroll to explore
           </a>
-          <span>Living intelligence</span>
+          <span>01 — 07</span>
         </div>
       </section>
-      <section id="languages" className="chapter">
-        <div className="kicker">01　/　Language</div>
+      <section id="languages" className="chapter voices">
+        <div className="echo" aria-hidden="true">
+          {questions.map(([l, q, lang], i) => (
+            <div key={l} className={language === i ? "heard" : ""} lang={lang}>
+              {q}
+            </div>
+          ))}
+        </div>
+        <div className="kicker">02　/　Language</div>
         <h2>
           One question.
           <br />
@@ -120,14 +130,28 @@ export default function Home({
           <ArrowUpRight />
         </button>
       </section>
-      <section className="chapter split10">
+      <section className="chapter atlas">
+        <div className="kicker">03　/　Evidence</div>
+        <h2>
+          Follow a question <em>to its sources.</em>
+        </h2>
+        <p>
+          Choose a condition to see which documents cover it. Each link opens
+          the original publication.
+        </p>
+        <SourcePaths names={topics} />
+      </section>
+      <section className="chapter split10 boundary">
         <div>
-          <div className="kicker">02　/　Evidence</div>
+          <div className="kicker">04　/　Safety</div>
           <h2>
-            From question
-            <br />
-            to source.
+            What the assistant
+            <br /> <em>can and can’t do.</em>
           </h2>
+          <p>
+            It can explain a topic. It can’t diagnose a condition or prescribe
+            medicine.
+          </p>
           <button className="link" onClick={() => go(2)}>
             <BookOpen size={17} /> Open evidence library
           </button>
@@ -151,25 +175,24 @@ export default function Home({
         </div>
       </section>
       <section className="chapter">
-        <div className="kicker">03　/　Knowledge</div>
+        <div className="kicker">05　/　Knowledge</div>
         <h2>Explore by condition.</h2>
         {topics.map((name, i) => (
           <button
             className="condition10"
             key={name}
-            onClick={() =>
-              go(1, ["dengue", "malaria", "tb", "diabetes", "fever"][i])
-            }
+            onClick={() => go(1, worldKeys[i])}
           >
+            <World index={i} />
             <small>0{i + 1}</small>
             {name}
             <ArrowUpRight />
           </button>
         ))}
       </section>
-      <section className="chapter split10">
+      <section className="chapter split10 studyIntro">
         <div>
-          <div className="kicker">Research notes</div>
+          <div className="kicker">06　/　Research</div>
           <h2>Behind the answers.</h2>
           <button className="link" onClick={() => go(3)}>
             Visit the research lab <ArrowRight />
@@ -181,7 +204,11 @@ export default function Home({
           and language review is pending.
         </p>
       </section>
-      <footer className="chapter">
+      <footer className="chapter closing">
+        <div className="kicker">07　/　Assistant</div>
+        <h2>
+          Ask in <em>your own words.</em>
+        </h2>
         <button className="start" onClick={() => go(0)}>
           Start a conversation <ArrowUpRight />
         </button>
