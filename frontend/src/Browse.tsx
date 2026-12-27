@@ -1,3 +1,4 @@
+import { World, worldKeys } from "./World";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -205,6 +206,9 @@ export function Browse({
               </button>
             );
           })}
+        </div>
+        <div className="atlasArt" key={d}>
+          <World index={worldKeys.indexOf(d)} />
         </div>
         <div className="row">
           <h2>{title}</h2>
