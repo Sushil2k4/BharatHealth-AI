@@ -695,7 +695,6 @@ function App() {
           )}
           <button
             title="Trust & safety"
-            aria-label="Open safety guide"
             className="trust"
             onClick={() => navigate(5)}
           >

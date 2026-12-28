@@ -129,7 +129,7 @@ def main():
         assert p.locator('[data-state="ran"]').count() >= 9
         button("Light mode").click()
         shot("architecture")
-        button("Open safety guide").click()
+        button("Trust & safety").click()
         shot("trust")
         button("About").click()
         shot("about")
