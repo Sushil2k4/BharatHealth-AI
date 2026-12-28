@@ -98,6 +98,10 @@ def layouts(b):
             p.evaluate("document.querySelector('.exhibit').scrollIntoView({block:'center'})")
             if p.evaluate("document.documentElement.scrollWidth>innerWidth"):
                 errors.append(["plate", index, width])
+            if index == 0:
+                assert p.locator(".corpusBars>div>span").evaluate_all(
+                    "counts=>counts.every(n=>n.offsetHeight<1.6*parseFloat(getComputedStyle(n).fontSize))"
+                )
             capture(p, f"plate{index}-{width}")
     go(p, "architecture", ".track")
     for width in [360, 768, 851, 1024, 1440]:
@@ -162,14 +166,20 @@ def opening(b):
         assert not p.locator(".overture").count()
         p.close()
     p = b.new_page()
+    # Keep screenshot I/O from consuming the real 3.2 s fallback before testing Skip.
+    p.clock.install(time=1700000000)
+    p.clock.pause_at(1700000001)
     held = []
     p.route("**/leaves-*.js", lambda route: held.append(route))
     p.goto(BASE, wait_until="domcontentloaded")
     p.wait_for_selector(".overture")
-    p.wait_for_timeout(300)
+    p.clock.run_for(300)
     capture(p, "opening")
-    p.get_by_text("Skip intro", exact=False).first.click()
     assert held
+    assert p.locator(".overture button").evaluate("el=>el===document.activeElement")
+    p.keyboard.press("Enter")
+    assert not p.locator(".overture").count()
+    p.clock.resume()
     for request in held:
         request.continue_()
     p.get_by_label("Start a conversation", exact=True).click()
