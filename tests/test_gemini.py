@@ -27,6 +27,7 @@ def client(monkeypatch):
         "id",
         "unsupported",
         "429",
+        "503",
         "403",
         "network",
         "timeout",
@@ -66,7 +67,7 @@ def test_gemini(client, kind, monkeypatch):
         generate.return_value.text = '{"language":"ta",' + json.dumps(response)[1:]
     if kind == "network":
         generate.side_effect = ConnectionError()
-    if kind in ("429", "403"):
+    if kind in ("429", "403", "503"):
         exc = RuntimeError("untrusted message")
         exc.code = int(kind)
         generate.side_effect = exc
@@ -76,6 +77,10 @@ def test_gemini(client, kind, monkeypatch):
     assert generate.call_count == 1
     if kind == "valid":
         assert result.trace["tokens"]["total_token_count"] == 15
+    if kind == "503":
+        assert result.trace["provider_status"] == 503
+        assert result.trace["provider_error"] == "unavailable"
+        assert "untrusted message" not in str(result)
     if kind == "403":
         assert result.trace["provider_error"] == "credentials"
     assert client.call_args.kwargs["http_options"].retry_options.attempts == 1
