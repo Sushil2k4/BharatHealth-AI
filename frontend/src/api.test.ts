@@ -128,3 +128,27 @@ test("full export and bounded metadata remain independent", () => {
     unresolved([...later, { q: "test", r: { ...r, reason: "CORRECTION" } }]),
   ).toBeUndefined();
 });
+
+test("comparison projection retains evidence order across a focus and stops at topic change", () => {
+  const answer = (intent: string, topics: string[], context_used = false) => ({
+    q: "private",
+    r: {
+      action: "answer",
+      trace: { intent, context_used },
+      language: "en",
+      citations: topics.map((d) => ({
+        id: d + "_id",
+        chunk: { disease: d, section: "overview" },
+      })),
+    } as Answer,
+  });
+  const turns = [
+    answer("compare", ["malaria", "dengue"]),
+    answer("viral", ["dengue"], true),
+  ];
+  expect(memory(turns)?.comparison).toEqual(["malaria_id", "dengue_id"]);
+  expect(JSON.stringify(memory(turns))).not.toContain("private");
+  expect(
+    memory([...turns, answer("education", ["tb"])])?.comparison,
+  ).toBeUndefined();
+});

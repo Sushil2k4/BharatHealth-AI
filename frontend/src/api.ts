@@ -98,6 +98,7 @@ export function unresolved(turns: Turn[]) {
 
 type Context = {
   ids?: string[];
+  comparison?: string[];
   anchors?: string[];
   older?: Disease;
   language: Lang;
@@ -112,6 +113,7 @@ export function memory(turns: Turn[]): Context | undefined {
     .find(
       ({ r }) =>
         ![
+          "ANSWER_SOURCES",
           "THANKS",
           "FEEDBACK",
           "REFERENCE",
@@ -141,7 +143,19 @@ export function memory(turns: Turn[]): Context | undefined {
         discussed.set(d, c.id);
     }
   }
+  // Keep the ordered comparison through a focused answer. An explicit new topic ends it.
+  let comparison: string[] | undefined;
+  for (const { r } of recent) {
+    if (!r) break;
+    if (r.action !== "answer" || r.reason === "ANSWER_SOURCES") continue;
+    if (r.trace.intent === "compare") {
+      comparison = r.citations.map((c) => c.id);
+      break;
+    }
+    if (!r.trace.context_used || r.trace.intent === "recap") break;
+  }
   return {
+    ...(comparison ? { comparison } : {}),
     ids: last.citations.map((c) => c.id),
     language: last.language,
     duration: last.trace.duration,
@@ -186,6 +200,7 @@ export function downloadTranscript(turns: Turn[]) {
 export function topic(turns: Turn[]) {
   const last = turns.at(-1)?.r;
   return last?.action === "answer" &&
+    last.reason !== "ANSWER_SOURCES" &&
     !["compare", "recap"].includes(last.trace?.intent ?? "")
     ? last.citations[0]?.chunk.disease
     : undefined;
