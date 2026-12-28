@@ -7,7 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8000/"
-OUT = Path(".local/edition")
+OUT = Path(".local/r2after")
 OUT.mkdir(parents=True, exist_ok=True)
 errors = []
 metrics = {}
@@ -77,6 +77,7 @@ def layouts(b):
         p.locator(".frontispiece nav button").first.click()
         assert p.evaluate("document.activeElement.id") == "chapter-0"
         p.evaluate("window.scrollTo(0,0)")
+        capture(p, "volume-" + v)
         if v == "diabetes":
             capture(p, "detail")
         p.get_by_label("Summary language").select_option("ta")
@@ -90,6 +91,31 @@ def layouts(b):
         p.locator(".studyLead button").nth(i).click()
         assert r in p.locator(".studyLead").inner_text()
     assert p.locator(".dataAlternative").count() == 4
+    for width in [1440, 360]:
+        p.set_viewport_size(dict(width=width, height=870))
+        for index in range(6):
+            p.locator(".plateSelector button").nth(index).click()
+            p.evaluate("document.querySelector('.exhibit').scrollIntoView({block:'center'})")
+            if p.evaluate("document.documentElement.scrollWidth>innerWidth"):
+                errors.append(["plate", index, width])
+            capture(p, f"plate{index}-{width}")
+    go(p, "architecture", ".track")
+    for width in [360, 768, 851, 1024, 1440]:
+        p.set_viewport_size(dict(width=width, height=866))
+        p.wait_for_timeout(250)
+        p.evaluate("document.querySelector('.track').scrollIntoView({block:'center'})")
+        capture(p, "plot" + str(width))
+        overlap = p.locator(
+            ".track button"
+        ).evaluate_all("""items=>{
+          const a=items.map(n=>n.getBoundingClientRect());
+          return a.flatMap((r,i)=>a.map((s,j)=>i<j&&r.left<s.right&&s.left<r.right&&r.top<s.bottom&&s.top<r.bottom?[i,j]:null).filter(Boolean))}""")
+        if overlap:
+            errors.append(["overlap", width, overlap])
+    go(p, "not-a-page", ".lostEdition")
+    assert "not-a-page" not in p.locator(".lostEdition").inner_text()
+    p.locator(".lostEdition .press").click()
+    p.locator(".shelf").wait_for()
     p.close()
 
 
@@ -178,17 +204,29 @@ def live(b):
         p.locator(".proof mark").first.inner_text()
         == r["citations"][r["blocks"][0]["source"] - 1 if r.get("blocks") else 0]["chunk"]["text"]
     )
+    for i, record in enumerate(r["citations"]):
+        p.locator(".sourcePicker button").nth(i).click()
+        assert p.locator(".proof mark").inner_text() == record["chunk"]["text"]
+    p.locator(".sourcePicker button").first.click()
     p.locator(".proof .rule").click()
     p.wait_for_selector(".proof .explanation")
     go(p, "architecture", ".routeMap")
-    for i in range(3):
+    for i in range(5):
         with p.expect_response("**/api/chat") as event:
             p.locator(".examples button").nth(i).click()
         resp = event.value.json()
         assert not event.value.request.post_data_json["external"]
         print("Trace", resp["action"], flush=True)
-        assert resp["action"] == ["answer", "refuse", "escalate"][i]
+        assert resp["action"] == ["answer", "refuse", "escalate", "clarify", "abstain"][i]
         p.wait_for_selector(".routeLine [data-status=ran]")
+        states = resp["trace"]["stages"]
+        assert (
+            p.locator(".track path.actual").count()
+            == sum(v != "skipped" for v in states.values()) - 1
+        )
+        if i == 0:
+            p.evaluate("document.querySelector('.track').scrollIntoView({block:'center'})")
+            capture(p, "illuminated")
         assert p.locator(".routeLine [data-status=skipped]").count() >= 1
     go(p, "assistant", "textarea")
     for i, q in enumerate(
