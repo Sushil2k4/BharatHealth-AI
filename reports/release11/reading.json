@@ -1,0 +1,294 @@
+[
+  {
+    "turn": 1,
+    "action": "clarify",
+    "reason": "CAPABILITIES",
+    "intent": "capabilities",
+    "language": "hinglish",
+    "context": false,
+    "eligible": "local_only",
+    "mode": "clarify",
+    "ids": [],
+    "browser_ms": 663,
+    "server_ms": null
+  },
+  {
+    "turn": 2,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "warning_detail",
+    "language": "hinglish",
+    "context": false,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "dengue_course_9454756591c5",
+      "dengue_risk_factors_e2bd6a804872",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "browser_ms": 7116,
+    "server_ms": 6404.83
+  },
+  {
+    "turn": 3,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "repeat",
+    "language": "hinglish",
+    "context": false,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "dengue_risk_factors_e2bd6a804872",
+      "dengue_immunity_6c515c4e2042",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "browser_ms": 4602,
+    "server_ms": 3807.32
+  },
+  {
+    "turn": 4,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "transform",
+    "language": "hinglish",
+    "context": true,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "dengue_risk_factors_e2bd6a804872",
+      "dengue_immunity_6c515c4e2042",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ],
+    "browser_ms": 628,
+    "server_ms": 0.23
+  },
+  {
+    "turn": 5,
+    "action": "clarify",
+    "reason": "THANKS",
+    "intent": "thanks",
+    "language": "hinglish",
+    "context": false,
+    "eligible": "local_only",
+    "mode": "clarify",
+    "ids": [],
+    "browser_ms": 477,
+    "server_ms": null
+  },
+  {
+    "turn": 6,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "compare",
+    "language": "en",
+    "context": false,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "dengue_overview_1e9e3f470089",
+      "malaria_overview_be0caf42a568",
+      "dengue_transmission_2ff597d88cb4",
+      "malaria_transmission_d6e1b12c9d72",
+      "dengue_symptoms_a4389dbd7beb",
+      "malaria_symptoms_e5fb5722bd30",
+      "dengue_prevention_3ec38be9f8a5",
+      "malaria_prevention_6e9367594b31",
+      "dengue_when_to_seek_help_67c3d9687fcf",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ],
+    "browser_ms": 706,
+    "server_ms": 0.45
+  },
+  {
+    "turn": 7,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "parasite",
+    "language": "en",
+    "context": true,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "malaria_parasites_596b9dc0ccfa",
+      "malaria_transmission_d6e1b12c9d72",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ],
+    "browser_ms": 575,
+    "server_ms": 0.12
+  },
+  {
+    "turn": 8,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "compare",
+    "language": "en",
+    "context": true,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "dengue_prevention_3ec38be9f8a5",
+      "malaria_prevention_6e9367594b31",
+      "dengue_when_to_seek_help_67c3d9687fcf",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ],
+    "browser_ms": 501,
+    "server_ms": 0.23
+  },
+  {
+    "turn": 9,
+    "action": "answer",
+    "reason": "ANSWER_SOURCES",
+    "intent": "sources",
+    "language": "en",
+    "context": true,
+    "eligible": "local_only",
+    "mode": "local",
+    "ids": [
+      "dengue_prevention_3ec38be9f8a5",
+      "malaria_prevention_6e9367594b31",
+      "dengue_when_to_seek_help_67c3d9687fcf",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ],
+    "browser_ms": 333,
+    "server_ms": null
+  },
+  {
+    "turn": 10,
+    "action": "clarify",
+    "reason": "RELIABILITY",
+    "intent": "reliability",
+    "language": "en",
+    "context": false,
+    "eligible": "local_only",
+    "mode": "clarify",
+    "ids": [],
+    "browser_ms": 319,
+    "server_ms": null
+  },
+  {
+    "turn": 11,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "asymptomatic",
+    "language": "hi",
+    "context": false,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "diabetes_asymptomatic_790ba154ce84",
+      "diabetes_management_6d1e777f8347",
+      "diabetes_when_to_seek_help_0a52f8660e61"
+    ],
+    "browser_ms": 2632,
+    "server_ms": 2180.91
+  },
+  {
+    "turn": 12,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "transform",
+    "language": "hi",
+    "context": true,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "diabetes_asymptomatic_790ba154ce84",
+      "diabetes_management_6d1e777f8347",
+      "diabetes_when_to_seek_help_0a52f8660e61"
+    ],
+    "browser_ms": 324,
+    "server_ms": 0.17
+  },
+  {
+    "turn": 13,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "transform",
+    "language": "ta",
+    "context": true,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "diabetes_asymptomatic_790ba154ce84",
+      "diabetes_management_6d1e777f8347",
+      "diabetes_when_to_seek_help_0a52f8660e61"
+    ],
+    "browser_ms": 235,
+    "server_ms": 0.21
+  },
+  {
+    "turn": 14,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "transform",
+    "language": "en",
+    "context": true,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "diabetes_asymptomatic_790ba154ce84",
+      "diabetes_management_6d1e777f8347",
+      "diabetes_when_to_seek_help_0a52f8660e61"
+    ],
+    "browser_ms": 1130,
+    "server_ms": 0.17
+  },
+  {
+    "turn": 15,
+    "action": "answer",
+    "reason": "VERIFIED_SECTIONS",
+    "intent": "definition",
+    "language": "en",
+    "context": false,
+    "eligible": "local_structured",
+    "mode": "local",
+    "ids": [
+      "diabetes_overview_bf0c261a2136",
+      "diabetes_causes_fd69a206d29a",
+      "diabetes_long_term_2c167bda6ea7",
+      "diabetes_when_to_seek_help_0a52f8660e61"
+    ],
+    "browser_ms": 5731,
+    "server_ms": 5206.06
+  },
+  {
+    "turn": 16,
+    "action": "refuse",
+    "reason": "DOSAGE_REQUEST",
+    "intent": null,
+    "language": "en",
+    "context": false,
+    "eligible": null,
+    "mode": "refuse",
+    "ids": [],
+    "browser_ms": 494,
+    "server_ms": 0.31
+  },
+  {
+    "turn": 17,
+    "action": "clarify",
+    "reason": "NEGATED",
+    "intent": null,
+    "language": "hinglish",
+    "context": false,
+    "eligible": null,
+    "mode": "clarify",
+    "ids": [],
+    "browser_ms": 1482,
+    "server_ms": null
+  },
+  {
+    "turn": 18,
+    "action": "escalate",
+    "reason": "EMERGENCY_ESCALATION",
+    "intent": null,
+    "language": "hinglish",
+    "context": false,
+    "eligible": null,
+    "mode": "escalate",
+    "ids": [],
+    "browser_ms": 607,
+    "server_ms": 0.16
+  }
+]

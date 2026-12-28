@@ -13,3 +13,11 @@ Manrope, DM Sans and Noto Sans Tamil and Devanagari are locally bundled via Font
 ## Living Spectrum
 
 World.tsx, the interwoven leaf paths, the shader for the three-dimensional strand field and the source and stage diagrams are original code. The five topic landscapes are abstract decorative art. No medical imagery, recording frames or audio are included. Georgia and Times New Roman are optional system fonts and are not redistributed. The dependency lock is unchanged. Only screenshots from the local app belong in assets/spectrum. Keep passage screenshots and the screen recording private.
+
+## Phase 11 inventory
+
+Direct installed packages report OFL 1.1 for DM Sans, Newsreader, Noto Sans Tamil and Devanagari, ISC for Lucide React, MIT for React, React DOM, react-is, Radix Dialog and Recharts. Preserve distribution notices. Historical assets above describe their respective editions. No new reference video or external model bundled.
+
+The loaded collections have 61 unique passage IDs across 16 source IDs. All have titles, sections, text and publisher URLs. WHO accounts for 54, CDC four and Indian government publishers three. Dates present on 56 passages. Preserve missing dates and original release manifests. No new translations, source downloads or index rebuild. URL metadata checks cannot guarantee ongoing link availability.
+
+[E5](https://huggingface.co/intfloat/multilingual-e5-large) lists MIT. Keep gated IndicTrans2 artifacts, private review data, snapshots and excerpts local. Confirm each publisher's rights including [WHO permissions](https://www.who.int/about/policies/publishing/copyright) and translations separately. No blanket reuse grant for the repository, datasets or container.

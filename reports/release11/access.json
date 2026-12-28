@@ -1,0 +1,18 @@
+{
+  "msedge": {
+    "version": "159.0.4402.78",
+    "opening": [],
+    "Light": [],
+    "LightDesktop": [],
+    "Dark": [],
+    "DarkDesktop": [],
+    "drawer": [],
+    "source": []
+  },
+  "chrome": {
+    "version": "159.0.8154.113"
+  },
+  "chromium": {
+    "version": "161.0.8219.4"
+  }
+}
