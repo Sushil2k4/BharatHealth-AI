@@ -189,7 +189,7 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
         </small>
       </div>
       <AnswerBody r={r} />
-      {!!sources.length && (
+      {!!sources.length && r.reason !== "ANSWER_SOURCES" && (
         <div
           className="references"
           role="group"

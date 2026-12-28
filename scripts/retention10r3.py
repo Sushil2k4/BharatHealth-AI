@@ -41,6 +41,9 @@ with sync_playwright() as w:
             p.locator("article").last.evaluate("a=>a.scrollIntoView()")
             p.wait_for_timeout(180)
             snap("read" + str(n))
+        if n == 9:
+            assert p.locator("article").last.locator(".bibliography li").count() == 2
+            assert p.locator("article").last.locator(".cite10").count() == 4
         if n == 99:
             p.set_viewport_size(dict(width=390, height=844))
             p.locator(".readingIndex button").first.click()
@@ -48,10 +51,21 @@ with sync_playwright() as w:
             p.wait_for_timeout(250)
             assert p.locator("article").nth(7).evaluate("a=>a===document.activeElement")
             snap("mobile")
+
+            # Sample actual computed text and background colors in each theme.
+            def palette():
+                return p.evaluate("""() => {
+                const b=document.querySelector('.bubble'), nav=document.querySelector('.readingIndex')
+                const css=getComputedStyle(nav)
+                return [getComputedStyle(b).color,css.backgroundColor,getComputedStyle(nav.querySelector('button')).color]
+                }""")
+
+            print("Light", palette())
             p.get_by_label("Dark mode").first.click()
             p.locator(".readingIndex button").first.click()
             p.wait_for_timeout(350)
             snap("index")
+            print("Dark", palette())
             p.keyboard.press("Escape")
             ref = p.locator("article").nth(7).locator(".references button").nth(1)
             ref.click()

@@ -222,7 +222,12 @@ export const modes: Record<string, string> = {
 };
 
 export function followUp(r: Answer) {
-  if (r.action !== "answer" || r.trace.intent === "compare") return;
+  if (
+    r.action !== "answer" ||
+    r.trace.intent === "compare" ||
+    r.reason === "ANSWER_SOURCES"
+  )
+    return;
   const disease = r.citations[0]?.chunk.disease;
   if (!disease || disease === "general" || disease === "fever") return;
   const covered = new Set(r.citations.map(({ chunk }) => chunk.section));
