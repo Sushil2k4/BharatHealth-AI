@@ -44,7 +44,7 @@ export function unfold(
   function fit() {
     const d = Math.min(
       devicePixelRatio,
-      1.5,
+      area.clientWidth < 680 ? 1.22 : 1.5,
       1920 / area.clientWidth,
       1280 / area.clientHeight,
     );
@@ -55,7 +55,7 @@ export function unfold(
   }
   function draw(now: number) {
     const delta = Math.min(64, now - previous);
-    if (delta >= 32) {
+    if (delta >= (area.clientWidth < 680 ? 40 : 32)) {
       time += delta;
       previous = now;
       x += (tx - x) * 0.12;
