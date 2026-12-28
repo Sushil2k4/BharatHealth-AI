@@ -12,6 +12,13 @@ def run():
     cases = json.loads(Path(".local/r3/after/trace.json").read_text())
     url = "http://127.0.0.1:8000/"
     samples = {}
+    # Optional matched replay from a production dist directory. Intercept only
+    # exact asset URLs, leaving the same loopback API for non-chat metadata.
+    assets = {}
+    if len(sys.argv) > 2:
+        root = Path(sys.argv[2])
+        assets = {url + f.relative_to(root).as_posix(): f for f in root.rglob("*") if f.is_file()}
+        assets[url] = assets[url + "index.html"]
 
     def record(k, t):
         p.evaluate(
@@ -30,6 +37,11 @@ def run():
                 count.append(n)
                 route.fulfill(json=cases[5 if n == 1 else 4][2])
 
+            if assets:
+                p.route(
+                    lambda address: address in assets,
+                    lambda r: r.fulfill(path=assets[r.request.url]),
+                )
             p.route("**/api/chat", replay)
             t = time.perf_counter()
             p.goto(url)
@@ -71,6 +83,10 @@ def run():
             t = time.perf_counter()
             p.evaluate("scrollTo(0,0)")
             record("scroll", t)
+            t = time.perf_counter()
+            p.evaluate("location.hash='home'")
+            p.wait_for_selector(".cover")
+            record("warm_home", t)
             p.close()
             print(i, flush=True)
             Path(".local/ui11-" + sys.argv[1] + ".json").write_text(
