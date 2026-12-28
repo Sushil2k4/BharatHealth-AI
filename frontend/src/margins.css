@@ -1,0 +1,215 @@
+main[data-page="6"] .content > h1 {
+  font-size: clamp(48px, 7.1vw, 120px);
+  line-height: 1.02;
+}
+.colophon {
+  margin: 42px 0 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7vw;
+}
+.colophon .scriptsArt {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+  flex-direction: column;
+  background: #15362b;
+  margin: 0;
+  min-height: clamp(440px, 41vw, 660px);
+  padding: 36px;
+  color: #fff6df;
+}
+.colophon .scriptsArt .print {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  height: 100%;
+  width: 100%;
+  background-size: 500% auto;
+}
+.colophon .scriptsArt:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0e251e77, #0d2116b3);
+  z-index: -1;
+}
+.colophon .scriptsArt span:not(.print) {
+  font: 400 clamp(45px, 6.3vw, 100px)/1.18 var(--display);
+  text-shadow: 0 3px 32px #17160e;
+}
+.colophon .scriptsArt span[lang="hi"] {
+  color: #ffe5a1;
+}
+.letter h2,
+.aboutNotes h2,
+.lostEdition h1 {
+  font: 400 clamp(42px, 4.5vw, 79px)/1.01 var(--display);
+  letter-spacing: -0.048em;
+  margin: 20px 0;
+}
+.letter h2 em,
+.lostEdition h1 em {
+  color: var(--accent);
+}
+.letter p:not(.folioNo),
+.lostEdition p:not(.folioNo) {
+  font-size: 19px;
+  line-height: 1.65;
+  max-width: 42ch;
+}
+.aboutNotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4vw;
+  margin: 44px 0 70px;
+}
+.aboutNotes h2 {
+  font-size: clamp(31px, 3.3vw, 60px);
+}
+.aboutNotes > div {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.aboutNotes .rule {
+  margin-top: auto;
+}
+main[data-page="6"] .content > .entry {
+  padding: 38px;
+  background: var(--soft);
+  border-top: 4px double var(--line);
+}
+main[data-page="5"] .content {
+  counter-reset: note;
+}
+main[data-page="5"] .content .entry {
+  counter-increment: note;
+  grid-template-columns: 0.18fr 1fr 2.2fr;
+  gap: 3vw;
+}
+main[data-page="5"] .content .entry:before {
+  content: counter(note, decimal-leading-zero);
+  font: italic 400 38px/1 var(--display);
+  color: var(--accent);
+}
+main[data-page="5"] .entry svg {
+  display: none;
+}
+main[data-page="5"] .content > p:first-of-type {
+  background: var(--soft);
+  padding: 18px 24px;
+  max-width: none;
+  border-left: 4px solid var(--accent);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+main[data-page="5"] .urgentLink {
+  flex: none;
+}
+main[data-page="2"] .content > .search {
+  margin-top: 30px;
+}
+main[data-page="2"] .documents {
+  display: block;
+}
+.documents .document summary {
+  gap: 24px;
+  align-items: start;
+}
+.documents .document summary > span:nth-child(2) {
+  font-size: clamp(24px, 2.55vw, 44px);
+  line-height: 1.15;
+}
+.documents .document .preview {
+  max-width: 78ch;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.documents .document summary > small {
+  font: 13px/1.5 var(--mono);
+  max-width: 160px;
+}
+.documents .document[open] {
+  border-color: var(--accent);
+}
+.documents .detail {
+  padding: 20px clamp(16px, 4vw, 60px);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.manifestState {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+}
+.lostEdition {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 1fr;
+  gap: 6vw;
+  width: min(88%, 1160px);
+  margin: 8vh auto;
+}
+.lostEdition h1 {
+  font-size: clamp(58px, 8vw, 106px);
+}
+.lostEdition .rule {
+  margin-left: 18px;
+}
+.lostEdition .urgentLink {
+  margin-top: 22px;
+}
+.lostEdition .print {
+  max-height: 60vh;
+}
+@media (max-width: 790px) {
+  .colophon,
+  .aboutNotes,
+  .lostEdition {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-block: 28px;
+  }
+  .colophon .scriptsArt {
+    min-height: 340px;
+  }
+  main[data-page="5"] .content .entry {
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+  }
+  main[data-page="5"] .content .entry:before {
+    font-size: 26px;
+  }
+  main[data-page="5"] .content .entry p {
+    grid-column: 2;
+    font-size: 16px;
+  }
+  main[data-page="5"] .content > p:first-of-type {
+    display: block;
+  }
+  .lostEdition .rule {
+    margin-left: 0;
+    display: block;
+  }
+  .lostEdition .print {
+    aspect-ratio: 1.75;
+    background-size: 500% auto;
+  }
+  .documents .document summary {
+    gap: 12px;
+  }
+  .documents .document summary > small {
+    max-width: none;
+  }
+}

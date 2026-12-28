@@ -508,31 +508,68 @@ export function Trust() {
     </>
   );
 }
-export function About() {
+export function About({ go }: { go: (i: number) => void }) {
   return (
     <>
-      <p>
-        BharatHealth AI helps people explore official health information across
-        languages.
-      </p>
-      <section className="panel aboutStory">
+      <section className="colophon">
         <div className="scriptsArt" aria-hidden="true">
+          <Print index={1} />
           <span>Health</span>
           <span lang="hi">स्वास्थ्य</span>
           <span lang="ta">நலம்</span>
         </div>
-        <h2>Why multilingual retrieval?</h2>
-        <p>
-          A question in everyday Hindi or Tamil may need an answer from an
-          English source. We search across languages, check for warning signs
-          locally and link each supported answer to its evidence.
-        </p>
-        <h3>Open research</h3>
-        <p>
-          The code, synthetic benchmark and experiment results are public. The
-          collection covers five topics. Localized summaries await independent
-          review and cannot establish a diagnosis.
-        </p>
+        <div className="letter">
+          <p className="folioNo">01　 /　 Why language matters</p>
+          <h2>
+            The source may be in English. <em>The question can be in Tamil.</em>
+          </h2>
+          <p>
+            BharatHealth AI helps readers explore five health topics in English,
+            Hindi, Hinglish and Tamil. A question in everyday language can lead
+            back to an official publication.
+          </p>
+          <button className="rule" onClick={() => go(0)}>
+            Ask a question ↗
+          </button>
+        </div>
+      </section>
+      <section className="aboutNotes">
+        <div>
+          <p className="folioNo">02　 /　 Evidence</p>
+          <h2>Read the passage.</h2>
+          <p>
+            Open a numbered citation to compare an explanation with its English
+            source. The project’s local summaries still need independent
+            language and clinical review.
+          </p>
+          <button className="rule" onClick={() => go(2)}>
+            Source index ↗
+          </button>
+        </div>
+        <div>
+          <p className="folioNo">03　 /　 Research</p>
+          <h2>Study the misses.</h2>
+          <p>
+            Experiments compare direct search, translation and different ways of
+            dividing documents. The public evaluation includes questions the
+            system missed.
+          </p>
+          <button className="rule" onClick={() => go(3)}>
+            Explore the studies ↗
+          </button>
+        </div>
+        <div>
+          <p className="folioNo">04　 /　 Responsibility</p>
+          <h2>Know the limits.</h2>
+          <p>
+            This is an educational research tool. It cannot diagnose or
+            prescribe. Conversations stay in this tab until reset or reload.
+            Keep personal identifiers out of your questions.
+          </p>
+          <button className="rule" onClick={() => go(5)}>
+            Privacy and safety ↗
+          </button>
+        </div>
       </section>
       <div className="entry">
         <h2>Research team</h2>

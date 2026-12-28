@@ -62,6 +62,7 @@ import "./sequence.css";
 import "./volumes.css";
 import "./choreography.css";
 import "./reading-room.css";
+import "./margins.css";
 import { Print } from "./Atlas";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
@@ -221,8 +222,9 @@ function Reply({ r }: { r: Answer }) {
   );
 }
 
-import { paths, current } from "./navigation";
-const firstVisit = current().index === 7 && !history.state?.visited;
+import { paths, current, missing } from "./navigation";
+const firstVisit =
+  current().index === 7 && !missing(location.hash) && !history.state?.visited;
 history.replaceState({ visited: true }, "");
 function PendingResponse() {
   const [loadingModel, setLoadingModel] = useState(false);
@@ -582,8 +584,11 @@ function App() {
               }}
             >
               {exported ? <Check /> : <Download />}
-              <span className="sr-only" role="status">
-                {exported ? "Download requested" : ""}
+              <span
+                className={exported ? "exportNote" : "sr-only"}
+                role="status"
+              >
+                {exported ? "Download requested · Keep your file private" : ""}
               </span>
             </button>
           )}
@@ -636,7 +641,30 @@ function App() {
             !urgent && page !== 0 && page !== 7 ? "pageTurn" : undefined
           }
         >
-          {page === 7 ? (
+          {missing(location.hash) ? (
+            <section className="lostEdition">
+              <div>
+                <p className="folioNo">404　/　 Page unavailable</p>
+                <h1>
+                  This page is <em>missing.</em>
+                </h1>
+                <p>
+                  Open a volume in the health atlas or return to your
+                  conversation.
+                </p>
+                <button className="press" onClick={() => navigate(1)}>
+                  Browse the atlas <ArrowRight />
+                </button>
+                <button className="rule" onClick={() => navigate(0)}>
+                  Health assistant ↗
+                </button>
+                <a href="tel:112" className="urgentLink">
+                  Emergency in India · Call 112
+                </a>
+              </div>
+              <Print index={1} />
+            </section>
+          ) : page === 7 ? (
             <Home go={navigate} ask={fill} />
           ) : page === 0 ? (
             <>
@@ -795,7 +823,7 @@ function App() {
                       Privacy &amp; <em>limits.</em>
                     </>,
                     <>
-                      Why <em>BharatHealth AI?</em>
+                      A question in <em>your words.</em>
                     </>,
                   ][page]
                 }
@@ -837,7 +865,7 @@ function App() {
                   )}
                 </>
               ) : page === 6 ? (
-                <About />
+                <About go={navigate} />
               ) : (
                 <Suspense fallback={<p>Loading research…</p>}>
                   <Lab graph={page === 4} trace={turns.at(-1)?.r?.trace} />
