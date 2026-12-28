@@ -143,7 +143,7 @@ with sync_playwright() as pw:
         navigation=True,
         storage_empty=True,
     )
-    Path("reports/retention10r2-22.json" if compact else "reports/retention10r2-100.json").write_text(
-        json.dumps(report, indent=2) + "\n"
-    )
+    Path(
+        "reports/retention10r2-22.json" if compact else "reports/retention10r2-100.json"
+    ).write_text(json.dumps(report, indent=2) + "\n")
     b.close()
