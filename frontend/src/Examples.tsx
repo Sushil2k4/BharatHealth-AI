@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api, label, type Answer } from "./api";
+import { api, label, type Library, type Answer } from "./api";
 import { AnswerBody } from "./Education";
 import { Citation } from "./Citation";
 
@@ -41,7 +41,40 @@ export function useExample() {
 export function Examination() {
   const { result: r, pending, error, run } = useExample();
   const [answer, show] = useState(false);
-  const index = r?.blocks?.[0]?.source ?? 1;
+  const [selected, choose] = useState(0);
+  const index = selected + 1;
+  const [documents, catalog] = useState<Library["sources"]>();
+  const desk = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    const view = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        view.disconnect();
+        api<Library>("library", { signal: controller.signal })
+          .then((data) => {
+            const ids = new Set(
+              data.passages
+                .filter(({ chunk }) => chunk.disease === "dengue")
+                .map(({ chunk }) => chunk.source_id),
+            );
+            catalog(
+              Object.fromEntries(
+                Object.entries(data.sources).filter(([id]) => ids.has(id)),
+              ),
+            );
+          })
+          .catch(() => {});
+      },
+      { rootMargin: "250px" },
+    );
+    view.observe(desk.current!);
+    return () => {
+      view.disconnect();
+      controller.abort();
+    };
+  }, []);
+
   const source =
     r?.action === "answer" &&
     (!r.warning || r.citations.length > 1) &&
@@ -49,8 +82,12 @@ export function Examination() {
       ? r.citations[index - 1]?.chunk
       : undefined;
   return (
-    <section className="examination">
-      <div>
+    <section
+      className="examination"
+      ref={desk}
+      data-step={answer ? 3 : r ? 2 : 1}
+    >
+      <div className="caseDesk">
         <p className="folioNo">03　 /　 The evidence desk</p>
         <h2>
           Follow the
@@ -66,6 +103,7 @@ export function Examination() {
           disabled={pending}
           onClick={() => {
             show(false);
+            choose(0);
             run(samples[0]);
           }}
         >
@@ -76,44 +114,91 @@ export function Examination() {
               : "Find the evidence ↗"}
         </button>
         <p className="caption">Live example · Local sources only</p>
-      </div>
-      <div className="proof" aria-live="polite">
-        <div className="folioNo">01　 /　 Question</div>
-        <h3>{samples[0]}</h3>
-        {r && source ? (
-          <div className="reveal">
+        {source && r ? (
+          <div className="sourcePicker">
             <div className="folioNo">
-              02　 /　 {source.organization} <Citation r={r} n={index} />
+              Cited passages　 /　 {r.citations.length}
             </div>
-            <p>
-              {source.source_title} · {label(source.section)}
-            </p>
-            <blockquote>
-              <mark>{source.text}</mark>
-            </blockquote>
-            {answer ? (
-              <div className="reveal">
-                <div className="folioNo">03　 /　 Explanation</div>
-                <div className="explanation">
-                  <AnswerBody r={r} />
-                </div>
-              </div>
-            ) : (
-              <button className="rule" onClick={() => show(true)}>
-                Read the explanation ↓
+            {r.citations.map(({ chunk, id }, i) => (
+              <button
+                key={id}
+                aria-pressed={i === selected}
+                onClick={() => choose(i)}
+              >
+                <span>[{i + 1}]</span> {chunk.organization} ·{" "}
+                {label(chunk.section)}
+                <span>↗</span>
               </button>
-            )}
+            ))}
           </div>
-        ) : (
-          <p>
-            {error ||
-              (r
-                ? "This example returned no inspectable passage. Try again later."
-                : pending
-                  ? "Checking the local collection…"
-                  : "Run the example to open the source document here.")}
-          </p>
-        )}
+        ) : null}
+      </div>
+      <div className="dossier">
+        <div className="proof" aria-live="polite">
+          <div className="folioNo">01　 /　 Question</div>
+          <h3>{samples[0]}</h3>
+          {r && source ? (
+            <div key={source.source_id + source.section} className="reveal">
+              <div className="folioNo">
+                02　 /　 {source.organization} <Citation r={r} n={index} />
+              </div>
+              <p>
+                {source.source_title} · {label(source.section)}
+              </p>
+              <blockquote lang="en">
+                <mark>{source.text}</mark>
+              </blockquote>
+              {answer ? (
+                <div className="reveal">
+                  <div className="folioNo">03　 /　 Explanation</div>
+                  <div className="explanation">
+                    <AnswerBody r={r} />
+                  </div>
+                </div>
+              ) : (
+                <button className="rule" onClick={() => show(true)}>
+                  Read the explanation ↓
+                </button>
+              )}
+            </div>
+          ) : (
+            <div>
+              {pending ? (
+                <p role="status">Checking the local collection…</p>
+              ) : error || r ? (
+                <p role="status">
+                  {error ||
+                    "This example returned no inspectable passage. Try again later."}
+                </p>
+              ) : (
+                <div className="openCatalog">
+                  <div className="folioNo">
+                    Dengue collection　 /　 Before search
+                  </div>
+                  {documents ? (
+                    Object.entries(documents).map(([key, doc]) => (
+                      <a
+                        href={doc.url}
+                        key={key}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <strong>{doc.organization}</strong>
+                        <span>{doc.title}</span>↗
+                      </a>
+                    ))
+                  ) : (
+                    <p>Run this example to inspect its supporting documents.</p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+          <div aria-hidden="true" className="paperEnd">
+            <span>BH　/　03</span>
+            <i /> <span>0{answer ? 3 : source ? 2 : 1}　 /　03</span>
+          </div>
+        </div>
       </div>
     </section>
   );
