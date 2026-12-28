@@ -63,6 +63,8 @@ import "./volumes.css";
 import "./choreography.css";
 import "./reading-room.css";
 import "./margins.css";
+import "./contents.css";
+import { Citation } from "./Citation";
 import { Print } from "./Atlas";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
@@ -94,7 +96,74 @@ const examples = [
 
 import { AnswerBody } from "./Education";
 import { Emergency } from "./Emergency";
-function Reply({ r }: { r: Answer }) {
+function Contents({ questions }: { questions: string[] }) {
+  const [current, mark] = useState(0);
+  const destination = useRef<number | null>(null);
+  function jump(i: number) {
+    const article =
+      document.querySelectorAll<HTMLElement>(".thread article")[i];
+    article?.focus({ preventScroll: true });
+    article?.scrollIntoView({ block: "start" });
+    mark(i);
+  }
+  useEffect(() => {
+    const articles = document.querySelectorAll<HTMLElement>(".thread article");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting)
+            mark(Number((entry.target as HTMLElement).dataset.turn));
+      },
+      { rootMargin: "-20% 0px -55% 0px" },
+    );
+    articles.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [questions.length]);
+  return (
+    <nav className="readingIndex" aria-label="Conversation navigation">
+      <Dialog.Root>
+        <Dialog.Trigger>
+          Contents · {current + 1} / {questions.length}
+        </Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay className="veil10" />
+          <Dialog.Content
+            className="source10 turnList"
+            onCloseAutoFocus={(e) => {
+              if (destination.current !== null) {
+                e.preventDefault();
+                jump(destination.current);
+                destination.current = null;
+              }
+            }}
+          >
+            <Dialog.Close className="icon" aria-label="Close contents">
+              <X />
+            </Dialog.Close>
+            <Dialog.Title>Conversation</Dialog.Title>
+            <Dialog.Description>
+              Choose a question to return to it.
+            </Dialog.Description>
+            {questions.map((q, i) => (
+              <Dialog.Close
+                key={i}
+                aria-current={i === current ? "step" : undefined}
+                onClick={() => (destination.current = i)}
+              >
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                <span>{q}</span>
+              </Dialog.Close>
+            ))}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+      <button onClick={() => jump(questions.length - 1)}>
+        Jump to latest ↓
+      </button>
+    </nav>
+  );
+}
+const Reply = React.memo(function Reply({ r }: { r: Answer }) {
   const [copied, set] = useState("");
   if (r.action === "escalate") return <Emergency r={r} />;
   const sources = r.citations;
@@ -120,30 +189,21 @@ function Reply({ r }: { r: Answer }) {
         </small>
       </div>
       <AnswerBody r={r} />
-      {sources.map(({ chunk: c, id, score }, i) => (
-        <details key={id}>
-          <summary>
-            <BookOpen size={16} /> [{i + 1}] {c.source_title} ·{" "}
-            {label(c.section)}
-          </summary>
-          <div className="detail">
-            <p>{c.text}</p>
-            {c.organization === "CDC" && (
-              <small>
-                Source · CDC. Adapted educational summary. CDC and HHS do not
-                endorse this application or its translations.
-              </small>
-            )}
-            <small>
-              {c.organization} {c.page && "· PDF page " + c.page}{" "}
-              {score !== null && "· Retrieval relevance " + score.toFixed(3)}
-            </small>
-            <a target="_blank" rel="noreferrer" href={c.source_url}>
-              Original document ↗
-            </a>
-          </div>
-        </details>
-      ))}
+      {!!sources.length && (
+        <div
+          className="references"
+          role="group"
+          aria-label="Supporting evidence"
+        >
+          <strong>
+            Supporting evidence · {sources.length}{" "}
+            {sources.length === 1 ? "reference" : "references"}
+          </strong>
+          {sources.map((c, i) => (
+            <Citation key={c.id} r={r} n={i + 1} />
+          ))}
+        </div>
+      )}
       <div className="flex gap-2 items-start mt-3">
         <button
           className="icon"
@@ -220,7 +280,7 @@ function Reply({ r }: { r: Answer }) {
       </div>
     </div>
   );
-}
+});
 
 import { paths, current, missing } from "./navigation";
 const firstVisit =
@@ -352,7 +412,11 @@ function App() {
       requestAnimationFrame(() =>
         window.scrollTo(0, document.body.scrollHeight),
       );
-    scroll();
+    if (
+      window.scrollY + innerHeight >= document.body.scrollHeight - 120 ||
+      !before.length
+    )
+      scroll();
     try {
       const r = await api<Answer>("chat", {
         method: "POST",
@@ -394,6 +458,8 @@ function App() {
       clearTimeout(timer);
       if (controller.current === c) {
         busy(false);
+        if (document.activeElement === document.body)
+          field.current?.focus({ preventScroll: true });
         controller.current = null;
       }
     }
@@ -442,6 +508,14 @@ function App() {
   );
   const urgent = unresolved(turns);
   const welcome = turns.length === 0;
+  React.useLayoutEffect(() => {
+    const el = field.current;
+    if (el) {
+      el.style.height = "auto";
+      el.style.height =
+        Math.min(el.scrollHeight + 3, Math.min(innerHeight * 0.24, 160)) + "px";
+    }
+  }, [text, page]);
   const composer = (
     <form
       className="composer"
@@ -716,20 +790,22 @@ function App() {
                       <span>In this tab only</span>
                     </div>
                   )}
-                  {turns.length > 3 && (
-                    <button
-                      className="link"
-                      onClick={() =>
-                        document
-                          .querySelector(".thread article:last-of-type")
-                          ?.scrollIntoView()
-                      }
-                    >
-                      Jump to latest
-                    </button>
+                  {turns.length > 1 && !urgent && (
+                    <Contents questions={turns.map((t) => t.q)} />
                   )}
                   {turns.map(({ q, r, error }, i) => (
-                    <article key={i}>
+                    <article
+                      key={i}
+                      tabIndex={-1}
+                      data-turn={i}
+                      data-size={
+                        r?.reason === "THANKS" || q.length < 12
+                          ? "small"
+                          : r?.trace.context_used || q.length < 38
+                            ? "regular"
+                            : "major"
+                      }
+                    >
                       <div className="folioNo">
                         Question　 /　 {String(i + 1).padStart(2, "0")}
                       </div>
@@ -755,6 +831,12 @@ function App() {
                       )}
                       {r ? (
                         <>
+                          {i === turns.length - 1 &&
+                            r.action !== "escalate" && (
+                              <span role="status" className="sr-only">
+                                Reply ready for question {i + 1}
+                              </span>
+                            )}
                           <Reply r={r} />
                           {i === turns.length - 1 && followUp(r) && (
                             <button

@@ -69,13 +69,14 @@ def main():
             send(q)
             shot(name)
             if name not in ("cold", "emergency"):
-                assert p.locator(".reply").last.locator("details:not(.trace)").count()
+                assert p.locator(".reply").last.locator(".references .cite10").count()
             if name == "followup":
                 assert "transmission" in p.locator(".reply").last.inner_text().lower()
             if name == "conversation":
-                p.locator(".reply details summary").first.click()
-                p.get_by_text("Original document", exact=False).first.wait_for()
+                p.locator(".reply .references .cite10").first.click()
+                p.get_by_text("Read original document", exact=False).first.wait_for()
                 shot("citations")
+                p.keyboard.press("Escape")
         assert p.get_by_role("alert").count() and p.locator("a[href='tel:112']").count()
         button("How it works").click()
         p.locator('[data-state="triggered"]').first.wait_for()
