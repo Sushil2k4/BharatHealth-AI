@@ -136,7 +136,7 @@ export function Browse({
   }, []);
   if (!data)
     return (
-      <p role="status">
+      <p className="manifestState" role="status">
         {failed
           ? "Evidence unavailable. Check the local corpus and reload."
           : "Reading source manifest…"}
@@ -211,81 +211,109 @@ export function Browse({
     );
     return (
       <>
-        <div className="frontispiece">
-          <div>
-            <button className="rule" onClick={() => changeTopic("")}>
-              ← All conditions
-            </button>
-            <div className="row">
-              <h2 lang={lang === "hinglish" ? "hi-Latn" : lang}>{title}</h2>
-              {languageControl}
+        <div className="frontispiece" data-volume={d} key={d}>
+          <div className="volumeCover">
+            <div className="volumeArt">
+              <Print index={keys.indexOf(d)} />
             </div>
-            <nav aria-label="In this volume">
-              {sectionsHere.map((section) => (
-                <button
-                  key={section}
-                  onClick={() => {
-                    const target = document.getElementById(
-                      "chapter-" + sectionsHere.indexOf(section),
-                    );
-                    target?.focus({ preventScroll: true });
-                    target?.scrollIntoView({ block: "start" });
-                  }}
-                >
-                  {headings[lang][sections.indexOf(section)] ??
-                    extra[lang][more.indexOf(section)] ??
-                    label(section)}{" "}
-                  ↘
-                </button>
-              ))}
-            </nav>
+            <div className="volumeText">
+              <button className="rule" onClick={() => changeTopic("")}>
+                ← All conditions
+              </button>
+              <div className="folioNo">
+                The health atlas　 /　 Volume 0{keys.indexOf(d) + 1}
+              </div>
+              <div className="row">
+                <h2 lang={lang === "hinglish" ? "hi-Latn" : lang}>{title}</h2>
+              </div>
+              <div className="volumeTools">
+                {languageControl}
+                <a href="tel:112">Emergency in India · 112</a>
+              </div>
+            </div>
+            <small>Cover illustration · Artistic interpretation</small>
           </div>
-          <Print index={keys.indexOf(d)} />
-        </div>
-        {d === "fever" && (
-          <p>
-            Seasonal flu is one example. A fever alone cannot identify the
-            cause.
-          </p>
-        )}
-        <div
-          className="topics"
-          data-disease={d}
-          lang={lang === "hinglish" ? "hi-Latn" : lang}
-        >
-          {ordered.map(({ id, chunk: c, summary }, i) => (
-            <section
-              tabIndex={-1}
-              id={
-                ordered.findIndex((x) => x.chunk.section === c.section) === i
-                  ? "chapter-" + sectionsHere.indexOf(c.section)
-                  : undefined
-              }
-              className={
-                "entry " +
-                c.section +
-                " " +
-                (c.section === "when_to_seek_help" ? "warning" : "")
-              }
-              key={id}
-            >
-              <h3>
-                {headings[lang][sections.indexOf(c.section)] ??
-                  extra[lang][more.indexOf(c.section)] ??
-                  label(c.section)}
-              </h3>
-              {c.source_id === "flu" && (
-                <strong>Seasonal influenza only</strong>
+          <div className="volumeReading">
+            <aside>
+              <div className="folioNo">In this volume</div>{" "}
+              <nav aria-label="In this volume">
+                {sectionsHere.map((section) => (
+                  <button
+                    key={section}
+                    onClick={() => {
+                      const target = document.getElementById(
+                        "chapter-" + sectionsHere.indexOf(section),
+                      );
+                      target?.focus({ preventScroll: true });
+                      target?.scrollIntoView({ block: "start" });
+                    }}
+                  >
+                    {headings[lang][sections.indexOf(section)] ??
+                      extra[lang][more.indexOf(section)] ??
+                      label(section)}{" "}
+                    ↘
+                  </button>
+                ))}
+              </nav>
+            </aside>
+            <div className="chaptersText">
+              {d === "fever" && (
+                <p>
+                  Seasonal flu is one example. A fever alone cannot identify the
+                  cause.
+                </p>
               )}
-              <p lang={lang === "hinglish" ? "hi-Latn" : lang}>
-                {summary[lang]}
-              </p>
-              <a target="_blank" rel="noreferrer" href={c.source_url}>
-                {c.organization} · {c.source_title}{" "}
-                {c.page && " · p. " + c.page} ↗
-              </a>
-            </section>
-          ))}
+              <div
+                className="topics"
+                data-disease={d}
+                lang={lang === "hinglish" ? "hi-Latn" : lang}
+              >
+                {ordered.map(({ id, chunk: c, summary }, i) => (
+                  <section
+                    tabIndex={-1}
+                    id={
+                      ordered.findIndex(
+                        (x) => x.chunk.section === c.section,
+                      ) === i
+                        ? "chapter-" + sectionsHere.indexOf(c.section)
+                        : undefined
+                    }
+                    className={
+                      "entry " +
+                      c.section +
+                      " " +
+                      (c.section === "when_to_seek_help" ? "warning" : "")
+                    }
+                    key={id}
+                  >
+                    <span className="sectionNo" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3>
+                      {headings[lang][sections.indexOf(c.section)] ??
+                        extra[lang][more.indexOf(c.section)] ??
+                        label(c.section)}
+                    </h3>
+                    {c.source_id === "flu" && (
+                      <strong>Seasonal influenza only</strong>
+                    )}
+                    <p lang={lang === "hinglish" ? "hi-Latn" : lang}>
+                      {summary[lang]}
+                    </p>
+                    <a
+                      className="volumeRef"
+                      target="_blank"
+                      rel="noreferrer"
+                      href={c.source_url}
+                    >
+                      {c.organization} · {c.source_title}{" "}
+                      {c.page && " · p. " + c.page} ↗
+                    </a>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
         <h2>{extra[lang][8]}</h2>
         <div className="grid sm:grid-cols-2 gap-3 mt-4">
