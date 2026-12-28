@@ -13,7 +13,15 @@ export function Citation({ r, n }: { r: Answer; n: number }) {
         if (open) select(n);
       }}
     >
-      <Dialog.Trigger className="cite10" aria-label={"Source " + n}>
+      <Dialog.Trigger
+        className="cite10"
+        title={
+          r.citations[n - 1]?.chunk.organization +
+          " · " +
+          r.citations[n - 1]?.chunk.source_title
+        }
+        aria-label={"Source " + n}
+      >
         [{n}]
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -26,6 +34,9 @@ export function Citation({ r, n }: { r: Answer; n: number }) {
             Source　/　{index} of {r.citations.length}
           </div>
           <div key={index} aria-live="polite" className="reveal">
+            <div className="sourceRule" aria-hidden="true">
+              <span>{String(index).padStart(2, "0")}</span>
+            </div>
             <Dialog.Title>{c.source_title}</Dialog.Title>
             <Dialog.Description>
               {c.organization} · {label(c.section)}
@@ -36,7 +47,7 @@ export function Citation({ r, n }: { r: Answer; n: number }) {
             <blockquote lang="en">
               <mark>{c.text}</mark>
             </blockquote>
-            <p className="accession">{ref.id}</p>
+            <p className="accession">Passage　 /　 {ref.id}</p>
             {score != null && (
               <p>
                 Retrieval similarity {score.toFixed(3)} · This score measures

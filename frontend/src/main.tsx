@@ -61,6 +61,8 @@ import "./library.css";
 import "./sequence.css";
 import "./volumes.css";
 import "./choreography.css";
+import "./reading-room.css";
+import { Print } from "./Atlas";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
   "Health assistant",
@@ -415,8 +417,10 @@ function App() {
                 onClick={() => navigate(i)}
                 aria-current={page === i ? "page" : undefined}
               >
-                <Icon />
-                {s}
+                <span aria-hidden="true" className="menuIndex">
+                  {String(i + 1).padStart(2, "0")}
+                </span>{" "}
+                {s} <Icon />
               </button>
             </React.Fragment>
           );
@@ -647,19 +651,20 @@ function App() {
                         like to <em>know?</em>
                       </h1>
                       <p>
-                        Explore five conditions with information from public
-                        health sources.
+                        Ask in English, Hindi, Hinglish or Tamil. Follow a
+                        numbered citation to the original passage.
                       </p>
                     </div>
                     {composer}
                     <div className="prompts">
-                      <p className="folioNo">Try a question</p>
+                      <p className="folioNo">Try a question　/　 01–04</p>
                       {examples.map(([q, l], i) => (
                         <button
                           className="prompt"
                           key={q}
                           onClick={() => fill(q)}
                         >
+                          <Print index={i} />
                           <span lang={["en", "hi-Latn", "hi", "ta"][i]}>
                             {q}
                             <small>{l}</small>
@@ -675,6 +680,14 @@ function App() {
                 </>
               ) : (
                 <div className="thread">
+                  {!urgent && (
+                    <div className="transcriptHead">
+                      <span className="folioNo">
+                        Conversation　 /　 {turns.length}
+                      </span>
+                      <span>In this tab only</span>
+                    </div>
+                  )}
                   {turns.length > 3 && (
                     <button
                       className="link"
@@ -725,7 +738,9 @@ function App() {
                           )}
                         </>
                       ) : error ? (
-                        <p role="alert">{error}</p>
+                        <p className="failedTurn" role="alert">
+                          {error}
+                        </p>
                       ) : (
                         <PendingResponse />
                       )}
