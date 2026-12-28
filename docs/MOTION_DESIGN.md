@@ -1,3 +1,9 @@
+# Phase 10R.2 · Motion review
+
+The copper cover uses depth-tested strips. The worker submits the nearest leaves first. The narrow composition reduces the asymmetrical lift, keeps the camera response and limits the display ratio to 1.22. Active draw intervals are at least 32 ms on wide and 40 ms on narrow layouts. At rest the light sweep needs only one update per 80 ms. These intervals are scheduling limits. Frame delivery also depends on worker and browser load. Scroll and resize invalidate the cached camera position. Pause freezes the integrated time. Visibility changes, leaving the viewport and route disposal stop the loop.
+
+The opening dial tracks the completed visual tasks. The fold between chapters and the illustrated covers use native scroll. Language changes animate complete text runs so Hindi and Tamil shaping stays with the browser. Research and trace controls respond to explicit choices. Emergency guidance has no dependency on the scene. See the [walkthrough](../assets/10r2/reading.webm), [inspection record](PHASE10R2.md) and [measurements](FRONTEND_PERFORMANCE.md).
+
 # Publication motion
 
 The static boot shell shows zero. On the first home entry, completed readiness checks advance the visual percentage. These cover the mark, two Newsreader faces, body type and the renderer module on motion-capable paths. A failed task counts as settled so fallbacks can take over. The 3.2-second safety timeout dismisses a stalled introduction without inventing 100%. Escape and Skip intro dismiss it. The emergency phone link is present throughout. Readiness says nothing about E5 or answer latency.
