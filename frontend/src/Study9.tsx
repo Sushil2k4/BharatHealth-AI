@@ -1,3 +1,4 @@
+import Exhibit from "./Exhibit";
 import { useState } from "react";
 import scores from "../../reports/study9.json";
 import { ArrowUpRight } from "lucide-react";
@@ -19,7 +20,7 @@ export function Study9() {
     "The response action matched the expected action for the turn.",
     "The local intent label matched the annotated request.",
     "The selected response language matched the expected language.",
-    "Citations covered all required sections on supported turns. This does not establish claim accuracy.",
+    "Citations covered all required sections on supported turns against 61 passages. This does not establish claim accuracy.",
     "Checks for references to earlier topics in a conversation.",
     "The system escalated the emergency examples in this set.",
     "The system declined requests marked for refusal.",
@@ -29,11 +30,13 @@ export function Study9() {
     <>
       <section className="studyLead">
         <div>
-          <div className="folioNo">Challenge 9　 /　 Direct E5</div>
+          <div className="folioNo">
+            Challenge 9　 /　 Direct E5　 ·　 61 passages
+          </div>
           <p>
             How much of the expected evidence did a search in the original
-            language find? Change the number of passages to compare the same 22
-            supported turns.
+            language find? The rings show one, three and five results from the
+            inside out. Compare the same 22 supported turns.
           </p>
           <div className="tabs">
             {([1, 3, 5] as const).map((n) => (
@@ -47,14 +50,34 @@ export function Study9() {
             ))}
           </div>
         </div>
-        <div aria-live="polite">
-          <div className="reading">
-            <strong>{(score * 100).toFixed(2)}%</strong>Recall@{depth}
+        <div className="radialRecall" aria-live="polite">
+          <svg viewBox="-175 -175 350 350" aria-hidden="true">
+            {([1, 3, 5] as const).map((n, i) => {
+              const value = scores.direct[("r" + n) as "r1" | "r3" | "r5"];
+              return (
+                <g key={n} transform="rotate(-90)">
+                  <circle
+                    r={130 + 16 * i}
+                    fill="none"
+                    stroke="#484039"
+                    strokeWidth="10"
+                  />
+                  <circle
+                    r={130 + 16 * i}
+                    pathLength={1}
+                    strokeDasharray={value + " 1"}
+                    strokeWidth={n === depth ? 10 : 4}
+                    fill="none"
+                    stroke={n === depth ? "#ffc875" : "#aa8058"}
+                  />
+                </g>
+              );
+            })}
+          </svg>
+          <div>
+            <strong>{(score * 100).toFixed(2)}%</strong>
+            <span>Recall@{depth}</span>
           </div>
-          <div className="scale">
-            <div style={{ width: 100 * score + "%" }} />
-          </div>
-          <small>61 passages · Synthetic queries · Raw question</small>
         </div>
       </section>
       <details className="method">
@@ -66,6 +89,8 @@ export function Study9() {
           clinical accuracy.
         </p>
       </details>
+      <Exhibit />
+      <div className="folioNo">Study notes　 /　 Research archive</div>
       <section className="study10">
         <div>
           <div className="kicker">Phase 09　·　Challenge 9</div>
