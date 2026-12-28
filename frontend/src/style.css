@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@xyflow/react/dist/style.css";
 :root {
   --ink: #122e38;
   --sub: #556c74;

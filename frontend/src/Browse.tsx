@@ -1,15 +1,6 @@
+import { Print, Shelf, keys } from "./Atlas";
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  BookOpen,
-  Search,
-  ShieldCheck,
-  Leaf,
-  Droplets,
-  Activity,
-  Wind,
-  Thermometer,
-} from "lucide-react";
+import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import {
   api,
   label,
@@ -145,7 +136,7 @@ export function Browse({
   }, []);
   if (!data)
     return (
-      <p role="status">
+      <p className="manifestState" role="status">
         {failed
           ? "Evidence unavailable. Check the local corpus and reload."
           : "Reading source manifest…"}
@@ -188,78 +179,141 @@ export function Browse({
     const ordered = part.sort(
       (a, b) => rank(a.chunk.section) - rank(b.chunk.section),
     );
+    const languageControl = (
+      <select
+        aria-label="Summary language"
+        value={lang}
+        onChange={(e) => select(e.target.value as Lang)}
+      >
+        {Object.entries(languages)
+          .slice(1)
+          .map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+      </select>
+    );
+    if (!condition)
+      return (
+        <>
+          <div className="indexLine">
+            <p>
+              Select a volume to read the summaries, warning signs and sources.
+            </p>
+            {languageControl}
+          </div>
+          <Shelf open={changeTopic} names={names[lang]} />
+        </>
+      );
+    const sectionsHere = Array.from(
+      new Set(ordered.map((item) => item.chunk.section)),
+    );
     return (
       <>
-        <p>Browse health topics and check the evidence behind each summary.</p>
-        <div className="tabs">
-          {diseases.map(([v], i) => {
-            const Icon = [Droplets, Leaf, Wind, Activity, Thermometer][i];
-            return (
-              <button
-                key={v}
-                aria-pressed={v === d}
-                onClick={() => changeTopic(v)}
-              >
-                <Icon size={17} />
-                {names[lang][i]}
+        <div className="frontispiece" data-volume={d} key={d}>
+          <div className="volumeCover">
+            <div className="volumeArt">
+              <Print index={keys.indexOf(d)} />
+            </div>
+            <div className="volumeText">
+              <button className="rule" onClick={() => changeTopic("")}>
+                ← All conditions
               </button>
-            );
-          })}
-        </div>
-        <div className="row">
-          <h2>{title}</h2>
-          <select
-            aria-label="Summary language"
-            value={lang}
-            onChange={(e) => select(e.target.value as Lang)}
-          >
-            {Object.entries(languages)
-              .slice(1)
-              .map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
-              ))}
-          </select>
-        </div>
-        {d === "fever" && (
-          <p>
-            Seasonal flu is one example. A fever alone cannot identify the
-            cause.
-          </p>
-        )}
-        <div
-          className="topics"
-          data-disease={d}
-          lang={lang === "hinglish" ? "hi-Latn" : lang}
-        >
-          {ordered.map(({ id, chunk: c, summary }) => (
-            <section
-              className={
-                "entry " +
-                c.section +
-                " " +
-                (c.section === "when_to_seek_help" ? "warning" : "")
-              }
-              key={id}
-            >
-              <h3>
-                {headings[lang][sections.indexOf(c.section)] ??
-                  extra[lang][more.indexOf(c.section)] ??
-                  label(c.section)}
-              </h3>
-              {c.source_id === "flu" && (
-                <strong>Seasonal influenza only</strong>
+              <div className="folioNo">
+                The health atlas　 /　 Volume 0{keys.indexOf(d) + 1}
+              </div>
+              <div className="row">
+                <h2 lang={lang === "hinglish" ? "hi-Latn" : lang}>{title}</h2>
+              </div>
+              <div className="volumeTools">
+                {languageControl}
+                <a href="tel:112">Emergency in India · 112</a>
+              </div>
+            </div>
+            <small>Cover illustration · Artistic interpretation</small>
+          </div>
+          <div className="volumeReading">
+            <aside>
+              <div className="folioNo">In this volume</div>{" "}
+              <nav aria-label="In this volume">
+                {sectionsHere.map((section) => (
+                  <button
+                    key={section}
+                    onClick={() => {
+                      const target = document.getElementById(
+                        "chapter-" + sectionsHere.indexOf(section),
+                      );
+                      target?.focus({ preventScroll: true });
+                      target?.scrollIntoView({ block: "start" });
+                    }}
+                  >
+                    {headings[lang][sections.indexOf(section)] ??
+                      extra[lang][more.indexOf(section)] ??
+                      label(section)}{" "}
+                    ↘
+                  </button>
+                ))}
+              </nav>
+            </aside>
+            <div className="chaptersText">
+              {d === "fever" && (
+                <p>
+                  Seasonal flu is one example. A fever alone cannot identify the
+                  cause.
+                </p>
               )}
-              <p lang={lang === "hinglish" ? "hi-Latn" : lang}>
-                {summary[lang]}
-              </p>
-              <a target="_blank" rel="noreferrer" href={c.source_url}>
-                {c.organization} · {c.source_title}{" "}
-                {c.page && " · p. " + c.page} ↗
-              </a>
-            </section>
-          ))}
+              <div
+                className="topics"
+                data-disease={d}
+                lang={lang === "hinglish" ? "hi-Latn" : lang}
+              >
+                {ordered.map(({ id, chunk: c, summary }, i) => (
+                  <section
+                    tabIndex={-1}
+                    id={
+                      ordered.findIndex(
+                        (x) => x.chunk.section === c.section,
+                      ) === i
+                        ? "chapter-" + sectionsHere.indexOf(c.section)
+                        : undefined
+                    }
+                    className={
+                      "entry " +
+                      c.section +
+                      " " +
+                      (c.section === "when_to_seek_help" ? "warning" : "")
+                    }
+                    key={id}
+                  >
+                    <span className="sectionNo" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3>
+                      {headings[lang][sections.indexOf(c.section)] ??
+                        extra[lang][more.indexOf(c.section)] ??
+                        label(c.section)}
+                    </h3>
+                    {c.source_id === "flu" && (
+                      <strong>Seasonal influenza only</strong>
+                    )}
+                    <p lang={lang === "hinglish" ? "hi-Latn" : lang}>
+                      {summary[lang]}
+                    </p>
+                    <a
+                      className="volumeRef"
+                      target="_blank"
+                      rel="noreferrer"
+                      href={c.source_url}
+                    >
+                      {c.organization} · {c.source_title}{" "}
+                      {c.page && " · p. " + c.page} ↗
+                    </a>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
         <h2>{extra[lang][8]}</h2>
         <div className="grid sm:grid-cols-2 gap-3 mt-4">
@@ -356,13 +410,15 @@ export function Browse({
         </p>
       )}
       <div className="documents">
-        {ids.map((id) => {
+        {ids.map((id, i) => {
           const s = sources[id],
             items = matches.filter((p) => p.chunk.source_id === id);
           return (
             <details key={id} className="document">
               <summary>
-                <BookOpen />
+                <span className="folioNo">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span>
                   {s.title}
                   <small>
@@ -413,6 +469,9 @@ export function Trust() {
   return (
     <>
       <p>
+        <a className="urgentLink" href="tel:112">
+          Emergency in India? Call 112 ↗
+        </a>{" "}
         Health education in English, Hindi, Hinglish and Tamil. No clinical
         validation or institutional endorsement.
       </p>
@@ -427,7 +486,7 @@ export function Trust() {
         ],
         [
           "Where answers come from",
-          "We match your question with selected English WHO and Indian government passages. Localized summaries are project-authored and await clinical and language review. We withhold answers when evidence is missing.",
+          "We match your question with selected English WHO, CDC and Indian government passages. Localized summaries are project-authored and await clinical and language review. We withhold answers when evidence is missing.",
         ],
         [
           "What stays private",
@@ -449,26 +508,68 @@ export function Trust() {
     </>
   );
 }
-export function About() {
+export function About({ go }: { go: (i: number) => void }) {
   return (
     <>
-      <p>
-        BharatHealth AI helps people explore official health information across
-        languages.
-      </p>
-      <section className="panel">
-        <h2>Why multilingual retrieval?</h2>
-        <p>
-          A question in everyday Hindi or Tamil may need an answer from an
-          English source. We search across languages, check for warning signs
-          locally and link each supported answer to its evidence.
-        </p>
-        <h3>Open research</h3>
-        <p>
-          The code, synthetic benchmark and experiment results are public. The
-          collection covers five topics. Localized summaries await independent
-          review and cannot establish a diagnosis.
-        </p>
+      <section className="colophon">
+        <div className="scriptsArt" aria-hidden="true">
+          <Print index={1} />
+          <span>Health</span>
+          <span lang="hi">स्वास्थ्य</span>
+          <span lang="ta">நலம்</span>
+        </div>
+        <div className="letter">
+          <p className="folioNo">01　 /　 Why language matters</p>
+          <h2>
+            The source may be in English. <em>The question can be in Tamil.</em>
+          </h2>
+          <p>
+            BharatHealth AI helps readers explore five health topics in English,
+            Hindi, Hinglish and Tamil. A question in everyday language can lead
+            back to an official publication.
+          </p>
+          <button className="rule" onClick={() => go(0)}>
+            Ask a question ↗
+          </button>
+        </div>
+      </section>
+      <section className="aboutNotes">
+        <div>
+          <p className="folioNo">02　 /　 Evidence</p>
+          <h2>Read the passage.</h2>
+          <p>
+            Open a numbered citation to compare an explanation with its English
+            source. The project’s local summaries still need independent
+            language and clinical review.
+          </p>
+          <button className="rule" onClick={() => go(2)}>
+            Source index ↗
+          </button>
+        </div>
+        <div>
+          <p className="folioNo">03　 /　 Research</p>
+          <h2>Study the misses.</h2>
+          <p>
+            Experiments compare direct search, translation and different ways of
+            dividing documents. The public evaluation includes questions the
+            system missed.
+          </p>
+          <button className="rule" onClick={() => go(3)}>
+            Explore the studies ↗
+          </button>
+        </div>
+        <div>
+          <p className="folioNo">04　 /　 Responsibility</p>
+          <h2>Know the limits.</h2>
+          <p>
+            This is an educational research tool. It cannot diagnose or
+            prescribe. Conversations stay in this tab until reset or reload.
+            Keep personal identifiers out of your questions.
+          </p>
+          <button className="rule" onClick={() => go(5)}>
+            Privacy and safety ↗
+          </button>
+        </div>
       </section>
       <div className="entry">
         <h2>Research team</h2>

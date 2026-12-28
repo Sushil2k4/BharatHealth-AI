@@ -1,4 +1,4 @@
-"""Bounded public conversation layer. Only the last answered topic can cross turns."""
+"""Bounded public conversation layer. Only bounded topic and evidence metadata cross turns."""
 
 import re
 from src.safety import LANGS, DISEASES, scope, normalize, language, refusal, emergency
@@ -86,6 +86,17 @@ def converse(
     from src.interaction import interaction, MESSAGES as conversational
 
     category = interaction(low)
+    if (
+        category == "sources"
+        and memory
+        and memory.ids
+        and not re.search("generally|usually|in general|normally|आम तौर|பொதுவ", low)
+    ):
+        if re.search(
+            "this|these|that|those|above|last|answer|previous|comparison|first|second|इ[सन]|उस|इस|दूसरी|முதல்|இரண்ட|இத|அத|iska|iske|uska|used|did you use",
+            low,
+        ):
+            return source_list(memory, low, lang, detected)
     if category:
         trace = early_trace(detected, category.upper(), "clarify")
         trace.update(intent=category, eligibility="local_only")
@@ -186,12 +197,12 @@ def converse(
             not kind
             and not previous
             and re.search(
-                r"\b(?:that|this|it|other one|former|latter|iska|uska|isse|uske)\b|इसका|उसका|அதை|அதன்",
+                r"\b(?:that|this|it|other one|first one|second one|first condition|second condition|which one|former|latter|iska|uska|isse|uske)\b|इसका|उसका|அதை|அதன்",
                 low,
             )
             and (
                 transforming(low)
-                or re.search(r"mean|matlab|which|what about|explain|मतलब|பொருள்", low)
+                or re.search(r"mean|matlab|which|what about|explain|first|second|मतलब|பொருள்", low)
             )
         ):
             kind = "reference"
@@ -314,3 +325,40 @@ def converse(
     }:
         r.text = MESSAGES["evidence"][lang]
     return r
+
+
+def source_list(memory, q, lang, detected):
+    """Reopen only corpus records. No search or provider call for a bibliography."""
+    from src.corpus import load
+    from src.supplement import load_extra
+    from src.search import Hit
+    from src.dialog import resolve_group
+
+    try:
+        chunks = {
+            c.id: c
+            for c in [*load(), *load_extra()]
+            if c.source_id != "flu" and c.disease in DISEASES
+        }
+        ids = memory.ids
+        if re.search("first|second|पहली|दूसरी|முதல்|இரண்ட", q):
+            group = resolve_group(memory, chunks)
+            if not group:
+                raise ValueError()
+            d = group[int(bool(re.search("second|दूसरी|இரண்ட", q)))]
+            ids = [i for i in memory.comparison if chunks[i].disease == d]
+        if not ids or len(set(ids)) != len(ids):
+            raise ValueError()
+        refs = [Hit(chunks[i], n) for n, i in enumerate(ids, 1)]
+    except (KeyError, ValueError, OSError):
+        return Result(
+            "clarify",
+            "REFERENCE",
+            lang,
+            reply("reference", lang),
+            trace=early_trace(detected, "REFERENCE", "clarify"),
+        )
+    trace = early_trace(detected, "ANSWER_SOURCES", "answer")
+    trace.update(mode="local", intent="sources", context_used=True, eligibility="local_only")
+    lines = [f"{h.chunk.organization} · {h.chunk.source_title} [{h.rank}]" for h in refs]
+    return Result("answer", "ANSWER_SOURCES", lang, "\n\n".join(lines), citations=refs, trace=trace)

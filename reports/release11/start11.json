@@ -1,0 +1,10 @@
+{
+  "startup_upper_ms": 2635,
+  "health": {
+    "status": "ok",
+    "loaded": false,
+    "retrieval": "cold",
+    "provider": "gemini",
+    "developer": false
+  }
+}

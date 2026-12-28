@@ -20,3 +20,14 @@ export function current(hash = location.hash) {
       : "",
   };
 }
+
+export function missing(hash: string) {
+  if (!hash || hash === "#") return false;
+  const parsed = current(hash);
+  return (
+    hash !==
+    "#" +
+      paths[parsed.index] +
+      (parsed.index === 1 && parsed.condition ? "/" + parsed.condition : "")
+  );
+}

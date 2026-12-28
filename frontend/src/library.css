@@ -1,0 +1,304 @@
+main .content {
+  width: min(89%, 1240px);
+  max-width: none;
+  padding: clamp(38px, 7vh, 90px) 0 100px;
+}
+.content h1:not(.sr-only) {
+  font-size: clamp(56px, 7.4vw, 120px);
+  line-height: 1.02;
+  margin: 26px 0 24px;
+  text-wrap: initial;
+}
+.content :is(h2, h3) {
+  color: inherit;
+}
+.content .row h2 {
+  font-size: clamp(54px, 7vw, 115px);
+  line-height: 1.07;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin: 26px 0;
+}
+.content [lang="hi"],
+.content [lang="ta"],
+.content [lang="hi-Latn"],
+.content .row h2:is([lang="hi"], [lang="ta"]) {
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+.content .indexLine,
+.content .frontispiece .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.frontispiece {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) 1fr;
+  gap: 6vw;
+  align-items: start;
+  padding-bottom: 44px;
+}
+.frontispiece .print {
+  max-height: 620px;
+  animation: enterPage 0.48s var(--ease);
+}
+.frontispiece nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+  margin-top: 25px;
+}
+.frontispiece nav button {
+  border-top: 1px solid var(--line);
+  text-align: left;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+.frontispiece nav button:hover,
+.content .shelf button:hover {
+  color: var(--accent);
+}
+.content .topics {
+  display: block;
+  max-width: 850px;
+  margin: 0 auto 46px;
+}
+.content .topics .entry,
+.content .entry {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  background: none;
+  box-shadow: none;
+  scroll-margin-top: calc(var(--head) + 20px);
+}
+.content .topics .warning {
+  color: var(--amber);
+  background: var(--warn);
+  padding: 26px;
+  border-left: 4px solid;
+}
+.content .topics .entry p,
+.content .entry p {
+  font-size: 18px;
+  line-height: 1.72;
+  color: inherit;
+}
+.content .topics .entry h3,
+.content .entry h2 {
+  font: 500 clamp(30px, 3vw, 46px)/1.2 var(--display);
+  letter-spacing: -0.03em;
+}
+.content .topics:not([lang="en"]) .entry h3 {
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+.content .tabs select,
+.content .row select,
+.indexLine select,
+.content .search {
+  color: var(--ink);
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  max-width: 100%;
+}
+.documents .document {
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+.documents .document summary {
+  padding: 24px 0;
+  font: 500 clamp(22px, 2.1vw, 33px)/1.25 var(--display);
+  letter-spacing: -0.015em;
+}
+.document summary small,
+.document summary .preview {
+  font:
+    400 15px/1.55 "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0;
+}
+main[data-page="2"] .search {
+  background: transparent;
+  border-width: 0 0 1px;
+  font-size: 22px;
+  margin-top: 32px;
+  padding-left: 0;
+}
+main[data-page="5"] .content {
+  max-width: 980px;
+}
+.urgentLink {
+  display: block;
+  width: fit-content;
+  color: var(--red);
+  padding: 12px 0;
+  text-decoration: underline;
+}
+main[data-page="5"] .content .entry {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 6vw;
+  align-items: start;
+}
+main[data-page="5"] .entry p {
+  margin: 0;
+}
+.content .panel.aboutStory {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 48px 0;
+}
+.content .scriptsArt {
+  background: #18372e;
+  color: #ffca81;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  padding: 62px 16px;
+  gap: 15px;
+  margin-bottom: 44px;
+}
+.scriptsArt span {
+  font: 400 clamp(38px, 5vw, 79px)/1.45 var(--display);
+}
+.source10 {
+  width: min(100%, 600px);
+  padding: clamp(25px, 4vw, 68px);
+  box-shadow: -25px 0 100px #120e1022;
+  animation: openSheet 0.35s var(--ease);
+  border-top: 7px solid #e8ac54;
+}
+@keyframes openSheet {
+  from {
+    transform: translateX(65px);
+    opacity: 0;
+  }
+}
+.veil10 {
+  background: #17130e8c;
+}
+.source10 h2 {
+  font-size: clamp(36px, 4vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 46px 0 20px;
+  overflow-wrap: anywhere;
+}
+.source10 blockquote {
+  font-size: 19px;
+  line-height: 1.78;
+  margin: 15px 0;
+  padding: 0;
+  border: none;
+}
+.source10 p,
+.source10 a {
+  line-height: 1.6;
+}
+.accession {
+  font: 13px var(--mono);
+  overflow-wrap: anywhere;
+}
+.sourceNav {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 35px;
+  padding: 16px 0;
+  gap: 12px;
+}
+.sourceNav button {
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .frontispiece,
+  main[data-page="5"] .content .entry {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .frontispiece .print {
+    grid-row: 1;
+    height: 175px;
+    background-size: 500% auto;
+  }
+  .frontispiece nav {
+    gap: 0 16px;
+  }
+  .content .row h2 {
+    margin-bottom: 0;
+  }
+  .content .shelf {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-right: 0;
+    margin: 0;
+    gap: 30px 18px;
+  }
+  .content .shelf button {
+    width: 100%;
+  }
+  .content .shelf button:last-child {
+    grid-column: span 2;
+  }
+  .content .shelf button:last-child .print {
+    height: 180px;
+    background-size: 500% auto;
+  }
+  .content h1:not(.sr-only) {
+    font-size: clamp(43px, 12vw, 74px);
+  }
+  .content .search input {
+    min-width: 0;
+    font-size: 17px;
+  }
+}
+
+.documents .document summary > span.folioNo {
+  min-width: 0;
+  flex: 0 0 34px;
+  font: 14px var(--mono);
+  color: var(--sub);
+  margin-top: 6px;
+}
+.documents .document summary > span:nth-child(2) {
+  font-size: clamp(24px, 2vw, 31px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.documents .document .preview {
+  font-size: 16px;
+  margin-top: 12px;
+}
+.documents {
+  column-gap: 42px;
+}
+.frontispiece nav button {
+  border-radius: 0;
+}
+main[data-page="5"] .entry h3 {
+  font: 500 clamp(23px, 2.3vw, 35px)/1.16 var(--display);
+  letter-spacing: -0.035em;
+}
+main[data-page="5"] .entry svg {
+  width: 20px;
+}
+@media (max-width: 650px) {
+  .documents .document summary > span.folioNo {
+    flex-basis: 22px;
+  }
+  .documents .document summary > small {
+    width: 100%;
+    margin-left: 34px;
+  }
+}

@@ -18,6 +18,7 @@ with sync_playwright() as pw:
     assert r["action"] == "escalate" and r["language"] == "hinglish"
     p.locator('[role="alert"] a[href="tel:112"]').wait_for()
     assert not p.locator(".prompt,.trace").count()
+    p.get_by_role("button", name="Dark mode", exact=True).first.click()
     for mode in ("dark", "light"):
         if mode == "light":
             p.get_by_role("button", name="Light mode", exact=True).first.click()

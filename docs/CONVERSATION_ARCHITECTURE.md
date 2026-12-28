@@ -1,3 +1,7 @@
+# Phase 10R.3
+
+Comparison memory now retains ordered passage IDs alongside the latest answer. See [the trace analysis](PHASE10R3_ROOT_CAUSE.md).
+
 # Conversation architecture · Phase 8
 
 ## State boundaries

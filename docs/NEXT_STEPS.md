@@ -1,4 +1,24 @@
+# Phase 11
+
+Start from the [handover](PHASE11.md). Repeat performance on uninterrupted hardware, triage Python advisories, check physical devices and assistive technology, secure rights and independent language and clinical reviews. Only then consider a separate static synthetic demonstration under the zero-cost constraint.
+
+# Phase 10R.3
+
+Review [Phase 10R.3](PHASE10R3.md) before integration. Repeat matched-load timing on physical devices, audit screen readers and complete independent clinical and native-language review before any release decision.
+
+# After Phase 10R.2
+
+Resume from feat/phase-10r using the [handover](PHASE10R2.md). Review this branch and its inherited history before integration. Priorities are physical phones, assistive technology and repeated cold starts under controlled load. Keep independent multilingual and clinical review open. No public deployment is part of this handover.
+
+# After Phase 10R
+
+Resume on feat/phase-10r. See [completed work and verification](PHASE10R.md). Review the new branch before integration, since it contains the earlier unmerged implementation history. Prioritize physical-device and assistive-technology review, human clinical and multilingual validation, and performance on slower devices. Public deployment remains outside this phase.
+
+## Previous checkpoints
+
 # Next steps
+
+Start with the Living Spectrum checkpoint and [reference study](CREATIVE_DIRECTION.md). Preserve Phase 10 at 0016127 and keep the image galleries separate.
 
 Read [the verified status](PROGRESS.md) and check `git status -sb` and `git log -1`. Native service uses port 8000. Do not retry the large Docker build without storage headroom. Keep the original experiment snapshots.
 

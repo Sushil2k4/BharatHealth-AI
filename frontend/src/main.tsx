@@ -1,4 +1,3 @@
-import { Citation } from "./Citation";
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -19,12 +18,7 @@ import {
   LockKeyhole,
   Waypoints,
   ArrowUp,
-  TriangleAlert,
   MoveUpRight,
-  Leaf,
-  Droplets,
-  Wind,
-  Activity,
   LoaderCircle,
   Square,
   Copy,
@@ -34,8 +28,7 @@ import {
   Shield,
 } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { motion, MotionConfig } from "motion/react";
-import Markdown from "react-markdown";
+
 import {
   api,
   topic,
@@ -52,7 +45,8 @@ import {
 } from "./api";
 import { Browse, Trust, About } from "./Browse";
 import Home from "./Home";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/newsreader/standard-italic.css";
 import Overture from "./Overture";
 import "./overture.css";
 import "@fontsource-variable/dm-sans";
@@ -61,7 +55,18 @@ import "@fontsource/noto-sans-tamil/tamil-400.css";
 import "./style.css";
 import "./edition.css";
 import "./reading.css";
-import "./spectrum.css";
+import "./publication.css";
+import "./desk.css";
+import "./library.css";
+import "./sequence.css";
+import "./volumes.css";
+import "./choreography.css";
+import "./reading-room.css";
+import "./margins.css";
+import "./contents.css";
+import { readingLabels } from "./references";
+import { Citation } from "./Citation";
+import { Print } from "./Atlas";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
   "Health assistant",
@@ -89,13 +94,88 @@ const examples = [
   ["टीबी के सामान्य लक्षण क्या हैं?", "हिन्दी"],
   ["நீரிழிவு நோயின் அறிகுறிகள் என்ன?", "தமிழ்"],
 ];
-const promptIcons = [Droplets, Leaf, Wind, Activity];
 
-import { Education } from "./Education";
+import { AnswerBody } from "./Education";
 import { Emergency } from "./Emergency";
-function Reply({ r }: { r: Answer }) {
+function Contents({ turns }: { turns: Turn[] }) {
+  const language = turns.at(-1)?.r?.language ?? "en";
+  const labels = readingLabels[language];
+  const questions = React.useMemo(() => turns.map((t) => t.q), [turns]);
+  const [current, mark] = useState(0);
+  const destination = useRef<number | null>(null);
+  function jump(i: number) {
+    const article =
+      document.querySelectorAll<HTMLElement>(".thread article")[i];
+    article?.focus({ preventScroll: true });
+    article?.scrollIntoView({ block: "start" });
+    mark(i);
+  }
+  useEffect(() => {
+    const articles = document.querySelectorAll<HTMLElement>(".thread article");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting)
+            mark(Number((entry.target as HTMLElement).dataset.turn));
+      },
+      { rootMargin: "-20% 0px -55% 0px" },
+    );
+    articles.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [questions.length]);
+  return (
+    <nav
+      lang={language === "hinglish" ? "hi-Latn" : language}
+      className="readingIndex"
+      aria-label="Conversation navigation"
+    >
+      <Dialog.Root>
+        <Dialog.Trigger>
+          {labels.contents} · {current + 1} / {questions.length}
+        </Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay className="veil10" />
+          <Dialog.Content
+            className="source10 turnList"
+            onCloseAutoFocus={(e) => {
+              if (destination.current !== null) {
+                e.preventDefault();
+                jump(destination.current);
+                destination.current = null;
+              }
+            }}
+          >
+            <Dialog.Close className="icon" aria-label="Close contents">
+              <X />
+            </Dialog.Close>
+            <Dialog.Title>Conversation</Dialog.Title>
+            <Dialog.Description>
+              Choose a question to return to it.
+            </Dialog.Description>
+            {questions.map((q, i) => (
+              <Dialog.Close
+                key={i}
+                aria-current={i === current ? "step" : undefined}
+                onClick={() => (destination.current = i)}
+              >
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                <span>{q}</span>
+              </Dialog.Close>
+            ))}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+      <button onClick={() => jump(questions.length - 1)}>
+        {labels.latest} ↓
+      </button>
+    </nav>
+  );
+}
+const Reply = React.memo(function Reply({ r }: { r: Answer }) {
   const [copied, set] = useState("");
   if (r.action === "escalate") return <Emergency r={r} />;
+  const labels = readingLabels[r.language];
+  const locale = r.language === "hinglish" ? "hi-Latn" : r.language;
   const sources = r.citations;
   const hasBody = sources.length > 1 || !r.warning;
   return (
@@ -118,55 +198,24 @@ function Reply({ r }: { r: Answer }) {
                     : modes[r.mode]}
         </small>
       </div>
-      <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
-        {r.blocks?.length ? (
-          <Education r={r} />
-        ) : (
-          hasBody && (
-            <div className="prose">
-              {r.text.split("\n\n").map((paragraph, i) => (
-                <div key={i}>
-                  <Markdown>{paragraph}</Markdown>
-                  {sources[i] && <Citation r={r} n={i + 1} />}
-                </div>
-              ))}
-            </div>
-          )
-        )}
-        {r.warning && !r.blocks?.length && (
-          <div className="warning whitespace-pre-line">
-            <strong>
-              <TriangleAlert size={16} />
-              {r.heading}
-            </strong>
-            {r.warning} <Citation r={r} n={sources.length} />
-          </div>
-        )}
-      </div>
-      {sources.map(({ chunk: c, id, score }, i) => (
-        <details key={id}>
-          <summary>
-            <BookOpen size={16} /> [{i + 1}] {c.source_title} ·{" "}
-            {label(c.section)}
-          </summary>
-          <div className="detail">
-            <p>{c.text}</p>
-            {c.organization === "CDC" && (
-              <small>
-                Source · CDC. Adapted educational summary. CDC and HHS do not
-                endorse this application or its translations.
-              </small>
-            )}
-            <small>
-              {c.organization} {c.page && "· PDF page " + c.page}{" "}
-              {score !== null && "· Retrieval relevance " + score.toFixed(3)}
-            </small>
-            <a target="_blank" rel="noreferrer" href={c.source_url}>
-              Original document ↗
-            </a>
-          </div>
-        </details>
-      ))}
+      <AnswerBody r={r} />
+      {!!sources.length && r.reason !== "ANSWER_SOURCES" && (
+        <div
+          className="references"
+          role="group"
+          lang={locale}
+          aria-label={labels.evidence}
+        >
+          <strong>
+            {labels.evidence} · {sources.length}
+            {r.language === "en" &&
+              (sources.length === 1 ? " reference" : " references")}
+          </strong>
+          {sources.map((c, i) => (
+            <Citation key={c.id} r={r} n={i + 1} />
+          ))}
+        </div>
+      )}
       <div className="flex gap-2 items-start mt-3">
         <button
           className="icon"
@@ -179,7 +228,10 @@ function Reply({ r }: { r: Answer }) {
                   hasBody ? r.text : "",
                   r.heading && r.warning ? r.heading : "",
                   r.warning,
-                  ...sources.map((x) => x.chunk.source_url),
+                  ...sources.map(
+                    (x, i) =>
+                      "[" + (i + 1) + "] " + x.chunk.source_url + " · " + x.id,
+                  ),
                 ]
                   .filter(Boolean)
                   .join("\n"),
@@ -195,7 +247,7 @@ function Reply({ r }: { r: Answer }) {
         </button>
         {copied && <small role="status">{copied}</small>}
         <details className="trace">
-          <summary>Research trace</summary>
+          <summary lang={locale}>{labels.trace}</summary>
           <div className="trace10">
             <span>Response</span>
             <b>{r.mode}</b>
@@ -243,10 +295,11 @@ function Reply({ r }: { r: Answer }) {
       </div>
     </div>
   );
-}
+});
 
-import { paths, current } from "./navigation";
-const firstVisit = current().index === 7 && !history.state?.visited;
+import { paths, current, missing } from "./navigation";
+const firstVisit =
+  current().index === 7 && !missing(location.hash) && !history.state?.visited;
 history.replaceState({ visited: true }, "");
 function PendingResponse() {
   const [loadingModel, setLoadingModel] = useState(false);
@@ -288,8 +341,18 @@ function PendingResponse() {
 function App() {
   const [{ index: page, condition }, go] = useState(() => current()),
     [open, toggle] = useState(false),
-    [dark, theme] = useState(true);
+    [dark, theme] = useState(false);
+  const [intro, allowIntro] = useState(firstVisit);
+  useEffect(() => {
+    if (page !== 7) allowIntro(false);
+  }, [page]);
   const [lang, choose] = useState<keyof typeof languages>("auto");
+  const [exported, notifyExport] = useState(false);
+  useEffect(() => {
+    if (!exported) return;
+    const id = setTimeout(() => notifyExport(false), 2400);
+    return () => clearTimeout(id);
+  }, [exported]);
   const [turns, update] = useState<Turn[]>([]),
     [text, write] = useState(""),
     [loading, busy] = useState(false),
@@ -364,7 +427,11 @@ function App() {
       requestAnimationFrame(() =>
         window.scrollTo(0, document.body.scrollHeight),
       );
-    scroll();
+    if (
+      window.scrollY + innerHeight >= document.body.scrollHeight - 120 ||
+      !before.length
+    )
+      scroll();
     try {
       const r = await api<Answer>("chat", {
         method: "POST",
@@ -406,6 +473,8 @@ function App() {
       clearTimeout(timer);
       if (controller.current === c) {
         busy(false);
+        if (document.activeElement === document.body)
+          field.current?.focus({ preventScroll: true });
         controller.current = null;
       }
     }
@@ -431,8 +500,10 @@ function App() {
                 onClick={() => navigate(i)}
                 aria-current={page === i ? "page" : undefined}
               >
-                <Icon />
-                {s}
+                <span aria-hidden="true" className="menuIndex">
+                  {String(i + 1).padStart(2, "0")}
+                </span>{" "}
+                {s} <Icon />
               </button>
             </React.Fragment>
           );
@@ -452,6 +523,14 @@ function App() {
   );
   const urgent = unresolved(turns);
   const welcome = turns.length === 0;
+  React.useLayoutEffect(() => {
+    const el = field.current;
+    if (el) {
+      el.style.height = "auto";
+      el.style.height =
+        Math.min(el.scrollHeight + 3, Math.min(innerHeight * 0.24, 160)) + "px";
+    }
+  }, [text, page]);
   const composer = (
     <form
       className="composer"
@@ -517,7 +596,7 @@ function App() {
     </form>
   );
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a
         className="skip10"
         href="#mainContent"
@@ -528,8 +607,8 @@ function App() {
       >
         Skip to content
       </a>
-      {firstVisit && <Overture />}
-      <main>
+      {intro && page === 7 && !urgent && <Overture />}
+      <main data-page={page}>
         <header>
           <Dialog.Root open={open} onOpenChange={toggle}>
             <Dialog.Trigger aria-label="Navigation" className="hamburger icon">
@@ -564,7 +643,9 @@ function App() {
             {[7, 1, 2, 3, 4, 6].map((i, j) => (
               <button
                 key={i}
-                aria-label={pages[i]}
+                aria-label={
+                  i === 1 ? "Knowledge — Explore conditions" : pages[i]
+                }
                 aria-current={page === i ? "page" : undefined}
                 onClick={() => navigate(i)}
               >
@@ -588,9 +669,18 @@ function App() {
               title="Export conversation locally. The file includes all messages."
               aria-label="Export conversation"
               disabled={loading}
-              onClick={() => downloadTranscript(turns)}
+              onClick={() => {
+                downloadTranscript(turns);
+                notifyExport(true);
+              }}
             >
-              <Download />
+              {exported ? <Check /> : <Download />}
+              <span
+                className={exported ? "exportNote" : "sr-only"}
+                role="status"
+              >
+                {exported ? "Download requested · Keep your file private" : ""}
+              </span>
             </button>
           )}
           {!welcome && (
@@ -605,7 +695,6 @@ function App() {
           )}
           <button
             title="Trust & safety"
-            aria-label="Open safety guide"
             className="trust"
             onClick={() => navigate(5)}
           >
@@ -634,92 +723,118 @@ function App() {
             {urgent.text}
           </a>
         )}
-        <motion.div
+        <div
           key={page}
           id="mainContent"
           tabIndex={-1}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22 }}
+          className={
+            !urgent && page !== 0 && page !== 7 ? "pageTurn" : undefined
+          }
         >
-          {page === 7 ? (
+          {missing(location.hash) ? (
+            <section className="lostEdition">
+              <div>
+                <p className="folioNo">404　/　 Page unavailable</p>
+                <h1>
+                  This page is <em>missing.</em>
+                </h1>
+                <p>
+                  Open a volume in the health atlas or return to your
+                  conversation.
+                </p>
+                <button className="press" onClick={() => navigate(1)}>
+                  Browse the atlas <ArrowRight />
+                </button>
+                <button className="rule" onClick={() => navigate(0)}>
+                  Health assistant ↗
+                </button>
+                <a href="tel:112" className="urgentLink">
+                  Emergency in India · Call 112
+                </a>
+              </div>
+              <Print index={1} />
+            </section>
+          ) : page === 7 ? (
             <Home go={navigate} ask={fill} />
           ) : page === 0 ? (
             <>
               {welcome ? (
                 <>
-                  <div className="hero">
-                    <button
-                      className="chatMark"
-                      onClick={() => navigate(7)}
-                      aria-label="BharatHealth AI home"
-                    >
-                      <img src="/mark.svg" alt="" width="60" />
-                    </button>
-                    <div className="intro">
+                  <div className="desk">
+                    <div className="invitation">
+                      <p className="folioNo">01　 /　 Health assistant</p>
                       <h1>
-                        What would you like
+                        What would you
                         <br />
-                        <em>to understand?</em>
+                        like to <em>know?</em>
                       </h1>
                       <p>
-                        Explore dengue, malaria, TB, type 2 diabetes and fever
-                        with information from official health sources.
+                        Ask in English, Hindi, Hinglish or Tamil. Follow a
+                        numbered citation to the original passage.
                       </p>
                     </div>
-                  </div>
-                  <div className="home">
                     {composer}
-                    <div className="support">
-                      English <span>·</span> हिन्दी <span>·</span> Hinglish{" "}
-                      <span>·</span> தமிழ்
-                    </div>
-                    <div className="row">
-                      <h2>Try a question</h2>
-                      <button className="link" onClick={() => navigate(1)}>
-                        Explore conditions <ArrowRight size={15} />
+                    <div className="prompts">
+                      <p className="folioNo">Try a question　/　 01–04</p>
+                      {examples.map(([q, l], i) => (
+                        <button
+                          className="prompt"
+                          key={q}
+                          onClick={() => fill(q)}
+                        >
+                          <Print index={i} />
+                          <span lang={["en", "hi-Latn", "hi", "ta"][i]}>
+                            {q}
+                            <small>{l}</small>
+                          </span>
+                          <MoveUpRight size={17} />
+                        </button>
+                      ))}
+                      <button className="rule" onClick={() => navigate(1)}>
+                        Explore conditions <ArrowRight size={16} />
                       </button>
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      {examples.map(([q, l], i) => {
-                        const Icon = promptIcons[i];
-                        return (
-                          <button
-                            key={q}
-                            className="prompt"
-                            onClick={() => fill(q)}
-                          >
-                            <span className={"tile t" + i}>
-                              <Icon />
-                            </span>
-                            <span>
-                              {q}
-                              <small>{l}</small>
-                            </span>
-                            <MoveUpRight size={16} />
-                          </button>
-                        );
-                      })}
                     </div>
                   </div>
                 </>
               ) : (
                 <div className="thread">
-                  {turns.length > 3 && (
-                    <button
-                      className="link"
-                      onClick={() =>
-                        document
-                          .querySelector(".thread article:last-of-type")
-                          ?.scrollIntoView()
+                  {!urgent && (
+                    <div className="transcriptHead">
+                      <span className="folioNo">
+                        Conversation　 /　 {turns.length}
+                      </span>
+                      <span>In this tab only</span>
+                    </div>
+                  )}
+                  {turns.length > 1 && !urgent && <Contents turns={turns} />}
+                  {turns.map(({ q, r, error }, i) => (
+                    <article
+                      key={i}
+                      tabIndex={-1}
+                      data-turn={i}
+                      data-size={
+                        r?.reason === "THANKS" || q.length < 12
+                          ? "small"
+                          : r?.trace.context_used || q.length < 38
+                            ? "regular"
+                            : "major"
                       }
                     >
-                      Jump to latest
-                    </button>
-                  )}
-                  {turns.map(({ q, r, error }, i) => (
-                    <article key={i}>
-                      <div className="bubble">{q}</div>
+                      <div className="folioNo">
+                        Question　 /　 {String(i + 1).padStart(2, "0")}
+                      </div>
+                      <div
+                        className="bubble"
+                        lang={
+                          /[\u0b80-\u0bff]/.test(q)
+                            ? "ta"
+                            : /[\u0900-\u097f]/.test(q)
+                              ? "hi"
+                              : "en"
+                        }
+                      >
+                        {q}
+                      </div>
                       {i === turns.length - 1 && urgent && r !== urgent && (
                         <a
                           className="block font-semibold text-red-700 dark:text-red-300"
@@ -730,6 +845,12 @@ function App() {
                       )}
                       {r ? (
                         <>
+                          {i === turns.length - 1 &&
+                            r.action !== "escalate" && (
+                              <span role="status" className="sr-only">
+                                Reply ready for question {i + 1}
+                              </span>
+                            )}
                           <Reply r={r} />
                           {i === turns.length - 1 && followUp(r) && (
                             <button
@@ -741,7 +862,9 @@ function App() {
                           )}
                         </>
                       ) : error ? (
-                        <p role="alert">{error}</p>
+                        <p className="failedTurn" role="alert">
+                          {error}
+                        </p>
                       ) : (
                         <PendingResponse />
                       )}
@@ -773,8 +896,34 @@ function App() {
                 page === 3 || page === 4 ? "content research" : "content"
               }
             >
-              <div className="kicker">BharatHealth AI　 /　 0{page}</div>
-              <h1>{pages[page]}</h1>
+              <div className="folioNo">
+                0{page}　 /　 {pages[page]}
+              </div>
+              <h1 className={page === 1 && condition ? "sr-only" : ""}>
+                {
+                  [
+                    null,
+                    <>
+                      The health <em>atlas.</em>
+                    </>,
+                    <>
+                      Source <em>index.</em>
+                    </>,
+                    <>
+                      Can evidence cross <em>languages?</em>
+                    </>,
+                    <>
+                      Inside an <em>answer.</em>
+                    </>,
+                    <>
+                      Privacy &amp; <em>limits.</em>
+                    </>,
+                    <>
+                      A question in <em>your words.</em>
+                    </>,
+                  ][page]
+                }
+              </h1>
               {page <= 2 ? (
                 <Browse
                   key={page}
@@ -812,7 +961,7 @@ function App() {
                   )}
                 </>
               ) : page === 6 ? (
-                <About />
+                <About go={navigate} />
               ) : (
                 <Suspense fallback={<p>Loading research…</p>}>
                   <Lab graph={page === 4} trace={turns.at(-1)?.r?.trace} />
@@ -820,9 +969,9 @@ function App() {
               )}
             </div>
           )}
-        </motion.div>
+        </div>
       </main>
-    </MotionConfig>
+    </>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

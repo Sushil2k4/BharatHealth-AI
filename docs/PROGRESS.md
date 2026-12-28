@@ -1,6 +1,26 @@
+# Phase 11
+
+Release checks and limitations are recorded in the [handover](PHASE11.md). Keep live inference private.
+
+# Phase 10R.3
+
+See [Phase 10R.3](PHASE10R3.md) for the continuous development conversation, frozen challenge and safety checks.
+
+# Phase 10R.2 · Editorial refinement
+
+The [handover and browser review](PHASE10R2.md) cover the copper opening, multilingual typesetting, local source selection, five illustrated chapters, assistant, research exhibits and interactive traces. See the [measurement log](FRONTEND_PERFORMANCE.md) and [100-turn export check](../reports/retention10r2-100.json). The Phase 9 backend and all earlier research records remain unchanged.
+
+# Phase 10R · The open edition
+
+See [the delivery report](PHASE10R.md) for the seven chapters, assistant, atlas, inspection, research, real route demonstrations, three visual passes and captures. Renderer verified at 34e285a, worker regression at f2d7640, measurement record at 4ab5b69. Use git log for the latest handover commit. Preserve the offline baselines and all earlier reports.
+
+## Previous checkpoints
+
 # Living Spectrum checkpoint
 
-Branch feat/living-spectrum from 0016127. A complete. Reference review in CREATIVE_DIRECTION.md. B in progress. Continue with the shared spectrum, portrait lighting and home chapters, then product pages, browser review and regression. Keep the API, safety pipeline and research measurements unchanged. Run npm test --prefix frontend, npm run build --prefix frontend, python -m pytest and scripts/phase10.py in isolated traffic windows. Check git log before resuming.
+Branch feat/living-spectrum from 0016127. Implementation through 465b477 and gallery through 84f2d7e. Milestones A–G verified on loopback. See [delivery and commands](PHASE10.md), [reference study](CREATIVE_DIRECTION.md), [limitations](ACCESSIBILITY.md) and [measurements](FRONTEND_PERFORMANCE.md). The stable backend, private evidence, research reports and dependency lock are unchanged.
+
+Check the feature branch and open GitHub review before making any further changes. The earlier PR #1 covered the first two commits only. Retain the 0016127 checkpoint. Physical-device, assistive technology, clinical and multilingual review remain outstanding.
 
 # BharatHealth AI implementation tracker
 

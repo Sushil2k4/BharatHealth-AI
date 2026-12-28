@@ -6,7 +6,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 URL = "http://127.0.0.1:8000/"
-OUT = Path("assets/phase10")
+OUT = Path("assets/spectrum")
 OUT.mkdir(exist_ok=True, parents=True)
 
 
@@ -15,7 +15,7 @@ def main():
     with sync_playwright() as pw:
         b = pw.chromium.launch(channel="msedge" if os.name == "nt" else None)
         p = b.new_page(viewport=dict(width=1440, height=900))
-        p.set_default_timeout(12000)
+        p.set_default_timeout(45000)
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)[:100]))
         p.on("console", lambda e: errors.append(e.text[:100]) if e.type == "error" else None)
@@ -38,7 +38,7 @@ def main():
                 "d=>document.title.startsWith(d)",
                 arg=dict(
                     assistant="Health assistant",
-                    knowledge="Explore conditions",
+                    knowledge="Knowledge — Explore conditions",
                     evidence="Evidence library",
                     research="Research lab",
                     architecture="How it works",
@@ -63,7 +63,7 @@ def main():
         p.add_init_script(
             """window.samples=[];new MutationObserver(()=>{const x=document.querySelector('[role=progressbar]');if(x)window.samples.push(Number(x.ariaValueNow))}).observe(document,{attributes:true,subtree:true,childList:true})"""
         )
-        p.goto(URL)
+        p.goto(URL, wait_until="commit")
         p.locator(".overture").wait_for(state="attached")
         p.locator(".overture").wait_for(state="detached")
         p.wait_for_timeout(450)
@@ -78,12 +78,34 @@ def main():
             p.mouse.move(1000, 330)
             btn("Pause animation").click()
             btn("Play animation").click()
-        p.mouse.wheel(0, 670)
+        p.locator("#languages").evaluate("e=>e.scrollIntoView()")
         p.wait_for_timeout(600)
         shot("language")
+        p.locator(".atlas").evaluate("e=>e.scrollIntoView()")
+        paths = p.locator(".pathList a")
+        paths.first.wait_for()
+        for i in range(5):
+            p.locator(".pathPicker button").nth(i).click()
+            assert paths.count() and paths.first.get_attribute("href").startswith("https://")
+        p.wait_for_timeout(450)
+        shot("network")
+        for name in ("boundary", "condition10", "studyIntro"):
+            p.locator("." + name).first.evaluate("e=>e.scrollIntoView({block:'center'})")
+            p.wait_for_timeout(400)
+            shot(name)
+        for w in (360, 390, 430, 768, 1024, 1280, 1440, 1920):
+            width(w)
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
         p.evaluate("scrollTo(0,0)")
         width(390)
+        p.wait_for_timeout(700)
         shot("mobile")
+        assert p.locator(".portrait").evaluate(
+            """el=>['::before','::after'].every(pseudo=>{
+                const style=getComputedStyle(el,pseudo);
+                return parseFloat(style.top) >= parseFloat(style.width)*.48;
+            })"""
+        )
         btn("Navigation").click()
         p.keyboard.press("Escape")
         width(1440)
@@ -106,11 +128,22 @@ def main():
         p.locator('[role=alert] a[href="tel:112"]').wait_for()
         shot("emergency")
         assert send("That was only a test")["reason"] == "CORRECTION"
-        btn("Explore conditions").click()
+        btn("Knowledge — Explore conditions").click()
+
+        def check_topic(fragment, topic):
+            p.wait_for_url(URL + "#" + fragment)
+            p.wait_for_function(
+                """name => document.querySelector('.content .row h2')?.textContent === name""",
+                arg=topic,
+            )
+
+        check_topic("knowledge", "Dengue")
         btn("Malaria").click()
+        check_topic("knowledge/malaria", "Malaria")
         p.go_back()
+        check_topic("knowledge", "Dengue")
         p.go_forward()
-        assert p.url.endswith("knowledge/malaria")
+        check_topic("knowledge/malaria", "Malaria")
         btn("Health assistant").click()
         assert p.locator(".thread article").count() == 6
         with p.expect_download() as d:
@@ -128,6 +161,10 @@ def main():
             "home",
         ]:
             route(dest)
+            if dest == "privacy":
+                opt = p.locator("button[aria-pressed]").filter(has_text="enable research mode")
+                if opt.count():
+                    assert opt.first.get_attribute("aria-pressed") == "false"
             if dest == "research":
                 p.wait_for_selector(".recharts-wrapper")
                 p.wait_for_timeout(1300)

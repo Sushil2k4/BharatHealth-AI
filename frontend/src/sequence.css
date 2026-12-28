@@ -1,0 +1,372 @@
+.edition .voices {
+  --pressure: #301905;
+  --ink: var(--pressure);
+  padding-block: clamp(66px, 9svh, 120px);
+  min-height: calc(100svh - var(--head));
+  background-image: radial-gradient(
+    ellipse at 78% 44%,
+    #fff4a966,
+    transparent 57%
+  );
+}
+.voices > div {
+  width: 100%;
+}
+.voiceHeading,
+.voiceFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.voiceHeading h2 {
+  font-size: clamp(42px, 5vw, 96px);
+  margin: 20px 0;
+  text-align: left;
+  text-wrap: initial;
+}
+.voiceHeading p {
+  max-width: 27ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.typeStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(360px, 28vw, 530px);
+  border-block: 1px solid #3415015c;
+  margin: 16px 0 32px;
+  isolation: isolate;
+}
+.recital {
+  width: 66%;
+  padding-block: 32px;
+}
+.spoken {
+  font: 430 clamp(65px, 7.35vw, 146px)/1.02 var(--display);
+  letter-spacing: -0.059em;
+  margin-top: 22px;
+  text-wrap: balance;
+  animation: setType 0.68s var(--ease);
+}
+.spoken:is([lang="hi"], [lang="ta"]) {
+  font-size: clamp(40px, 5.25vw, 108px);
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+.spoken[lang="ta"] {
+  font-size: clamp(35px, 4.25vw, 98px);
+}
+@keyframes setType {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-16px);
+  }
+  to {
+    clip-path: inset(-10%);
+    transform: none;
+  }
+}
+.engraving {
+  position: absolute;
+  right: 1%;
+  width: 32%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  z-index: -1;
+  color: var(--pressure);
+}
+.engraving svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  opacity: 0.69;
+}
+.engraving ellipse {
+  transition: transform 1.2s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+.engraving span {
+  font: italic 400 clamp(88px, 10vw, 184px)/1.5 var(--display);
+  padding-right: 0.08em;
+  letter-spacing: -0.085em;
+  animation: stamp 0.5s var(--ease);
+}
+.engraving span:is([lang="hi"], [lang="ta"]) {
+  font-style: normal;
+  font-size: clamp(68px, 7vw, 125px);
+  letter-spacing: 0;
+}
+@keyframes stamp {
+  from {
+    opacity: 0.1;
+    transform: scale(0.82);
+  }
+}
+.voiceIndex {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(15px, 3.5vw, 82px);
+}
+.voiceIndex button {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: clamp(17px, 1.48vw, 27px);
+  border-bottom: 2px solid transparent;
+  padding: 8px 0;
+}
+.voiceIndex button span {
+  font: 12px var(--mono);
+}
+.voiceIndex button b {
+  font-weight: 500;
+}
+.voiceIndex button:is([aria-pressed="true"], :hover) {
+  border-color: currentColor;
+}
+.edition .examination {
+  --ink: #112c26;
+  --base: #fffbf1;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 56% 78% at 78% 48%, #fffbd682, transparent 85%),
+    #a4dcd5;
+  gap: 7vw;
+  grid-template-columns: 1fr 1.08fr;
+}
+.examination .caseDesk {
+  position: relative;
+  z-index: 2;
+}
+.dossier {
+  position: relative;
+  isolation: isolate;
+  margin: 42px 0;
+}
+.dossier:before,
+.dossier:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e1efe8;
+  z-index: -1;
+  box-shadow: 0 17px 38px #0e473a31;
+  transform: rotate(-7deg) translate(-3%, -1%);
+  transition: transform 0.7s var(--ease);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 21px,
+    #42665130 21px 22px
+  );
+}
+.dossier:after {
+  background-color: #ffd083;
+  transform: rotate(6deg) translate(1%, 1%);
+}
+.examination:is([data-step="2"], [data-step="3"]) .dossier:before {
+  transform: rotate(-2deg) translate(-2%, -1%);
+}
+.examination:is([data-step="2"], [data-step="3"]) .dossier:after {
+  transform: rotate(2deg);
+}
+.dossier .proof {
+  min-height: 440px;
+  box-shadow:
+    0 1px 2px #17211155,
+    0 35px 56px -22px #18373569;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 3.3vw, 68px);
+}
+.proof h3 {
+  font-size: clamp(37px, 3.6vw, 78px);
+  margin: 12px 0 32px;
+}
+.proof .folioNo {
+  border: 0;
+  margin-bottom: 5px;
+  color: #555142;
+}
+.openCatalog a,
+.sourcePicker button {
+  display: flex;
+  text-align: left;
+  width: 100%;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 15px 0;
+  border-top: 1px solid #53514355;
+  color: inherit;
+}
+.openCatalog a span {
+  flex: 1;
+  font-weight: 450;
+}
+.openCatalog a strong {
+  max-width: 38%;
+}
+.openCatalog a:hover span,
+.sourcePicker button:hover {
+  text-decoration: underline;
+}
+.sourcePicker {
+  margin-top: 32px;
+}
+.sourcePicker button {
+  justify-content: flex-start;
+}
+.sourcePicker button span:last-child {
+  margin-left: auto;
+}
+.sourcePicker button[aria-pressed="true"] {
+  border-top: 2px solid;
+  font-weight: 750;
+}
+.paperEnd {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 12px var(--mono);
+  align-items: center;
+  margin-top: auto;
+  padding-top: 30px;
+}
+.paperEnd i {
+  background: repeating-linear-gradient(
+    to right,
+    #6d604b 0 1px,
+    transparent 1px 4px
+  );
+  height: 18px;
+  width: 30%;
+}
+.proof .reveal {
+  animation: openSheet 0.4s var(--ease);
+}
+.proof mark {
+  background: linear-gradient(#ffdc90 0 100%) left center/100% 100% no-repeat;
+  animation: underlineInk 0.63s var(--ease);
+}
+@keyframes underlineInk {
+  from {
+    background-size: 0% 100%;
+  }
+}
+@media (max-width: 950px) {
+  .voiceHeading p {
+    display: none;
+  }
+  .voiceFooter {
+    flex-wrap: wrap;
+  }
+  .voiceIndex {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .edition .examination {
+    grid-template-columns: 1fr;
+  }
+  .dossier {
+    margin: 16px 4% 45px;
+  }
+  .proof h3 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 660px) {
+  .voiceHeading h2 {
+    font-size: 13vw;
+  }
+  .typeStage {
+    align-items: end;
+    min-height: 0;
+    padding-top: 114px;
+    margin-top: 4px;
+  }
+  .recital {
+    width: 100%;
+    padding-top: 0;
+  }
+  .recital .folioNo {
+    margin-bottom: 38px;
+  }
+  .engraving {
+    width: 148px;
+    top: 10px;
+    right: -8px;
+  }
+  .engraving span,
+  .engraving span:is([lang="hi"], [lang="ta"]) {
+    font-size: 42px;
+  }
+  .spoken {
+    font-size: 12vw;
+    min-height: 2.3em;
+  }
+  .spoken[lang="ta"] {
+    font-size: 7.8vw;
+  }
+  .spoken[lang="hi"] {
+    font-size: 9vw;
+  }
+  .voiceIndex button {
+    display: grid;
+    justify-items: start;
+    gap: 2px;
+    font-size: 15px;
+  }
+  .voiceIndex button span {
+    font-size: 11px;
+  }
+  .dossier {
+    margin-inline: 1%;
+  }
+  .dossier .proof {
+    padding: 24px 19px;
+    min-height: 340px;
+  }
+  .openCatalog a {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .dossier:before {
+    transform: rotate(-3deg);
+  }
+  .dossier:after {
+    transform: rotate(3deg);
+  }
+  .proof h3 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 420px) {
+  .typeStage .recital .folioNo {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .engraving {
+    width: 132px;
+  }
+}
+.proof .explanation .warning {
+  color: var(--amber);
+  background: var(--warn);
+  border-left: 3px solid var(--amber);
+  padding: 15px;
+}
+.proof .explanation .warning strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
