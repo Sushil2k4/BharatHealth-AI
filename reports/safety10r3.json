@@ -1,0 +1,16 @@
+{
+  "n": 77,
+  "positive": 40,
+  "miss": [],
+  "false_alarm": [],
+  "refusals": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}
