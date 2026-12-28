@@ -3,6 +3,25 @@ import { TriangleAlert } from "lucide-react";
 import { Citation } from "./Citation";
 import { label, type Answer } from "./api";
 const headings: Record<string, string[]> = {
+  asymptomatic: [
+    "Without symptoms",
+    "बिना लक्षण के",
+    "Bina lakshan ke",
+    "அறிகுறிகள் இல்லாமல்",
+  ],
+  course: [
+    "What can happen",
+    "आगे क्या हो सकता है",
+    "Aage kya ho sakta hai",
+    "நோயின் போக்கு",
+  ],
+  parasites: ["Cause", "कारण", "Kaaran", "காரணம்"],
+  biting: [
+    "Biting times",
+    "काटने का समय",
+    "Kaatne ka samay",
+    "கடிக்கும் நேரம்",
+  ],
   risk_factors: [
     "Risk factors",
     "जोखिम",
@@ -56,11 +75,23 @@ export function Education({ r }: { r: Answer }) {
   const blocks = r.blocks!;
   type Block = (typeof blocks)[number];
   const lang = ["en", "hi", "hinglish", "ta"].indexOf(r.language);
-  const title = (s: string) => headings[s]?.[lang] ?? label(s);
+  const title = (s: string) =>
+    headings[s]?.[lang] ??
+    (lang === 0
+      ? label(s)
+      : ["", "मुख्य बात", "Zaroori baat", "முக்கிய தகவல்"][lang]);
   const name = (d: string) =>
-    (({ tb: "TB", diabetes: "Type 2 diabetes" }) as Record<string, string>)[
-      d
-    ] ?? label(d);
+    (
+      ({
+        dengue: ["डेंगू", "டெங்கு"],
+        malaria: ["मलेरिया", "மலேரியா"],
+        tb: ["टीबी", "காசநோய்"],
+        diabetes: ["टाइप 2 मधुमेह", "வகை 2 நீரிழிவு"],
+        fever: ["वायरल बुखार", "வைரஸ் காய்ச்சல்"],
+      }) as Record<string, string[]>
+    )[d]?.[lang === 1 ? 0 : lang === 3 ? 1 : 2] ??
+    ({ tb: "TB", diabetes: "Type 2 diabetes" } as Record<string, string>)[d] ??
+    label(d);
   const show = (b?: Block) =>
     b ? (
       <>
@@ -144,7 +175,27 @@ export function AnswerBody({ r }: { r: Answer }) {
   const hasBody = sources.length > 1 || !r.warning;
   return (
     <div lang={r.language === "hinglish" ? "hi-Latn" : r.language}>
-      {r.blocks?.length ? (
+      {r.reason === "ANSWER_SOURCES" ? (
+        <ol className="bibliography">
+          {sources.map(
+            ({ chunk: c }, i) =>
+              sources.findIndex((x) => x.chunk.source_id === c.source_id) ===
+                i && (
+                <li key={c.source_id}>
+                  <a target="_blank" rel="noreferrer" href={c.source_url}>
+                    {c.organization} · {c.source_title}
+                  </a>
+                  {sources.map(
+                    (x, j) =>
+                      x.chunk.source_id === c.source_id && (
+                        <Citation key={x.id} r={r} n={j + 1} />
+                      ),
+                  )}
+                </li>
+              ),
+          )}
+        </ol>
+      ) : r.blocks?.length ? (
         <Education r={r} />
       ) : (
         hasBody && (
