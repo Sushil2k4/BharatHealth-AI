@@ -1,0 +1,438 @@
+.research .studyLead {
+  background:
+    radial-gradient(ellipse at 85% 115%, #5b301a, transparent 64%), #171510;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 6vw;
+  padding: clamp(30px, 4.8vw, 84px);
+  position: relative;
+  isolation: isolate;
+}
+.research .studyLead:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    circle at 78% 50%,
+    transparent 0 8px,
+    #f8ba7e20 8px 9px
+  );
+  mask-image: linear-gradient(90deg, transparent 35%, black 90%);
+}
+.research .studyLead p {
+  font: 400 clamp(24px, 2.35vw, 40px)/1.22 var(--display);
+  letter-spacing: -0.028em;
+  margin: 28px 0;
+}
+.studyLead .tabs button {
+  padding-inline: 18px;
+}
+.radialRecall {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 410px);
+  justify-self: center;
+  aspect-ratio: 1;
+}
+.radialRecall svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.radialRecall circle {
+  transition:
+    stroke 0.45s,
+    stroke-width 0.45s;
+}
+.radialRecall strong {
+  display: block;
+  font: 400 clamp(46px, 5.6vw, 84px)/1 var(--display);
+  letter-spacing: -0.065em;
+  color: #ffc875;
+}
+.radialRecall span {
+  display: block;
+  text-align: center;
+  font: 15px var(--mono);
+}
+.exhibit {
+  margin: 80px 0;
+  padding: 54px 0 28px;
+  border-block: 1px solid var(--line);
+}
+.plateSelector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  border-block: 1px solid var(--line);
+  margin: 16px 0 44px;
+}
+.plateSelector button {
+  padding: 15px 0 12px;
+  border-bottom: 3px solid transparent;
+}
+.plateSelector button:is([aria-pressed="true"], :hover) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.plateSpace {
+  display: grid;
+  grid-template-columns: 1fr 1.22fr;
+  gap: 20px 7vw;
+  align-items: start;
+  animation: openSheet 0.31s var(--ease);
+}
+.plateSpace h2 {
+  font: 400 clamp(45px, 5vw, 90px)/0.99 var(--display);
+  letter-spacing: -0.055em;
+  margin: 0;
+  text-wrap: balance;
+}
+.plateSpace > div {
+  grid-area: 1/2/3/3;
+  align-self: center;
+}
+.plateSpace > p {
+  line-height: 1.65;
+}
+.corpusBars {
+  height: 344px;
+  display: flex;
+  gap: 2.5%;
+  border-top: 1px solid var(--line);
+}
+.corpusBars > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.corpusStrip {
+  overflow: hidden;
+  width: 100%;
+}
+.corpusStrip .print {
+  height: 100%;
+  width: 100%;
+  background-size: 500% auto;
+}
+.corpusBars > div > span {
+  font: 400 38px var(--display);
+  margin: 13px 0 0;
+}
+.pairedPlot > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8%;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  align-items: center;
+}
+.pairedPlot span {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.pairedPlot i {
+  display: block;
+  height: 9px;
+  background: var(--accent);
+  margin-bottom: 5px;
+}
+.pairedPlot span:last-child i {
+  background: var(--chart);
+}
+.cutPlot > div {
+  padding: 16px 0;
+}
+.cutPlot strong,
+.timePlot strong {
+  font: 400 42px/1 var(--display);
+  letter-spacing: -0.04em;
+  display: block;
+  margin-top: 10px;
+}
+.cutPlot > div > div {
+  height: 28px;
+  background: var(--chart);
+  margin-top: 6px;
+}
+.cutPlot > div:last-child > div {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 7px,
+    transparent 7px 10px
+  );
+}
+.caseSheet > div {
+  margin: 12px 0 25px;
+}
+.caseSheet > div > div {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  margin: 8px 0;
+}
+.caseSheet i {
+  height: 24px;
+  background: var(--chart);
+}
+.caseSheet i[data-filled="false"] {
+  background: transparent;
+  border: 2px solid var(--accent);
+}
+.timePlot > div {
+  position: relative;
+  border-bottom: 2px solid var(--line);
+  padding: 14px 0;
+}
+.timePlot i {
+  position: absolute;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(-6px);
+}
+.research .routeMap {
+  --lit: #ffcf86;
+  --routeBase: #15352e;
+  background:
+    radial-gradient(ellipse at 33% 31%, #255346, transparent 89%),
+    var(--routeBase);
+  padding: clamp(24px, 3vw, 48px);
+  position: relative;
+}
+.routeHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.routeHead span {
+  font-size: 13px;
+  color: #ccded8;
+}
+.routeMap .examples {
+  gap: 0 22px;
+  margin: 8px 0 12px;
+}
+.routeMap .examples button {
+  font-size: 14px;
+  border: 0;
+  border-top: 1px solid #95b7a5a1;
+  padding: 12px 4px;
+}
+.routeMap .examples button[aria-pressed="true"] {
+  color: var(--lit);
+  background: none;
+  border-color: var(--lit);
+}
+.routeMap .examples button:disabled {
+  opacity: 0.8;
+}
+.routeMap .routeLine.track {
+  isolation: isolate;
+  position: relative;
+  display: block;
+  height: clamp(275px, 23vw, 356px);
+  margin: 20px 0;
+  background: radial-gradient(#ffe4bf28 1px, transparent 1.2px) center/13px 13px;
+  border-block: 1px solid #c4e1d83d;
+}
+.track svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+  overflow: visible;
+}
+.track path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke: #e4f5da66;
+  stroke-width: 1.35;
+}
+.track path.actual {
+  stroke: var(--lit);
+  stroke-width: 2;
+  stroke-dasharray: 6 3;
+  animation: traceCurrent 1.4s linear 2;
+}
+@keyframes traceCurrent {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+.routeMap[data-route="escalate"] .track path {
+  animation: none;
+}
+.track.routeLine button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #193d33;
+  color: #fff5e4;
+  border: none;
+  padding: 5px 6px;
+  min-height: 44px;
+  gap: 4px;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  font:
+    500 clamp(11px, 0.96vw, 15px)/1.2 "DM Sans Variable",
+    sans-serif;
+}
+.track.routeLine button > span {
+  font: 12px var(--mono);
+  color: #d9e8db;
+}
+.routeLine.track button[data-status="ran"],
+.routeLine.track button[data-status="triggered"] {
+  color: var(--lit);
+  background: #183c33;
+  box-shadow: 0 0 23px #ffbf602a;
+}
+.routeLine.track button[data-status="triggered"] {
+  box-shadow: 0 0 0 2px var(--lit);
+}
+.routeLine.track button:is(:hover, [aria-pressed="true"]) {
+  background: var(--lit);
+  color: #15352e;
+  outline: none;
+}
+.routeLine.track button:focus-visible {
+  outline: 3px solid white;
+}
+.routeLine.track button:is(:hover, [aria-pressed="true"]) span {
+  color: inherit;
+}
+.trackReadout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: center;
+}
+.trackReadout h2 {
+  font: 400 clamp(32px, 3vw, 60px)/1.12 var(--display);
+  letter-spacing: -0.04em;
+  color: var(--lit);
+  margin: 8px 0;
+}
+.research .routeMap .routeKey {
+  color: #d4e7de;
+  margin-bottom: 0;
+}
+@media (max-width: 850px) {
+  .research .studyLead,
+  .plateSpace {
+    grid-template-columns: 1fr;
+  }
+  .plateSpace > div {
+    grid-area: auto;
+  }
+  .plateSpace > p {
+    grid-row: 2;
+  }
+  .radialRecall {
+    width: min(75vw, 340px);
+  }
+  .radialRecall strong {
+    font-size: clamp(40px, 11vw, 67px);
+  }
+  .studyLead .tabs button {
+    padding-inline: 10px;
+  }
+  .plateSelector {
+    gap: 4px 16px;
+    margin: 15px 0 26px;
+  }
+  .plateSelector button {
+    padding: 12px 0;
+    font-size: 14px;
+  }
+  .corpusBars {
+    height: 245px;
+  }
+  .pairedPlot > div {
+    gap: 4%;
+  }
+  .pairedPlot span {
+    font-size: 13px;
+  }
+  .routeMap .routeLine.track {
+    height: 595px;
+  }
+  .trackReadout {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .routeLine.track button {
+    font-size: 12px;
+  }
+  .research .routeMap {
+    padding: 22px 16px;
+  }
+  .routeMap .examples {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .routeMap .examples button {
+    justify-content: start;
+    text-align: left;
+  }
+}
+
+.corpusBars small {
+  display: block;
+  font:
+    13px/1.25 "DM Sans Variable",
+    sans-serif;
+  height: 36px;
+  color: inherit;
+}
+.corpusBars .print {
+  background-size: 500% 100%;
+}
+@media (max-width: 610px) {
+  .corpusBars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    height: auto;
+    padding: 12px 0;
+  }
+  .corpusBars > div {
+    display: grid;
+    grid-template-columns: 5fr 6fr 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .corpusBars .corpusStrip {
+    height: 26px !important;
+    width: calc(var(--amount) * 1%);
+  }
+  .corpusBars small {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    height: auto;
+  }
+  .corpusBars > div > span {
+    margin: 0;
+    font-size: 27px;
+  }
+  .corpusBars .print {
+    background-size: 500% auto;
+  }
+}

@@ -1,5 +1,7 @@
+import { RoutePlot } from "./RoutePlot";
 import { Study9 } from "./Study9";
 import "./study.css";
+import "./exhibition.css";
 import { samples, useExample } from "./Examples";
 import Study7 from "./Study7";
 import Study6 from "./Study6";
@@ -158,8 +160,14 @@ function Graph({ trace: latest }: { trace?: Run }) {
           : undefined;
   return (
     <>
-      <section className="routeMap">
-        <p className="folioNo">Run a local example</p>
+      <section
+        className="routeMap"
+        data-route={choice === -1 ? "latest" : result?.action}
+      >
+        <div className="routeHead">
+          <p className="folioNo">Run a local example</p>
+          <span>Local processing　 /　 External generation off</span>
+        </div>
         <div className="examples">
           {samples.map((text, i) => (
             <button
@@ -168,7 +176,7 @@ function Graph({ trace: latest }: { trace?: Run }) {
               aria-pressed={choice === i}
               onClick={() => {
                 choose(i);
-                set(i === 2 ? 2 : i === 1 ? 3 : 7);
+                set([7, 3, 2, 4, 13][i]);
                 run(text);
               }}
             >
@@ -195,33 +203,34 @@ function Graph({ trace: latest }: { trace?: Run }) {
               (trace?.stages
                 ? (choice === -1
                     ? "Latest response in this tab"
-                    : "Local example") +
+                    : "Local example · " + label(result?.action ?? "")) +
                   " · " +
                   label((trace.reason ?? "").toLowerCase())
                 : "Choose a question to see which stages ran. Only the selected example is submitted.")}
         </p>
-        <div className="routeLine">
-          {steps.map(([id, title], i) => (
-            <button
-              key={id}
-              onClick={() => {
-                set(i);
-                simplify(false);
-              }}
-              aria-pressed={i === active}
-              title={title + " " + state(id)}
-              aria-label={"Inspect " + title + " " + state(id)}
-              data-status={state(id)}
-            >
-              {i + 1}
-            </button>
-          ))}
+        <RoutePlot
+          steps={steps}
+          trace={trace}
+          active={active}
+          pick={(i) => {
+            set(i);
+            simplify(false);
+          }}
+        />
+        <div className="trackReadout" aria-live="polite">
+          <div>
+            <div className="folioNo">
+              {state(key) || "Explore"}　 /　{" "}
+              {String(active + 1).padStart(2, "0")}
+            </div>
+            <h2>{name}</h2>
+          </div>
+          <p>{desc}</p>
         </div>
         <p className="routeKey">
           {trace?.stages
-            ? "Filled stages ran or triggered. Outlined stages were skipped. "
-            : ""}
-          Select a number to inspect the stage.
+            ? "Lit stages were recorded for this request. The lines group those stages for reading and do not measure time."
+            : "This map shows possible routes. Run a local example to light up the stages it used."}
         </p>
       </section>
       <div className="tabs" aria-label="Architecture detail">

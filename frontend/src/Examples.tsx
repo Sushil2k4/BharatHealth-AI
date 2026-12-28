@@ -7,6 +7,8 @@ export const samples = [
   "How does dengue spread?",
   "Which medicine should I take for dengue?",
   "I cannot breathe and have chest pain",
+  "Dengue and malaria",
+  "What is chickenpox?",
 ] as const;
 export function useExample() {
   const [result, set] = useState<Answer>(),
