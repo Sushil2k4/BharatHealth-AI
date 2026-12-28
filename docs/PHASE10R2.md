@@ -11,3 +11,7 @@ Edge at 1440 and 390 plus an eight-width overflow sweep. All eight views, five s
 ## Resume
 
 Pass one focuses on the script stage, source selection and illustrated reading layouts. Then refine motion and materials in the existing worker, review internal routes and phone layouts, and rerun Edge and regression suites. See PHASE10R.md for launch instructions and rate windows.
+
+### Composition and materials
+
+The working script stage and document catalogue at e706c97 and 080f3ef preserve intact translations and separate local indexing from a real request. Full-width atlas art and volume-specific reading layouts are at bb4c76c. A curved binding now joins the chapters under native scroll. The worker uses a depth buffer, asymmetric sheets, grazing reflections and a slight camera orbit. See c1776a7 and d7435ce. Reduced motion keeps static sheets. Lab graphics and the desk are in progress. Run the production build before replaying browser checks.
