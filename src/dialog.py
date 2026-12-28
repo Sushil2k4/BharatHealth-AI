@@ -13,6 +13,9 @@ class Memory(BaseModel, extra="forbid"):
     ids: list[Annotated[str, Field(pattern=r"^[a-z_]{3,58}_[0-9a-f]{12}$")]] = Field(
         default_factory=list, max_length=10
     )
+    comparison: list[Annotated[str, Field(pattern=r"^[a-z_]{3,58}_[0-9a-f]{12}$")]] = Field(
+        default_factory=list, max_length=10
+    )
     anchors: list[Annotated[str, Field(pattern=r"^[a-z_]{3,58}_[0-9a-f]{12}$")]] = Field(
         default_factory=list, max_length=5
     )
@@ -69,6 +72,21 @@ def social(q):
         return "negated"
 
 
+def resolve_group(m, chunks):
+    if not m.comparison or any(i not in chunks for i in m.comparison):
+        return ()
+    group = tuple(
+        dict.fromkeys(
+            chunks[i].disease for i in m.comparison if chunks[i].section != "when_to_seek_help"
+        )
+    )
+    return (
+        group
+        if len(group) == 2 and {chunks[i].disease for i in m.ids if i in chunks} <= set(group)
+        else ()
+    )
+
+
 def transform(q, m, previous):
     if re.search(EXCLUDE, q) or any(re.search(p, q) for p in DISEASES.values()):
         return
@@ -90,7 +108,14 @@ def transform(q, m, previous):
         "pehl[ia]|first (?:one|condition|disease)|former|पहली|முதல்|doosr[ia]|dusr[ai]|second (?:one|condition|disease)|latter|दूसरी|இரண்டா|jo pehle",
         q,
     )
-    both = re.search("dono|both|दोनों|இரண்டும்", q)
+    both = (
+        re.search(
+            r"\b(?:these|their|them|both|they|either|which one|dono[n]?)\b|इनमें|दोनों|இரண்ட|இவற்ற", q
+        )
+        and not ordinal
+    )
+    if both and re.search(r"\b(?:my|mine|i have|me|mujhe)\b|मुझे|எனக்கு", q):
+        return "reference"
     recap = re.search("sabka|all of|everything so far|सभी|எல்லாம்", q) and re.search(
         "summary|summari|सार|சுருக்க", q
     )
@@ -119,6 +144,8 @@ def transform(q, m, previous):
         if not m.older or not previous or m.older == previous:
             return "reference"
         ordinal = earlier
+    if not (ordinal or both or previous) and re.search(r"\b(?:which one|other one)\b", q):
+        return "reference"
     if not transforming(q) and not ordinal and not both:
         return
     if not m.ids:
@@ -151,33 +178,52 @@ def transform(q, m, previous):
     if ordinal or both:
         from src.safety import TOPICS
 
+        group = resolve_group(m, chunks)
+        if m.comparison and not group:
+            return "reference"
         options = (
-            topics
-            if len(topics) == 2
-            else tuple(dict.fromkeys(t for t in (m.older, previous) if t))
+            group
+            if group and not earlier
+            else (
+                topics
+                if len(topics) == 2
+                else tuple(dict.fromkeys(t for t in (m.older, previous) if t))
+            )
         )
-        if (
-            both
-            and set(options) == {"malaria", "dengue"}
-            and re.search("parasite|परजीवी|ஒட்டுண்ணி", q)
-        ):
-            return Plan(("malaria",), ("parasites", "overview"), "parasite", True)
+        if both and len(options) == 2:
+            parasite = re.search("parasit|परजीवी|ஒட்டுண்ணி", q)
+            viral = re.search("virus|viral|वायर|வைர", q)
+            if parasite or viral:
+                if parasite and "malaria" in options and not viral:
+                    return Plan(("malaria",), ("parasites", "overview"), "parasite", True)
+                if viral and "dengue" in options and "fever" not in options and not parasite:
+                    return Plan(("dengue",), ("overview",), "viral", True)
+                return "reference"
         if earlier and m.older not in anchored:
             return "reference"
         if len(options) != 2:
             return "reference"
         second = ordinal and re.search("doos|dus|second|latter|दूसरी|இரண்டா", ordinal[0])
         chosen = options if both else (options[int(bool(second))],)
-        if both and re.search("simple|आसान|எளி", q):
-            return Plan(chosen, ("overview",), "compare", True, "simple")
+        depth = (
+            "table"
+            if re.search("table|तालिका|அட்டவணை", q)
+            else "simple"
+            if re.search("simple|आसान|எளி", q)
+            else "standard"
+        )
         wanted = tuple(
             s
             for s in ("symptoms", "prevention", "transmission", "risk_factors")
             if re.search(TOPICS[s], q)
+            or (s == "transmission" and re.search("transmit|spread|फैल|பரவ", q))
+            or (s == "prevention" and re.search("prevent|बचाव|தடு|தடுப்", q))
         )
         if earlier and not wanted and transforming(q):
             return "reference"  # anchors do not encode full previous answers
-        return Plan(chosen, wanted or ("overview",), "compare" if both else "followup", True)
+        if not wanted and both and transforming(q) and len(topics) == 2:
+            wanted = sections
+        return Plan(chosen, wanted or ("overview",), "compare" if both else "followup", True, depth)
     if len(topics) > 2 or len(topics) * len(sections) > 8:
         return "reference"
     if len(topics) == 1 and (
@@ -201,13 +247,13 @@ def transform(q, m, previous):
         and depth != "table"
     ):
         depth = "simple"
-    if depth == "simple" and len(topics) == 2 and len(sections) > 2:
-        sections = (
-            tuple(s for s in sections if s in ("overview", "symptoms", "prevention")) or sections
-        )
+    if len(topics) == 2 and re.fullmatch(r"summari[sz]e[.! ]*", q) and "overview" in sections:
+        sections = ("overview",)
+    if short and not preference(q) and not re.search("simple|easy|आसान|सरल|எளி", q):
+        depth = "short"
     return Plan(
         topics,
-        sections[:1] if short else sections,
+        sections,
         "compare"
         if len(topics) == 2
         else "duration_transform"
