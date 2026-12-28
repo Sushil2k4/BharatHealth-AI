@@ -195,7 +195,7 @@ def transform(q, m, previous):
             viral = re.search("virus|viral|वायर|வைர", q)
             if parasite or viral:
                 if parasite and "malaria" in options and not viral:
-                    return Plan(("malaria",), ("parasites", "overview"), "parasite", True)
+                    return Plan(("malaria",), ("parasites", "transmission"), "parasite", True)
                 if viral and "dengue" in options and "fever" not in options and not parasite:
                     return Plan(("dengue",), ("overview",), "viral", True)
                 return "reference"

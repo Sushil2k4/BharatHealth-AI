@@ -1,5 +1,6 @@
 """Assemble a bounded educational answer with one source per block."""
 
+import re
 import time
 from src.pipeline import Result
 from src.phrases import claim, phrase, TEXT
@@ -290,6 +291,12 @@ def educate(plan, index, lang, detected):
             )
         if "fever" in plan.topics and plan.intent != "fever_boundary":
             intro += " " + copy("boundary", lang)
+        # Only curated introductory templates can declare inline references.
+        # The UI resolves the declared position AND immutable ID, never arbitrary prose.
+        markers = [int(n) for n in re.findall(r"\[([1-9][0-9]*)\]", intro)]
+        if any(n > len(refs) for n in markers):
+            raise ValueError("Invalid introductory citation")
+        trace["intro_ids"] = [refs[n - 1].chunk.id for n in markers]
         trace["introduction"] = intro
         return done(
             "answer",

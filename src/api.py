@@ -60,9 +60,24 @@ async def invalid(request, exc):
 
 @app.middleware("http")
 async def guard(request: Request, call_next):
+    response = await checked_response(request, call_next)
+    response.headers.update(
+        {
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer",
+            "X-Frame-Options": "DENY",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+            "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'",
+        }
+    )
+    return response
+
+
+async def checked_response(request: Request, call_next):
     if request.method == "POST":
         length = request.headers.get("content-length", "")
-        if not length.isdigit() or int(length) > 8192:
+        if len(length) > 8 or not length.isascii() or not length.isdigit() or int(length) > 8192:
             return JSONResponse({"error": "Request size"}, 413)
         if request.headers.get("content-type", "").split(";")[0] != "application/json":
             return JSONResponse({"error": "JSON required"}, 415)
@@ -72,14 +87,6 @@ async def guard(request: Request, call_next):
         r = await call_next(request)
     except Exception:
         return JSONResponse({"error": "Temporarily unavailable"}, 503)
-    r.headers.update(
-        {
-            "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff",
-            "Referrer-Policy": "no-referrer",
-            "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'",
-        }
-    )
     return r
 
 
