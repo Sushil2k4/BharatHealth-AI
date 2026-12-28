@@ -42,6 +42,27 @@ export default function Overture() {
       }}
     >
       <Still />
+      <svg className="register" viewBox="0 0 240 240" aria-hidden="true">
+        {Array.from({ length: 60 }, (_, i) => (
+          <path
+            key={i}
+            d={i % 5 ? "M120 8V20" : "M120 8V34"}
+            stroke="currentColor"
+            strokeWidth={i % 5 ? 1 : 2}
+            opacity={100 * i < progress * 60 ? 1 : 0.24}
+            transform={"rotate(" + i * 6 + " 120 120)"}
+          />
+        ))}
+        <circle
+          cx="120"
+          cy="120"
+          r="75"
+          fill="none"
+          stroke="currentColor"
+          opacity=".4"
+        />
+        <image href="/mark.svg" width="70" height="70" x="85" y="85" />
+      </svg>
       <span className="brand10">
         <img width="34" src="/mark.svg" alt="" /> BharatHealth AI
       </span>

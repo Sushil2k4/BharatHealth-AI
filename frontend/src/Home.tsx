@@ -19,8 +19,8 @@ const outcomes = [
   ],
   [
     "Clarify",
-    "How do I prevent it?",
-    "Without an earlier topic, ask which condition the reader means.",
+    "Dengue and malaria",
+    "Ask what the reader wants to know about these conditions.",
   ],
   [
     "Abstain",
@@ -38,6 +38,27 @@ const outcomes = [
     "Emergency guidance comes first. The assistant skips retrieval and generation.",
   ],
 ];
+function Seam({ tone }: { tone: string }) {
+  return (
+    <div className={"seam " + tone} aria-hidden="true">
+      <svg viewBox="0 0 1400 120" preserveAspectRatio="none">
+        <path
+          fill="currentColor"
+          d="M0 120 Q340 120 700 28 Q1060 120 1400 120V121H0Z"
+        />
+        {Array.from({ length: 10 }, (_, i) => (
+          <path
+            key={i}
+            fill="none"
+            stroke="currentColor"
+            opacity={0.14 + 0.07 * i}
+            d={"M0 120 Q340 120 700 " + (2 + 2.55 * i) + " Q1060 120 1400 120"}
+          />
+        ))}
+      </svg>
+    </div>
+  );
+}
 export default function Home({
   go,
   ask,
@@ -50,7 +71,7 @@ export default function Home({
 
   const start = () => go(0);
   return (
-    <div className="edition">
+    <div className="edition" data-ink={language} data-outcome={stage}>
       <section className="cover">
         <Folio />
         <div className="titlePage">
@@ -85,6 +106,7 @@ export default function Home({
           <ArrowDown size={16} /> Scroll to read
         </button>
       </section>
+      <Seam tone="goldJoin" />
       <section className="voices" data-voice={language}>
         <p className="folioNo">02　 /　 Languages</p>
         <div className="voiceHeading">
@@ -144,7 +166,9 @@ export default function Home({
           </button>
         </div>
       </section>
+      <Seam tone="paperJoin" />
       <Examination />
+      <Seam tone="limitJoin" />
       <section className="limits" data-state={stage}>
         <p className="folioNo">04　 /　 Knowledge has boundaries</p>
         <div
@@ -175,6 +199,7 @@ export default function Home({
           situation
         </p>
       </section>
+      <Seam tone="greenJoin" />
       <section className="atlas">
         <p className="folioNo">05　 /　 The health atlas</p>
         <h2>
@@ -182,6 +207,7 @@ export default function Home({
         </h2>
         <Shelf open={(key) => go(1, key)} />
       </section>
+      <Seam tone="studyJoin" />
       <section className="finding">
         <p className="folioNo">06　 /　 Study 09　 ·　 Direct retrieval</p>
         <h2>
@@ -204,6 +230,7 @@ export default function Home({
           Read the study <ArrowUpRight />
         </button>
       </section>
+      <Seam tone="closingJoin" />
       <section className="closing">
         <Still />
         <div>

@@ -458,25 +458,6 @@ button.primary:hover {
 .reveal {
   animation: enterPage 0.36s var(--ease);
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .edition section:not(.cover) h2,
-    .shelf button .print,
-    .scale div {
-      animation: enterPage linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-    .scale div {
-      animation-name: measureBar;
-    }
-    @keyframes measureBar {
-      from {
-        transform: scaleX(0.15);
-      }
-    }
-  }
-}
 @media (max-width: 1150px) {
   main header .grow {
     display: block;

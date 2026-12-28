@@ -60,6 +60,7 @@ import "./desk.css";
 import "./library.css";
 import "./sequence.css";
 import "./volumes.css";
+import "./choreography.css";
 const Lab = lazy(() => import("./Lab"));
 const pages = [
   "Health assistant",
