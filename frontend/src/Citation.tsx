@@ -1,3 +1,4 @@
+import { readingLabels } from "./references";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, X } from "lucide-react";
@@ -15,12 +16,13 @@ export function Citation({ r, n }: { r: Answer; n: number }) {
     >
       <Dialog.Trigger
         className="cite10"
+        data-passage={r.citations[n - 1]?.id}
         title={
           r.citations[n - 1]?.chunk.organization +
           " · " +
           r.citations[n - 1]?.chunk.source_title
         }
-        aria-label={"Source " + n}
+        aria-label={readingLabels[r.language].source + " " + n}
       >
         [{n}]
       </Dialog.Trigger>

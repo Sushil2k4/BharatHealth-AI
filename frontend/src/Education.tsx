@@ -1,4 +1,4 @@
-import Markdown from "react-markdown";
+import { introduction } from "./references";
 import { TriangleAlert } from "lucide-react";
 import { Citation } from "./Citation";
 import { label, type Answer } from "./api";
@@ -109,7 +109,17 @@ export function Education({ r }: { r: Answer }) {
   const sections = Array.from(new Set(blocks.map((b) => b.section)));
   return (
     <div className="education">
-      {r.trace.introduction && <p>{r.trace.introduction}</p>}
+      {r.trace.introduction && (
+        <p>
+          {introduction(r).map((part, i) =>
+            typeof part === "number" ? (
+              <Citation key={i} r={r} n={part} />
+            ) : (
+              part
+            ),
+          )}
+        </p>
+      )}
       {compare ? (
         <div
           className="overflow-x-auto"
@@ -202,7 +212,7 @@ export function AnswerBody({ r }: { r: Answer }) {
           <div className="prose">
             {r.text.split("\n\n").map((paragraph, i) => (
               <div key={i}>
-                <Markdown>{paragraph}</Markdown>
+                <span className="whitespace-pre-line">{paragraph}</span>
                 {sources[i] && <Citation r={r} n={i + 1} />}
               </div>
             ))}

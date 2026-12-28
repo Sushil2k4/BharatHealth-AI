@@ -64,6 +64,7 @@ import "./choreography.css";
 import "./reading-room.css";
 import "./margins.css";
 import "./contents.css";
+import { readingLabels } from "./references";
 import { Citation } from "./Citation";
 import { Print } from "./Atlas";
 const Lab = lazy(() => import("./Lab"));
@@ -96,7 +97,10 @@ const examples = [
 
 import { AnswerBody } from "./Education";
 import { Emergency } from "./Emergency";
-function Contents({ questions }: { questions: string[] }) {
+function Contents({ turns }: { turns: Turn[] }) {
+  const language = turns.at(-1)?.r?.language ?? "en";
+  const labels = readingLabels[language];
+  const questions = React.useMemo(() => turns.map((t) => t.q), [turns]);
   const [current, mark] = useState(0);
   const destination = useRef<number | null>(null);
   function jump(i: number) {
@@ -120,10 +124,14 @@ function Contents({ questions }: { questions: string[] }) {
     return () => observer.disconnect();
   }, [questions.length]);
   return (
-    <nav className="readingIndex" aria-label="Conversation navigation">
+    <nav
+      lang={language === "hinglish" ? "hi-Latn" : language}
+      className="readingIndex"
+      aria-label="Conversation navigation"
+    >
       <Dialog.Root>
         <Dialog.Trigger>
-          Contents · {current + 1} / {questions.length}
+          {labels.contents} · {current + 1} / {questions.length}
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay className="veil10" />
@@ -158,7 +166,7 @@ function Contents({ questions }: { questions: string[] }) {
         </Dialog.Portal>
       </Dialog.Root>
       <button onClick={() => jump(questions.length - 1)}>
-        Jump to latest ↓
+        {labels.latest} ↓
       </button>
     </nav>
   );
@@ -166,6 +174,8 @@ function Contents({ questions }: { questions: string[] }) {
 const Reply = React.memo(function Reply({ r }: { r: Answer }) {
   const [copied, set] = useState("");
   if (r.action === "escalate") return <Emergency r={r} />;
+  const labels = readingLabels[r.language];
+  const locale = r.language === "hinglish" ? "hi-Latn" : r.language;
   const sources = r.citations;
   const hasBody = sources.length > 1 || !r.warning;
   return (
@@ -193,11 +203,13 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
         <div
           className="references"
           role="group"
-          aria-label="Supporting evidence"
+          lang={locale}
+          aria-label={labels.evidence}
         >
           <strong>
-            Supporting evidence · {sources.length}{" "}
-            {sources.length === 1 ? "reference" : "references"}
+            {labels.evidence} · {sources.length}
+            {r.language === "en" &&
+              (sources.length === 1 ? " reference" : " references")}
           </strong>
           {sources.map((c, i) => (
             <Citation key={c.id} r={r} n={i + 1} />
@@ -216,7 +228,10 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
                   hasBody ? r.text : "",
                   r.heading && r.warning ? r.heading : "",
                   r.warning,
-                  ...sources.map((x) => x.chunk.source_url),
+                  ...sources.map(
+                    (x, i) =>
+                      "[" + (i + 1) + "] " + x.chunk.source_url + " · " + x.id,
+                  ),
                 ]
                   .filter(Boolean)
                   .join("\n"),
@@ -232,7 +247,7 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
         </button>
         {copied && <small role="status">{copied}</small>}
         <details className="trace">
-          <summary>Research trace</summary>
+          <summary lang={locale}>{labels.trace}</summary>
           <div className="trace10">
             <span>Response</span>
             <b>{r.mode}</b>
@@ -628,7 +643,9 @@ function App() {
             {[7, 1, 2, 3, 4, 6].map((i, j) => (
               <button
                 key={i}
-                aria-label={pages[i]}
+                aria-label={
+                  i === 1 ? "Knowledge — Explore conditions" : pages[i]
+                }
                 aria-current={page === i ? "page" : undefined}
                 onClick={() => navigate(i)}
               >
@@ -790,9 +807,7 @@ function App() {
                       <span>In this tab only</span>
                     </div>
                   )}
-                  {turns.length > 1 && !urgent && (
-                    <Contents questions={turns.map((t) => t.q)} />
-                  )}
+                  {turns.length > 1 && !urgent && <Contents turns={turns} />}
                   {turns.map(({ q, r, error }, i) => (
                     <article
                       key={i}

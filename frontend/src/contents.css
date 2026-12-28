@@ -172,3 +172,22 @@
       color 0.18s;
   }
 }
+
+.readingIndex button {
+  white-space: normal;
+  line-height: 1.45;
+  min-width: 0;
+}
+.readingIndex:lang(ta) button,
+.readingIndex:lang(hi) button {
+  letter-spacing: normal;
+}
+.thread .reply :is(button, summary, a) {
+  scroll-margin-block: 160px min(45vh, 340px);
+}
+@media (max-height: 520px) {
+  .thread .pinned,
+  .thread .readingIndex {
+    position: static;
+  }
+}

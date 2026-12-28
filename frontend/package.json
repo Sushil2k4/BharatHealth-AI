@@ -13,12 +13,10 @@
     "@fontsource/noto-sans-devanagari": "^5.2.0",
     "@fontsource/noto-sans-tamil": "^5.2.0",
     "@radix-ui/react-dialog": "1.1.15",
-    "@xyflow/react": "12.10.0",
     "lucide-react": "0.563.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-is": "19.2.4",
-    "react-markdown": "10.1.0",
     "recharts": "3.7.0"
   },
   "devDependencies": {
@@ -28,7 +26,7 @@
     "prettier": "^3.8.1",
     "tailwindcss": "4.1.18",
     "typescript": "5.9.3",
-    "vite": "7.3.2",
-    "vitest": "4.1.5"
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
   }
 }

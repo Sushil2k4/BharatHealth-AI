@@ -1,3 +1,4 @@
+import { validAnswer } from "./references";
 export type Lang = "en" | "hi" | "hinglish" | "ta";
 export type Disease = "dengue" | "malaria" | "tb" | "diabetes" | "fever";
 export const languages = {
@@ -40,6 +41,7 @@ export type Answer = {
     depth?: string;
     duration?: boolean;
     introduction?: string;
+    intro_ids?: string[];
     eligibility?: string;
     translation?: string;
     translation_ms?: number;
@@ -85,7 +87,9 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
         ? "Too many requests. Please wait a minute."
         : "Unable to load this request. Please try again.",
     );
-  return r.json();
+  const data = await r.json();
+  if (path === "chat" && !validAnswer(data)) throw Error("Invalid answer");
+  return data;
 }
 // Projection only. Never use a window to update the visible transcript.
 export function unresolved(turns: Turn[]) {

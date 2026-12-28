@@ -99,7 +99,7 @@ def main():
         assert "When to seek help" in p.locator(".source10").inner_text()
         p.keyboard.press("Escape")
         shot("doctor")
-        button("Explore conditions").click()
+        button("Knowledge — Explore conditions").click()
         button("Malaria").click()
         shot("explorer")
         button("Evidence library").click()

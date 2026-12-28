@@ -38,7 +38,7 @@ def main():
                 "d=>document.title.startsWith(d)",
                 arg=dict(
                     assistant="Health assistant",
-                    knowledge="Explore conditions",
+                    knowledge="Knowledge — Explore conditions",
                     evidence="Evidence library",
                     research="Research lab",
                     architecture="How it works",
@@ -128,7 +128,7 @@ def main():
         p.locator('[role=alert] a[href="tel:112"]').wait_for()
         shot("emergency")
         assert send("That was only a test")["reason"] == "CORRECTION"
-        btn("Explore conditions").click()
+        btn("Knowledge — Explore conditions").click()
 
         def check_topic(fragment, topic):
             p.wait_for_url(URL + "#" + fragment)

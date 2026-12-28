@@ -7,9 +7,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          flow: ["@xyflow/react"],
           charts: ["recharts"],
-          markdown: ["react-markdown"],
         },
       },
     },
