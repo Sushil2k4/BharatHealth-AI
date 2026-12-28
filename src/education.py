@@ -200,13 +200,49 @@ def educate(plan, index, lang, detected):
             intro = ["Malaria. [1]", "मलेरिया। [1]", "Malaria. [1]", "மலேரியா. [1]"][
                 LANGS.index(lang)
             ]
-        if plan.intent == "severity" and pairs[0] == ("dengue", "course") and not missing:
+        if (
+            plan.intent == "compare"
+            and len(pairs) == 2
+            and set(pairs) == {("malaria", "symptoms"), ("dengue", "symptoms")}
+            and all(
+                "fever" in h.chunk.text.lower() and "headache" in h.chunk.text.lower()
+                for h in refs[:2]
+            )
+        ):
+            intro = (
+                [
+                    "Fever and headache can occur in both.",
+                    "दोनों में बुखार और सिरदर्द हो सकते हैं।",
+                    "Dono mein bukhar aur sir dard ho sakte hain.",
+                    "இரண்டிலும் காய்ச்சலும் தலைவலியும் வரலாம்.",
+                ][LANGS.index(lang)]
+                + " [1] [2] "
+                + intro
+            )
+        if plan.intent == "viral":
+            intro = ["Dengue. [1]", "डेंगू। [1]", "Dengue. [1]", "டெங்கு. [1]"][LANGS.index(lang)]
+        if (
+            plan.intent in ("severity", "warning_detail")
+            and pairs[0] == ("dengue", "course")
+            and not missing
+        ):
             intro = [
                 "Most cases are mild or have no symptoms. Severe disease can be life-threatening. [1]",
                 "अक्सर लक्षण हल्के होते हैं या नहीं होते। गंभीर डेंगू जानलेवा हो सकता है। [1]",
                 "Har kisi ko severe dengue nahi hota. Lekin jab dengue gambhir ho, toh jaan ka khatra ho sakta hai. [1]",
                 "எல்லோருக்கும் கடுமையான டெங்கு வராது. கடுமையானால் உயிருக்கு ஆபத்து ஏற்படலாம். [1]",
             ][LANGS.index(lang)]
+        if plan.intent == "warning_detail" and len(pairs) == 2 and intro:
+            intro += (
+                " "
+                + [
+                    "Warning signs can appear even after the fever falls.",
+                    "बुखार उतरने के बाद भी खतरे के संकेत दिख सकते हैं।",
+                    "Bukhar utarne ke baad bhi khatre ke sanket dikh sakte hain.",
+                    "காய்ச்சல் குறைந்த பிறகும் எச்சரிக்கை அறிகுறிகள் தோன்றலாம்.",
+                ][LANGS.index(lang)]
+                + f" [{len(refs)}]"
+            )
         if plan.intent == "infection":
             intro = (
                 [
