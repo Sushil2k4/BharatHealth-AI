@@ -1,3 +1,7 @@
+# Phase 10R.3
+
+See [Phase 10R.3](PHASE10R3.md) and [the individual turn measurements](../reports/reading10r3.json). Browser timings include automation and rendering. Server trace intervals exclude browser and transport costs.
+
 # CPU performance
 
 One fresh Python process per condition, existing Windows CPU assets, no deliberate OS cache flush. Free disk 83.77 GB on E and about 2.7 GiB available RAM before stopping the previous worker. No new dependencies. See [raw seconds](../reports/perf9.json) and `python -m eval.perf9`. The baseline used the instrumented serial loader before 35521ae. Both trials start timing before importing the API, exercise an emergency with a cold index, then request the same eight-section comparison twelve times.

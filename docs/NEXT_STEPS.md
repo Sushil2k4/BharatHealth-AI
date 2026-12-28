@@ -1,3 +1,7 @@
+# Phase 10R.3
+
+Review [Phase 10R.3](PHASE10R3.md) before integration. Repeat matched-load timing on physical devices, audit screen readers and complete independent clinical and native-language review before any release decision.
+
 # After Phase 10R.2
 
 Resume from feat/phase-10r using the [handover](PHASE10R2.md). Review this branch and its inherited history before integration. Priorities are physical phones, assistive technology and repeated cold starts under controlled load. Keep independent multilingual and clinical review open. No public deployment is part of this handover.

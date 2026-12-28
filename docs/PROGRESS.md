@@ -1,3 +1,7 @@
+# Phase 10R.3
+
+See [Phase 10R.3](PHASE10R3.md) for the continuous development conversation, frozen challenge and safety checks.
+
 # Phase 10R.2 · Editorial refinement
 
 The [handover and browser review](PHASE10R2.md) cover the copper opening, multilingual typesetting, local source selection, five illustrated chapters, assistant, research exhibits and interactive traces. See the [measurement log](FRONTEND_PERFORMANCE.md) and [100-turn export check](../reports/retention10r2-100.json). The Phase 9 backend and all earlier research records remain unchanged.
