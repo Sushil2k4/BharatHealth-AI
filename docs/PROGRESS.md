@@ -1,3 +1,7 @@
+# Phase 11
+
+Release checks and limitations are recorded in the [handover](PHASE11.md). Keep live inference private.
+
 # Phase 10R.3
 
 See [Phase 10R.3](PHASE10R3.md) for the continuous development conversation, frozen challenge and safety checks.

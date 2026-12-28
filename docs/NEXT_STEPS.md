@@ -1,3 +1,7 @@
+# Phase 11
+
+Start from the [handover](PHASE11.md). Repeat performance on uninterrupted hardware, triage Python advisories, check physical devices and assistive technology, secure rights and independent language and clinical reviews. Only then consider a separate static synthetic demonstration under the zero-cost constraint.
+
 # Phase 10R.3
 
 Review [Phase 10R.3](PHASE10R3.md) before integration. Repeat matched-load timing on physical devices, audit screen readers and complete independent clinical and native-language review before any release decision.
