@@ -337,3 +337,18 @@ main .content:has(.frontispiece) {
     font-size: 17px;
   }
 }
+
+@media (max-width: 700px) {
+  [data-volume="dengue"] .volumeArt .print {
+    background-position-y: 100% !important;
+  }
+  [data-volume="dengue"] .volumeArt {
+    bottom: 13%;
+    mask-image: linear-gradient(#000 45%, transparent 100%);
+  }
+  [data-volume="dengue"] .volumeCover:after {
+    background:
+      linear-gradient(0deg, var(--cloth) 6%, transparent 51%),
+      linear-gradient(90deg, #110d09a8, transparent 88%);
+  }
+}
