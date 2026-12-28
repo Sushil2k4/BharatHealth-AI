@@ -349,3 +349,24 @@
     font-size: 34px;
   }
 }
+
+@media (max-width: 420px) {
+  .typeStage .recital .folioNo {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .engraving {
+    width: 132px;
+  }
+}
+.proof .explanation .warning {
+  color: var(--amber);
+  background: var(--warn);
+  border-left: 3px solid var(--amber);
+  padding: 15px;
+}
+.proof .explanation .warning strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}

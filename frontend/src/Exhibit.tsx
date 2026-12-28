@@ -115,9 +115,9 @@ export default function Exhibit() {
             </div>
             <p>
               {total} indexed passages from{" "}
-              {Object.keys(catalog.sources).length} documents. {other} general
-              passage outside the five volumes. Bar length shows the passage
-              count for each topic. A larger collection can still miss a
+              {Object.keys(catalog.sources).length} documents, including {other}{" "}
+              general passage outside the five volumes. Bar length shows the
+              passage count for each topic. A larger collection can still miss a
               specific question.
             </p>
           </>

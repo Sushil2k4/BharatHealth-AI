@@ -166,7 +166,7 @@ function Graph({ trace: latest }: { trace?: Run }) {
       >
         <div className="routeHead">
           <p className="folioNo">Run a local example</p>
-          <span>Local processing　 /　 External generation off</span>
+          <span>Examples run locally · External generation off</span>
         </div>
         <div className="examples">
           {samples.map((text, i) => (
