@@ -1,3 +1,7 @@
+# After Phase 10R.2
+
+Resume from feat/phase-10r using the [handover](PHASE10R2.md). Review this branch and its inherited history before integration. Priorities are physical phones, assistive technology and repeated cold starts under controlled load. Keep independent multilingual and clinical review open. No public deployment is part of this handover.
+
 # After Phase 10R
 
 Resume on feat/phase-10r. See [completed work and verification](PHASE10R.md). Review the new branch before integration, since it contains the earlier unmerged implementation history. Prioritize physical-device and assistive-technology review, human clinical and multilingual validation, and performance on slower devices. Public deployment remains outside this phase.

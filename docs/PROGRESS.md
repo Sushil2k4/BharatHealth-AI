@@ -1,3 +1,7 @@
+# Phase 10R.2 · Editorial refinement
+
+The [handover and browser review](PHASE10R2.md) cover the copper opening, multilingual typesetting, local source selection, five illustrated chapters, assistant, research exhibits and interactive traces. See the [measurement log](FRONTEND_PERFORMANCE.md) and [100-turn export check](../reports/retention10r2-100.json). The Phase 9 backend and all earlier research records remain unchanged.
+
 # Phase 10R · The open edition
 
 See [the delivery report](PHASE10R.md) for the seven chapters, assistant, atlas, inspection, research, real route demonstrations, three visual passes and captures. Renderer verified at 34e285a, worker regression at f2d7640, measurement record at 4ab5b69. Use git log for the latest handover commit. Preserve the offline baselines and all earlier reports.

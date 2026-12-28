@@ -1,6 +1,6 @@
 # Phase 10R.2 · Refining the open edition
 
-Starting point d3c7eae on feat/phase-10r. Loopback FastAPI production build. No backend, clinical, data or provider changes planned.
+Starting point d3c7eae on feat/phase-10r. Loopback FastAPI production build. The backend, reviewed evidence, model configuration and provider policy are unchanged.
 
 ## Baseline inspection
 
@@ -22,4 +22,22 @@ Architecture examples are fixed local questions covering an answer, a clarificat
 
 ## Handover
 
-Start from feat/phase-10r. Use the commands in PHASE10R.md. The current Edge harness is scripts/phase10r.py. It accepts layouts, opening and live as separate arguments and writes private images to .local/r2after. Run scripts/long8.py, scripts/product.py with BH_CHECK_ONLY=1 and scripts/urgent.py in separate rate windows. Preserve .local as private. Do not publish original source passages, transcripts or credentials. The 10R screenshots and historical research reports remain unchanged. Final matrix, retention, performance and CI review in progress.
+Start from feat/phase-10r. Use the commands in [the prior handover](PHASE10R.md). The current Edge harness is scripts/phase10r.py. It accepts layouts, opening and live as separate arguments and writes private images to .local/r2after. Run scripts/long8.py, scripts/product.py with BH_CHECK_ONLY=1 and scripts/urgent.py in separate rate windows. Preserve .local as private. Do not publish original source passages, transcripts or credentials. The 10R screenshots and historical research reports remain unchanged. Use the exact commit SHA on the branch to locate the matching repository checks in GitHub Actions.
+
+## Inspection record
+
+| Area | Observations from the local production build |
+| --- | --- |
+| Layout | All eight main routes passed the horizontal overflow check at 1920, 1440, 1280, 1024, 768, 430, 390 and 360 CSS pixels. Visited all five condition pages, switched summaries to Tamil and checked the mobile index. Verified recovery from an unknown fragment. |
+| Motion | Desktop and narrow opening percentages were monotonic and reached 100. Checked reduced motion, pointer and scroll inputs reaching the worker, frozen and resumed animation time, forced WebGL context loss, back and forward navigation and no replay on reload. Stalling one module keeps Skip available. The first test spent the timeout capturing a screenshot, so the slow-asset case now pauses the test clock and uses keyboard focus and Enter. The real timeout remains 3.2 seconds. Worker polling runs from the test harness so the browser security policy can stay intact. See 53a260b and 5c534c1. |
+| Evidence | Used actual local requests. Matched every selectable passage in the example against its returned citation. Checked two passages in the assistant inspector, follow-up context, a 360-pixel comparison, the five architecture examples and the count of highlighted connections against stage flags. |
+| Assistant | Checked English, Hindi, Hinglish and Tamil, detailed answers, unsupported questions, retry, reset and errors. The isolated urgent run verified diagnosis and dose refusals, the request limit and the 112 action even after the limit. No call was dialed. The external generation control was absent with developer mode off. |
+| Retention | The [100-turn run](../reports/retention10r2-100.json) made 100 local requests and exported 100 ordered question and answer pairs. It included double Enter, navigation, context references, a language change and an emergency. Verified empty session and local storage and a fresh request without context after reset. Most turns were short greetings. This workload measures retention and export only. |
+| Checks | Python 3.11 pytest passed 226 tests. Ruff lint and format checks passed. All 14 frontend tests, Prettier, TypeScript and Vite production build passed. The instrumented browser checks reported no unexpected page or console errors. Deprecation warnings in the dependency stack remain. |
+
+## Review material
+
+- [Desktop before](../assets/10r2/before.jpg) and [after](../assets/10r2/after.jpg), [phone before](../assets/10r2/before-mobile.jpg) and [after](../assets/10r2/after-mobile.jpg).
+- [Cover](../assets/10r2/cover.jpg), [movement studies](../assets/10r2/motion.jpg), [desktop atlas](../assets/10r2/atlas.jpg) and [phone atlas and navigation](../assets/10r2/phone-atlas.jpg).
+- [Six research views](../assets/10r2/research.jpg), [local architecture trace](../assets/10r2/architecture.jpg) and [recorded Edge walkthrough](../assets/10r2/reading.webm). The silent 1280 × 800 recording runs for 32 seconds. It contains a sample of frames from Edge. Capture overhead and machine load make some motion look uneven.
+- [Measurements and limitations](FRONTEND_PERFORMANCE.md). No external generation requests, paid resources or public deployment. Physical phones, assistive technology, other browser engines, native-language review and independent clinical validation remain outstanding. No inference about clinical readiness follows from these checks.
