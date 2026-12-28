@@ -87,28 +87,62 @@ export default function Home({
       </section>
       <section className="voices" data-voice={language}>
         <p className="folioNo">02　 /　 Languages</p>
-        <h2>
-          One question.
-          <br />
-          <em>Four voices.</em>
-        </h2>
-        <div className="voiceIndex">
-          {questions.map(([name, q, code], i) => (
-            <button
-              key={code}
-              onClick={() => select(i)}
-              aria-pressed={language === i}
-            >
-              <span>0{i + 1}</span>
-              <span lang={code}>{name}</span>
-              <strong lang={code}>{q}</strong>
-              <span>{language === i ? "●" : "○"}</span>
-            </button>
-          ))}
+        <div className="voiceHeading">
+          <h2>
+            One question. <em>Four voices.</em>
+          </h2>
+          <p>Choose a language to see the question in your own words.</p>
         </div>
-        <button className="press" onClick={() => ask(questions[language][1])}>
-          Open this question <ArrowUpRight />
-        </button>
+        <div className="typeStage">
+          <div className="engraving" aria-hidden="true">
+            <svg viewBox="-320 -320 640 640" focusable="false">
+              {Array.from({ length: 42 }, (_, i) => (
+                <ellipse
+                  key={i}
+                  rx={294 - i * 1.15}
+                  ry={124 + i * 2.7}
+                  transform={"rotate(" + (i * 3.8 + language * 44) + ")"}
+                />
+              ))}
+            </svg>
+            <span key={language} lang={questions[language][2]}>
+              {["A", "अ", "Aa", "அ"][language]}
+            </span>
+          </div>
+          <div className="recital" aria-live="polite" aria-atomic="true">
+            <div className="folioNo">
+              0{language + 1}　/　04　 ·　 {questions[language][0]}
+            </div>
+            <div
+              key={language}
+              className="spoken"
+              lang={questions[language][2]}
+            >
+              {questions[language][1]}
+            </div>
+          </div>
+        </div>
+        <div className="voiceFooter">
+          <div
+            className="voiceIndex"
+            role="group"
+            aria-label="Question language"
+          >
+            {questions.map(([name, , code], i) => (
+              <button
+                key={code}
+                onClick={() => select(i)}
+                aria-pressed={language === i}
+              >
+                <span>0{i + 1}</span>
+                <b lang={code}>{name}</b>
+              </button>
+            ))}
+          </div>
+          <button className="press" onClick={() => ask(questions[language][1])}>
+            Open this question <ArrowUpRight />
+          </button>
+        </div>
       </section>
       <Examination />
       <section className="limits" data-state={stage}>
