@@ -52,10 +52,24 @@ The ordinary loopback browser runs are ui11-before, ui11-after and ui11-final. F
 
 ## End to end and size
 
-The first live comparison during overlapping worker initialization reached the HTTP response in 54,206 ms and two frames in 54,828 ms. The first harness stopped on an absent optional source-only trace field. The successful warm six-turn run in six.json took 182–1025 ms to response and 247–1468 ms through two frames including automation. A later rerun measured 21–109 and 56–469 ms respectively. The live 18-turn median was 617.5 ms with emergency at 607 ms including driver time. This is a material bottleneck compared with direct emergency dispatch. Keep model loading lazy and warm explicitly for demonstrations. Do not weaken emergency routing, evidence checks or motion controls to improve a score.
+The first live comparison during overlapping worker initialization reached the HTTP response in 54,206 ms and two frames in 54,828 ms. The first harness stopped on an absent optional source-only trace field. The earlier successful warm six-turn run took 182–1025 ms to response and 247–1468 ms through two frames including automation. The final rerun in six.json measured 21–109 and 56–469 ms respectively. The live 18-turn median was 617.5 ms with emergency at 607 ms including driver time. This is a material bottleneck compared with direct emergency dispatch. Keep model loading lazy and warm explicitly for demonstrations. Do not weaken emergency routing, evidence checks or motion controls to improve a score.
 
 The complete build fell from 2,456,071 to 2,322,550 bytes (sum of independent gzip estimates 1,796,161 to 1,757,760). This includes lazy assets. The charts chunk remains 389 kB raw and the entry grew from 278 to 281 kB despite removing the separate Markdown chunk. Distribution inventory in final-assets.json supersedes the earlier snapshot in bench11-after.
 
 ## Replay
 
 Build 3c5e395 frontend with its reports directory in an isolated folder, then build the current checkout. Use the same private synthetic trace, Python environment, local server and Edge for both. Run python -m scripts.measure11 LABEL separately for each backend. Run python -m scripts.browser11 LABEL DIST_PATH for each build, omitting DIST_PATH for ordinary loopback. Outputs stay under .local until reviewed. Only the paired variant included warm return navigation here.
+
+## Repeat after interruption
+
+The same final distribution was replayed for five more complete sessions. Median / P95 in ms from [repeat data](../reports/release11/ui11-repeat-final.json) follow.
+
+- home 2805.88 / 3908.15
+- assistant 330.05 / 516.12
+- turn2 266.55 / 355.06
+- inspector 319.08 / 439.79
+- navigator 317.50 / 584.32
+- turn100 277.02 / 464.83
+- warm_home 319.91 / 835.11
+
+Timing remained variable. The repeat cannot repair a missing simultaneous control. Do not use the outlier or repeat as a service level estimate.
