@@ -71,7 +71,9 @@ def main():
             if name not in ("cold", "emergency"):
                 assert p.locator(".reply").last.locator(".references .cite10").count()
             if name == "followup":
-                assert "transmission" in p.locator(".reply").last.inner_text().lower()
+                p.locator(".reply").last.locator(".references .cite10").first.click()
+                assert "transmission" in p.locator(".source10").inner_text().lower()
+                p.keyboard.press("Escape")
             if name == "conversation":
                 p.locator(".reply .references .cite10").first.click()
                 p.get_by_text("Read original document", exact=False).first.wait_for()
@@ -91,7 +93,11 @@ def main():
         assert "2–7" in p.locator(".reply").last.inner_text()
         shot("duration")
         send("Isme kab doctor ke paas jaana chahiye?")
-        assert "When to seek help" in p.locator(".reply").last.inner_text()
+        last = p.locator(".reply").last
+        assert last.locator(".warning").is_visible()
+        last.locator(".references .cite10").last.click()
+        assert "When to seek help" in p.locator(".source10").inner_text()
+        p.keyboard.press("Escape")
         shot("doctor")
         button("Explore conditions").click()
         button("Malaria").click()
