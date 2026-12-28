@@ -1,5 +1,26 @@
 # Publication measurements
 
+## Phase 10R.2
+
+FastAPI served the production build over loopback in Windows. Each run used one headless Edge process and six fresh contexts in alternating order, starting with the large viewport. The first large sample includes browser startup effects. Viewports were 1440 × 900 and 390 × 842 at 1×, with no artificial CPU or network throttling. The machine had other applications open. Load varied. Run `python scripts/edition_performance.py` to reproduce. It observes the page through 2.2 seconds after the pause control appears.
+
+| Run and viewport | LCP observations in ms | Highest shift sum | Longest main thread task |
+|---|---|---|---|
+| [First](../reports/edition_performance10r2.json) 1440 | 2036, 1068, 1876 | 0.0589 | 886 ms |
+| First 390 | 1256, 1688, 1576 | 0.0756 | 612 ms |
+| [Repeat](../reports/edition_performance10r2-repeat.json) 1440 | 2552, 584, 616 | 0.0440 | 608 ms |
+| Repeat 390 | 584, 552, 488 | 0.0763 | 254 ms |
+| [Final](../reports/edition_performance10r2-final.json) 1440 | 2260, 688, 600 | 0.0588 | 507 ms |
+| Final 390 | 616, 520, 548 | 0.0766 | 244 ms |
+
+LCP is the last observed largest contentful paint. Shift sums exclude recent input and do not implement the field CLS session window. Worker time is outside the page long-task observer. Empty page WebGL arrays are expected with offscreen rendering. The browser regression separately checks the live worker, camera, pause, resume and fallback.
+
+The first two runs used the same rendering logic. Their spread makes a speedup claim unjustified. After tracing long frames on startup, the final build caches the view position between scroll and resize events, draws the closest leaves first and slows the highlight while idle. Long tasks still occur, including a 507 ms task on first load. Most samples were slower than the historical 10R measurements. These local samples cannot isolate a cause or predict sustained frame rate on a physical phone.
+
+In the [100-turn Edge check](../reports/retention10r2-100.json), time from submission to reply insertion had a median of 206.20 ms, nearest-rank p95 of 1907.85 ms and maximum of 3571.59 ms. This short-text-heavy sample includes greetings, condition changes, context switches and emergency escalation. All 100 turns exported in order. The run kept the normal rate limit and excluded inter-batch waits from response times. Run `python scripts/long8.py` without BH_RETENTION_CHECK to repeat.
+
+## Phase 10R
+
 Production Vite build served by FastAPI at 127.0.0.1:8000 on the local Windows workstation. Desktop Edge in headless mode. No network or CPU throttling. A single browser process opened six fresh contexts, alternating 1440 × 900 and 390 × 842 CSS pixels at 1×. The latter simulates viewport size only. The first desktop visit includes cold browser costs. Run python scripts/edition_performance.py to repeat. [Captured samples](../reports/edition_performance.json).
 
 | Size | LCP in order, ms | Maximum shift sum | Longest main-thread task |
