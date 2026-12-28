@@ -1,4 +1,4 @@
-// One curved strip per leaf. Draw from the back of the book to the reader.
+// Draw the nearest opaque strips first so depth testing can discard hidden fragments.
 const vertex = `#version 300 es
 uniform vec4 gesture;
 uniform float narrow;
@@ -8,7 +8,7 @@ void main(){
  float s=float(gl_VertexID/2)/96.;
  float h=float(gl_VertexID%2);
  float side=gl_InstanceID%2==0?-1.:1.;
- float layer=float(gl_InstanceID/2)/29.;
+ float layer=float(29-gl_InstanceID/2)/29.;
  float arc=sin(s*3.141593);
  float travel=smoothstep(0.,.92,gesture.z);
  float width=mix(.86,1.24,layer)-.054*side*(1.-narrow);

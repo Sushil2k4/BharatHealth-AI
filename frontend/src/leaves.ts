@@ -40,26 +40,40 @@ export function unfold(
     visible = false,
     paused = false,
     previous = 0,
-    time = 0;
+    time = 0,
+    interval = 32,
+    scroll = 0,
+    moved = true;
+  function scrolled() {
+    moved = true;
+  }
   function fit() {
+    const w = area.clientWidth,
+      h = area.clientHeight;
     const d = Math.min(
       devicePixelRatio,
-      area.clientWidth < 680 ? 1.22 : 1.5,
-      1920 / area.clientWidth,
-      1280 / area.clientHeight,
+      w < 680 ? 1.22 : 1.5,
+      1920 / w,
+      1280 / h,
     );
-    width = Math.round(area.clientWidth * d);
-    height = Math.round(area.clientHeight * d);
+    interval = w < 680 ? 40 : 32;
+    width = Math.round(w * d);
+    height = Math.round(h * d);
+    moved = true;
     dirty = true;
     if (paused) paint();
   }
   function draw(now: number) {
-    const delta = Math.min(64, now - previous);
-    if (delta >= (area.clientWidth < 680 ? 40 : 32)) {
+    // At rest only the slow specular sweep moves. Resume full cadence on input.
+    const active =
+      moved || dirty || Math.abs(tx - x) + Math.abs(ty - y) > 0.002;
+    const delta = Math.min(100, now - previous);
+    if (delta >= (active ? interval : 80)) {
       time += delta;
       previous = now;
-      x += (tx - x) * 0.12;
-      y += (ty - y) * 0.12;
+      const ease = 1 - Math.pow(0.88, delta / 33);
+      x += (tx - x) * ease;
+      y += (ty - y) * ease;
       paint();
     }
     frame = requestAnimationFrame(draw);
@@ -68,10 +82,11 @@ export function unfold(
     if (busy || !width || !height) return;
     busy = true;
     dirty = false;
-    const scroll = Math.min(
-      1,
-      Math.max(0, -area.getBoundingClientRect().top / area.clientHeight),
-    );
+    if (moved) {
+      const rect = area.getBoundingClientRect();
+      scroll = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+      moved = false;
+    }
     worker.postMessage({ width, height, x, y, scroll, time });
   }
   function toggle() {
@@ -93,6 +108,7 @@ export function unfold(
   size.observe(area);
   view.observe(area);
   area.addEventListener("pointermove", track);
+  window.addEventListener("scroll", scrolled, { passive: true });
   document.addEventListener("visibilitychange", toggle);
 
   return {
@@ -105,6 +121,7 @@ export function unfold(
       view.disconnect();
       size.disconnect();
       area.removeEventListener("pointermove", track);
+      window.removeEventListener("scroll", scrolled);
       document.removeEventListener("visibilitychange", toggle);
 
       worker.onmessage = null;
