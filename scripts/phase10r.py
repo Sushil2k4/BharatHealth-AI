@@ -123,6 +123,16 @@ def layouts(b):
     p.close()
 
 
+def wait_for_frame(page, condition):
+    # Poll from Python. Playwright's in-page polling can require unsafe-eval.
+    for _ in range(100):
+        frame = page.evaluate("window.coverFrame")
+        if frame and condition(frame):
+            return
+        page.wait_for_timeout(50)
+    raise AssertionError(f"Unexpected final cover frame {frame}")
+
+
 def opening(b):
     for w in (1440, 390):
         p = b.new_page(viewport=dict(width=w, height=900 if w == 1440 else 842))
@@ -134,6 +144,14 @@ def opening(b):
   new MutationObserver(()=>{let node=document.querySelector('[role=progressbar]');if(node)log.progress.push(+node.getAttribute('aria-valuenow'))}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-valuenow']})""")
 
         # Limit test instrumentation to this page. The shipping worker exposes no test hook.
+        p.add_init_script("""
+          const send=Worker.prototype.postMessage;
+          Worker.prototype.postMessage=function(frame,...rest){
+            if (typeof frame?.scroll==="number") window.coverFrame=frame;
+            return send.call(this,frame,...rest)
+          }
+        """)
+
         def intercept(route):
             response = route.fetch()
             hook = """const original=OffscreenCanvas.prototype.getContext;
@@ -154,8 +172,17 @@ def opening(b):
         capture(p, "cover" + str(w))
         if p.locator(".pause").is_visible():
             p.mouse.move(110, 420)
+            wait_for_frame(p, lambda frame: frame["x"] < 0)
+            p.evaluate("scrollTo(0,260)")
+            wait_for_frame(p, lambda frame: frame["scroll"] > 0.1)
+            p.evaluate("scrollTo(0,0)")
+            wait_for_frame(p, lambda frame: frame["scroll"] == 0)
             p.get_by_label("Pause animation").click()
+            frozen = p.evaluate("window.coverFrame.time")
+            p.wait_for_timeout(300)
+            assert p.evaluate("window.coverFrame.time") == frozen
             p.get_by_label("Play animation").click()
+            wait_for_frame(p, lambda frame: frame["time"] > frozen)
             p.workers[0].evaluate("self.testGl.getExtension('WEBGL_lose_context').loseContext()")
             p.wait_for_selector(".leafSlot[hidden]", state="attached")
             capture(p, "fallback" + str(w))
