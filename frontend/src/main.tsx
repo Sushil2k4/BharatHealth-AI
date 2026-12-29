@@ -1,3 +1,4 @@
+import { demo, scenarios } from "#edition";
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -361,6 +362,7 @@ function App() {
   const controller = useRef<AbortController | null>(null),
     field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
+    if (demo) return;
     api<{ provider: string | null; developer: boolean }>("health")
       .then((d) => {
         enable(d.developer ? d.provider : null);

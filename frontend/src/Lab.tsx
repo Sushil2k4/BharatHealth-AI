@@ -1,3 +1,4 @@
+import { demo } from "#edition";
 import { RoutePlot } from "./RoutePlot";
 import { Study9 } from "./Study9";
 import "./study.css";
@@ -123,7 +124,7 @@ function Graph({ trace: latest }: { trace?: Run }) {
   const chapters = [
     [
       "Ask",
-      "The server receives your question and a limited set of context labels. Previous messages stay in the tab.",
+      "In the local application, the server receives your question and a limited set of context labels. Previous messages stay in the tab.",
       "input",
     ],
     [
@@ -165,8 +166,14 @@ function Graph({ trace: latest }: { trace?: Run }) {
         data-route={choice === -1 ? "latest" : result?.action}
       >
         <div className="routeHead">
-          <p className="folioNo">Run a local example</p>
-          <span>Examples run locally · External generation off</span>
+          <p className="folioNo">
+            {demo ? "Explore a recorded example" : "Run a local example"}
+          </p>
+          <span>
+            {demo
+              ? "Synthetic replay · No live inference"
+              : "Examples run locally · External generation off"}
+          </span>
         </div>
         <div className="examples">
           {samples.map((text, i) => (
@@ -203,10 +210,11 @@ function Graph({ trace: latest }: { trace?: Run }) {
               (trace?.stages
                 ? (choice === -1
                     ? "Latest response in this tab"
-                    : "Local example · " + label(result?.action ?? "")) +
+                    : (demo ? "Recorded example · " : "Local example · ") +
+                      label(result?.action ?? "")) +
                   " · " +
                   label((trace.reason ?? "").toLowerCase())
-                : "Choose a question to see which stages ran. Only the selected example is submitted.")}
+                : "Choose a question to see which stages ran. The highlighted stages belong to the selected example.")}
         </p>
         <RoutePlot
           steps={steps}
@@ -230,7 +238,7 @@ function Graph({ trace: latest }: { trace?: Run }) {
         <p className="routeKey">
           {trace?.stages
             ? "Lit stages were recorded for this request. The lines group those stages for reading and do not measure time."
-            : "This map shows possible routes. Run a local example to light up the stages it used."}
+            : "This map shows possible routes. Select an example to light up the stages it used."}
         </p>
       </section>
       <div className="tabs" aria-label="Architecture detail">
@@ -760,30 +768,40 @@ function Report() {
             .map(([k, v]) => k + " " + v)
             .join(" · ")}
         </p>
-        <div className="tabs">
-          {[
-            "study7.json",
-            "provider7.json",
-            "safety7.json",
-            "adaptive6.json",
-            "usefulness6.json",
-            "paired5.json",
-            "study5.json",
-            "guards5.json",
-            "phase3.json",
-            "emergency.json",
-            "summary.json",
-            "cases.csv",
-            "traces.json",
-            "components.json",
-            "audit.json",
-            "RESULTS.md",
-          ].map((a) => (
-            <a key={a} href={"/api/report/" + a} download>
-              {a} ↓
-            </a>
-          ))}
-        </div>
+        {demo ? (
+          <a
+            href="https://github.com/Sushil2k4/BharatHealth-AI/tree/main/reports"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Review published experiments ↗
+          </a>
+        ) : (
+          <div className="tabs">
+            {[
+              "study7.json",
+              "provider7.json",
+              "safety7.json",
+              "adaptive6.json",
+              "usefulness6.json",
+              "paired5.json",
+              "study5.json",
+              "guards5.json",
+              "phase3.json",
+              "emergency.json",
+              "summary.json",
+              "cases.csv",
+              "traces.json",
+              "components.json",
+              "audit.json",
+              "RESULTS.md",
+            ].map((a) => (
+              <a key={a} href={"/api/report/" + a} download>
+                {a} ↓
+              </a>
+            ))}
+          </div>
+        )}
       </section>
     </>
   );
