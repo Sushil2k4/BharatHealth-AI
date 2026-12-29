@@ -4,7 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import urlopen
 
-root = Path("frontend/portfolio")
+import sys
+
+root = Path("frontend/live" if "--live" in sys.argv else "frontend/portfolio")
 base = "https://bharathealth-ai.vercel.app/"
 
 
