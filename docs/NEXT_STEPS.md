@@ -1,3 +1,9 @@
+# Phase 12.1
+
+Prioritize independent multilingual and clinical review, blind evaluation of the hosted vocabulary and section ranking, and ongoing monitoring of Hobby quotas and dependency advisories. Keep personal and clinical use out of scope. Preserve the original direct experiments for the academic appendix.
+
+## Previous handover and history
+
 # Phase 12
 
 Read [handover](HANDOVER.md). Prepare a portfolio walkthrough and academic reproducibility appendix separately. Prioritize physical-device, accessibility, clinical and multilingual review and local dependency triage. Keep public input disabled.

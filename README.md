@@ -2,15 +2,17 @@
 
 **Multilingual, source-grounded health information research**
 
-[Open BharatHealth AI](https://bharathealth-ai.vercel.app/) · [Explore the interactive demo](https://bharathealth-ai.vercel.app/#assistant) · [Production gallery](assets/12) · [Release verification](docs/PHASE12.md)
+[Open BharatHealth AI](https://bharathealth-ai.vercel.app/) · [Ask a question](https://bharathealth-ai.vercel.app/#assistant) · [Production screenshots](assets/121) · [Release verification](docs/PHASE12_1.md)
 
-The public edition replays ten synthetic scenarios with 19 recorded turns. Follow a comparison through its sources, switch languages in the diabetes example or inspect a safety decision. There is no public free-text chat or live inference. The site presents project summaries and official links. The full local research edition retains FastAPI, E5, Chroma, IndicTrans2 experiments, restricted Gemini integration and deterministic guardrails.
+Ask a general educational question in English, Hindi, Hinglish or Tamil. Try “Explain the difference between dengue and malaria”, then “Which of these is caused by a parasite?” and “Explain their prevention methods in a table.” Open the citations to inspect the public summaries and official links.
 
-Build the public edition with `npm ci --prefix frontend` and `npm run build:public --prefix frontend`. Serve only `frontend/portfolio`. See [public boundaries and reproduction](docs/PUBLIC_DEMO.md) and [deployment](docs/DEPLOYMENT.md).
+The hosted assistant performs live FastAPI retrieval over precomputed multilingual E5 section vectors. Its vocabulary is limited. Unrecognized wording may require rephrasing. Use only general, nonpersonal questions. The server can reconstruct accepted terms. Adults only. This research prototype awaits independent clinical and language review.
 
-![Public homepage](assets/12/home-1440.jpg)
+![Live composer](assets/121/assistant.jpg)
 
-[Guided readings](assets/12/demo-1440.jpg) · [Tamil](assets/12/tamil.jpg) · [Mobile comparison](assets/12/comparison-390.jpg) · [Research](assets/12/research-1440.jpg) · [About](assets/12/about-1440.jpg)
+[Comparison](assets/121/answer4.jpg) · [Contextual prevention table](assets/121/answer6.jpg) · [Tamil on mobile](assets/121/answer11.jpg) · [Public and local capabilities](docs/DEPLOYMENT_PARITY.md)
+
+Use `npm ci --prefix frontend`, `npm run build:live --prefix frontend` and `python scripts/stage121.py --site` for the [isolated live deployment](docs/LIVE_DEPLOYMENT.md). The archived `build:public` command produces the recorded Phase 12 fallback only.
 
 ## Local research edition
 
