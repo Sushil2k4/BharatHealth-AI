@@ -191,3 +191,49 @@
     position: static;
   }
 }
+
+.exampleDesk {
+  grid-template-areas: "intro prompts" "short short";
+  align-items: start;
+}
+.shortReadings {
+  grid-area: short;
+}
+.shortReadings > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 3vw;
+  margin-top: 16px;
+}
+.shortReadings button,
+.continueDemo .prompt {
+  text-align: left;
+}
+.continueDemo {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 56px;
+}
+.continueDemo .prompt {
+  color: var(--accent);
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 18px;
+  font-size: clamp(18px, 2vw, 26px);
+}
+.continueDemo svg,
+.shortReadings svg {
+  flex: none;
+}
+@media (max-width: 900px) {
+  .exampleDesk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "prompts" "short";
+    gap: 32px;
+  }
+  .shortReadings > div {
+    grid-template-columns: 1fr;
+  }
+}

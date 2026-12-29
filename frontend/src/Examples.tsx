@@ -1,3 +1,4 @@
+import { demo } from "#edition";
 import { useEffect, useRef, useState } from "react";
 import { api, label, type Library, type Answer } from "./api";
 import { AnswerBody } from "./Education";
@@ -97,8 +98,9 @@ export function Examination() {
           <em>evidence.</em>
         </h2>
         <p className="measure">
-          Start with one question. Read the passage the assistant found, then
-          compare it with the explanation.
+          {demo
+            ? "Explore the source summary behind a recorded answer. Open a citation to visit the publisher."
+            : "Start with one question. Read the passage the assistant found, then compare it with the explanation."}
         </p>
         <button
           className="press"
@@ -110,12 +112,20 @@ export function Examination() {
           }}
         >
           {pending
-            ? "Looking up sources…"
+            ? demo
+              ? "Opening example…"
+              : "Looking up sources…"
             : r
-              ? "Run again ↗"
+              ? demo
+                ? "Replay ↗"
+                : "Run again ↗"
               : "Find the evidence ↗"}
         </button>
-        <p className="caption">Live example · Local sources only</p>
+        <p className="caption">
+          {demo
+            ? "Recorded example · Project summaries"
+            : "Live example · Local sources only"}
+        </p>
         {source && r ? (
           <div className="sourcePicker">
             <div className="folioNo">
@@ -166,7 +176,9 @@ export function Examination() {
           ) : (
             <div>
               {pending ? (
-                <p role="status">Checking the local collection…</p>
+                <p role="status">
+                  {demo ? "Opening example…" : "Checking the local collection…"}
+                </p>
               ) : error || r ? (
                 <p role="status">
                   {error ||
@@ -190,7 +202,9 @@ export function Examination() {
                       </a>
                     ))
                   ) : (
-                    <p>Run this example to inspect its supporting documents.</p>
+                    <p>
+                      Open this example to inspect its supporting documents.
+                    </p>
                   )}
                 </div>
               )}

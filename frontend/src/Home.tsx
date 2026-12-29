@@ -1,3 +1,4 @@
+import { demo } from "#edition";
 import { Folio, Still } from "./Folio";
 import { Examination } from "./Examples";
 import { Shelf } from "./Atlas";
@@ -81,16 +82,20 @@ export default function Home({
             <em>your language.</em>
           </h1>
           <p>
-            Ask a health question in your own words.
+            {demo
+              ? "Explore recorded conversations in four languages."
+              : "Ask a health question in your own words."}
             <br />
-            Follow each answer to its source.
+            {demo
+              ? "Synthetic examples · No live inference"
+              : "Follow each answer to its source."}
           </p>
           <button
             className="press"
-            aria-label="Start a conversation"
+            aria-label={demo ? "Explore the demo" : "Start a conversation"}
             onClick={start}
           >
-            Ask a question <ArrowUpRight />
+            {demo ? "Explore the demo" : "Ask a question"} <ArrowUpRight />
           </button>
         </div>
         <button
@@ -239,7 +244,8 @@ export default function Home({
             Over to <em>you.</em>
           </h2>
           <button className="press" onClick={start}>
-            Start a conversation <ArrowUpRight />
+            {demo ? "Open the research demo" : "Start a conversation"}{" "}
+            <ArrowUpRight />
           </button>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { demo } from "#edition";
 import { Print, Shelf, keys } from "./Atlas";
 import { useEffect, useState } from "react";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
@@ -315,15 +316,27 @@ export function Browse({
             </div>
           </div>
         </div>
-        <h2>{extra[lang][8]}</h2>
-        <div className="grid sm:grid-cols-2 gap-3 mt-4">
-          {questions.map((prompt) => (
-            <button key={prompt} className="prompt" onClick={() => ask(prompt)}>
-              {prompt}
-              <ArrowRight />
-            </button>
-          ))}
-        </div>
+        {demo ? (
+          <button className="rule" onClick={() => ask(d)}>
+            Explore this recorded example ↗
+          </button>
+        ) : (
+          <>
+            <h2>{extra[lang][8]}</h2>
+            <div className="grid sm:grid-cols-2 gap-3 mt-4">
+              {questions.map((prompt) => (
+                <button
+                  key={prompt}
+                  className="prompt"
+                  onClick={() => ask(prompt)}
+                >
+                  {prompt}
+                  <ArrowRight />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </>
     );
   }
@@ -349,14 +362,19 @@ export function Browse({
     <>
       <p>
         {Object.keys(sources).length} documents · {passages.length} indexed
-        passages. Hashes check source integrity, not clinical accuracy.
+        passages.{" "}
+        {demo &&
+          "Project summaries are shown here. Follow the publisher links for original wording. "}
+        Hashes check source integrity, not clinical accuracy.
       </p>
       <div className="search">
         <Search size={18} />
         <input
           type="search"
           aria-label="Search documents"
-          placeholder="Search titles or excerpts"
+          placeholder={
+            demo ? "Search titles or summaries" : "Search titles or excerpts"
+          }
           value={q}
           onChange={(e) => search(e.target.value)}
         />
@@ -466,6 +484,42 @@ export function Browse({
   );
 }
 export function Trust() {
+  if (demo)
+    return (
+      <>
+        <a className="urgentLink" href="tel:112">
+          Emergency in India? Call 112 ↗
+        </a>
+        <section className="entry">
+          <h2>Recorded examples only.</h2>
+          <p>
+            This demonstration cannot assess symptoms or give personal advice.
+            Emergency examples illustrate a rule in the local application. Call
+            links open the real number only when selected.
+          </p>
+        </section>
+        <section className="entry">
+          <h2>What stays in the browser</h2>
+          <p>
+            The examples are synthetic. No chat input, inference, advertising or
+            analytics. Source filtering happens on this device. Vercel serves
+            the files and may process network metadata such as IP addresses.
+            External publishers have their own privacy practices.
+          </p>
+        </section>
+        <section className="entry">
+          <h2>Evidence and limits</h2>
+          <p>
+            References identify the original publications. Summaries are written
+            for BharatHealth AI. Independent clinical and multilingual
+            validation is pending. Sources do not endorse this research
+            prototype. Gemini is restricted to eligible developer examples in
+            the local application.
+          </p>
+        </section>
+      </>
+    );
+
   return (
     <>
       <p>

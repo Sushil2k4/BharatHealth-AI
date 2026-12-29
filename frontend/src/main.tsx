@@ -69,6 +69,18 @@ import { readingLabels } from "./references";
 import { Citation } from "./Citation";
 import { Print } from "./Atlas";
 const Lab = lazy(() => import("./Lab"));
+const titles: Record<string, string> = {
+  compare: "Dengue or malaria?",
+  diabetes: "Type 2 diabetes",
+  dengue: "Dengue in four languages",
+  malaria: "How malaria spreads",
+  tb: "Tuberculosis in detail",
+  fever: "Acute viral fever",
+  scope: "Outside the collection",
+  clarify: "When a question is unclear",
+  refusal: "A request for medication",
+  emergency: "Simulated emergency",
+};
 const pages = [
   "Health assistant",
   "Explore conditions",
@@ -183,7 +195,7 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
     <div className="reply" data-action={r.action}>
       <div className="flex gap-2 items-center mb-3">
         <img width="25" src="/mark.svg" alt="" />
-        <strong>BharatHealth AI</strong>
+        <strong>BharatHealth AI{demo ? " · Replay" : ""}</strong>
         <small>
           ·{" "}
           {r.reason === "OUT_OF_SCOPE"
@@ -250,7 +262,7 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
         <details className="trace">
           <summary lang={locale}>{labels.trace}</summary>
           <div className="trace10">
-            <span>Response</span>
+            <span>{demo ? "Recorded response" : "Response"}</span>
             <b>{r.mode}</b>
             <span>Sources</span>
             <b>{sources.length}</b>
@@ -406,6 +418,12 @@ function App() {
     requestAnimationFrame(() => field.current?.focus());
   }
   function fill(q: string) {
+    if (demo) {
+      if (Object.hasOwn(scenarios, q)) return replay(q);
+      const index = scenarios.dengue.findIndex((t) => t.q === q);
+      if (index >= 0) return replay("dengue", index + 1);
+      return reset();
+    }
     navigate(0);
 
     write(q);
@@ -481,6 +499,22 @@ function App() {
       }
     }
   }
+  const [scene, setScene] = useState("compare");
+  function replay(key: string, count = 1) {
+    const sequence = scenarios[key];
+    if (!sequence) return;
+    setScene(key);
+    update(sequence.slice(0, count));
+    navigate(0);
+    requestAnimationFrame(() => {
+      const article = document.querySelector<HTMLElement>(
+        ".thread article:last-of-type",
+      );
+      article?.focus({ preventScroll: true });
+      article?.scrollIntoView({ block: "start" });
+    });
+  }
+  const nextTurn = scenarios[scene]?.[turns.length];
   const nav = (
     <>
       <div className="brand">
@@ -488,7 +522,7 @@ function App() {
         BharatHealth AI
       </div>
       <button className="primary" onClick={reset}>
-        <Plus /> New conversation
+        <Plus /> {demo ? "All examples" : "New conversation"}
       </button>
       <nav>
         {pages.map((s, i) => {
@@ -514,8 +548,8 @@ function App() {
       <div className="foot">
         <LockKeyhole size={17} />
         <div>
-          <strong>Private by default</strong>
-          <p>History clears on reload.</p>
+          <strong>{demo ? "Synthetic examples" : "Private by default"}</strong>
+          <p>{demo ? "No live inference." : "History clears on reload."}</p>
         </div>
       </div>
       <small>
@@ -523,7 +557,7 @@ function App() {
       </small>
     </>
   );
-  const urgent = unresolved(turns);
+  const urgent = demo ? undefined : unresolved(turns);
   const welcome = turns.length === 0;
   React.useLayoutEffect(() => {
     const el = field.current;
@@ -533,7 +567,7 @@ function App() {
         Math.min(el.scrollHeight + 3, Math.min(innerHeight * 0.24, 160)) + "px";
     }
   }, [text, page]);
-  const composer = (
+  const composer = demo ? null : (
     <form
       className="composer"
       onSubmit={(e) => {
@@ -665,7 +699,7 @@ function App() {
             ))}
           </div>
           <div className="grow" />
-          {!welcome && (
+          {!demo && !welcome && (
             <button
               className="icon"
               title="Export conversation locally. The file includes all messages."
@@ -716,7 +750,7 @@ function App() {
               aria-label="Health assistant"
               onClick={() => navigate(0)}
             >
-              Ask AI <ArrowUp size={16} />
+              {demo ? "Demo" : "Ask AI"} <ArrowUp size={16} />
             </button>
           )}
         </header>
@@ -760,7 +794,66 @@ function App() {
             <Home go={navigate} ask={fill} />
           ) : page === 0 ? (
             <>
-              {welcome ? (
+              {demo && welcome ? (
+                <section className="desk exampleDesk">
+                  <div className="invitation">
+                    <p className="folioNo">01　/　 Interactive research demo</p>
+                    <h1>
+                      Follow a <em>question.</em>
+                    </h1>
+                    <p>
+                      Choose a synthetic conversation recorded with BharatHealth
+                      AI. Explore each answer, source and research trace. No
+                      live inference or personal health input.
+                    </p>
+                  </div>
+                  <div className="prompts">
+                    <p className="folioNo">Guided readings　/　01–03</p>
+                    {["compare", "diabetes", "dengue"].map((key, i) => (
+                      <button
+                        className="prompt"
+                        key={key}
+                        data-scene={key}
+                        onClick={() => replay(key)}
+                      >
+                        <Print index={[1, 3, 0][i]} />
+                        <span>
+                          {titles[key]}
+                          <small>
+                            {
+                              [
+                                "Comparison · Prevention table · Sources",
+                                "Hindi · Simplification · Tamil · English",
+                                "English · Hindi · Hinglish · Tamil",
+                              ][i]
+                            }
+                          </small>
+                        </span>
+                        <MoveUpRight size={17} />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="shortReadings">
+                    <p className="folioNo">
+                      Short examples　/　Conditions and safety
+                    </p>
+                    <div>
+                      {Object.keys(titles)
+                        .slice(3)
+                        .map((key) => (
+                          <button
+                            className="prompt"
+                            data-scene={key}
+                            key={key}
+                            onClick={() => replay(key)}
+                          >
+                            {titles[key]} <MoveUpRight size={17} />
+                          </button>
+                        ))}
+                    </div>
+                  </div>
+                </section>
+              ) : welcome ? (
                 <>
                   <div className="desk">
                     <div className="invitation">
@@ -803,9 +896,12 @@ function App() {
                   {!urgent && (
                     <div className="transcriptHead">
                       <span className="folioNo">
-                        Conversation　 /　 {turns.length}
+                        {demo ? "Synthetic replay" : "Conversation"}　 /　{" "}
+                        {turns.length}
                       </span>
-                      <span>In this tab only</span>
+                      <span>
+                        {demo ? "No live inference" : "In this tab only"}
+                      </span>
                     </div>
                   )}
                   {turns.length > 1 && !urgent && <Contents turns={turns} />}
@@ -854,7 +950,7 @@ function App() {
                               </span>
                             )}
                           <Reply r={r} />
-                          {i === turns.length - 1 && followUp(r) && (
+                          {i === turns.length - 1 && !demo && followUp(r) && (
                             <button
                               className="mt-3 text-sm underline"
                               onClick={() => fill(followUp(r)!)}
@@ -883,7 +979,29 @@ function App() {
                         )}
                     </article>
                   ))}
-                  <div className="pinned">{composer}</div>
+                  {demo ? (
+                    <div className="continueDemo">
+                      <p className="folioNo">
+                        Recorded example　 /　 {turns.length} of{" "}
+                        {scenarios[scene].length}
+                      </p>
+                      {nextTurn && (
+                        <button
+                          className="prompt"
+                          data-next
+                          onClick={() => replay(scene, turns.length + 1)}
+                        >
+                          <span>{nextTurn.q}</span>
+                          <ArrowRight />
+                        </button>
+                      )}
+                      <button className="rule" onClick={reset}>
+                        Choose another example ↗
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="pinned">{composer}</div>
+                  )}
                 </div>
               )}
               <div className="notice">
