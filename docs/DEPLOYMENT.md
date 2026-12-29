@@ -1,6 +1,10 @@
 # Deployment and account access
 
-## Public portfolio
+## Current production
+
+Follow [live release operations](LIVE_DEPLOYMENT.md) and [public privacy controls](SECURITY_AUDIT.md). The static instructions below apply only to historical rollback.
+
+## Phase 12 static portfolio archive
 
 [Production](https://bharathealth-ai.vercel.app/) · [Assistant](https://bharathealth-ai.vercel.app/#assistant) · [Release record](PHASE12.md)
 

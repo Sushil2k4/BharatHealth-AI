@@ -1,3 +1,15 @@
+# Phase 12.1 live hosting decision
+
+[Production operations](LIVE_DEPLOYMENT.md) · [Parity](DEPLOYMENT_PARITY.md)
+
+Existing local sizes in bytes were 2,261,764,467 for E5, 297,705,916 for the retrieval store and 921,517,569 for IndicTrans2. The Phase 11 retrieval process peaked at 1,930,534,912 bytes. Separate paired experiment translation and retrieval RSS readings were 1,038,045,184 and 1,877,712,896 bytes. They are not additive peak measurements. Historical direct initialization took 20.65–40.59 seconds. The cached offline public vector build took 94.17 seconds including 23.818 seconds to load E5, peaking at 1,813,536,768 bytes. No model download.
+
+The E5 cache alone exceeds the [Vercel Python function bundle limit](https://vercel.com/docs/functions/limitations) of 500 MB. Hobby offers 2 GB and one vCPU. A 15 second function deadline was chosen for lightweight retrieval. The [usage allowance](https://vercel.com/docs/functions/usage-and-pricing) includes four CPU hours, 360 GB-hours and one million invocations. Exhaustion can interrupt service. Personal noncommercial use only. No paid failover.
+
+[Render free compute](https://render.com/docs/compute-plans) at 512 MB and 0.1 CPU falls short of measured retrieval memory and [sleeps after inactivity](https://render.com/docs/free). [Spaces](https://huggingface.co/docs/hub/spaces-overview) lists CPU Basic with 16 GB and two cores, but creation eligibility for a new conventional Docker Space could not be established at zero account cost. Avoid paid prerequisites and gated weights. The same-origin Vercel function only needs 499,712 bytes of E5 vectors, the authored library and lightweight application dependencies.
+
+[Gemini terms](https://ai.google.dev/gemini-api/terms) restrict clinical advice and sensitive data on unpaid services. No public Gemini path or secret. The private research restrictions below remain in force.
+
 # Phase 12 decision under a ₹0 ceiling
 
 Phase 11 research only. No deployment, paid plan, account change or billing. Recheck official terms and account-specific limits immediately before any signup.

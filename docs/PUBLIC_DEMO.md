@@ -1,3 +1,7 @@
+# Phase 12.1 supersedes the recorded primary assistant
+
+The [assistant](https://bharathealth-ai.vercel.app/#assistant) now performs live educational retrieval. See [edition differences](DEPLOYMENT_PARITY.md). The following describes the archived build only. Its URLs now point to the live release.
+
 # Two editions, one application
 
 [Public home](https://bharathealth-ai.vercel.app/) · [Guided assistant](https://bharathealth-ai.vercel.app/#assistant) · [Source index](https://bharathealth-ai.vercel.app/#evidence) · [Research](https://bharathealth-ai.vercel.app/#research)
