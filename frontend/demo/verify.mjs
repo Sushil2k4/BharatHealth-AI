@@ -1,6 +1,18 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, lstatSync } from "node:fs";
 const dir = new URL("../portfolio/", import.meta.url);
+const html = readFileSync(new URL("index.html", dir), "utf8");
+for (const required of [
+  '<html lang="en">',
+  'rel="canonical"',
+  'property="og:image"',
+  'name="description"',
+  "twitter:card",
+  "bharathealth-ai.vercel.app/",
+])
+  if (!html.includes(required)) throw Error("Missing " + required);
 for (const name of readdirSync(dir, { recursive: true })) {
+  if (lstatSync(new URL(name.replaceAll("\\", "/"), dir)).isSymbolicLink())
+    throw Error("Symlink in site");
   if (name === "assets") continue;
   if (
     !/^(index\.html|mark\.svg|plates\.webp|preview\.jpg|robots\.txt|notices\.txt|assets[\\/][\w.-]+\.(css|js|woff2?))$/.test(
