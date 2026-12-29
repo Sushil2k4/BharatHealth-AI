@@ -213,3 +213,62 @@ main[data-page="2"] .documents {
     max-width: none;
   }
 }
+
+.lastLeaf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  align-items: center;
+  gap: 5vw;
+  padding: clamp(36px, 6vw, 90px) 0;
+  border-top: 1px solid var(--line);
+  margin-top: 6vw;
+}
+.lastLeaf h2 {
+  font:
+    400 clamp(39px, 4.5vw, 80px)/1.05 "Newsreader Variable",
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 26px 0;
+  text-wrap: balance;
+}
+.lastLeaf em,
+.lastLeaf a {
+  color: var(--accent);
+}
+.lastLeaf p:not(.folioNo) {
+  max-width: 56ch;
+  line-height: 1.65;
+}
+.lastLeaf nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 28px 0;
+}
+.lastLeaf nav .rule {
+  width: auto;
+  border-radius: 0;
+  margin: 0;
+}
+.lastLeaf small {
+  display: block;
+  max-width: 75ch;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.lastLeaf .print {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  border-radius: 50% 50% 0 0;
+}
+@media (max-width: 760px) {
+  .lastLeaf {
+    grid-template-columns: 1fr;
+  }
+  .lastLeaf .print {
+    grid-row: 1;
+    width: 118px;
+  }
+}

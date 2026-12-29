@@ -1,10 +1,22 @@
 # BharatHealth AI
 
-**Understand your health, in your language.**
+**Multilingual, source-grounded health information research**
+
+[Open BharatHealth AI](https://bharathealth-ai.vercel.app/) · [Explore the interactive demo](https://bharathealth-ai.vercel.app/#assistant) · [Production gallery](assets/12) · [Release verification](docs/PHASE12.md)
+
+The public edition replays ten synthetic scenarios with 19 recorded turns. Follow a comparison through its sources, switch languages in the diabetes example or inspect a safety decision. There is no public free-text chat or live inference. The site presents project summaries and official links. The full local research edition retains FastAPI, E5, Chroma, IndicTrans2 experiments, restricted Gemini integration and deterministic guardrails.
+
+Build the public edition with `npm ci --prefix frontend` and `npm run build:public --prefix frontend`. Serve only `frontend/portfolio`. See [public boundaries and reproduction](docs/PUBLIC_DEMO.md) and [deployment](docs/DEPLOYMENT.md).
+
+![Public homepage](assets/12/home-1440.jpg)
+
+[Guided readings](assets/12/demo-1440.jpg) · [Tamil](assets/12/tamil.jpg) · [Mobile comparison](assets/12/comparison-390.jpg) · [Research](assets/12/research-1440.jpg) · [About](assets/12/about-1440.jpg)
+
+## Local research edition
 
 [Phase 9 results](docs/PHASE9.md) · [Current architecture](docs/FINAL_ARCHITECTURE.md) · [Research summary](docs/RESEARCH_CONSOLIDATION.md) · [Phase 10 interface and tests](docs/PHASE10.md)
 
-Local research prototype with 61 passages from 16 documents. The new 48-turn synthetic test matched all expected actions and covered all 22 evidence targets. Raw-query Recall@3 was 68.18%. Independent clinical and multilingual review is pending. See the [evaluation limits](docs/EVALUATION_METHODOLOGY.md).
+Local research prototype with 61 passages from 16 documents. The Phase 9 48-turn synthetic test matched all expected actions and covered all 22 evidence targets. Raw-query Recall@3 was 68.18%. Independent clinical and multilingual review is pending. See the [evaluation limits](docs/EVALUATION_METHODOLOGY.md).
 
 [Phase 8 report](docs/PHASE8.md) · [Conversation architecture](docs/CONVERSATION_ARCHITECTURE.md) · [30 browser examples](docs/PHASE8_CASES.md) · [Evidence matrix](docs/COVERAGE8.md)
 
@@ -18,7 +30,7 @@ Local research prototype with 61 passages from 16 documents. The new 48-turn syn
 
 Ask questions in English, Hindi, Hinglish or Tamil. Explore cited public health passages about dengue, malaria, tuberculosis, type 2 diabetes and acute fever. Source excerpts remain in English. Fever alone cannot establish a viral cause. Seasonal influenza is one qualified example.
 
-![BharatHealth AI home](assets/spectrum/home.jpg)
+**Earlier Living Spectrum captures**
 
 [Opening](assets/spectrum/opening.jpg) · [Mobile](assets/spectrum/mobile.jpg) · [Source map](assets/spectrum/network.jpg) · [Assistant](assets/spectrum/assistant.jpg) · [Research](assets/spectrum/research.jpg) · [Living Spectrum gallery](assets/spectrum)
 

@@ -1,3 +1,4 @@
+import { demo } from "#edition";
 import { readingLabels } from "./references";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -45,7 +46,10 @@ export function Citation({ r, n }: { r: Answer; n: number }) {
               {c.page ? " · Page " + c.page : ""}
             </Dialog.Description>
             {c.publication_date && <p>Published {c.publication_date}</p>}
-            <div className="folioNo">Supporting passage　 /　 English</div>
+            <div className="folioNo">
+              {demo ? "BharatHealth AI summary" : "Supporting passage"}　 /　
+              English
+            </div>
             <blockquote lang="en">
               <mark>{c.text}</mark>
             </blockquote>

@@ -1,3 +1,4 @@
+import { demo } from "#edition";
 import { Print, Shelf, keys } from "./Atlas";
 import { useEffect, useState } from "react";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
@@ -315,15 +316,27 @@ export function Browse({
             </div>
           </div>
         </div>
-        <h2>{extra[lang][8]}</h2>
-        <div className="grid sm:grid-cols-2 gap-3 mt-4">
-          {questions.map((prompt) => (
-            <button key={prompt} className="prompt" onClick={() => ask(prompt)}>
-              {prompt}
-              <ArrowRight />
-            </button>
-          ))}
-        </div>
+        {demo ? (
+          <button className="rule" onClick={() => ask(d)}>
+            Explore this recorded example ↗
+          </button>
+        ) : (
+          <>
+            <h2>{extra[lang][8]}</h2>
+            <div className="grid sm:grid-cols-2 gap-3 mt-4">
+              {questions.map((prompt) => (
+                <button
+                  key={prompt}
+                  className="prompt"
+                  onClick={() => ask(prompt)}
+                >
+                  {prompt}
+                  <ArrowRight />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </>
     );
   }
@@ -349,14 +362,19 @@ export function Browse({
     <>
       <p>
         {Object.keys(sources).length} documents · {passages.length} indexed
-        passages. Hashes check source integrity, not clinical accuracy.
+        passages.{" "}
+        {demo &&
+          "Project summaries are shown here. Follow the publisher links for original wording. "}
+        Hashes check source integrity, not clinical accuracy.
       </p>
       <div className="search">
         <Search size={18} />
         <input
           type="search"
           aria-label="Search documents"
-          placeholder="Search titles or excerpts"
+          placeholder={
+            demo ? "Search titles or summaries" : "Search titles or excerpts"
+          }
           value={q}
           onChange={(e) => search(e.target.value)}
         />
@@ -466,6 +484,42 @@ export function Browse({
   );
 }
 export function Trust() {
+  if (demo)
+    return (
+      <>
+        <a className="urgentLink" href="tel:112">
+          Emergency in India? Call 112 ↗
+        </a>
+        <section className="entry">
+          <h2>Recorded examples only.</h2>
+          <p>
+            This demonstration cannot assess symptoms or give personal advice.
+            Emergency examples illustrate a rule in the local application. Call
+            links open the real number only when selected.
+          </p>
+        </section>
+        <section className="entry">
+          <h2>What stays in the browser</h2>
+          <p>
+            The examples are synthetic. No chat input, inference, advertising or
+            analytics. Source filtering happens on this device. Vercel serves
+            the files and may process network metadata such as IP addresses.
+            External publishers have their own privacy practices.
+          </p>
+        </section>
+        <section className="entry">
+          <h2>Evidence and limits</h2>
+          <p>
+            References identify the original publications. Summaries are written
+            for BharatHealth AI. Independent clinical and multilingual
+            validation is pending. Sources do not endorse this research
+            prototype. Gemini is restricted to eligible developer examples in
+            the local application.
+          </p>
+        </section>
+      </>
+    );
+
   return (
     <>
       <p>
@@ -529,14 +583,14 @@ export function About({ go }: { go: (i: number) => void }) {
             back to an official publication.
           </p>
           <button className="rule" onClick={() => go(0)}>
-            Ask a question ↗
+            {demo ? "Explore recorded examples ↗" : "Ask a question ↗"}
           </button>
         </div>
       </section>
       <section className="aboutNotes">
         <div>
           <p className="folioNo">02　 /　 Evidence</p>
-          <h2>Read the passage.</h2>
+          <h2>{demo ? "Follow the source." : "Read the passage."}</h2>
           <p>
             Open a numbered citation to compare an explanation with its English
             source. The project’s local summaries still need independent
@@ -563,29 +617,76 @@ export function About({ go }: { go: (i: number) => void }) {
           <h2>Know the limits.</h2>
           <p>
             This is an educational research tool. It cannot diagnose or
-            prescribe. Conversations stay in this tab until reset or reload.
-            Keep personal identifiers out of your questions.
+            prescribe.{" "}
+            {demo
+              ? "This demonstration uses predefined synthetic scenarios. It cannot evaluate a visitor’s symptoms."
+              : "Conversations stay in this tab until reset or reload. Keep personal identifiers out of your questions."}
           </p>
           <button className="rule" onClick={() => go(5)}>
             Privacy and safety ↗
           </button>
         </div>
       </section>
-      <div className="entry">
-        <h2>Research team</h2>
-        <p>
-          Sources include WHO, Indian public health and CDC materials. Their
-          inclusion does not imply endorsement.{" "}
-          <a href="https://github.com/Sushil2k4/BharatHealth-AI/blob/main/docs/RESEARCH_CONSOLIDATION.md">
-            Research methods and limitations ↗
+      {demo ? (
+        <section className="lastLeaf">
+          <div>
+            <p className="folioNo">05　 /　 BharatHealth AI</p>
+            <h2>
+              Built around evidence.
+              <br />
+              <em>Designed for understanding.</em>
+            </h2>
+            <p>
+              Explore how multilingual retrieval, public health sources and
+              deterministic safety rules shape an answer. Every example links
+              back to the research behind it.
+            </p>
+            <nav aria-label="Explore BharatHealth AI">
+              <button className="rule" onClick={() => go(0)}>
+                Assistant demo ↗
+              </button>
+              <button className="rule" onClick={() => go(3)}>
+                Research ↗
+              </button>
+              <button className="rule" onClick={() => go(4)}>
+                Architecture ↗
+              </button>
+              <a
+                className="rule"
+                href="https://github.com/Sushil2k4/BharatHealth-AI"
+                rel="noreferrer"
+                target="_blank"
+              >
+                GitHub ↗
+              </a>
+            </nav>
+            <small>
+              Educational research prototype. Independent clinical and language
+              validation is pending. Source publishers do not endorse this work.{" "}
+              <a href="/notices.txt">Third-party notices ↗</a>
+            </small>
+          </div>
+          <Print index={4} />
+        </section>
+      ) : (
+        <div className="entry">
+          <h2>Research team</h2>
+          <p>
+            Sources include WHO, Indian public health and CDC materials. Their
+            inclusion does not imply endorsement.{" "}
+            <a href="https://github.com/Sushil2k4/BharatHealth-AI/blob/main/docs/RESEARCH_CONSOLIDATION.md">
+              Research methods and limitations ↗
+            </a>
+          </p>
+          <p>
+            Divyansh Kumar Singh and Sushil Kumar Mishra, guided by Dr. S. Delsi
+            Robinsha.
+          </p>
+          <a href="https://github.com/Sushil2k4/BharatHealth-AI">
+            Source code ↗
           </a>
-        </p>
-        <p>
-          Divyansh Kumar Singh and Sushil Kumar Mishra, guided by Dr. S. Delsi
-          Robinsha.
-        </p>
-        <a href="https://github.com/Sushil2k4/BharatHealth-AI">Source code ↗</a>
-      </div>
+        </div>
+      )}
     </>
   );
 }

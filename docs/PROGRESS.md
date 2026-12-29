@@ -1,3 +1,7 @@
+# Phase 12
+
+[Phase 12](PHASE12.md) published and verified the [static portfolio](https://bharathealth-ai.vercel.app/). The full application stays local.
+
 # Phase 11
 
 Release checks and limitations are recorded in the [handover](PHASE11.md). Keep live inference private.

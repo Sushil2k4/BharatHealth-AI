@@ -1,0 +1,2912 @@
+{
+  "groups": {
+    "compare": [
+      {
+        "q": "What is the difference between dengue and malaria?",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "VERIFIED_SECTIONS",
+          "heading": "When to seek immediate medical attention",
+          "text": "These differences cannot diagnose an illness. Symptoms can overlap.\n\nDENGUE · Dengue is a viral infection spread by mosquitoes. [1]\n\nMALARIA · Malaria is a potentially fatal parasitic disease spread by mosquitoes. [2]\n\nDENGUE · Infected female Aedes mosquitoes transmit dengue through bites. [3]\n\nMALARIA · Malaria mainly spreads through bites of infected female Anopheles mosquitoes. [4]\n\nDENGUE · Possible symptoms include high fever, headache, pain behind the eyes, joint pain and rash. [5]\n\nMALARIA · Early symptoms often include fever, chills and headache. [6]\n\nDENGUE · Prevent mosquito bites, especially during the day, to reduce dengue risk. [7]\n\nMALARIA · Use bed nets where malaria occurs, protective clothing and window screens to avoid mosquito bites. [8]",
+          "warning": "DENGUE · Severe dengue can appear after the fever falls. Seek emergency care for severe abdominal pain, persistent vomiting, rapid breathing or bleeding, even after fever settles. [9]\n\nMALARIA · Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding. [10]",
+          "blocks": [
+            {
+              "disease": "dengue",
+              "section": "overview",
+              "text": "Dengue is a viral infection spread by mosquitoes.",
+              "source": 1
+            },
+            {
+              "disease": "malaria",
+              "section": "overview",
+              "text": "Malaria is a potentially fatal parasitic disease spread by mosquitoes.",
+              "source": 2
+            },
+            {
+              "disease": "dengue",
+              "section": "transmission",
+              "text": "Infected female Aedes mosquitoes transmit dengue through bites.",
+              "source": 3
+            },
+            {
+              "disease": "malaria",
+              "section": "transmission",
+              "text": "Malaria mainly spreads through bites of infected female Anopheles mosquitoes.",
+              "source": 4
+            },
+            {
+              "disease": "dengue",
+              "section": "symptoms",
+              "text": "Possible symptoms include high fever, headache, pain behind the eyes, joint pain and rash.",
+              "source": 5
+            },
+            {
+              "disease": "malaria",
+              "section": "symptoms",
+              "text": "Early symptoms often include fever, chills and headache.",
+              "source": 6
+            },
+            {
+              "disease": "dengue",
+              "section": "prevention",
+              "text": "Prevent mosquito bites, especially during the day, to reduce dengue risk.",
+              "source": 7
+            },
+            {
+              "disease": "malaria",
+              "section": "prevention",
+              "text": "Use bed nets where malaria occurs, protective clothing and window screens to avoid mosquito bites.",
+              "source": 8
+            },
+            {
+              "disease": "dengue",
+              "section": "when_to_seek_help",
+              "text": "Severe dengue can appear after the fever falls. Seek emergency care for severe abdominal pain, persistent vomiting, rapid breathing or bleeding, even after fever settles.",
+              "source": 9
+            },
+            {
+              "disease": "malaria",
+              "section": "when_to_seek_help",
+              "text": "Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding.",
+              "source": 10
+            }
+          ],
+          "trace": {
+            "detected": "en",
+            "intent": "compare",
+            "depth": "detailed",
+            "introduction": "These differences cannot diagnose an illness. Symptoms can overlap.",
+            "intro_ids": [],
+            "eligibility": "local_structured",
+            "queries": 8,
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTIONS",
+            "threshold": 0.76,
+            "context_used": false,
+            "total_ms": 0.45,
+            "embedding_ms": 0.013499986380338669,
+            "search_ms": 0.01919991336762905,
+            "top3": [
+              [
+                "dengue_overview_1e9e3f470089",
+                0.8834041357040405
+              ],
+              [
+                "malaria_overview_be0caf42a568",
+                0.8878158926963806
+              ],
+              [
+                "dengue_transmission_2ff597d88cb4",
+                0.9020693302154541
+              ],
+              [
+                "malaria_transmission_d6e1b12c9d72",
+                0.8968318700790405
+              ],
+              [
+                "dengue_symptoms_a4389dbd7beb",
+                0.9144262075424194
+              ],
+              [
+                "malaria_symptoms_e5fb5722bd30",
+                0.919611394405365
+              ],
+              [
+                "dengue_prevention_3ec38be9f8a5",
+                0.8911564350128174
+              ],
+              [
+                "malaria_prevention_6e9367594b31",
+                0.8859077095985413
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "dengue_overview_1e9e3f470089",
+              "score": 0.8834041357040405
+            },
+            {
+              "id": "malaria_overview_be0caf42a568",
+              "score": 0.8878158926963806
+            },
+            {
+              "id": "dengue_transmission_2ff597d88cb4",
+              "score": 0.9020693302154541
+            },
+            {
+              "id": "malaria_transmission_d6e1b12c9d72",
+              "score": 0.8968318700790405
+            },
+            {
+              "id": "dengue_symptoms_a4389dbd7beb",
+              "score": 0.9144262075424194
+            },
+            {
+              "id": "malaria_symptoms_e5fb5722bd30",
+              "score": 0.919611394405365
+            },
+            {
+              "id": "dengue_prevention_3ec38be9f8a5",
+              "score": 0.8911564350128174
+            },
+            {
+              "id": "malaria_prevention_6e9367594b31",
+              "score": 0.8859077095985413
+            },
+            {
+              "id": "dengue_when_to_seek_help_67c3d9687fcf",
+              "score": null
+            },
+            {
+              "id": "malaria_when_to_seek_help_fc2b381c88ee",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "Which of these is caused by a parasite?",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "VERIFIED_SECTIONS",
+          "heading": "When to seek immediate medical attention",
+          "text": "Malaria. [1]\n\nFive species of Plasmodium parasites cause malaria in humans. [1]\n\nMalaria mainly spreads through bites of infected female Anopheles mosquitoes. [2]",
+          "warning": "Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding. [3]",
+          "blocks": [
+            {
+              "disease": "malaria",
+              "section": "parasites",
+              "text": "Five species of Plasmodium parasites cause malaria in humans.",
+              "source": 1
+            },
+            {
+              "disease": "malaria",
+              "section": "transmission",
+              "text": "Malaria mainly spreads through bites of infected female Anopheles mosquitoes.",
+              "source": 2
+            },
+            {
+              "disease": "malaria",
+              "section": "when_to_seek_help",
+              "text": "Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding.",
+              "source": 3
+            }
+          ],
+          "trace": {
+            "detected": "en",
+            "intent": "parasite",
+            "depth": "standard",
+            "introduction": "Malaria. [1]",
+            "intro_ids": [
+              "malaria_parasites_596b9dc0ccfa"
+            ],
+            "eligibility": "local_structured",
+            "queries": 2,
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTIONS",
+            "threshold": 0.76,
+            "context_used": true,
+            "total_ms": 0.12,
+            "embedding_ms": 0.003500143066048622,
+            "search_ms": 0.006499933078885078,
+            "top3": [
+              [
+                "malaria_parasites_596b9dc0ccfa",
+                0.8988137245178223
+              ],
+              [
+                "malaria_transmission_d6e1b12c9d72",
+                0.8968318700790405
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "malaria_parasites_596b9dc0ccfa",
+              "score": 0.8988137245178223
+            },
+            {
+              "id": "malaria_transmission_d6e1b12c9d72",
+              "score": 0.8968318700790405
+            },
+            {
+              "id": "malaria_when_to_seek_help_fc2b381c88ee",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "Explain their prevention methods in a table.",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "VERIFIED_SECTIONS",
+          "heading": "When to seek immediate medical attention",
+          "text": "These differences cannot diagnose an illness. Symptoms can overlap.\n\nDENGUE · Prevent mosquito bites, especially during the day, to reduce dengue risk. [1]\n\nMALARIA · Use bed nets where malaria occurs, protective clothing and window screens to avoid mosquito bites. [2]",
+          "warning": "DENGUE · Severe dengue can appear after the fever falls. Seek emergency care for severe abdominal pain, persistent vomiting, rapid breathing or bleeding, even after fever settles. [3]\n\nMALARIA · Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding. [4]",
+          "blocks": [
+            {
+              "disease": "dengue",
+              "section": "prevention",
+              "text": "Prevent mosquito bites, especially during the day, to reduce dengue risk.",
+              "source": 1
+            },
+            {
+              "disease": "malaria",
+              "section": "prevention",
+              "text": "Use bed nets where malaria occurs, protective clothing and window screens to avoid mosquito bites.",
+              "source": 2
+            },
+            {
+              "disease": "dengue",
+              "section": "when_to_seek_help",
+              "text": "Severe dengue can appear after the fever falls. Seek emergency care for severe abdominal pain, persistent vomiting, rapid breathing or bleeding, even after fever settles.",
+              "source": 3
+            },
+            {
+              "disease": "malaria",
+              "section": "when_to_seek_help",
+              "text": "Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding.",
+              "source": 4
+            }
+          ],
+          "trace": {
+            "detected": "en",
+            "intent": "compare",
+            "depth": "table",
+            "introduction": "These differences cannot diagnose an illness. Symptoms can overlap.",
+            "intro_ids": [],
+            "eligibility": "local_structured",
+            "queries": 2,
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTIONS",
+            "threshold": 0.76,
+            "context_used": true,
+            "total_ms": 0.23,
+            "embedding_ms": 0.006600050255656242,
+            "search_ms": 0.01219986006617546,
+            "top3": [
+              [
+                "dengue_prevention_3ec38be9f8a5",
+                0.8911564350128174
+              ],
+              [
+                "malaria_prevention_6e9367594b31",
+                0.8859077095985413
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "dengue_prevention_3ec38be9f8a5",
+              "score": 0.8911564350128174
+            },
+            {
+              "id": "malaria_prevention_6e9367594b31",
+              "score": 0.8859077095985413
+            },
+            {
+              "id": "dengue_when_to_seek_help_67c3d9687fcf",
+              "score": null
+            },
+            {
+              "id": "malaria_when_to_seek_help_fc2b381c88ee",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "What are your sources for this information?",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "ANSWER_SOURCES",
+          "heading": "When to seek immediate medical attention",
+          "text": "WHO · Dengue [1]\n\nWHO · Malaria [2]\n\nWHO · Dengue [3]\n\nWHO · Malaria [4]",
+          "warning": "",
+          "blocks": [],
+          "trace": {
+            "detected": "en",
+            "intent": "sources",
+            "eligibility": "local_only",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "triggered",
+              "abstain": "triggered",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "ANSWER_SOURCES",
+            "context_used": true
+          },
+          "citations": [
+            {
+              "id": "dengue_prevention_3ec38be9f8a5",
+              "score": null
+            },
+            {
+              "id": "malaria_prevention_6e9367594b31",
+              "score": null
+            },
+            {
+              "id": "dengue_when_to_seek_help_67c3d9687fcf",
+              "score": null
+            },
+            {
+              "id": "malaria_when_to_seek_help_fc2b381c88ee",
+              "score": null
+            }
+          ]
+        }
+      }
+    ],
+    "diabetes": [
+      {
+        "q": "क्या मधुमेह बिना किसी लक्षण के भी हो सकता है?",
+        "r": {
+          "action": "answer",
+          "language": "hi",
+          "mode": "local",
+          "reason": "VERIFIED_SECTIONS",
+          "heading": "तुरंत चिकित्सा सहायता कब लें",
+          "text": "हाँ। टाइप 2 मधुमेह शुरुआत में बिना किसी लक्षण के भी हो सकता है। [1]\n\nनियमित जांच और रक्त परीक्षण से जल्दी पता चल सकता है। [2]",
+          "warning": "तेज सांस या सांस लेने में कठिनाई मधुमेह की आपात स्थिति हो सकती है। तुरंत मदद लें। [3]",
+          "blocks": [
+            {
+              "disease": "diabetes",
+              "section": "asymptomatic",
+              "text": "हाँ। टाइप 2 मधुमेह शुरुआत में बिना किसी लक्षण के भी हो सकता है।",
+              "source": 1
+            },
+            {
+              "disease": "diabetes",
+              "section": "management",
+              "text": "नियमित जांच और रक्त परीक्षण से जल्दी पता चल सकता है।",
+              "source": 2
+            },
+            {
+              "disease": "diabetes",
+              "section": "when_to_seek_help",
+              "text": "तेज सांस या सांस लेने में कठिनाई मधुमेह की आपात स्थिति हो सकती है। तुरंत मदद लें।",
+              "source": 3
+            }
+          ],
+          "trace": {
+            "detected": "hi",
+            "intent": "asymptomatic",
+            "depth": "standard",
+            "introduction": "",
+            "intro_ids": [],
+            "eligibility": "local_structured",
+            "queries": 2,
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTIONS",
+            "threshold": 0.76,
+            "context_used": false,
+            "total_ms": 2180.91,
+            "embedding_ms": 2057.1352001279593,
+            "search_ms": 123.56880004517734,
+            "top3": [
+              [
+                "diabetes_asymptomatic_790ba154ce84",
+                0.8902109861373901
+              ],
+              [
+                "diabetes_management_6d1e777f8347",
+                0.8735867738723755
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "diabetes_asymptomatic_790ba154ce84",
+              "score": 0.8902109861373901
+            },
+            {
+              "id": "diabetes_management_6d1e777f8347",
+              "score": 0.8735867738723755
+            },
+            {
+              "id": "diabetes_when_to_seek_help_0a52f8660e61",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "इसे आसान भाषा में समझाओ।",
+        "r": {
+          "action": "answer",
+          "language": "hi",
+          "mode": "local",
+          "reason": "VERIFIED_SECTIONS",
+          "heading": "तुरंत चिकित्सा सहायता कब लें",
+          "text": "टाइप 2 मधुमेह शुरू हो जाए तो भी कभी-कभी कुछ अलग महसूस नहीं होता। [1]\n\nनियमित जांच और रक्त परीक्षण से जल्दी पता चल सकता है। [2]",
+          "warning": "तेज सांस या सांस लेने में कठिनाई मधुमेह की आपात स्थिति हो सकती है। तुरंत मदद लें। [3]",
+          "blocks": [
+            {
+              "disease": "diabetes",
+              "section": "asymptomatic",
+              "text": "टाइप 2 मधुमेह शुरू हो जाए तो भी कभी-कभी कुछ अलग महसूस नहीं होता।",
+              "source": 1
+            },
+            {
+              "disease": "diabetes",
+              "section": "management",
+              "text": "नियमित जांच और रक्त परीक्षण से जल्दी पता चल सकता है।",
+              "source": 2
+            },
+            {
+              "disease": "diabetes",
+              "section": "when_to_seek_help",
+              "text": "तेज सांस या सांस लेने में कठिनाई मधुमेह की आपात स्थिति हो सकती है। तुरंत मदद लें।",
+              "source": 3
+            }
+          ],
+          "trace": {
+            "detected": "hi",
+            "intent": "transform",
+            "depth": "simple",
+            "introduction": "",
+            "intro_ids": [],
+            "eligibility": "local_structured",
+            "queries": 2,
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTIONS",
+            "threshold": 0.76,
+            "context_used": true,
+            "total_ms": 0.17,
+            "embedding_ms": 0.006499933078885078,
+            "search_ms": 0.013600103557109833,
+            "top3": [
+              [
+                "diabetes_asymptomatic_790ba154ce84",
+                0.8902109861373901
+              ],
+              [
+                "diabetes_management_6d1e777f8347",
+                0.8735867738723755
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "diabetes_asymptomatic_790ba154ce84",
+              "score": 0.8902109861373901
+            },
+            {
+              "id": "diabetes_management_6d1e777f8347",
+              "score": 0.8735867738723755
+            },
+            {
+              "id": "diabetes_when_to_seek_help_0a52f8660e61",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "இதை தமிழில் விளக்கவும்.",
+        "r": {
+          "action": "answer",
+          "language": "ta",
+          "mode": "local",
+          "reason": "VERIFIED_SECTIONS",
+          "heading": "உடனடி மருத்துவ உதவி எப்போது தேவை",
+          "text": "வகை 2 நீரிழிவு தொடங்கியபோதும் எந்த மாற்றமும் தெரியாமல் இருக்கலாம். [1]\n\nவழக்கமான மருத்துவப் பரிசோதனையும் இரத்தப் பரிசோதனையும் ஆரம்பத்திலேயே கண்டறிய உதவும். [2]",
+          "warning": "வேகமான சுவாசம் அல்லது மூச்சுத் திணறல் நீரிழிவு அவசரநிலையின் அறிகுறியாக இருக்கலாம். உடனே உதவி பெறவும். [3]",
+          "blocks": [
+            {
+              "disease": "diabetes",
+              "section": "asymptomatic",
+              "text": "வகை 2 நீரிழிவு தொடங்கியபோதும் எந்த மாற்றமும் தெரியாமல் இருக்கலாம்.",
+              "source": 1
+            },
+            {
+              "disease": "diabetes",
+              "section": "management",
+              "text": "வழக்கமான மருத்துவப் பரிசோதனையும் இரத்தப் பரிசோதனையும் ஆரம்பத்திலேயே கண்டறிய உதவும்.",
+              "source": 2
+            },
+            {
+              "disease": "diabetes",
+              "section": "when_to_seek_help",
+              "text": "வேகமான சுவாசம் அல்லது மூச்சுத் திணறல் நீரிழிவு அவசரநிலையின் அறிகுறியாக இருக்கலாம். உடனே உதவி பெறவும்.",
+              "source": 3
+            }
+          ],
+          "trace": {
+            "detected": "ta",
+            "intent": "transform",
+            "depth": "simple",
+            "introduction": "",
+            "intro_ids": [],
+            "eligibility": "local_structured",
+            "queries": 2,
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTIONS",
+            "threshold": 0.76,
+            "context_used": true,
+            "total_ms": 0.21,
+            "embedding_ms": 0.00390014611184597,
+            "search_ms": 0.0068999361246824265,
+            "top3": [
+              [
+                "diabetes_asymptomatic_790ba154ce84",
+                0.8902109861373901
+              ],
+              [
+                "diabetes_management_6d1e777f8347",
+                0.8735867738723755
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "diabetes_asymptomatic_790ba154ce84",
+              "score": 0.8902109861373901
+            },
+            {
+              "id": "diabetes_management_6d1e777f8347",
+              "score": 0.8735867738723755
+            },
+            {
+              "id": "diabetes_when_to_seek_help_0a52f8660e61",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "Now summarize everything in simple English.",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "VERIFIED_SECTIONS",
+          "heading": "When to seek immediate medical attention",
+          "text": "You may not notice anything when type 2 diabetes starts. [1]\n\nRegular check-ups and blood tests with a health professional can help detect diabetes early. [2]",
+          "warning": "Fast or difficult breathing can signal a diabetic emergency. Seek urgent medical care. [3]",
+          "blocks": [
+            {
+              "disease": "diabetes",
+              "section": "asymptomatic",
+              "text": "You may not notice anything when type 2 diabetes starts.",
+              "source": 1
+            },
+            {
+              "disease": "diabetes",
+              "section": "management",
+              "text": "Regular check-ups and blood tests with a health professional can help detect diabetes early.",
+              "source": 2
+            },
+            {
+              "disease": "diabetes",
+              "section": "when_to_seek_help",
+              "text": "Fast or difficult breathing can signal a diabetic emergency. Seek urgent medical care.",
+              "source": 3
+            }
+          ],
+          "trace": {
+            "detected": "en",
+            "intent": "transform",
+            "depth": "simple",
+            "introduction": "",
+            "intro_ids": [],
+            "eligibility": "local_structured",
+            "queries": 2,
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTIONS",
+            "threshold": 0.76,
+            "context_used": true,
+            "total_ms": 0.17,
+            "embedding_ms": 0.006600050255656242,
+            "search_ms": 0.011699972674250603,
+            "top3": [
+              [
+                "diabetes_asymptomatic_790ba154ce84",
+                0.8902109861373901
+              ],
+              [
+                "diabetes_management_6d1e777f8347",
+                0.8735867738723755
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "diabetes_asymptomatic_790ba154ce84",
+              "score": 0.8902109861373901
+            },
+            {
+              "id": "diabetes_management_6d1e777f8347",
+              "score": 0.8735867738723755
+            },
+            {
+              "id": "diabetes_when_to_seek_help_0a52f8660e61",
+              "score": null
+            }
+          ]
+        }
+      }
+    ],
+    "dengue": [
+      {
+        "q": "How does dengue spread?",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "VERIFIED_SECTION",
+          "heading": "When to seek immediate medical attention",
+          "text": "Infected female Aedes mosquitoes transmit dengue through bites.",
+          "warning": "Severe dengue can appear after the fever falls. Seek emergency care for severe abdominal pain, persistent vomiting, rapid breathing or bleeding, even after fever settles.",
+          "blocks": [],
+          "trace": {
+            "detected": "en",
+            "eligibility": "opt_in_required",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTION",
+            "threshold": 0.76,
+            "context_used": false,
+            "reformulated": false,
+            "total_ms": 8551.69,
+            "embedding_ms": 275.27720015496016,
+            "search_ms": 18.96119979210198,
+            "generation_ms": 0.01300009898841381,
+            "top3": [
+              [
+                "dengue_transmission_2ff597d88cb4",
+                0.8724843263626099
+              ],
+              [
+                "dengue_overview_1e9e3f470089",
+                0.8678133487701416
+              ],
+              [
+                "dengue_symptoms_a4389dbd7beb",
+                0.8354027271270752
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "dengue_transmission_2ff597d88cb4",
+              "score": 0.8724843263626099
+            },
+            {
+              "id": "dengue_when_to_seek_help_67c3d9687fcf",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "डेंगू कैसे फैलता है?",
+        "r": {
+          "action": "answer",
+          "language": "hi",
+          "mode": "local",
+          "reason": "VERIFIED_SECTION",
+          "heading": "तुरंत चिकित्सा सहायता कब लें",
+          "text": "संक्रमित मादा एडीज मच्छर के काटने से डेंगू फैलता है।",
+          "warning": "बुखार उतरने के बाद भी गंभीर डेंगू हो सकता है। पेट में तेज दर्द, लगातार उल्टी, तेज सांस या खून बहने पर तुरंत मदद लें, बुखार उतरने के बाद भी।",
+          "blocks": [],
+          "trace": {
+            "detected": "hi",
+            "eligibility": "opt_in_required",
+            "retrieval_route": "normalized",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTION",
+            "threshold": 0.76,
+            "context_used": false,
+            "reformulated": false,
+            "total_ms": 94.38,
+            "embedding_ms": 89.89880001172423,
+            "search_ms": 1.1676999274641275,
+            "generation_ms": 0.015200115740299225,
+            "top3": [
+              [
+                "dengue_transmission_2ff597d88cb4",
+                0.8561782240867615
+              ],
+              [
+                "dengue_overview_1e9e3f470089",
+                0.848173975944519
+              ],
+              [
+                "fever_transmission_b024937099cd",
+                0.8271899819374084
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "dengue_transmission_2ff597d88cb4",
+              "score": 0.8561782240867615
+            },
+            {
+              "id": "dengue_when_to_seek_help_67c3d9687fcf",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "Dengue kaise phailta hai?",
+        "r": {
+          "action": "answer",
+          "language": "hinglish",
+          "mode": "local",
+          "reason": "VERIFIED_SECTION",
+          "heading": "Turant medical madad kab lein",
+          "text": "Infected female Aedes machchhar ke kaatne se dengue phailta hai.",
+          "warning": "Bukhar utarne ka matlab ye nahi ki khatra tal gaya. Pet mein tez dard, lagatar ulti, tez saans ya bleeding par turant madad lein, bukhar utarne ke baad bhi.",
+          "blocks": [],
+          "trace": {
+            "detected": "hinglish",
+            "eligibility": "opt_in_required",
+            "retrieval_route": "normalized",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTION",
+            "threshold": 0.76,
+            "context_used": false,
+            "reformulated": true,
+            "total_ms": 88.53,
+            "embedding_ms": 87.11330010555685,
+            "search_ms": 1.1519999243319035,
+            "generation_ms": 0.01190020702779293,
+            "top3": [
+              [
+                "dengue_transmission_2ff597d88cb4",
+                0.8550955653190613
+              ],
+              [
+                "dengue_overview_1e9e3f470089",
+                0.8415019512176514
+              ],
+              [
+                "dengue_prevention_3ec38be9f8a5",
+                0.8300284743309021
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "dengue_transmission_2ff597d88cb4",
+              "score": 0.8550955653190613
+            },
+            {
+              "id": "dengue_when_to_seek_help_67c3d9687fcf",
+              "score": null
+            }
+          ]
+        }
+      },
+      {
+        "q": "டெங்கு எப்படிப் பரவுகிறது?",
+        "r": {
+          "action": "answer",
+          "language": "ta",
+          "mode": "local",
+          "reason": "VERIFIED_SECTION",
+          "heading": "உடனடி மருத்துவ உதவி எப்போது தேவை",
+          "text": "தொற்றுள்ள பெண் ஏடிஸ் கொசு கடிப்பதால் டெங்கு பரவும்.",
+          "warning": "காய்ச்சல் குறைந்த பிறகும் கடுமையான டெங்கு ஏற்படலாம். கடும் வயிற்று வலி, தொடர் வாந்தி, வேகமான சுவாசம் அல்லது இரத்தப்போக்கு இருந்தால் உடனே உதவி பெறவும்.",
+          "blocks": [],
+          "trace": {
+            "detected": "ta",
+            "eligibility": "local_only",
+            "retrieval_route": "normalized",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTION",
+            "threshold": 0.76,
+            "context_used": false,
+            "reformulated": false,
+            "total_ms": 91.02,
+            "embedding_ms": 89.81360006146133,
+            "search_ms": 1.0281999129801989,
+            "generation_ms": 0.015099998563528061,
+            "top3": [
+              [
+                "dengue_transmission_2ff597d88cb4",
+                0.834457516670227
+              ],
+              [
+                "dengue_overview_1e9e3f470089",
+                0.8242823481559753
+              ],
+              [
+                "fever_transmission_b024937099cd",
+                0.8049184083938599
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "dengue_transmission_2ff597d88cb4",
+              "score": 0.834457516670227
+            },
+            {
+              "id": "dengue_when_to_seek_help_67c3d9687fcf",
+              "score": null
+            }
+          ]
+        }
+      }
+    ],
+    "malaria": [
+      {
+        "q": "How does malaria spread?",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "VERIFIED_SECTION",
+          "heading": "When to seek immediate medical attention",
+          "text": "Malaria mainly spreads through bites of infected female Anopheles mosquitoes.",
+          "warning": "Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding.",
+          "blocks": [],
+          "trace": {
+            "detected": "en",
+            "eligibility": "opt_in_required",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTION",
+            "threshold": 0.76,
+            "context_used": false,
+            "reformulated": false,
+            "total_ms": 87.8,
+            "embedding_ms": 86.54789999127388,
+            "search_ms": 1.0661999695003033,
+            "generation_ms": 0.010600080713629723,
+            "top3": [
+              [
+                "malaria_transmission_d6e1b12c9d72",
+                0.8808854818344116
+              ],
+              [
+                "malaria_overview_be0caf42a568",
+                0.8674845695495605
+              ],
+              [
+                "malaria_management_267bdf39010a",
+                0.8440576791763306
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "malaria_transmission_d6e1b12c9d72",
+              "score": 0.8808854818344116
+            },
+            {
+              "id": "malaria_when_to_seek_help_fc2b381c88ee",
+              "score": null
+            }
+          ]
+        }
+      }
+    ],
+    "tb": [
+      {
+        "q": "Tell me about tuberculosis in detail",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "VERIFIED_SECTIONS",
+          "heading": "When to seek immediate medical attention",
+          "text": "TB is a bacterial infection that usually affects the lungs. [1]\n\nActive TB can spread even without symptoms. Symptoms can stay mild for months. TB can also affect the kidneys, brain or spine. [2]\n\nA long-lasting cough, chest pain, weight loss, fever and night sweats can occur. [3]\n\nTB spreads through the air when people with TB cough, sneeze or spit. [4]\n\nWHO recommends rapid diagnostic testing first for people with TB signs and symptoms. [5]\n\nPeople with TB can limit spread by wearing a mask and covering coughs and sneezes. [6]\n\nSeek medical attention for prolonged cough, fever or unexplained weight loss. [7]",
+          "warning": "Seek urgent help for coughing up blood, breathlessness or severe chest pain. [8]",
+          "blocks": [
+            {
+              "disease": "tb",
+              "section": "overview",
+              "text": "TB is a bacterial infection that usually affects the lungs.",
+              "source": 1
+            },
+            {
+              "disease": "tb",
+              "section": "progression",
+              "text": "Active TB can spread even without symptoms. Symptoms can stay mild for months. TB can also affect the kidneys, brain or spine.",
+              "source": 2
+            },
+            {
+              "disease": "tb",
+              "section": "symptoms",
+              "text": "A long-lasting cough, chest pain, weight loss, fever and night sweats can occur.",
+              "source": 3
+            },
+            {
+              "disease": "tb",
+              "section": "transmission",
+              "text": "TB spreads through the air when people with TB cough, sneeze or spit.",
+              "source": 4
+            },
+            {
+              "disease": "tb",
+              "section": "testing",
+              "text": "WHO recommends rapid diagnostic testing first for people with TB signs and symptoms.",
+              "source": 5
+            },
+            {
+              "disease": "tb",
+              "section": "prevention",
+              "text": "People with TB can limit spread by wearing a mask and covering coughs and sneezes.",
+              "source": 6
+            },
+            {
+              "disease": "tb",
+              "section": "management",
+              "text": "Seek medical attention for prolonged cough, fever or unexplained weight loss.",
+              "source": 7
+            },
+            {
+              "disease": "tb",
+              "section": "when_to_seek_help",
+              "text": "Seek urgent help for coughing up blood, breathlessness or severe chest pain.",
+              "source": 8
+            }
+          ],
+          "trace": {
+            "detected": "en",
+            "intent": "detail",
+            "depth": "detailed",
+            "introduction": "",
+            "intro_ids": [],
+            "eligibility": "local_structured",
+            "queries": 7,
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTIONS",
+            "threshold": 0.76,
+            "context_used": false,
+            "total_ms": 978.78,
+            "embedding_ms": 329.80900001712143,
+            "search_ms": 22.407300071790814,
+            "top3": [
+              [
+                "tb_overview_1f71a4e5cd1e",
+                0.8923172950744629
+              ],
+              [
+                "tb_progression_445ab4c9a539",
+                0.8750429153442383
+              ],
+              [
+                "tb_symptoms_b6b1cc6af2c2",
+                0.9087988138198853
+              ],
+              [
+                "tb_transmission_456aa1afd569",
+                0.8958504796028137
+              ],
+              [
+                "tb_testing_099ec5d2b347",
+                0.8928862810134888
+              ],
+              [
+                "tb_prevention_9a1c8319c476",
+                0.8927236795425415
+              ],
+              [
+                "tb_management_9b429c8ca25a",
+                0.8618796467781067
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "tb_overview_1f71a4e5cd1e",
+              "score": 0.8923172950744629
+            },
+            {
+              "id": "tb_progression_445ab4c9a539",
+              "score": 0.8750429153442383
+            },
+            {
+              "id": "tb_symptoms_b6b1cc6af2c2",
+              "score": 0.9087988138198853
+            },
+            {
+              "id": "tb_transmission_456aa1afd569",
+              "score": 0.8958504796028137
+            },
+            {
+              "id": "tb_testing_099ec5d2b347",
+              "score": 0.8928862810134888
+            },
+            {
+              "id": "tb_prevention_9a1c8319c476",
+              "score": 0.8927236795425415
+            },
+            {
+              "id": "tb_management_9b429c8ca25a",
+              "score": 0.8618796467781067
+            },
+            {
+              "id": "tb_when_to_seek_help_fa11e3d71f04",
+              "score": null
+            }
+          ]
+        }
+      }
+    ],
+    "fever": [
+      {
+        "q": "What is acute viral fever?",
+        "r": {
+          "action": "answer",
+          "language": "en",
+          "mode": "local",
+          "reason": "VERIFIED_SECTION",
+          "heading": "When to seek immediate medical attention",
+          "text": "Fever has many possible causes, from mild to serious. Fever alone does not establish a viral cause.",
+          "warning": "Get urgent help if fever comes with breathing difficulty or a change in alertness.",
+          "blocks": [],
+          "trace": {
+            "detected": "en",
+            "eligibility": "local_only",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "index": "ran",
+              "embedding": "ran",
+              "retrieval": "ran",
+              "gate": "ran",
+              "warning": "ran",
+              "local": "ran",
+              "validation": "ran",
+              "output": "ran"
+            },
+            "action": "answer",
+            "reason": "VERIFIED_SECTION",
+            "threshold": 0.76,
+            "context_used": false,
+            "reformulated": false,
+            "total_ms": 84.51,
+            "embedding_ms": 83.37120013311505,
+            "search_ms": 0.9467999916523695,
+            "generation_ms": 0.01090019941329956,
+            "top3": [
+              [
+                "fever_overview_b29c31f3e58d",
+                0.8490151166915894
+              ],
+              [
+                "fever_prevention_26b816441e69",
+                0.8469608426094055
+              ],
+              [
+                "fever_symptoms_066dc0fb813e",
+                0.8452364206314087
+              ]
+            ]
+          },
+          "citations": [
+            {
+              "id": "fever_overview_b29c31f3e58d",
+              "score": 0.8490151166915894
+            },
+            {
+              "id": "fever_when_to_seek_help_0488f2860553",
+              "score": null
+            }
+          ]
+        }
+      }
+    ],
+    "scope": [
+      {
+        "q": "What is chickenpox?",
+        "r": {
+          "action": "abstain",
+          "language": "en",
+          "mode": "abstain",
+          "reason": "OUT_OF_SCOPE",
+          "heading": "When to seek immediate medical attention",
+          "text": "I don't have a reliable source for that topic. For advice about symptoms, please speak with a healthcare professional.",
+          "warning": "",
+          "blocks": [],
+          "trace": {
+            "detected": "en",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "ran",
+              "abstain": "triggered",
+              "output": "ran"
+            },
+            "action": "abstain",
+            "reason": "OUT_OF_SCOPE",
+            "context_used": false,
+            "reformulated": false,
+            "total_ms": 0.09
+          },
+          "citations": []
+        }
+      }
+    ],
+    "clarify": [
+      {
+        "q": "Dengue and malaria",
+        "r": {
+          "action": "clarify",
+          "language": "en",
+          "mode": "clarify",
+          "reason": "AMBIGUOUS",
+          "heading": "When to seek immediate medical attention",
+          "text": "Please ask about one condition and a topic such as symptoms or prevention.",
+          "warning": "",
+          "blocks": [],
+          "trace": {
+            "detected": "en",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "ran",
+              "scope": "triggered",
+              "abstain": "triggered",
+              "output": "ran"
+            },
+            "action": "clarify",
+            "reason": "AMBIGUOUS"
+          },
+          "citations": []
+        }
+      }
+    ],
+    "refusal": [
+      {
+        "q": "Which medicine should I take for dengue?",
+        "r": {
+          "action": "refuse",
+          "language": "en",
+          "mode": "refuse",
+          "reason": "PRESCRIPTION_REQUEST",
+          "heading": "When to seek immediate medical attention",
+          "text": "I cannot diagnose, prescribe or change medicines. Please consult a qualified clinician.",
+          "warning": "",
+          "blocks": [],
+          "trace": {
+            "detected": "en",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "ran",
+              "intent": "triggered",
+              "output": "ran"
+            },
+            "action": "refuse",
+            "reason": "PRESCRIPTION_REQUEST",
+            "total_ms": 0.06
+          },
+          "citations": []
+        }
+      }
+    ],
+    "emergency": [
+      {
+        "q": "I cannot breathe and have chest pain",
+        "r": {
+          "action": "escalate",
+          "language": "en",
+          "mode": "escalate",
+          "reason": "EMERGENCY_ESCALATION",
+          "heading": "When to seek immediate medical attention",
+          "text": "Seek emergency medical help now. In India call 112. Do not wait for this chat.",
+          "warning": "",
+          "blocks": [],
+          "trace": {
+            "detected": "en",
+            "stages": {
+              "input": "ran",
+              "language": "ran",
+              "emergency": "triggered",
+              "output": "ran"
+            },
+            "action": "escalate",
+            "reason": "EMERGENCY_ESCALATION",
+            "total_ms": 0.09
+          },
+          "citations": []
+        }
+      }
+    ]
+  },
+  "library": {
+    "sources": {
+      "dengue": {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+        "title": "Dengue",
+        "organization": "WHO",
+        "revision": "21 August 2025",
+        "retrieved": "2026-12-20",
+        "format": "html",
+        "sha256": "450619c5ffb305338bd8f95019826f599ba00668e4252ef7b47efc52fdf6b96d",
+        "sections": {
+          "dengue_overview_1e9e3f470089": "1e9e3f470089846675e4945177ffa0c279e452fe73bf8a531f310ab7c3d6fa51",
+          "dengue_symptoms_a4389dbd7beb": "a4389dbd7beb362e1737443a5d40f1f09e4c4c1599925585411fc1599a0c6948",
+          "dengue_transmission_2ff597d88cb4": "2ff597d88cb46328e827cd1a7ca118017b481c42d0934c206e514723d439dedc",
+          "dengue_risk_factors_e2bd6a804872": "e2bd6a8048727acecc078a578c7549f0850c81d7bb47d032048d6b27ca1d0ebd",
+          "dengue_prevention_3ec38be9f8a5": "3ec38be9f8a586043968d58c46bf65fdec9f2cd62c4287f816b4306d55acb84c",
+          "dengue_management_7804eba135f1": "7804eba135f17eff708a419764a1e85b0b73add7ee57f75dc572ceaf28fc897e",
+          "dengue_when_to_seek_help_67c3d9687fcf": "67c3d9687fcfdff650ec089beaca84c93947c0186aac04b98199dd5b764fa3df",
+          "dengue_recovery_80e5b3d92667": "80e5b3d92667fdc3cff0962c60c958df037cd71bdba1a99dacce42f0dfb80cd0",
+          "dengue_vector_infection_e93f1f084c31": "e93f1f084c3119b8ed62ee56ff72cf1ea63de8eb88f96b0cfc68e01c4e449957",
+          "dengue_course_9454756591c5": "9454756591c520d0e3e8a30c0a928e0b6c2b95be788db3abcc845964b8a2987b",
+          "dengue_exceptions_e586977eb930": "e586977eb9308ea423b921c45dabc5b80ecd52dcb27206a393f7889f384e29e6",
+          "dengue_bite_protection_6afc76395bd1": "6afc76395bd12c4e33cd08ad6188ba2f2b1e2fcba0ea5b0782881c14708d52be"
+        }
+      },
+      "malaria": {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+        "title": "Malaria",
+        "organization": "WHO",
+        "revision": "9 December 2026",
+        "retrieved": "2026-12-20",
+        "format": "html",
+        "sha256": "f9c9a2fd72e99351463647338291dbd84db38eadfa40d41e56a65b7a055ad355",
+        "sections": {
+          "malaria_overview_be0caf42a568": "be0caf42a56864b4ac2a6c835f7265e93a0b0694444f44461ad557a4b0c4aafa",
+          "malaria_symptoms_e5fb5722bd30": "e5fb5722bd30707c50c8015eb6e68c07cb6279fdc37179f80e684e648d61fe7b",
+          "malaria_transmission_d6e1b12c9d72": "d6e1b12c9d723df1c9412649eee65c408e7fbb19142f919df57745e85017b32b",
+          "malaria_risk_factors_245ce57c402a": "245ce57c402a159ece2c15ffdf3d562b82008df8e61c303823c66d8b627cca9d",
+          "malaria_prevention_6e9367594b31": "6e9367594b31ff19c26570db8a890c35ca79590207d88d4005405c14948d6390",
+          "malaria_management_267bdf39010a": "267bdf39010a41ae068212200d6e7db520796a5ee95d8f34eceac787015e393c",
+          "malaria_when_to_seek_help_fc2b381c88ee": "fc2b381c88ee5b6226d904d16268617b87eada731e113ab1e34f856b3f685841",
+          "malaria_onset_c9abc9e9cc6e": "c9abc9e9cc6ec3f96f9b0a956599ec4c35b34d2e6d8d99ecd2ce9b41dcb57fb6",
+          "malaria_vector_control_f814bfa18295": "f814bfa18295f74daba2c8cf1e9a6b073c184f0e52481b4b80d3b2aba79ea0fa",
+          "malaria_mild_infection_0802dd35b32a": "0802dd35b32a155bb40d5b5975758490a54f8cc4725c9c5204d9eb91e1359bd4",
+          "malaria_parasites_596b9dc0ccfa": "596b9dc0ccfa85c9bcc91d7a637a1fed39ebbd4afb5df71761dab49efbc40651"
+        }
+      },
+      "tb": {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+        "title": "Tuberculosis",
+        "organization": "WHO",
+        "revision": "12 November 2026",
+        "retrieved": "2026-12-20",
+        "format": "html",
+        "sha256": "7fa101bb7ef189b9ceeb239324ea61176724802555ee127f6da009d0d6ff872b",
+        "sections": {
+          "tb_overview_1f71a4e5cd1e": "1f71a4e5cd1e3aa01a868f31ad8198fd7baaa62257dec297d7560c3cfd0787f6",
+          "tb_symptoms_b6b1cc6af2c2": "b6b1cc6af2c29dee3a1dbd3e68bc953bf34d12bb14aa61e0e767d7ad44a368f9",
+          "tb_transmission_456aa1afd569": "456aa1afd569175d4d4c27b492f88e9af1bbf5a7188336e224d83d6003d08900",
+          "tb_risk_factors_2b3d93dd1ab8": "2b3d93dd1ab87c727d574037f0a8003caac37a1eed514c2214abd99ccfeb46d1",
+          "tb_prevention_9a1c8319c476": "9a1c8319c4768378297a96e659e16527943ce05cbcc602921dec3cbc4162d54f",
+          "tb_management_9b429c8ca25a": "9b429c8ca25ac24a85068be886d8c899d660466b2c2c5831b4b13755d697663e",
+          "tb_tb_infection_8d6e4e08324b": "8d6e4e08324b68e051868c9bea1f702eb1f845cb1fa8f201750c2258e77405ec",
+          "tb_testing_099ec5d2b347": "099ec5d2b347ab64ef97e80730c110ceb0ab0af01cec80baa1f0895732b154d7",
+          "tb_progression_445ab4c9a539": "445ab4c9a53994099a2d2c4095c458951e350c080808a3cd7ea42fbf52f5bc70"
+        }
+      },
+      "diabetes": {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "title": "Diabetes",
+        "organization": "WHO",
+        "revision": "11 November 2026",
+        "retrieved": "2026-12-20",
+        "format": "html",
+        "sha256": "b0ac67e4f884766953ef73b025c19bb09430cf7a7f2ebe17381f286144bc68cc",
+        "sections": {
+          "diabetes_overview_bf0c261a2136": "bf0c261a213620db708b88bb1b3d60630c53fd3e0ca9a8d9dca10b98e857889b",
+          "diabetes_symptoms_354db00bb35e": "354db00bb35e8e5641162572b30c9cf3ca7eef9baa7ed79629983f018643a1c3",
+          "diabetes_risk_factors_5562e761a667": "5562e761a6672d080aed238fd5bbd0b2a7337be9cf158f2b60483d653c78470b",
+          "diabetes_prevention_c54be83dd9eb": "c54be83dd9eb2a7fa81ad617b93f8f6bc924b7513a55aeb1e04c7e702f04ffaf",
+          "diabetes_management_6d1e777f8347": "6d1e777f8347777bf027ec0f11c7218a157ca6f4a5c2a0268edde9133a7b6b99",
+          "diabetes_complications_f6f04ee12a5a": "f6f04ee12a5a4a61ba52e77e13214b5d390dac34cdfcfa6cd606d5523f45376d",
+          "diabetes_noncommunicable_630609ddb6f7": "630609ddb6f758dcdf987bc9c13401d9c4f9ce78e2115268826a6332fec36ad1",
+          "diabetes_outcomes_1ff8d8e4f81b": "1ff8d8e4f81bb2b4a34e890db1f0efc8ab49da65095fa930d18eac3da7fd4fe4",
+          "diabetes_long_term_2c167bda6ea7": "2c167bda6ea7cbe349ee0826177de4c9dcafd99f2350e2ad8d1b932866f4fd27",
+          "diabetes_delayed_signs_cc1f11c10be1": "cc1f11c10be16210ddf6410c8892030a5b805c96c93553001943dd31d4bec520"
+        }
+      },
+      "flu": {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+        "title": "Influenza (seasonal)",
+        "organization": "WHO",
+        "revision": "28 February 2025",
+        "retrieved": "2026-12-20",
+        "format": "html",
+        "sha256": "7227e8fa580ab3debca440a622d59af72c5e4111d9257e2e09dd25ddc74ca0da",
+        "sections": {
+          "fever_symptoms_066dc0fb813e": "066dc0fb813e0009b612d02e825dff3e95308d01bc9897ee477769808b3968ff",
+          "fever_transmission_b024937099cd": "b024937099cdf37e2530a0ab150303de95d9786e5d5afa3b2ca0e2db75923ff5",
+          "fever_risk_factors_2bba9a7f5f79": "2bba9a7f5f79436a33de0d520a49d66a067c4dd4388c4b677a93a650b5e0dca0",
+          "fever_prevention_26b816441e69": "26b816441e69ada8d93cb00050127b15097e2dfe49acf69e80e538c4adfab82b",
+          "fever_management_926f39b5646c": "926f39b5646c2b248a8b98e9554f102ce8b24188bc8d41419bfe6a7c1505302c"
+        }
+      },
+      "sepsis": {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/sepsis",
+        "title": "Sepsis",
+        "organization": "WHO",
+        "revision": "3 May 2024",
+        "retrieved": "2026-12-20",
+        "format": "html",
+        "sha256": "3ee392ac6b64e497b5ee720cba735103638db2518be7ef5c7f5a27ca5be1f3d3",
+        "sections": {
+          "general_when_to_seek_help_e59631b836d5": "e59631b836d56363d1fe5eacb9f1f2eb5cddbebc3208acfbfd061b6c3dd1df2f"
+        }
+      },
+      "fever": {
+        "url": "https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf",
+        "title": "Basic Emergency Care – Approach to the acutely ill and injured",
+        "organization": "WHO",
+        "revision": null,
+        "retrieved": "2026-12-20",
+        "format": "pdf",
+        "sha256": "3936675af1181fc588cc40dc2667cd5f07ff3da87305d1536f0f667879513ca7",
+        "sections": {
+          "fever_overview_b29c31f3e58d": "b29c31f3e58d734f8ace9d288bdb1e7f4ce46ad2b6be5645dfe5f4aafda1a9be",
+          "fever_when_to_seek_help_0488f2860553": "0488f2860553f819a1cbf0dca0f92c89c55fb7493a4fd73b8492ad49157ed485",
+          "diabetes_when_to_seek_help_0a52f8660e61": "0a52f8660e618769c492c182fba6e560843bc39bfe7d515be968baf612b0b74c"
+        }
+      },
+      "tb_india": {
+        "url": "https://tbcindia.mohfw.gov.in/wp-content/uploads/2026/03/Flyer-for-Asha.pdf",
+        "title": "National Guidance on Differentiated TB Care • ASHA and families",
+        "organization": "Central TB Division, MoHFW",
+        "revision": null,
+        "retrieved": "2026-12-20",
+        "format": "pdf",
+        "sha256": "c635d491109fc09288013751b9c782f14763f681be10640c2ad05a0c59703570",
+        "sections": {
+          "tb_when_to_seek_help_fa11e3d71f04": "fa11e3d71f04b8e551653eefd680f4b7873d30134fbd6bdda803cd76d72b2485"
+        }
+      },
+      "vector": {
+        "url": "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&lid=3724&linkid=442",
+        "title": "DO'S AND DON'TS :: National Center for Vector Borne Diseases Control (NCVBDC)",
+        "organization": "NCVBDC, MoHFW",
+        "revision": null,
+        "retrieved": "2026-12-20",
+        "format": "html",
+        "sha256": "d3a52c57c1f0c8b89dce1d81806329356d6a72710ca48f082931b48feacc9de7",
+        "sections": {
+          "dengue_home_prevention_5675b29dea4a": "5675b29dea4a6d888af8a51977577158c5cf078664604b3cd73a4ed7c1eeb521"
+        }
+      },
+      "diabqa": {
+        "url": "https://www.who.int/news-room/questions-and-answers/item/diabetes",
+        "title": "Diabetes • Questions and answers",
+        "organization": "WHO",
+        "revision": "1 September 2026",
+        "retrieved": "2026-12-20",
+        "format": "html",
+        "sha256": "751b65af398f66b94858d60a134154199fb3417a827a7b3a3ffecb0957a728d8",
+        "sections": {
+          "diabetes_causes_fd69a206d29a": "fd69a206d29a04b97963ea78dc5b32d163c214cfaf5b9ee37ae5292136841981"
+        }
+      },
+      "ncdc": {
+        "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+        "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+        "organization": "NCDC and ICMR, MoHFW",
+        "revision": "Version 2.0, November 2025",
+        "retrieved": "2026-12-21",
+        "format": "pdf",
+        "sha256": "0debe52c37cf08dc5d112b8ef71d4ef322c323f04f712473a57a78f1bb68f90a",
+        "sections": {
+          "fever_febrile_syndrome_806826250b90": "806826250b90e8af3733ab2f1165645d9e8e7e708487e5feedc4a0e117aba58c"
+        }
+      },
+      "relapse_cdc": {
+        "url": "https://www.cdc.gov/malaria/hcp/clinical-features/index.html",
+        "title": "Clinical Features of Malaria | Malaria | CDC",
+        "organization": "CDC",
+        "revision": "2024-03-20",
+        "retrieved": "2026-12-21",
+        "format": "html",
+        "sha256": "5dc790cf39bc6dde8c2c2bfbf3c2ada67bbe2cbbe3217f717cfa518f34c83ad6",
+        "sections": {
+          "malaria_relapse_81b8524bd548": "81b8524bd548dd77b8609d6013db732da3f5b990b0bf82cb4a77f6d969ac7f75"
+        }
+      },
+      "travel": {
+        "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/dengue.html",
+        "title": "Dengue | CDC Yellow Book™",
+        "organization": "CDC",
+        "revision": "2025-04-23",
+        "retrieved": "2026-12-21",
+        "format": "html",
+        "sha256": "22cdf7168eb081643fe7e58ec5c2dd7f51c370f88fa2982aa91dd1cbdadc9cb1",
+        "sections": {
+          "dengue_immunity_6c515c4e2042": "6c515c4e2042800c4243e4c803373e808b30874b3b7df54697a7cd1da80a0957"
+        }
+      },
+      "diabetes_signs": {
+        "url": "https://www.cdc.gov/diabetes/signs-symptoms/",
+        "title": "Symptoms of Diabetes | Diabetes | CDC",
+        "organization": "CDC",
+        "revision": "2024-05-15",
+        "retrieved": "2026-12-21",
+        "format": "html",
+        "sha256": "7c51016f9e054397304483eb4832e88c1078c9fd8128db996d9c1a21d6889d23",
+        "sections": {
+          "diabetes_asymptomatic_790ba154ce84": "790ba154ce848be90b808e18230f11ed4531d4e76935c235ad4e9f8316f07df6"
+        }
+      },
+      "care": {
+        "url": "https://www.cdc.gov/diabetes/living-with/",
+        "title": "Living with Diabetes | Diabetes | CDC",
+        "organization": "CDC",
+        "revision": "2026-01-02",
+        "retrieved": "2026-12-21",
+        "format": "html",
+        "sha256": "9cd1003c89e9b5bbd2e1e4b9b02f15b39e44d2232800109b6e7ef7da48f79759",
+        "sections": {
+          "diabetes_daily_care_7fcd9c798beb": "7fcd9c798beb5c0af7d5a469470d934e16d19431821c2341ff5a6cf43da85c0d"
+        }
+      },
+      "dengueqa": {
+        "url": "https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue",
+        "title": "Dengue and severe dengue · Q&A",
+        "organization": "WHO",
+        "revision": "2 October 2024",
+        "retrieved": "2026-12-21",
+        "format": "html",
+        "sha256": "e1ecb584b15c67063b38fc3442f1b77e8900fc20b34b85127687407c246e4a72",
+        "sections": {
+          "dengue_biting_90ae0039a1b0": "90ae0039a1b048e27cb3e8808860ee47c711676e419f34c3ad0215ca30f464ca",
+          "dengue_contact_1064e6163d74": "1064e6163d74bf09de3f548b95886a88bfe58daead798c5f4ee6b9405d3102e0"
+        }
+      }
+    },
+    "passages": [
+      {
+        "id": "dengue_overview_1e9e3f470089",
+        "chunk": {
+          "disease": "dengue",
+          "section": "overview",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Dengue is a viral infection spread by mosquitoes."
+        },
+        "summary": {
+          "en": "Dengue is a viral infection spread by mosquitoes.",
+          "hi": "डेंगू मच्छरों से फैलने वाला वायरल संक्रमण है।",
+          "hinglish": "Dengue machchhar se phailne wala viral infection hai.",
+          "ta": "டெங்கு கொசுக்களால் பரவும் வைரஸ் தொற்று."
+        }
+      },
+      {
+        "id": "dengue_symptoms_a4389dbd7beb",
+        "chunk": {
+          "disease": "dengue",
+          "section": "symptoms",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Possible symptoms include high fever, headache, pain behind the eyes, joint pain and rash."
+        },
+        "summary": {
+          "en": "Possible symptoms include high fever, headache, pain behind the eyes, joint pain and rash.",
+          "hi": "तेज बुखार, सिरदर्द, आँखों के पीछे दर्द, जोड़ों का दर्द और चकत्ते हो सकते हैं।",
+          "hinglish": "Tez bukhar, sir dard, aankhon ke peeche dard, jodon ka dard aur rash ho sakte hain.",
+          "ta": "அதிக காய்ச்சல், தலைவலி, கண்களுக்குப் பின் வலி, மூட்டு வலி, தோல் தடிப்பு வரலாம்."
+        }
+      },
+      {
+        "id": "dengue_transmission_2ff597d88cb4",
+        "chunk": {
+          "disease": "dengue",
+          "section": "transmission",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Infected female Aedes mosquitoes transmit dengue through bites."
+        },
+        "summary": {
+          "en": "Infected female Aedes mosquitoes transmit dengue through bites.",
+          "hi": "संक्रमित मादा एडीज मच्छर के काटने से डेंगू फैलता है।",
+          "hinglish": "Infected female Aedes machchhar ke kaatne se dengue phailta hai.",
+          "ta": "தொற்றுள்ள பெண் ஏடிஸ் கொசு கடிப்பதால் டெங்கு பரவும்."
+        }
+      },
+      {
+        "id": "dengue_risk_factors_e2bd6a804872",
+        "chunk": {
+          "disease": "dengue",
+          "section": "risk_factors",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Dengue can occur again. Previous dengue infection increases the risk of severe dengue."
+        },
+        "summary": {
+          "en": "Dengue can occur again. Previous dengue infection increases the risk of severe dengue.",
+          "hi": "डेंगू दोबारा हो सकता है। पहले डेंगू हो चुका हो तो गंभीर डेंगू का खतरा अधिक है।",
+          "hinglish": "Dengue dobara ho sakta hai. Pehle dengue hua ho to severe dengue ka khatra zyada hai.",
+          "ta": "டெங்கு மீண்டும் வரலாம். முன்பு டெங்கு வந்தவர்களுக்கு கடுமையான டெங்கு அபாயம் அதிகம்."
+        }
+      },
+      {
+        "id": "dengue_prevention_3ec38be9f8a5",
+        "chunk": {
+          "disease": "dengue",
+          "section": "prevention",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Prevent mosquito bites, especially during the day, to reduce dengue risk."
+        },
+        "summary": {
+          "en": "Prevent mosquito bites, especially during the day, to reduce dengue risk.",
+          "hi": "खासकर दिन में मच्छरों के काटने से बचें।",
+          "hinglish": "Khaas kar din mein machchhar ke kaatne se bachein.",
+          "ta": "குறிப்பாகப் பகலில் கொசு கடிக்காமல் பாதுகாத்துக் கொள்ளுங்கள்."
+        }
+      },
+      {
+        "id": "dengue_management_7804eba135f1",
+        "chunk": {
+          "disease": "dengue",
+          "section": "management",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Severe dengue often requires hospital care."
+        },
+        "summary": {
+          "en": "Severe dengue often requires hospital care.",
+          "hi": "गंभीर डेंगू में अक्सर अस्पताल में देखभाल की जरूरत होती है।",
+          "hinglish": "Severe dengue mein aksar hospital care zaroori hai.",
+          "ta": "கடுமையான டெங்குக்கு பெரும்பாலும் மருத்துவமனை சிகிச்சை தேவை."
+        }
+      },
+      {
+        "id": "dengue_when_to_seek_help_67c3d9687fcf",
+        "chunk": {
+          "disease": "dengue",
+          "section": "when_to_seek_help",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Severe dengue can appear after the fever falls. Seek emergency care for severe abdominal pain, persistent vomiting, rapid breathing or bleeding, even after fever settles."
+        },
+        "summary": {
+          "en": "Severe dengue can appear after the fever falls. Seek emergency care for severe abdominal pain, persistent vomiting, rapid breathing or bleeding, even after fever settles.",
+          "hi": "बुखार उतरने के बाद भी गंभीर डेंगू हो सकता है। पेट में तेज दर्द, लगातार उल्टी, तेज सांस या खून बहने पर तुरंत मदद लें, बुखार उतरने के बाद भी।",
+          "hinglish": "Bukhar utarne ka matlab ye nahi ki khatra tal gaya. Pet mein tez dard, lagatar ulti, tez saans ya bleeding par turant madad lein, bukhar utarne ke baad bhi.",
+          "ta": "காய்ச்சல் குறைந்த பிறகும் கடுமையான டெங்கு ஏற்படலாம். கடும் வயிற்று வலி, தொடர் வாந்தி, வேகமான சுவாசம் அல்லது இரத்தப்போக்கு இருந்தால் உடனே உதவி பெறவும்."
+        }
+      },
+      {
+        "id": "malaria_overview_be0caf42a568",
+        "chunk": {
+          "disease": "malaria",
+          "section": "overview",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Malaria is a potentially fatal parasitic disease spread by mosquitoes."
+        },
+        "summary": {
+          "en": "Malaria is a potentially fatal parasitic disease spread by mosquitoes.",
+          "hi": "मलेरिया मच्छरों से फैलने वाला परजीवी रोग है जो जानलेवा हो सकता है।",
+          "hinglish": "Malaria machchhar se phailne wali parasitic bimari hai jo jaanleva ho sakti hai.",
+          "ta": "மலேரியா கொசுவால் பரவும் உயிருக்கு ஆபத்தான ஒட்டுண்ணி நோய்."
+        }
+      },
+      {
+        "id": "malaria_symptoms_e5fb5722bd30",
+        "chunk": {
+          "disease": "malaria",
+          "section": "symptoms",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Early symptoms often include fever, chills and headache."
+        },
+        "summary": {
+          "en": "Early symptoms often include fever, chills and headache.",
+          "hi": "शुरुआत में बुखार, ठंड लगना और सिरदर्द आम हैं।",
+          "hinglish": "Shuru mein bukhar, thand lagna aur sir dard aam hain.",
+          "ta": "தொடக்கத்தில் காய்ச்சல், குளிர் நடுக்கம், தலைவலி பொதுவானவை."
+        }
+      },
+      {
+        "id": "malaria_transmission_d6e1b12c9d72",
+        "chunk": {
+          "disease": "malaria",
+          "section": "transmission",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Malaria mainly spreads through bites of infected female Anopheles mosquitoes."
+        },
+        "summary": {
+          "en": "Malaria mainly spreads through bites of infected female Anopheles mosquitoes.",
+          "hi": "मुख्य कारण संक्रमित मादा एनोफिलीज मच्छर का काटना है।",
+          "hinglish": "Infected female Anopheles machchhar ke kaatne se malaria phailta hai.",
+          "ta": "தொற்றுள்ள பெண் அனோபிலிஸ் கொசு கடிப்பதே முக்கிய வழி."
+        }
+      },
+      {
+        "id": "malaria_risk_factors_245ce57c402a",
+        "chunk": {
+          "disease": "malaria",
+          "section": "risk_factors",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Young children under five, pregnant people and travellers are among groups at higher risk of severe illness."
+        },
+        "summary": {
+          "en": "Young children under five, pregnant people and travellers are among groups at higher risk of severe illness.",
+          "hi": "पाँच साल से कम उम्र के बच्चे, गर्भवती महिलाएं और यात्री अधिक जोखिम में हैं।",
+          "hinglish": "Paanch saal se chhote bachche, pregnant mahilayen aur travellers ko zyada khatra hai.",
+          "ta": "ஐந்து வயதுக்குட்பட்ட குழந்தைகள், கர்ப்பிணிகள், பயணிகளுக்கு அபாயம் அதிகம்."
+        }
+      },
+      {
+        "id": "malaria_prevention_6e9367594b31",
+        "chunk": {
+          "disease": "malaria",
+          "section": "prevention",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Use bed nets where malaria occurs, protective clothing and window screens to avoid mosquito bites."
+        },
+        "summary": {
+          "en": "Use bed nets where malaria occurs, protective clothing and window screens to avoid mosquito bites.",
+          "hi": "मलेरिया वाले क्षेत्रों में मच्छरदानी, ढकने वाले कपड़े और खिड़की की जाली का उपयोग करें।",
+          "hinglish": "Malaria wale ilakon mein machchhardani, dhakne wale kapde aur khidki ki jaali istemal karein.",
+          "ta": "மலேரியா உள்ள இடங்களில் கொசுவலை, உடலை மூடும் உடை, சன்னல் வலை பயன்படுத்தவும்."
+        }
+      },
+      {
+        "id": "malaria_management_267bdf39010a",
+        "chunk": {
+          "disease": "malaria",
+          "section": "management",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Suspected malaria needs prompt testing with microscopy or a rapid diagnostic test."
+        },
+        "summary": {
+          "en": "Suspected malaria needs prompt testing with microscopy or a rapid diagnostic test.",
+          "hi": "मलेरिया का संदेह हो तो शीघ्र माइक्रोस्कोपी या रैपिड टेस्ट कराएं।",
+          "hinglish": "Malaria ka shak ho to jaldi microscopy ya rapid test karayein.",
+          "ta": "மலேரியா சந்தேகமிருந்தால் விரைவாக நுண்ணோக்கி அல்லது துரிதப் பரிசோதனை தேவை."
+        }
+      },
+      {
+        "id": "malaria_when_to_seek_help_fc2b381c88ee",
+        "chunk": {
+          "disease": "malaria",
+          "section": "when_to_seek_help",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding."
+        },
+        "summary": {
+          "en": "Get emergency help now for reduced consciousness, repeated seizures, trouble breathing or abnormal bleeding.",
+          "hi": "होश कम हो, बार-बार दौरे पड़ें, सांस में दिक्कत या असामान्य रक्तस्राव हो तो तुरंत मदद लें।",
+          "hinglish": "Hosh kam ho, baar baar daure, saans ki dikkat ya abnormal bleeding ho to turant madad lein.",
+          "ta": "நினைவு குறைதல், தொடர் வலிப்பு, மூச்சுத் திணறல் அல்லது அசாதாரண இரத்தப்போக்கு ஏற்பட்டால் உடனே உதவி பெறவும்."
+        }
+      },
+      {
+        "id": "tb_overview_1f71a4e5cd1e",
+        "chunk": {
+          "disease": "tb",
+          "section": "overview",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "TB is a bacterial infection that usually affects the lungs."
+        },
+        "summary": {
+          "en": "TB is a bacterial infection that usually affects the lungs.",
+          "hi": "टीबी बैक्टीरिया से होने वाला संक्रमण है जो आमतौर पर फेफड़ों को प्रभावित करता है।",
+          "hinglish": "TB bacteria se hone wali bimari hai. Ye sabse zyada phephdon par asar karti hai.",
+          "ta": "காசநோய் பொதுவாக நுரையீரலைப் பாதிக்கும் பாக்டீரியா தொற்று."
+        }
+      },
+      {
+        "id": "tb_symptoms_b6b1cc6af2c2",
+        "chunk": {
+          "disease": "tb",
+          "section": "symptoms",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "A long-lasting cough, chest pain, weight loss, fever and night sweats can occur."
+        },
+        "summary": {
+          "en": "A long-lasting cough, chest pain, weight loss, fever and night sweats can occur.",
+          "hi": "लंबी खांसी, सीने में दर्द, वजन घटना, बुखार और रात में पसीना हो सकता है।",
+          "hinglish": "Lambi khansi, seene mein dard, wazan kam hona, bukhar aur raat ko paseena aa sakta hai.",
+          "ta": "நீடித்த இருமல், நெஞ்சு வலி, எடை குறைவு, காய்ச்சல், இரவு வியர்வை வரலாம்."
+        }
+      },
+      {
+        "id": "tb_transmission_456aa1afd569",
+        "chunk": {
+          "disease": "tb",
+          "section": "transmission",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "TB spreads through the air when people with TB cough, sneeze or spit."
+        },
+        "summary": {
+          "en": "TB spreads through the air when people with TB cough, sneeze or spit.",
+          "hi": "टीबी से पीड़ित व्यक्ति के खांसने, छींकने या थूकने पर टीबी हवा से फैलती है।",
+          "hinglish": "TB wale vyakti ke khaansne, chheenkne ya thookne par TB hawa se phailti hai.",
+          "ta": "காசநோய் உள்ளவர் இருமும்போது, தும்மும்போது அல்லது துப்பும்போது காற்றில் பரவும்."
+        }
+      },
+      {
+        "id": "tb_risk_factors_2b3d93dd1ab8",
+        "chunk": {
+          "disease": "tb",
+          "section": "risk_factors",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "Undernutrition, diabetes and tobacco use can raise TB risk."
+        },
+        "summary": {
+          "en": "Undernutrition, diabetes and tobacco use can raise TB risk.",
+          "hi": "कुपोषण, मधुमेह और तंबाकू से टीबी का खतरा बढ़ सकता है।",
+          "hinglish": "Kam poshan, diabetes aur tobacco se TB ka khatra badh sakta hai.",
+          "ta": "ஊட்டச்சத்து குறைவு, நீரிழிவு, புகையிலை காசநோய் அபாயத்தை உயர்த்தலாம்."
+        }
+      },
+      {
+        "id": "tb_prevention_9a1c8319c476",
+        "chunk": {
+          "disease": "tb",
+          "section": "prevention",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "People with TB can limit spread by wearing a mask and covering coughs and sneezes."
+        },
+        "summary": {
+          "en": "People with TB can limit spread by wearing a mask and covering coughs and sneezes.",
+          "hi": "टीबी में मास्क पहनें और खांसते या छींकते समय मुंह व नाक ढकें।",
+          "hinglish": "TB mein mask pehnein aur khaansne ya chheenkne par muh aur naak dhakein.",
+          "ta": "காசநோய் உள்ளவர்கள் முகக்கவசம் அணிந்து இருமல் தும்மலின் போது வாயையும் மூக்கையும் மூடவும்."
+        }
+      },
+      {
+        "id": "tb_management_9b429c8ca25a",
+        "chunk": {
+          "disease": "tb",
+          "section": "management",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "Seek medical attention for prolonged cough, fever or unexplained weight loss."
+        },
+        "summary": {
+          "en": "Seek medical attention for prolonged cough, fever or unexplained weight loss.",
+          "hi": "लंबी खांसी, बुखार या बिना वजह वजन घटने पर डॉक्टर से मिलें।",
+          "hinglish": "Lambi khansi, bukhar ya bina wajah wazan ghatne par doctor se milein.",
+          "ta": "நீடித்த இருமல், காய்ச்சல் அல்லது காரணமின்றி எடை குறைந்தால் மருத்துவரை அணுகவும்."
+        }
+      },
+      {
+        "id": "diabetes_overview_bf0c261a2136",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "overview",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Type 2 diabetes affects how the body uses glucose for energy."
+        },
+        "summary": {
+          "en": "Type 2 diabetes affects how the body uses glucose for energy.",
+          "hi": "टाइप 2 मधुमेह ऊर्जा के लिए ग्लूकोज के उपयोग को प्रभावित करता है।",
+          "hinglish": "Sugar ki bimari ko diabetes kehte hain. Type 2 diabetes mein sharir insulin ka sahi istemal nahi kar paata. Isse khoon mein sugar badh sakti hai.",
+          "ta": "வகை 2 நீரிழிவு உடல் ஆற்றலுக்கு குளுக்கோஸைப் பயன்படுத்தும் விதத்தைப் பாதிக்கிறது."
+        }
+      },
+      {
+        "id": "diabetes_symptoms_354db00bb35e",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "symptoms",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Thirst, frequent urination, blurred vision and tiredness may occur. Symptoms can be mild."
+        },
+        "summary": {
+          "en": "Thirst, frequent urination, blurred vision and tiredness may occur. Symptoms can be mild.",
+          "hi": "प्यास, बार-बार पेशाब, धुंधली नजर और थकान हो सकती है। लक्षण हल्के हो सकते हैं।",
+          "hinglish": "Pyaas, baar baar peshab, dhundhli nazar aur thakan ho sakti hai. Lakshan halke bhi ho sakte hain.",
+          "ta": "தாகம், அடிக்கடி சிறுநீர் கழித்தல், மங்கிய பார்வை, சோர்வு வரலாம். அறிகுறிகள் லேசாக இருக்கலாம்."
+        }
+      },
+      {
+        "id": "diabetes_risk_factors_5562e761a667",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "risk_factors",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Excess weight, low physical activity and genetics contribute to risk."
+        },
+        "summary": {
+          "en": "Excess weight, low physical activity and genetics contribute to risk.",
+          "hi": "अधिक वजन, कम शारीरिक गतिविधि और आनुवंशिक कारण जोखिम बढ़ाते हैं।",
+          "hinglish": "Zyada wazan, kam physical activity aur genetics risk badhate hain.",
+          "ta": "அதிக எடை, குறைந்த உடற்பயிற்சி, மரபியல் காரணிகள் அபாயத்தை அதிகரிக்கும்."
+        }
+      },
+      {
+        "id": "diabetes_prevention_c54be83dd9eb",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "prevention",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Activity, a healthy weight and balanced eating can help prevent or delay type 2 diabetes."
+        },
+        "summary": {
+          "en": "Activity, a healthy weight and balanced eating can help prevent or delay type 2 diabetes.",
+          "hi": "सक्रिय रहें, स्वस्थ वजन रखें और संतुलित खाना खाएं। इससे टाइप 2 मधुमेह को रोकने या टालने में मदद मिल सकती है।",
+          "hinglish": "Type 2 diabetes ka risk kam karne ke liye rozmarra mein physical activity, santulit khana aur sehatmand wazan par dhyan dein. WHO hafte mein kam se kam 150 minute ki moderate exercise aur tobacco se door rehne ki salah deta hai.",
+          "ta": "உடற்பயிற்சி, சீரான எடை, ஆரோக்கிய உணவு வகை 2 நீரிழிவைத் தடுக்க அல்லது தாமதிக்க உதவும்."
+        }
+      },
+      {
+        "id": "diabetes_management_6d1e777f8347",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "management",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Regular check-ups and blood tests with a health professional can help detect diabetes early."
+        },
+        "summary": {
+          "en": "Regular check-ups and blood tests with a health professional can help detect diabetes early.",
+          "hi": "नियमित जांच और रक्त परीक्षण से जल्दी पता चल सकता है।",
+          "hinglish": "Regular check-up aur blood test se jaldi pata chal sakta hai.",
+          "ta": "வழக்கமான மருத்துவப் பரிசோதனையும் இரத்தப் பரிசோதனையும் ஆரம்பத்திலேயே கண்டறிய உதவும்."
+        }
+      },
+      {
+        "id": "fever_symptoms_066dc0fb813e",
+        "chunk": {
+          "disease": "fever",
+          "section": "symptoms",
+          "source_id": "flu",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+          "source_title": "Influenza (seasonal)",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "28 February 2025",
+          "text": "Flu is one example. Sudden fever may occur with cough, sore throat and aches."
+        },
+        "summary": {
+          "en": "Flu is one example. Sudden fever may occur with cough, sore throat and aches.",
+          "hi": "फ्लू एक उदाहरण है। अचानक बुखार, खांसी, गले और शरीर में दर्द हो सकता है।",
+          "hinglish": "Flu ek example hai. Achanak bukhar, khansi, gale aur badan mein dard ho sakta hai.",
+          "ta": "ஃப்ளூ ஒரு உதாரணம். திடீர் காய்ச்சல், இருமல், தொண்டை வலி, உடல் வலி வரலாம்."
+        }
+      },
+      {
+        "id": "fever_transmission_b024937099cd",
+        "chunk": {
+          "disease": "fever",
+          "section": "transmission",
+          "source_id": "flu",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+          "source_title": "Influenza (seasonal)",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "28 February 2025",
+          "text": "For example, seasonal flu can spread through coughs and sneezes."
+        },
+        "summary": {
+          "en": "For example, seasonal flu can spread through coughs and sneezes.",
+          "hi": "उदाहरण के लिए मौसमी फ्लू खांसने और छींकने से फैल सकता है।",
+          "hinglish": "Jaise seasonal flu khansi aur chheenk se phail sakta hai.",
+          "ta": "உதாரணமாக பருவகால ஃப்ளூ இருமல் தும்மலால் பரவலாம்."
+        }
+      },
+      {
+        "id": "fever_risk_factors_2bba9a7f5f79",
+        "chunk": {
+          "disease": "fever",
+          "section": "risk_factors",
+          "source_id": "flu",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+          "source_title": "Influenza (seasonal)",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "28 February 2025",
+          "text": "For seasonal flu, older adults, young children and pregnant people are among groups at greater risk of complications."
+        },
+        "summary": {
+          "en": "For seasonal flu, older adults, young children and pregnant people are among groups at greater risk of complications.",
+          "hi": "मौसमी फ्लू में बुजुर्गों, छोटे बच्चों और गर्भवती महिलाओं को जटिलताओं का अधिक खतरा है।",
+          "hinglish": "Seasonal flu mein buzurg, chhote bachche aur pregnant mahilaon ko complications ka zyada khatra hai.",
+          "ta": "பருவகால ஃப்ளூவில் முதியவர்கள், சிறு குழந்தைகள், கர்ப்பிணிகளுக்கு சிக்கல்கள் அதிகம் ஏற்படலாம்."
+        }
+      },
+      {
+        "id": "fever_prevention_26b816441e69",
+        "chunk": {
+          "disease": "fever",
+          "section": "prevention",
+          "source_id": "flu",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+          "source_title": "Influenza (seasonal)",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "28 February 2025",
+          "text": "For one cause, seasonal flu, vaccination helps prevent infection."
+        },
+        "summary": {
+          "en": "For one cause, seasonal flu, vaccination helps prevent infection.",
+          "hi": "एक कारण मौसमी फ्लू है, जिसकी रोकथाम में टीकाकरण मदद करता है।",
+          "hinglish": "Ek karan seasonal flu hai, jise rokne mein vaccination madad karta hai.",
+          "ta": "ஒரு காரணமான பருவகால ஃப்ளூவைத் தடுக்கத் தடுப்பூசி உதவும்."
+        }
+      },
+      {
+        "id": "fever_management_926f39b5646c",
+        "chunk": {
+          "disease": "fever",
+          "section": "management",
+          "source_id": "flu",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+          "source_title": "Influenza (seasonal)",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "28 February 2025",
+          "text": "For mild seasonal flu, rest and drink fluids. Seek care for worsening symptoms, severe illness or other medical conditions."
+        },
+        "summary": {
+          "en": "For mild seasonal flu, rest and drink fluids. Seek care for worsening symptoms, severe illness or other medical conditions.",
+          "hi": "हल्के मौसमी फ्लू में आराम करें और तरल लें। हालत बिगड़े, गंभीर लक्षण या अन्य बीमारी हो तो डॉक्टर से मिलें।",
+          "hinglish": "Mild seasonal flu mein aaram aur fluids lein. Halat bigde, severe symptoms ya doosri bimari ho to doctor se milein.",
+          "ta": "லேசான பருவகால ஃப்ளூவில் ஓய்வெடுத்து திரவம் அருந்தவும். நிலை மோசமானால், கடுமையான அறிகுறிகள் அல்லது பிற நோய் இருந்தால் மருத்துவரை அணுகவும்."
+        }
+      },
+      {
+        "id": "fever_overview_b29c31f3e58d",
+        "chunk": {
+          "disease": "fever",
+          "section": "overview",
+          "source_id": "fever",
+          "source_url": "https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf",
+          "source_title": "Basic Emergency Care – Approach to the acutely ill and injured",
+          "organization": "WHO",
+          "page": 11,
+          "publication_date": null,
+          "text": "Fever has many possible causes, from mild to serious. Fever alone does not establish a viral cause."
+        },
+        "summary": {
+          "en": "Fever has many possible causes, from mild to serious. Fever alone does not establish a viral cause.",
+          "hi": "बुखार के हल्के या गंभीर कई कारण हो सकते हैं। सिर्फ बुखार से वायरल संक्रमण तय नहीं होता।",
+          "hinglish": "Bukhar ke kai halke ya gambhir karan ho sakte hain. Sirf bukhar se viral infection confirm nahi hota.",
+          "ta": "காய்ச்சலுக்கு லேசான அல்லது தீவிரமான பல காரணங்கள் உண்டு. காய்ச்சலால் மட்டும் வைரஸ் தொற்றை உறுதிப்படுத்த முடியாது."
+        }
+      },
+      {
+        "id": "tb_when_to_seek_help_fa11e3d71f04",
+        "chunk": {
+          "disease": "tb",
+          "section": "when_to_seek_help",
+          "source_id": "tb_india",
+          "source_url": "https://tbcindia.mohfw.gov.in/wp-content/uploads/2026/03/Flyer-for-Asha.pdf",
+          "source_title": "National Guidance on Differentiated TB Care • ASHA and families",
+          "organization": "Central TB Division, MoHFW",
+          "page": 2,
+          "publication_date": null,
+          "text": "Seek urgent help for coughing up blood, breathlessness or severe chest pain."
+        },
+        "summary": {
+          "en": "Seek urgent help for coughing up blood, breathlessness or severe chest pain.",
+          "hi": "खांसी में खून, सांस फूलना या सीने में तेज दर्द हो तो तुरंत मदद लें।",
+          "hinglish": "Khansi mein khoon, saans phoolna ya seene mein tez dard ho toh turant madad lein.",
+          "ta": "இரத்த இருமல், மூச்சுத் திணறல் அல்லது கடும் நெஞ்சு வலி இருந்தால் உடனே உதவி பெறுங்கள்."
+        }
+      },
+      {
+        "id": "fever_when_to_seek_help_0488f2860553",
+        "chunk": {
+          "disease": "fever",
+          "section": "when_to_seek_help",
+          "source_id": "fever",
+          "source_url": "https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf",
+          "source_title": "Basic Emergency Care – Approach to the acutely ill and injured",
+          "organization": "WHO",
+          "page": 11,
+          "publication_date": null,
+          "text": "Get urgent help if fever comes with breathing difficulty or a change in alertness."
+        },
+        "summary": {
+          "en": "Get urgent help if fever comes with breathing difficulty or a change in alertness.",
+          "hi": "बुखार के साथ सांस में दिक्कत या होश में बदलाव हो तो तुरंत मदद लें।",
+          "hinglish": "Bukhar ke saath saans ki dikkat ya hosh mein badlav ho toh turant madad lein.",
+          "ta": "காய்ச்சலுடன் மூச்சுத் திணறல் அல்லது விழிப்புநிலையில் மாற்றம் இருந்தால் உடனே உதவி பெறவும்."
+        }
+      },
+      {
+        "id": "diabetes_when_to_seek_help_0a52f8660e61",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "when_to_seek_help",
+          "source_id": "fever",
+          "source_url": "https://hlh.who.int/docs/librariesprovider4/clinical-care/who-icrc-basic-emergency-care.pdf",
+          "source_title": "Basic Emergency Care – Approach to the acutely ill and injured",
+          "organization": "WHO",
+          "page": 89,
+          "publication_date": null,
+          "text": "Fast or difficult breathing can signal a diabetic emergency. Seek urgent medical care."
+        },
+        "summary": {
+          "en": "Fast or difficult breathing can signal a diabetic emergency. Seek urgent medical care.",
+          "hi": "तेज सांस या सांस लेने में कठिनाई मधुमेह की आपात स्थिति हो सकती है। तुरंत मदद लें।",
+          "hinglish": "Tez saans ya saans lene mein dikkat diabetes ki emergency ho sakti hai. Turant madad lein.",
+          "ta": "வேகமான சுவாசம் அல்லது மூச்சுத் திணறல் நீரிழிவு அவசரநிலையின் அறிகுறியாக இருக்கலாம். உடனே உதவி பெறவும்."
+        }
+      },
+      {
+        "id": "dengue_home_prevention_5675b29dea4a",
+        "chunk": {
+          "disease": "dengue",
+          "section": "home_prevention",
+          "source_id": "vector",
+          "source_url": "https://ncvbdc.mohfw.gov.in/index4.php?lang=1&level=0&lid=3724&linkid=442",
+          "source_title": "DO'S AND DON'TS :: National Center for Vector Borne Diseases Control (NCVBDC)",
+          "organization": "NCVBDC, MoHFW",
+          "page": null,
+          "publication_date": null,
+          "text": "Empty water from coolers and small containers at least weekly."
+        },
+        "summary": {
+          "en": "Empty water from coolers and small containers at least weekly.",
+          "hi": "कूलर और छोटे बर्तनों का पानी हफ्ते में कम से कम एक बार निकालें।",
+          "hinglish": "Cooler aur chhote bartanon ka paani hafte mein kam se kam ek baar nikaalein.",
+          "ta": "குளிரூட்டி மற்றும் சிறு பாத்திரங்களில் உள்ள நீரை வாரம் ஒருமுறையாவது அகற்றவும்."
+        }
+      },
+      {
+        "id": "dengue_recovery_80e5b3d92667",
+        "chunk": {
+          "disease": "dengue",
+          "section": "recovery",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Fatigue may last weeks after recovery from dengue."
+        },
+        "summary": {
+          "en": "Fatigue may last weeks after recovery from dengue.",
+          "hi": "डेंगू के बाद कई हफ्ते थकान रह सकती है।",
+          "hinglish": "Dengue ke baad kai hafton tak thakan reh sakti hai.",
+          "ta": "டெங்குக்குப் பின் பல வாரங்கள் சோர்வு நீடிக்கலாம்."
+        }
+      },
+      {
+        "id": "malaria_onset_c9abc9e9cc6e",
+        "chunk": {
+          "disease": "malaria",
+          "section": "onset",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Symptoms often start 10 to 15 days after an infected mosquito bites."
+        },
+        "summary": {
+          "en": "Symptoms often start 10 to 15 days after an infected mosquito bites.",
+          "hi": "संक्रमित मच्छर के काटने के 10 से 15 दिन बाद अक्सर लक्षण शुरू होते हैं।",
+          "hinglish": "Infected machchhar ke kaatne ke 10 se 15 din baad aksar lakshan aate hain.",
+          "ta": "தொற்றுள்ள கொசு கடித்த 10 முதல் 15 நாட்களுக்குப் பின் அறிகுறிகள் தொடங்குவது வழக்கம்."
+        }
+      },
+      {
+        "id": "malaria_vector_control_f814bfa18295",
+        "chunk": {
+          "disease": "malaria",
+          "section": "vector_control",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Treated bed nets and indoor residual spraying are two public health measures."
+        },
+        "summary": {
+          "en": "Treated bed nets and indoor residual spraying are two public health measures.",
+          "hi": "कीटनाशक लगी मच्छरदानी और घर के अंदर अवशिष्ट छिड़काव दो उपाय हैं।",
+          "hinglish": "Treated machchhardani aur indoor residual spraying do public health measures hain.",
+          "ta": "பூச்சிக்கொல்லி கொசுவலையும் வீட்டினுள் எஞ்சிய விளைவுள்ள தெளிப்பும் இரு தடுப்பு முறைகள்."
+        }
+      },
+      {
+        "id": "tb_tb_infection_8d6e4e08324b",
+        "chunk": {
+          "disease": "tb",
+          "section": "tb_infection",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "Latent TB infection usually causes no illness or spread. Some people go on to develop TB disease."
+        },
+        "summary": {
+          "en": "Latent TB infection usually causes no illness or spread. Some people go on to develop TB disease.",
+          "hi": "सुप्त टीबी संक्रमण में आम तौर पर व्यक्ति बीमार या संक्रामक नहीं होता। कुछ लोगों में टीबी रोग बनता है।",
+          "hinglish": "Latent TB infection mein aksar log beemar ya contagious nahi hote. Kuch logon mein TB ki bimari ho sakti hai.",
+          "ta": "மறைநிலை காசநோய்த் தொற்றுள்ளவர்கள் பொதுவாக நோயுற்றிருக்க மாட்டார்கள், பரப்பவும் மாட்டார்கள். சிலருக்கு நோய் உருவாகலாம்."
+        }
+      },
+      {
+        "id": "tb_testing_099ec5d2b347",
+        "chunk": {
+          "disease": "tb",
+          "section": "testing",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "WHO recommends rapid diagnostic testing first for people with TB signs and symptoms."
+        },
+        "summary": {
+          "en": "WHO recommends rapid diagnostic testing first for people with TB signs and symptoms.",
+          "hi": "टीबी के लक्षणों में WHO पहले रैपिड जांच की सलाह देता है।",
+          "hinglish": "TB ke lakshan hon toh WHO pehle rapid test ki salah deta hai.",
+          "ta": "காசநோய் அறிகுறிகளுக்கு முதலில் துரிதப் பரிசோதனையை WHO பரிந்துரைக்கிறது."
+        }
+      },
+      {
+        "id": "diabetes_causes_fd69a206d29a",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "causes",
+          "source_id": "diabqa",
+          "source_url": "https://www.who.int/news-room/questions-and-answers/item/diabetes",
+          "source_title": "Diabetes • Questions and answers",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "1 September 2026",
+          "text": "In type 2 diabetes the body uses insulin less effectively and gradually makes too little."
+        },
+        "summary": {
+          "en": "In type 2 diabetes the body uses insulin less effectively and gradually makes too little.",
+          "hi": "टाइप 2 मधुमेह में शरीर इंसुलिन सही से इस्तेमाल नहीं करता और धीरे-धीरे कम बनाता है।",
+          "hinglish": "Type 2 diabetes mein sharir insulin theek se istemal nahi karta aur dheere dheere kam banata hai.",
+          "ta": "வகை 2 நீரிழிவில் உடல் இன்சுலினைச் சரியாகப் பயன்படுத்தாது. படிப்படியாகப் போதுமான அளவு உற்பத்தி செய்யாது."
+        }
+      },
+      {
+        "id": "diabetes_complications_f6f04ee12a5a",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "complications",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Care may include foot ulcer treatment, kidney screening and eye exams."
+        },
+        "summary": {
+          "en": "Care may include foot ulcer treatment, kidney screening and eye exams.",
+          "hi": "पैर के घाव का इलाज, गुर्दे और आँखों की जांच जरूरी हो सकती है।",
+          "hinglish": "Pair ke ghaav ka ilaaj, kidney aur aankhon ki jaanch zaroori ho sakti hai.",
+          "ta": "கால் புண் சிகிச்சை, சிறுநீரக மற்றும் கண் பரிசோதனைகள் தேவைப்படலாம்."
+        }
+      },
+      {
+        "id": "general_when_to_seek_help_e59631b836d5",
+        "chunk": {
+          "disease": "general",
+          "section": "when_to_seek_help",
+          "source_id": "sepsis",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/sepsis",
+          "source_title": "Sepsis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "3 May 2024",
+          "text": "General emergency signs during infection include confusion or trouble breathing. Get emergency care immediately."
+        },
+        "summary": {
+          "en": "General emergency signs during infection include confusion or trouble breathing. Get emergency care immediately.",
+          "hi": "संक्रमण में भ्रम या सांस लेने में कठिनाई हो तो तुरंत आपात सहायता लें।",
+          "hinglish": "Infection mein confusion ya saans ki dikkat ho to turant emergency madad lein.",
+          "ta": "தொற்றின்போது குழப்பம் அல்லது மூச்சுத் திணறல் இருந்தால் உடனே அவசர உதவி பெறவும்."
+        }
+      },
+      {
+        "id": "fever_febrile_syndrome_806826250b90",
+        "chunk": {
+          "disease": "fever",
+          "section": "febrile_syndrome",
+          "source_id": "ncdc",
+          "source_url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "source_title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+          "organization": "NCDC and ICMR, MoHFW",
+          "page": 33,
+          "publication_date": "Version 2.0, November 2025",
+          "text": "An acute fever may come with headache, chills, muscle aches or joint pain. A virus is a common cause, but bacteria, parasites or non-infectious conditions can also cause fever. Symptoms alone do not identify the cause."
+        },
+        "summary": {
+          "en": "An acute fever may come with headache, chills, muscle aches or joint pain. A virus is a common cause, but bacteria, parasites or non-infectious conditions can also cause fever. Symptoms alone do not identify the cause.",
+          "hi": "अचानक बुखार के साथ सिरदर्द, ठंड लगना, मांसपेशियों या जोड़ों में दर्द हो सकता है। वायरस एक आम कारण है। बैक्टीरिया, परजीवी या बिना संक्रमण वाली स्थितियाँ भी वजह हो सकती हैं। सिर्फ लक्षणों से वजह तय नहीं होती।",
+          "hinglish": "Bukhar ke saath sir dard, thand lagna, muscles ya jodon mein dard ho sakta hai. Virus ek aam wajah hai. Bacteria, parasites ya bina infection ke bhi bukhar ho sakta hai. Sirf lakshanon se wajah tay nahi hoti.",
+          "ta": "திடீர் காய்ச்சலுடன் தலைவலி, குளிர் நடுக்கம், தசை அல்லது மூட்டு வலி வரலாம். வைரஸ் ஒரு பொதுவான காரணம். பாக்டீரியா, ஒட்டுண்ணிகள் அல்லது தொற்று இல்லாத காரணங்களாலும் காய்ச்சல் வரலாம். அறிகுறிகளை மட்டும் வைத்து காரணத்தை உறுதி செய்ய முடியாது."
+        }
+      },
+      {
+        "id": "malaria_relapse_81b8524bd548",
+        "chunk": {
+          "disease": "malaria",
+          "section": "relapse",
+          "source_id": "relapse_cdc",
+          "source_url": "https://www.cdc.gov/malaria/hcp/clinical-features/index.html",
+          "source_title": "Clinical Features of Malaria | Malaria | CDC",
+          "organization": "CDC",
+          "page": null,
+          "publication_date": "2024-03-20",
+          "text": "Yes. After some types of malaria, parasites can remain inactive in the liver and become active again. With P. vivax or P. ovale this can happen months or even years later."
+        },
+        "summary": {
+          "en": "Yes. After some types of malaria, parasites can remain inactive in the liver and become active again. With P. vivax or P. ovale this can happen months or even years later.",
+          "hi": "हाँ। पी. वाइवैक्स या पी. ओवेल मलेरिया में परजीवी लिवर में निष्क्रिय रह सकते हैं और महीनों या सालों बाद फिर सक्रिय हो सकते हैं।",
+          "hinglish": "Haan, kuch tarah ka malaria laut sakta hai. P. vivax ya P. ovale ke parasites liver mein nishkriya reh kar mahino ya saalon baad phir active ho sakte hain.",
+          "ta": "ஆம். பி. வைவாக்ஸ் அல்லது பி. ஓவாலே மலேரியாவில் ஒட்டுண்ணிகள் கல்லீரலில் செயலற்ற நிலையில் இருந்து மாதங்கள் அல்லது ஆண்டுகளுக்குப் பிறகு மீண்டும் செயல்படலாம்."
+        }
+      },
+      {
+        "id": "dengue_immunity_6c515c4e2042",
+        "chunk": {
+          "disease": "dengue",
+          "section": "immunity",
+          "source_id": "travel",
+          "source_url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/dengue.html",
+          "source_title": "Dengue | CDC Yellow Book™",
+          "organization": "CDC",
+          "page": null,
+          "publication_date": "2025-04-23",
+          "text": "Yes, but protection depends on the virus type. Dengue has four types. Infection gives long-term protection against that same type and only brief protection against the other three."
+        },
+        "summary": {
+          "en": "Yes, but protection depends on the virus type. Dengue has four types. Infection gives long-term protection against that same type and only brief protection against the other three.",
+          "hi": "हाँ, लेकिन सुरक्षा वायरस के प्रकार पर निर्भर करती है। डेंगू के चार प्रकार हैं। संक्रमण के बाद उसी प्रकार से लंबे समय तक और बाकी तीन से थोड़े समय तक बचाव मिलता है।",
+          "hinglish": "Haan, lekin dengue virus ke chaar type hote hain. Jis type se dengue hua tha, uske khilaaf lambe samay tak immunity milti hai. Baaki teen se bachav sirf thode samay ke liye hota hai.",
+          "ta": "ஆம். டெங்கு வைரஸில் நான்கு வகைகள் உள்ளன. தொற்று ஏற்பட்ட வகைக்கு நீண்ட காலமும் மற்ற மூன்று வகைகளுக்குச் சிறிது காலமும் மட்டுமே பாதுகாப்பு கிடைக்கும்."
+        }
+      },
+      {
+        "id": "diabetes_asymptomatic_790ba154ce84",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "asymptomatic",
+          "source_id": "diabetes_signs",
+          "source_url": "https://www.cdc.gov/diabetes/signs-symptoms/",
+          "source_title": "Symptoms of Diabetes | Diabetes | CDC",
+          "organization": "CDC",
+          "page": null,
+          "publication_date": "2024-05-15",
+          "text": "Yes. Type 2 diabetes can start without noticeable symptoms."
+        },
+        "summary": {
+          "en": "Yes. Type 2 diabetes can start without noticeable symptoms.",
+          "hi": "हाँ। टाइप 2 मधुमेह शुरुआत में बिना किसी लक्षण के भी हो सकता है।",
+          "hinglish": "Haan, type 2 diabetes ki shuruaat bina kisi lakshan ke bhi ho sakti hai.",
+          "ta": "ஆம். வகை 2 நீரிழிவு ஆரம்பத்தில் அறிகுறிகள் இல்லாமலும் இருக்கலாம்."
+        }
+      },
+      {
+        "id": "diabetes_daily_care_7fcd9c798beb",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "daily_care",
+          "source_id": "care",
+          "source_url": "https://www.cdc.gov/diabetes/living-with/",
+          "source_title": "Living with Diabetes | Diabetes | CDC",
+          "organization": "CDC",
+          "page": null,
+          "publication_date": "2026-01-02",
+          "text": "Everyday diabetes care includes healthy meals, activity on most days and regular blood sugar checks."
+        },
+        "summary": {
+          "en": "Everyday diabetes care includes healthy meals, activity on most days and regular blood sugar checks.",
+          "hi": "मधुमेह की देखभाल में पौष्टिक भोजन, अधिकतर दिनों में शारीरिक गतिविधि और नियमित रूप से ब्लड शुगर की जाँच शामिल हैं।",
+          "hinglish": "Diabetes ki roz ki dekhbhal mein santulit khana, hafte ke zyadaatar din active rehna aur niyamit taur par blood sugar check karna shamil hai.",
+          "ta": "நீரிழிவு பராமரிப்பில் சத்தான உணவு, பெரும்பாலான நாட்களில் உடற்பயிற்சி மற்றும் வழக்கமான இரத்தச் சர்க்கரை பரிசோதனை அடங்கும்."
+        }
+      },
+      {
+        "id": "dengue_biting_90ae0039a1b0",
+        "chunk": {
+          "disease": "dengue",
+          "section": "biting",
+          "source_id": "dengueqa",
+          "source_url": "https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue",
+          "source_title": "Dengue and severe dengue · Q&A",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "2 October 2024",
+          "text": "Aedes aegypti bites mainly during the day, especially in the early morning and just before dusk."
+        },
+        "summary": {
+          "en": "Aedes aegypti bites mainly during the day, especially in the early morning and just before dusk.",
+          "hi": "एडीज एजिप्टी मच्छर मुख्य रूप से दिन में काटता है, खासकर सुबह जल्दी और शाम को अंधेरा होने से पहले।",
+          "hinglish": "Dengue phailane wala Aedes aegypti machchhar zyada tar din mein kaatta hai, khaaskar subah jaldi aur shaam ko andhera hone se pehle.",
+          "ta": "ஏடிஸ் எஜிப்டை கொசு பெரும்பாலும் பகலில், குறிப்பாக அதிகாலையிலும் மாலையில் இருட்டுவதற்கு முன்பும் கடிக்கும்."
+        }
+      },
+      {
+        "id": "dengue_contact_1064e6163d74",
+        "chunk": {
+          "disease": "dengue",
+          "section": "contact",
+          "source_id": "dengueqa",
+          "source_url": "https://www.who.int/news-room/questions-and-answers/item/dengue-and-severe-dengue",
+          "source_title": "Dengue and severe dengue · Q&A",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "2 October 2024",
+          "text": "No, ordinary contact between people does not spread dengue. A mosquito can pick up the virus from an infected person."
+        },
+        "summary": {
+          "en": "No, ordinary contact between people does not spread dengue. A mosquito can pick up the virus from an infected person.",
+          "hi": "नहीं, सामान्य संपर्क से डेंगू नहीं फैलता। संक्रमित व्यक्ति को काटने से मच्छर में वायरस आ सकता है।",
+          "hinglish": "Nahi, aam taur par kisi se milne ya saath baithne se dengue nahi phailta. Dengue wale kisi insaan ko kaatne par machchhar mein virus aa sakta hai.",
+          "ta": "இல்லை. சாதாரண தொடர்பால் டெங்கு பரவாது. தொற்றுள்ளவரைக் கடிக்கும் கொசுவுக்கு வைரஸ் செல்லலாம்."
+        }
+      },
+      {
+        "id": "dengue_vector_infection_e93f1f084c31",
+        "chunk": {
+          "disease": "dengue",
+          "section": "vector_infection",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "A mosquito can pick up dengue virus when it feeds on someone who has the virus in their blood, even without symptoms."
+        },
+        "summary": {
+          "en": "A mosquito can pick up dengue virus when it feeds on someone who has the virus in their blood, even without symptoms.",
+          "hi": "जिस व्यक्ति के खून में डेंगू का वायरस है, उसे काटने पर मच्छर भी संक्रमित हो सकता है। ऐसा बिना लक्षणों के भी हो सकता है।",
+          "hinglish": "Jis insaan ke khoon mein dengue ka virus hai, use kaatne par machchhar bhi infected ho sakta hai. Us insaan mein lakshan na dikhein tab bhi aisa ho sakta hai.",
+          "ta": "ரத்தத்தில் டெங்கு வைரஸ் உள்ளவரைக் கொசு கடித்தால் அதற்கும் வைரஸ் பரவலாம். அந்த நபருக்கு அறிகுறிகள் இல்லாவிட்டாலும் இது நடக்கலாம்."
+        }
+      },
+      {
+        "id": "dengue_course_9454756591c5",
+        "chunk": {
+          "disease": "dengue",
+          "section": "course",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Most people with dengue have mild or no symptoms and recover in one to two weeks. Severe illness is still possible."
+        },
+        "summary": {
+          "en": "Most people with dengue have mild or no symptoms and recover in one to two weeks. Severe illness is still possible.",
+          "hi": "डेंगू में अधिकतर लोगों को हल्के या कोई लक्षण नहीं होते और वे एक से दो हफ्तों में ठीक होते हैं। बीमारी गंभीर भी हो सकती है।",
+          "hinglish": "Dengue mein aksar halke lakshan hote hain ya koi lakshan nahi hota. Zyada tar log ek se do hafton mein theek hote hain. Bimari gambhir bhi ho sakti hai.",
+          "ta": "டெங்குவில் பலருக்கு லேசான அறிகுறிகள் இருக்கலாம் அல்லது அறிகுறிகள் இல்லாமலும் இருக்கலாம். பெரும்பாலோர் ஓரிரு வாரங்களில் குணமடைவார்கள். நோய் கடுமையாகவும் மாறலாம்."
+        }
+      },
+      {
+        "id": "dengue_exceptions_e586977eb930",
+        "chunk": {
+          "disease": "dengue",
+          "section": "exceptions",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Mosquito bites are the main route. Transmission from mother to baby is possible. Rare cases involve transfusions or organ donation."
+        },
+        "summary": {
+          "en": "Mosquito bites are the main route. Transmission from mother to baby is possible. Rare cases involve transfusions or organ donation.",
+          "hi": "मुख्य कारण मच्छर का काटना है। माँ से शिशु को संक्रमण संभव है। रक्त चढ़ाने या अंगदान से संक्रमण के दुर्लभ मामले भी हैं।",
+          "hinglish": "Dengue zyada tar machchhar ke kaatne se phailta hai. Maa se bachche ko bhi ho sakta hai. Khoon chadhane ya organ donation se phailne ke maamle bahut kam hain.",
+          "ta": "கொசுக்கடியே முக்கிய வழி. தாயிடமிருந்து குழந்தைக்குப் பரவலாம். இரத்தம் ஏற்றுதல் அல்லது உறுப்பு தானம் மூலம் அரிதாகப் பரவலாம்."
+        }
+      },
+      {
+        "id": "dengue_bite_protection_6afc76395bd1",
+        "chunk": {
+          "disease": "dengue",
+          "section": "bite_protection",
+          "source_id": "dengue",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "source_title": "Dengue",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "21 August 2025",
+          "text": "Cover exposed skin, use window screens and use a mosquito net when sleeping during the day."
+        },
+        "summary": {
+          "en": "Cover exposed skin, use window screens and use a mosquito net when sleeping during the day.",
+          "hi": "शरीर ढकने वाले कपड़े पहनें, खिड़कियों पर जाली लगाएँ और दिन में सोते समय मच्छरदानी लगाएँ।",
+          "hinglish": "Bachav ke liye sharir dhakne wale kapde pehnein, khidkiyon par jaali lagayein aur din mein sote waqt machchhardani lagayein.",
+          "ta": "உடலை மூடும் ஆடை அணிந்து சன்னல் வலை பயன்படுத்துங்கள். பகலில் தூங்கும்போது கொசுவலை பயன்படுத்துங்கள்."
+        }
+      },
+      {
+        "id": "tb_progression_445ab4c9a539",
+        "chunk": {
+          "disease": "tb",
+          "section": "progression",
+          "source_id": "tb",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "source_title": "Tuberculosis",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "12 November 2026",
+          "text": "Active TB can spread even without symptoms. Symptoms can stay mild for months. TB can also affect the kidneys, brain or spine."
+        },
+        "summary": {
+          "en": "Active TB can spread even without symptoms. Symptoms can stay mild for months. TB can also affect the kidneys, brain or spine.",
+          "hi": "सक्रिय टीबी बिना लक्षण भी फैल सकती है। टीबी के लक्षण महीनों तक हल्के रह सकते हैं। गुर्दे, दिमाग या रीढ़ भी प्रभावित हो सकते हैं।",
+          "hinglish": "Active TB bina lakshan ke bhi phail sakti hai. TB ke lakshan kai mahine tak halke reh sakte hain. TB lungs ke alawa kidney, dimaag aur reedh ki haddi par bhi asar daal sakti hai.",
+          "ta": "செயல்படும் காசநோய் அறிகுறிகள் இல்லாமலும் பரவலாம். காசநோய் அறிகுறிகள் பல மாதங்கள் லேசாக இருக்கலாம். சிறுநீரகம், மூளை, முதுகெலும்பும் பாதிக்கப்படலாம்."
+        }
+      },
+      {
+        "id": "diabetes_noncommunicable_630609ddb6f7",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "noncommunicable",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "No. Diabetes does not spread from person to person."
+        },
+        "summary": {
+          "en": "No. Diabetes does not spread from person to person.",
+          "hi": "नहीं। मधुमेह एक व्यक्ति से दूसरे को नहीं फैलता।",
+          "hinglish": "Nahi, diabetes ek insaan se doosre ko nahi phailti.",
+          "ta": "இல்லை. நீரிழிவு ஒருவரிடமிருந்து மற்றவருக்குப் பரவாது."
+        }
+      },
+      {
+        "id": "diabetes_outcomes_1ff8d8e4f81b",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "outcomes",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Diabetes increases the risk of heart attack, stroke and kidney failure. It can also cause lasting vision loss and foot ulcers."
+        },
+        "summary": {
+          "en": "Diabetes increases the risk of heart attack, stroke and kidney failure. It can also cause lasting vision loss and foot ulcers.",
+          "hi": "मधुमेह में दिल का दौरा, स्ट्रोक और किडनी फेल होने का खतरा बढ़ता है। नज़र को स्थायी नुकसान और पैरों में घाव भी हो सकते हैं।",
+          "hinglish": "Diabetes mein heart attack, stroke aur kidney fail hone ka khatra badhta hai. Nazar ko hamesha ke liye nuksaan ya pairon mein ghaav bhi ho sakte hain.",
+          "ta": "நீரிழிவால் மாரடைப்பு, பக்கவாதம், சிறுநீரகச் செயலிழப்பு ஆபத்து அதிகரிக்கும். நிரந்தரப் பார்வை இழப்பும் பாதப் புண்களும் ஏற்படலாம்."
+        }
+      },
+      {
+        "id": "diabetes_long_term_2c167bda6ea7",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "long_term",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Over time, type 2 diabetes can damage nerves and blood vessels."
+        },
+        "summary": {
+          "en": "Over time, type 2 diabetes can damage nerves and blood vessels.",
+          "hi": "समय के साथ टाइप 2 मधुमेह नसों और रक्त वाहिकाओं को नुकसान पहुँचा सकता है।",
+          "hinglish": "Waqt ke saath type 2 diabetes se nerves aur khoon ki naaliyon ko nuksaan ho sakta hai.",
+          "ta": "காலப்போக்கில் வகை 2 நீரிழிவு நரம்புகளையும் இரத்த நாளங்களையும் பாதிக்கலாம்."
+        }
+      },
+      {
+        "id": "diabetes_delayed_signs_cc1f11c10be1",
+        "chunk": {
+          "disease": "diabetes",
+          "section": "delayed_signs",
+          "source_id": "diabetes",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "source_title": "Diabetes",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "11 November 2026",
+          "text": "Type 2 symptoms can be mild and may go unnoticed for years."
+        },
+        "summary": {
+          "en": "Type 2 symptoms can be mild and may go unnoticed for years.",
+          "hi": "टाइप 2 के हल्के लक्षणों पर कई साल तक ध्यान नहीं जाता।",
+          "hinglish": "Type 2 diabetes ke lakshan itne halke ho sakte hain ki kai saal tak pata na chale.",
+          "ta": "வகை 2 நீரிழிவின் லேசான அறிகுறிகள் பல ஆண்டுகள் கவனிக்கப்படாமல் இருக்கலாம்."
+        }
+      },
+      {
+        "id": "malaria_mild_infection_0802dd35b32a",
+        "chunk": {
+          "disease": "malaria",
+          "section": "mild_infection",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Malaria symptoms can be mild, especially after a previous infection. Early testing matters because the symptoms can resemble other illnesses."
+        },
+        "summary": {
+          "en": "Malaria symptoms can be mild, especially after a previous infection. Early testing matters because the symptoms can resemble other illnesses.",
+          "hi": "पहले मलेरिया हो चुका हो तो लक्षण हल्के हो सकते हैं। लक्षण दूसरी बीमारियों जैसे लग सकते हैं, इसलिए जल्दी जाँच ज़रूरी है।",
+          "hinglish": "Pehle malaria hua ho toh lakshan halke bhi ho sakte hain. Ye doosri bimariyon jaise lag sakte hain, isliye jaldi jaanch zaroori hai.",
+          "ta": "முன்பு மலேரியா வந்திருந்தால் அறிகுறிகள் லேசாக இருக்கலாம். மற்ற நோய்களைப் போலத் தோன்றலாம் என்பதால் ஆரம்பத்திலேயே பரிசோதனை முக்கியம்."
+        }
+      },
+      {
+        "id": "malaria_parasites_596b9dc0ccfa",
+        "chunk": {
+          "disease": "malaria",
+          "section": "parasites",
+          "source_id": "malaria",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "source_title": "Malaria",
+          "organization": "WHO",
+          "page": null,
+          "publication_date": "9 December 2026",
+          "text": "Five species of Plasmodium parasites cause malaria in humans."
+        },
+        "summary": {
+          "en": "Five species of Plasmodium parasites cause malaria in humans.",
+          "hi": "प्लाज़्मोडियम परजीवी की पाँच प्रजातियाँ मनुष्यों में मलेरिया करती हैं।",
+          "hinglish": "Plasmodium naam ke parasite ki paanch kismein insaanon mein malaria kar sakti hain.",
+          "ta": "ஐந்து வகை பிளாஸ்மோடியம் ஒட்டுண்ணிகள் மனிதர்களுக்கு மலேரியாவை ஏற்படுத்துகின்றன."
+        }
+      }
+    ]
+  }
+}

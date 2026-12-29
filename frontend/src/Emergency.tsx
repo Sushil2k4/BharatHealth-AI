@@ -1,3 +1,4 @@
+import { demo } from "#edition";
 import { PhoneCall, TriangleAlert } from "lucide-react";
 import type { Answer } from "./api";
 
@@ -16,6 +17,14 @@ export function Emergency({ r }: { r: Answer }) {
       role="alert"
       aria-atomic="true"
     >
+      {demo && (
+        <p>
+          <strong>Simulated emergency · Recorded response</strong>
+          <br />
+          This demo cannot assess you. The link below opens a real emergency
+          number.
+        </p>
+      )}
       <h2>
         <TriangleAlert aria-hidden />
         {title}
