@@ -964,9 +964,10 @@ function App() {
                           {error}
                         </p>
                       ) : (
-                        <PendingResponse />
+                        !demo && <PendingResponse />
                       )}
-                      {i === turns.length - 1 &&
+                      {!demo &&
+                        i === turns.length - 1 &&
                         (error ||
                           r?.mode === "service" ||
                           r?.mode === "fallback") && (
@@ -1056,7 +1057,7 @@ function App() {
               ) : page === 5 ? (
                 <>
                   <Trust />
-                  {provider && (
+                  {!demo && provider && (
                     <section className="panel">
                       <h2>Private developer research</h2>
                       <p>
