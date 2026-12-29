@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:public": "tsc --noEmit && vite build --mode portfolio && node demo/verify.mjs",
+    "build:public": "tsc --noEmit && vite build --mode portfolio && node demo/publish.mjs && node demo/verify.mjs",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "dev": "vite"
