@@ -1,5 +1,7 @@
 # Phase 12.1
 
+For campaign publishing, choose the [appropriate edit](../marketing/launch-film/README.md) and matching captions. Retain the educational disclosure and local benchmark labels. Recheck mobile crops if public UI captures are refreshed.
+
 Prioritize independent multilingual and clinical review, blind evaluation of the hosted vocabulary and section ranking, and ongoing monitoring of Hobby quotas and dependency advisories. Keep personal and clinical use out of scope. Preserve the original direct experiments for the academic appendix.
 
 ## Previous handover and history

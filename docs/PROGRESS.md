@@ -1,5 +1,7 @@
 # Phase 12.1
 
+[Launch film](../marketing/launch-film/README.md) • The 87-second 4K master, 1080p social file, 39-second portrait edit and 15-second teaser were rendered and decoded locally. Source and measured results are tracked separately from the app. Large exports stay local.
+
 Published the [live assistant](https://bharathealth-ai.vercel.app/#assistant) from d697596. Verified protected preview, anonymous production, local regressions and rollback availability by deployment ID. See the [release record](PHASE12_1.md).
 
 ## Previous handover and history
