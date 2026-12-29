@@ -1,4 +1,4 @@
-import { demo, recorded } from "#edition";
+import { demo, recorded, liveRequest } from "#edition";
 import { validAnswer } from "./references";
 export type Lang = "en" | "hi" | "hinglish" | "ta";
 export type Disease = "dengue" | "malaria" | "tb" | "diabetes" | "fever";
@@ -81,6 +81,12 @@ export type Library = {
   passages: { id: string; chunk: Chunk; summary: Record<Lang, string> }[];
 };
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  if (
+    import.meta.env.MODE === "hosted" &&
+    (path === "chat" || path === "health")
+  ) {
+    return (await liveRequest(path, init)) as T;
+  }
   if (demo) return recorded(path, init) as T;
   const r = await fetch("/api/" + path, init);
   if (!r.ok)
