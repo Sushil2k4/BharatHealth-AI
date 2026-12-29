@@ -1,0 +1,63 @@
+[
+  {
+    "name": "pair",
+    "language": "en",
+    "action": "answer",
+    "context": false,
+    "ids": [
+      "dengue_overview_1e9e3f470089",
+      "malaria_overview_be0caf42a568",
+      "dengue_transmission_2ff597d88cb4",
+      "malaria_transmission_d6e1b12c9d72",
+      "dengue_symptoms_a4389dbd7beb",
+      "malaria_symptoms_e5fb5722bd30",
+      "dengue_prevention_3ec38be9f8a5",
+      "malaria_prevention_6e9367594b31",
+      "dengue_when_to_seek_help_67c3d9687fcf",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ]
+  },
+  {
+    "name": "focus",
+    "language": "en",
+    "action": "answer",
+    "context": true,
+    "ids": [
+      "malaria_parasites_596b9dc0ccfa",
+      "malaria_transmission_d6e1b12c9d72",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ]
+  },
+  {
+    "name": "prev",
+    "language": "en",
+    "action": "answer",
+    "context": true,
+    "ids": [
+      "dengue_prevention_3ec38be9f8a5",
+      "malaria_prevention_6e9367594b31",
+      "dengue_when_to_seek_help_67c3d9687fcf",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ]
+  },
+  {
+    "name": "hindi",
+    "language": "hi",
+    "action": "answer",
+    "context": false,
+    "ids": [
+      "dengue_transmission_2ff597d88cb4",
+      "dengue_when_to_seek_help_67c3d9687fcf"
+    ]
+  },
+  {
+    "name": "tamil",
+    "language": "ta",
+    "action": "answer",
+    "context": false,
+    "ids": [
+      "malaria_prevention_6e9367594b31",
+      "malaria_when_to_seek_help_fc2b381c88ee"
+    ]
+  }
+]

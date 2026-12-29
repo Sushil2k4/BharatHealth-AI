@@ -1,0 +1,8 @@
+renders/
+captures/*.png
+work/
+stems/
+posters/
+*.wav
+*.zip
+__pycache__/
