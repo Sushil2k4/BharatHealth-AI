@@ -1,0 +1,114 @@
+1
+00:00:00,000 --> 00:00:03,900
+[A soft chord and a glass-like chime]
+Knowledge has a language.
+
+2
+00:00:04,000 --> 00:00:08,250
+Understanding shouldn’t have a barrier.
+
+3
+00:00:08,400 --> 00:00:13,500
+[Four versions of “What is dengue?”]
+English, Hindi, Hinglish and Tamil
+
+4
+00:00:13,700 --> 00:00:17,200
+Four language modes. One purpose.
+Understanding.
+
+5
+00:00:17,450 --> 00:00:21,450
+[Bass swells as the homepage unfolds]
+Health, in your language.
+
+6
+00:00:21,550 --> 00:00:27,400
+Introducing BharatHealth AI.
+A multilingual, evidence-grounded health information platform.
+
+7
+00:00:27,650 --> 00:00:31,150
+[Typing] Ask naturally.
+
+8
+00:00:31,200 --> 00:00:34,600
+What is the difference between dengue and malaria?
+
+9
+00:00:34,650 --> 00:00:37,500
+Which of these is caused by a parasite?
+Malaria.
+
+10
+00:00:37,550 --> 00:00:39,600
+Explain their prevention methods in a table.
+
+11
+00:00:39,650 --> 00:00:43,450
+In your language.
+[Hindi and Tamil answers appear.]
+
+12
+00:00:43,650 --> 00:00:46,150
+[A pulse moves through four layers]
+Guardrails check for urgent or unsafe requests.
+
+13
+00:00:46,250 --> 00:00:48,800
+Context resolves what “these” refers to.
+
+14
+00:00:48,900 --> 00:00:51,400
+Retrieval ranks precomputed section vectors.
+
+15
+00:00:51,550 --> 00:00:54,100
+Evidence checks link the answer to its sources.
+
+16
+00:00:54,200 --> 00:00:57,450
+Intelligence, grounded in evidence.
+
+17
+00:00:57,600 --> 00:00:59,550
+[Click] Open a citation.
+
+18
+00:00:59,600 --> 00:01:03,000
+Evidence you can explore.
+[The inspector links to the WHO source.]
+
+19
+00:01:03,100 --> 00:01:07,100
+[Synthetic safety example]
+The assistant declines to prescribe a dose.
+
+20
+00:01:07,200 --> 00:01:10,500
+Local research on 75 held-out questions.
+Direct E5 retrieval reached 90.67% Recall@3.
+
+21
+00:01:10,600 --> 00:01:13,500
+Translation with IndicTrans2 before E5
+raised Recall@3 to 98.67%.
+
+22
+00:01:13,600 --> 00:01:16,650
+Six more top-three hits.
+This measures retrieval, not clinical accuracy.
+
+23
+00:01:16,800 --> 00:01:19,000
+BharatHealth AI
+
+24
+00:01:19,100 --> 00:01:21,700
+Built around evidence.
+Designed for understanding.
+
+25
+00:01:21,800 --> 00:01:26,900
+[Four notes ring out and fade]
+Educational research prototype. Not clinically validated.

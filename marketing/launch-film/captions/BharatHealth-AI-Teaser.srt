@@ -1,0 +1,28 @@
+1
+00:00:00,000 --> 00:00:02,600
+[Warm electronic score]
+Knowledge has a language.
+
+2
+00:00:02,650 --> 00:00:05,300
+What is dengue?
+[English, Hindi, Hinglish and Tamil]
+
+3
+00:00:05,350 --> 00:00:07,950
+BharatHealth AI.
+Health information in four language modes.
+
+4
+00:00:08,000 --> 00:00:10,550
+Ask naturally. [Dengue and malaria comparison]
+
+5
+00:00:10,600 --> 00:00:12,900
+Built around evidence.
+Designed for understanding.
+
+6
+00:00:12,950 --> 00:00:14,960
+Educational research prototype.
+Not clinically validated.

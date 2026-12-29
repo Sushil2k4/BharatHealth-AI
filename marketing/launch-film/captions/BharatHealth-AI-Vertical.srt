@@ -1,0 +1,52 @@
+1
+00:00:00,000 --> 00:00:02,450
+[Soft electronic pulses]
+Knowledge has a language.
+
+2
+00:00:02,500 --> 00:00:06,500
+“What is dengue?” in English, Hindi, Hinglish and Tamil.
+
+3
+00:00:06,600 --> 00:00:10,200
+BharatHealth AI. Multilingual health information grounded in evidence.
+
+4
+00:00:10,300 --> 00:00:13,600
+Ask naturally.
+
+5
+00:00:13,700 --> 00:00:17,400
+What is the difference between dengue and malaria?
+
+6
+00:00:17,500 --> 00:00:21,450
+Which of these is caused by a parasite?
+Malaria.
+
+7
+00:00:21,500 --> 00:00:24,400
+[Click] Open the source.
+
+8
+00:00:24,500 --> 00:00:26,950
+In your language. [Tamil answer]
+
+9
+00:00:27,000 --> 00:00:29,500
+Local research. Recall@3 on 75 held-out questions.
+
+10
+00:00:29,600 --> 00:00:32,900
+90.67% to 98.67% with translation first.
+Retrieval only, not clinical accuracy.
+
+11
+00:00:33,000 --> 00:00:35,800
+BharatHealth AI. Built around evidence.
+Designed for understanding.
+
+12
+00:00:35,900 --> 00:00:38,900
+[Chimes fade]
+Educational research prototype. Not clinically validated.

@@ -1,0 +1,90 @@
+{
+  "master": {
+    "resolution": [
+      3840,
+      2160
+    ],
+    "duration": 87.0,
+    "frames": 2610,
+    "fps": 30,
+    "video": "H.264 High SDR BT.709",
+    "audio": "AAC stereo 48 kHz",
+    "integrated": -14.04,
+    "true_peak": -1.51,
+    "lra": 3.9,
+    "dim_frames": [],
+    "size": 166969004,
+    "mix_offsets_samples": [
+      0,
+      0,
+      0
+    ],
+    "channel_correlation": 0.9359
+  },
+  "social": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "duration": 87.0,
+    "frames": 2610,
+    "fps": 30,
+    "video": "H.264 High SDR BT.709",
+    "audio": "AAC stereo 48 kHz",
+    "integrated": -14.05,
+    "true_peak": -1.42,
+    "lra": 3.9,
+    "dim_frames": [],
+    "size": 33077278,
+    "mix_offsets_samples": [
+      0,
+      0,
+      0
+    ],
+    "channel_correlation": 0.936
+  },
+  "vertical": {
+    "resolution": [
+      1080,
+      1920
+    ],
+    "duration": 39.0,
+    "frames": 1170,
+    "fps": 30,
+    "video": "H.264 High SDR BT.709",
+    "audio": "AAC stereo 48 kHz",
+    "integrated": -14.12,
+    "true_peak": -1.62,
+    "lra": 4.1,
+    "dim_frames": [],
+    "size": 21883743,
+    "mix_offsets_samples": [
+      0,
+      0,
+      0
+    ],
+    "channel_correlation": 0.9246
+  },
+  "teaser": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "duration": 15.0,
+    "frames": 450,
+    "fps": 30,
+    "video": "H.264 High SDR BT.709",
+    "audio": "AAC stereo 48 kHz",
+    "integrated": -14.28,
+    "true_peak": -1.87,
+    "lra": 8.5,
+    "dim_frames": [],
+    "size": 11855814,
+    "mix_offsets_samples": [
+      0,
+      0,
+      0
+    ],
+    "channel_correlation": 0.9275
+  }
+}
