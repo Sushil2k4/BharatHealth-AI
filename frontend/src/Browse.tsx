@@ -583,14 +583,14 @@ export function About({ go }: { go: (i: number) => void }) {
             back to an official publication.
           </p>
           <button className="rule" onClick={() => go(0)}>
-            Ask a question ↗
+            {demo ? "Explore recorded examples ↗" : "Ask a question ↗"}
           </button>
         </div>
       </section>
       <section className="aboutNotes">
         <div>
           <p className="folioNo">02　 /　 Evidence</p>
-          <h2>Read the passage.</h2>
+          <h2>{demo ? "Follow the source." : "Read the passage."}</h2>
           <p>
             Open a numbered citation to compare an explanation with its English
             source. The project’s local summaries still need independent
@@ -617,29 +617,76 @@ export function About({ go }: { go: (i: number) => void }) {
           <h2>Know the limits.</h2>
           <p>
             This is an educational research tool. It cannot diagnose or
-            prescribe. Conversations stay in this tab until reset or reload.
-            Keep personal identifiers out of your questions.
+            prescribe.{" "}
+            {demo
+              ? "This demonstration uses predefined synthetic scenarios. It cannot evaluate a visitor’s symptoms."
+              : "Conversations stay in this tab until reset or reload. Keep personal identifiers out of your questions."}
           </p>
           <button className="rule" onClick={() => go(5)}>
             Privacy and safety ↗
           </button>
         </div>
       </section>
-      <div className="entry">
-        <h2>Research team</h2>
-        <p>
-          Sources include WHO, Indian public health and CDC materials. Their
-          inclusion does not imply endorsement.{" "}
-          <a href="https://github.com/Sushil2k4/BharatHealth-AI/blob/main/docs/RESEARCH_CONSOLIDATION.md">
-            Research methods and limitations ↗
+      {demo ? (
+        <section className="lastLeaf">
+          <div>
+            <p className="folioNo">05　 /　 BharatHealth AI</p>
+            <h2>
+              Built around evidence.
+              <br />
+              <em>Designed for understanding.</em>
+            </h2>
+            <p>
+              Explore how multilingual retrieval, public health sources and
+              deterministic safety rules shape an answer. Every example links
+              back to the research behind it.
+            </p>
+            <nav aria-label="Explore BharatHealth AI">
+              <button className="rule" onClick={() => go(0)}>
+                Assistant demo ↗
+              </button>
+              <button className="rule" onClick={() => go(3)}>
+                Research ↗
+              </button>
+              <button className="rule" onClick={() => go(4)}>
+                Architecture ↗
+              </button>
+              <a
+                className="rule"
+                href="https://github.com/Sushil2k4/BharatHealth-AI"
+                rel="noreferrer"
+                target="_blank"
+              >
+                GitHub ↗
+              </a>
+            </nav>
+            <small>
+              Educational research prototype. Independent clinical and language
+              validation is pending. Source publishers do not endorse this work.{" "}
+              <a href="/notices.txt">Third-party notices ↗</a>
+            </small>
+          </div>
+          <Print index={4} />
+        </section>
+      ) : (
+        <div className="entry">
+          <h2>Research team</h2>
+          <p>
+            Sources include WHO, Indian public health and CDC materials. Their
+            inclusion does not imply endorsement.{" "}
+            <a href="https://github.com/Sushil2k4/BharatHealth-AI/blob/main/docs/RESEARCH_CONSOLIDATION.md">
+              Research methods and limitations ↗
+            </a>
+          </p>
+          <p>
+            Divyansh Kumar Singh and Sushil Kumar Mishra, guided by Dr. S. Delsi
+            Robinsha.
+          </p>
+          <a href="https://github.com/Sushil2k4/BharatHealth-AI">
+            Source code ↗
           </a>
-        </p>
-        <p>
-          Divyansh Kumar Singh and Sushil Kumar Mishra, guided by Dr. S. Delsi
-          Robinsha.
-        </p>
-        <a href="https://github.com/Sushil2k4/BharatHealth-AI">Source code ↗</a>
-      </div>
+        </div>
+      )}
     </>
   );
 }

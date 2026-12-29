@@ -10,7 +10,7 @@ for (const name of readdirSync(dir, { recursive: true })) {
     throw Error("Unexpected public file " + name);
   const text = readFileSync(new URL(name.replaceAll("\\", "/"), dir), "latin1");
   if (
-    /localhost|127\.0\.0\.1|\/api\/|[A-Z]:\\\\Users|(?:gsk_|hf_|ghp_|AIza|AQ\.)[a-z0-9_-]{24,}/i.test(
+    /mishra|divyansh|robinsha|university|research team|faculty guide|localhost|127\.0\.0\.1|\/api\/|[A-Z]:\\\\Users|(?:gsk_|hf_|ghp_|AIza|AQ\.)[a-z0-9_-]{24,}/i.test(
       text,
     )
   )
