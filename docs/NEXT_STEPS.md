@@ -1,3 +1,7 @@
+# Phase 12
+
+Read [handover](HANDOVER.md). Prepare a portfolio walkthrough and academic reproducibility appendix separately. Prioritize physical-device, accessibility, clinical and multilingual review and local dependency triage. Keep public input disabled.
+
 # Phase 11
 
 Start from the [handover](PHASE11.md). Repeat performance on uninterrupted hardware, triage Python advisories, check physical devices and assistive technology, secure rights and independent language and clinical reviews. Only then consider a separate static synthetic demonstration under the zero-cost constraint.

@@ -1,6 +1,41 @@
 # Deployment and account access
 
-## Primary demonstration
+## Public portfolio
+
+[Production](https://bharathealth-ai.vercel.app/) · [Assistant](https://bharathealth-ai.vercel.app/#assistant) · [Release record](PHASE12.md)
+
+Vercel Hobby, project bharathealth-ai. The account was checked with vercel teams ls. The [terms](https://vercel.com/legal/terms) allow personal or noncommercial use. [Hobby limits](https://vercel.com/docs/plans/hobby) include 100 GB fast transfer. Quotas can interrupt availability. Check current terms and account status before each release. Stop on any paid plan, trial or payment request.
+
+The CLI publishes a separate temporary static root. No Git integration, automatic deployment or remote npm commands. Framework Other, project root dot, no environment variables required. Build locally in frontend, then copy the verified frontend/portfolio tree to public inside the temporary root. The [configuration](../frontend/demo/vercel.json) sets public as the output and includes CSP, framing protection, referrer and permissions policies. Hash routes load the same index on refresh. Use /#assistant rather than /assistant. No catch-all API rewrite.
+
+From a clean checkout on the authorized Hobby account after CI, run in PowerShell with Node and Vercel CLI installed. Check the selected project and domain before production promotion. The link command can create .env.local, so link in a separate temporary directory. Copy only project metadata to the fresh upload directory. Do not upload the checkout or link directory.
+
+```powershell
+npm.cmd ci --prefix frontend --no-fund --no-audit
+if ($LASTEXITCODE) { throw "Install failed" }
+npm.cmd run build:public --prefix frontend
+if ($LASTEXITCODE) { throw "Build failed" }
+vercel.cmd teams ls
+vercel.cmd project inspect bharathealth-ai --scope sushil2k4s-projects
+$sha = git rev-parse HEAD
+$link = node frontend/demo/stage.mjs
+if ($LASTEXITCODE) { throw "Staging failed" }
+vercel.cmd link --cwd $link --project bharathealth-ai --scope sushil2k4s-projects --yes
+if ($LASTEXITCODE) { throw "Link failed" }
+$stage = node frontend/demo/stage.mjs
+if ($LASTEXITCODE) { throw "Site verification failed" }
+New-Item -ItemType Directory -Path (Join-Path $stage '.vercel') | Out-Null
+Copy-Item -LiteralPath (Join-Path $link '.vercel/project.json') -Destination (Join-Path $stage '.vercel/project.json')
+Get-ChildItem -Force -LiteralPath $stage
+vercel.cmd deploy --cwd $stage --prod --scope sushil2k4s-projects --meta "releaseCommit=$sha" --non-interactive
+if ($LASTEXITCODE) { throw "Deployment failed" }
+python scripts/verify_static.py
+python scripts/public_browser.py --production
+```
+
+Keep any temporary auth files private and remove the CLI-generated token file from the verified temporary link folder after use. A Vercel ready status alone is insufficient. Inspect the unauthenticated production domain. For rollback select a previously verified static deployment or rebuild the last good static commit. The private application and its data must never be uploaded.
+
+## Private local demonstration
 
 Use [the README setup](../README.md) from the repository root. The production server binds to localhost on port 8000 with access logging off. The Vite developer option is `npm run dev --prefix frontend` in another terminal with the API running. It proxies /api to port 8000. Restart the Python worker after source or corpus updates. Use one worker to avoid duplicating E5 memory.
 
