@@ -1,4 +1,5 @@
 import { demo } from "#edition";
+const live = import.meta.env.MODE === "hosted";
 import { Print, Shelf, keys } from "./Atlas";
 import { useEffect, useState } from "react";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
@@ -316,7 +317,7 @@ export function Browse({
             </div>
           </div>
         </div>
-        {demo ? (
+        {demo && !live ? (
           <button className="rule" onClick={() => ask(d)}>
             Explore this recorded example ↗
           </button>
@@ -484,6 +485,50 @@ export function Browse({
   );
 }
 export function Trust() {
+  if (live)
+    return (
+      <>
+        <a className="urgentLink" href="tel:112">
+          In India call 112 for emergencies ↗
+        </a>
+        <p>
+          Outside India, use your local emergency number. Do not wait for this
+          service.
+        </p>
+        <section className="entry">
+          <h2>General education for adults</h2>
+          <p>
+            Ask about the five supported topics. Do not enter symptoms about
+            yourself or anyone else, names, contact details, medical records or
+            identifying information. This prototype cannot assess an individual,
+            diagnose or prescribe. Rules can miss emergencies and misunderstand
+            language.
+          </p>
+        </section>
+        <section className="entry">
+          <h2>What leaves the tab</h2>
+          <p>
+            When you send a supported question, Vercel receives ordered word
+            codes from a limited vocabulary, language and topic references.
+            These codes can reveal your wording and interests. They are not
+            anonymous. The host may process IP addresses and request metadata.
+            No personal accounts, analytics, stored conversations or external
+            generation. Reload or start a new conversation to clear the view.
+            Exported files and clipboard copies remain yours to protect.
+          </p>
+        </section>
+        <section className="entry">
+          <h2>How retrieval works</h2>
+          <p>
+            The hosted engine resolves topics and ranks public summaries against
+            precomputed E5 section vectors. It can decline unfamiliar wording.
+            Model experiments and historical results describe the private
+            research application. The source index links to original documents.
+            Independent clinical and language validation is pending.
+          </p>
+        </section>
+      </>
+    );
   if (demo)
     return (
       <>
@@ -583,7 +628,7 @@ export function About({ go }: { go: (i: number) => void }) {
             back to an official publication.
           </p>
           <button className="rule" onClick={() => go(0)}>
-            {demo ? "Explore recorded examples ↗" : "Ask a question ↗"}
+            {demo && !live ? "Explore recorded examples ↗" : "Ask a question ↗"}
           </button>
         </div>
       </section>
@@ -619,7 +664,9 @@ export function About({ go }: { go: (i: number) => void }) {
             This is an educational research tool. It cannot diagnose or
             prescribe.{" "}
             {demo
-              ? "This demonstration uses predefined synthetic scenarios. It cannot evaluate a visitor’s symptoms."
+              ? live
+                ? "Ask general questions only. No personal health details."
+                : "This demonstration uses predefined synthetic scenarios. It cannot evaluate a visitor’s symptoms."
               : "Conversations stay in this tab until reset or reload. Keep personal identifiers out of your questions."}
           </p>
           <button className="rule" onClick={() => go(5)}>
@@ -643,7 +690,7 @@ export function About({ go }: { go: (i: number) => void }) {
             </p>
             <nav aria-label="Explore BharatHealth AI">
               <button className="rule" onClick={() => go(0)}>
-                Assistant demo ↗
+                {live ? "Assistant ↗" : "Assistant demo ↗"}
               </button>
               <button className="rule" onClick={() => go(3)}>
                 Research ↗
