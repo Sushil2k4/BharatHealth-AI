@@ -39,3 +39,5 @@ export function recorded(path: string, init?: RequestInit): unknown {
   if (name && Object.hasOwn(reports, name)) return reports[name];
   throw Error("Only the listed examples are available in the research demo.");
 }
+
+export { liveRequest } from "./transport";

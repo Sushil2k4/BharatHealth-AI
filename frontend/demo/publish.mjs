@@ -1,3 +1,4 @@
+const live = process.argv.includes("--live");
 import {
   readFileSync,
   writeFileSync,
@@ -5,11 +6,12 @@ import {
   readdirSync,
 } from "node:fs";
 const root = new URL("../", import.meta.url);
-const output = new URL("portfolio/", root);
+const output = new URL(live ? "live/" : "portfolio/", root);
 const origin = "https://bharathealth-ai.vercel.app/";
 const title = "BharatHealth AI · Multilingual health research";
-const description =
-  "Explore synthetic conversations in four languages, inspect public health sources and see how retrieval and safety rules shape responses.";
+const description = live
+  ? "Ask general health questions in four languages, compare topics and inspect the evidence behind each answer. Educational research prototype."
+  : "Explore synthetic conversations in four languages, inspect public health sources and see how retrieval and safety rules shape responses.";
 const index = new URL("index.html", output);
 const html = readFileSync(index, "utf8")
   .replace(

@@ -17,9 +17,13 @@ bad = re.compile(
     r"mishra|divyansh|robinsha|research team|university|faculty guide|registration number|student id|final.year project|localhost|live example",
     re.I,
 )
+live = "--live" in sys.argv
+if live:
+    out = Path(".local/live121/site")
+    out.mkdir(exist_ok=True, parents=True)
 routes = dict(
     home=".cover",
-    assistant=".exampleDesk",
+    assistant="textarea" if live else ".exampleDesk",
     knowledge=".shelf",
     evidence=".documents",
     research=".studyLead",
@@ -50,7 +54,8 @@ def run(b, width, height):
     def check(label):
         p.evaluate("document.fonts.ready")
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), label
-        assert not p.locator("textarea").count()
+        if not live:
+            assert not p.locator("textarea").count()
         assert not bad.search(p.locator("body").inner_text()), label
         assert not errors, errors
 
@@ -107,6 +112,17 @@ def run(b, width, height):
         check(route)
         print(width, route, flush=True)
     p.goto(base + "#assistant")
+    if live:
+        p.locator("textarea").wait_for()
+        assert not p.locator("[data-scene]").count()
+        shot("composer")
+        p.get_by_label("Dark mode").first.click()
+        check("live")
+        assert all(
+            any(s.endswith(ext) for s in seen) for ext in [".woff2", ".css", ".js", ".webp", ".svg"]
+        )
+        p.close()
+        return
     p.locator(".exampleDesk").wait_for()
     shot("demo")
     p.get_by_label("Dark mode").first.click()

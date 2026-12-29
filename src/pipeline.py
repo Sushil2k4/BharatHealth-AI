@@ -122,6 +122,8 @@ def ask(raw, get_index, selected=None, external=False, throttled=False, *, expan
             from src.localmt import adaptive
 
             hits = adaptive(index, q, d, section, detected, tau, trace)
+        elif hasattr(index, "search_section"):
+            hits = index.search_section(d, section, trace)
         else:
             hits = index.search(query, trace)
         stages.update(embedding="ran", retrieval="ran", gate="ran")

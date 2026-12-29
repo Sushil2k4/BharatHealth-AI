@@ -247,7 +247,10 @@ def resolve(raw, previous=None):
     if d == "dengue":
         if re.search("utar|settle|fever.*(?:gone|break|drop|subsides)|उतर|குறைந்த", q):
             return Plan(topics, ("course",), "after_fever", context)
-        if re.search("twice|again|reinfect|second time|dobar|dubar|phir se|दोबारा|फिर से|மீண்டும்", q):
+        if re.search(
+            "twice|more than once|again|reinfect|second time|dobar|dubar|phir se|दोबारा|फिर से|மீண்டும்",
+            q,
+        ):
             return Plan(topics, ("risk_factors", "immunity"), "repeat", context)
         if re.search(
             "asymptomatic|no symptoms|without symptoms|bina lakshan|बिना लक्षण|அறிகுறி.*இல்லா", q

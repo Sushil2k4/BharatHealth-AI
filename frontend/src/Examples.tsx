@@ -1,4 +1,4 @@
-import { demo } from "#edition";
+import { demo, recorded } from "#edition";
 import { useEffect, useRef, useState } from "react";
 import { api, label, type Library, type Answer } from "./api";
 import { AnswerBody } from "./Education";
@@ -25,12 +25,14 @@ export function useExample() {
     fail("");
     set(undefined);
     try {
-      const response = await api<Answer>("chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, language: "en", external: false }),
-        signal: task.signal,
-      });
+      const response = demo
+        ? (recorded("chat", { body: JSON.stringify({ text }) }) as Answer)
+        : await api<Answer>("chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text, language: "en", external: false }),
+            signal: task.signal,
+          });
       if (!task.signal.aborted) set(response);
     } catch (e) {
       if (!task.signal.aborted)

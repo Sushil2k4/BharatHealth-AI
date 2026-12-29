@@ -1,4 +1,6 @@
-import { demo } from "#edition";
+import { demo as publicEdition } from "#edition";
+const live = import.meta.env.MODE === "hosted";
+const demo = publicEdition && !live;
 import { PhoneCall, TriangleAlert } from "lucide-react";
 import type { Answer } from "./api";
 
@@ -30,6 +32,7 @@ export function Emergency({ r }: { r: Answer }) {
         {title}
       </h2>
       <p>{r.text}</p>
+      {live && <p>Outside India, contact your local emergency number.</p>}
       <a href="tel:112">
         <PhoneCall size={19} aria-hidden />
         {call}

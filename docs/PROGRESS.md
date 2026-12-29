@@ -1,3 +1,9 @@
+# Phase 12.1
+
+Published the [live assistant](https://bharathealth-ai.vercel.app/#assistant) from d697596. Verified protected preview, anonymous production, local regressions and rollback availability by deployment ID. See the [release record](PHASE12_1.md).
+
+## Previous handover and history
+
 # Phase 12
 
 [Phase 12](PHASE12.md) published and verified the [static portfolio](https://bharathealth-ai.vercel.app/). The full application stays local.

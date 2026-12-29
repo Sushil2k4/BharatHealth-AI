@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import { reports, study9 } from "./demo/reports.mjs";
 export default defineConfig(({ mode }) => {
-  const demo = mode === "portfolio";
+  const demo = mode === "portfolio" || mode === "hosted";
   return {
     envDir: false,
     resolve: {
@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => {
       },
     ],
     build: {
-      outDir: demo ? "portfolio" : "dist",
+      outDir: mode === "hosted" ? "live" : demo ? "portfolio" : "dist",
       assetsInlineLimit: 0,
       rollupOptions: {
         output: {

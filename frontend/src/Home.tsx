@@ -1,4 +1,6 @@
-import { demo } from "#edition";
+import { demo as publicEdition } from "#edition";
+const live = import.meta.env.MODE === "hosted";
+const demo = publicEdition && !live;
 import { Folio, Still } from "./Folio";
 import { Examination } from "./Examples";
 import { Shelf } from "./Atlas";
@@ -84,7 +86,9 @@ export default function Home({
           <p>
             {demo
               ? "Explore recorded conversations in four languages."
-              : "Ask a health question in your own words."}
+              : live
+                ? "Explore general health questions in four languages."
+                : "Ask a health question in your own words."}
             <br />
             {demo
               ? "Synthetic examples · No live inference"
@@ -92,10 +96,21 @@ export default function Home({
           </p>
           <button
             className="press"
-            aria-label={demo ? "Explore the demo" : "Start a conversation"}
+            aria-label={
+              live
+                ? "Open assistant"
+                : demo
+                  ? "Explore the demo"
+                  : "Start a conversation"
+            }
             onClick={start}
           >
-            {demo ? "Explore the demo" : "Ask a question"} <ArrowUpRight />
+            {live
+              ? "Open assistant"
+              : demo
+                ? "Explore the demo"
+                : "Ask a question"}{" "}
+            <ArrowUpRight />
           </button>
         </div>
         <button

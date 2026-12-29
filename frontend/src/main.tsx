@@ -1,4 +1,6 @@
-import { demo, scenarios } from "#edition";
+import { demo as publicEdition, scenarios } from "#edition";
+const live = import.meta.env.MODE === "hosted";
+const demo = publicEdition && !live;
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -208,7 +210,9 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
                   ? "Safety boundary"
                   : r.action === "abstain"
                     ? "Limited evidence"
-                    : modes[r.mode]}
+                    : live && r.mode === "local"
+                      ? "Live evidence search"
+                      : modes[r.mode]}
         </small>
       </div>
       <AnswerBody r={r} />
@@ -289,6 +293,8 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
           {r.trace.top3 && (
             <>
               <p>
+                {live &&
+                  "Precomputed E5 section queries · Live cosine ranking. "}
                 Relevance threshold {r.trace.threshold} · Scores are unrelated
                 to medical certainty.
               </p>
@@ -298,8 +304,12 @@ const Reply = React.memo(function Reply({ r }: { r: Answer }) {
                 </p>
               ))}
               <small>
-                Embedding {r.trace.embedding_ms?.toFixed(1)} ms · Search{" "}
-                {r.trace.search_ms?.toFixed(1)} ms · Generation{" "}
+                {live
+                  ? "Embedding offline"
+                  : "Embedding " +
+                    (r.trace.embedding_ms?.toFixed(1) ?? "—") +
+                    " ms"}{" "}
+                · Search {r.trace.search_ms?.toFixed(1)} ms · Generation{" "}
                 {r.trace.generation_ms?.toFixed(1) ?? "—"} ms
               </small>
             </>
@@ -342,9 +352,11 @@ function PendingResponse() {
     <div className="pending10">
       <div role="status" className="flex gap-2">
         <LoaderCircle aria-hidden className="animate-spin" />
-        {loadingModel
-          ? "Loading the local evidence model. The first answer may take longer."
-          : "Waiting for a response…"}
+        {live
+          ? "Connecting to the research engine…"
+          : loadingModel
+            ? "Loading the local evidence model. The first answer may take longer."
+            : "Waiting for a response…"}
       </div>
       <a href="tel:112">Emergency in India? Call 112 now</a>
     </div>
@@ -374,7 +386,7 @@ function App() {
   const controller = useRef<AbortController | null>(null),
     field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    if (demo) return;
+    if (publicEdition) return;
     api<{ provider: string | null; developer: boolean }>("health")
       .then((d) => {
         enable(d.developer ? d.provider : null);
@@ -442,7 +454,7 @@ function App() {
     busy(true);
 
     next({ q });
-    const timer = setTimeout(() => c.abort("timeout"), 120000);
+    const timer = setTimeout(() => c.abort("timeout"), live ? 25000 : 120000);
     const scroll = () =>
       requestAnimationFrame(() =>
         window.scrollTo(0, document.body.scrollHeight),
@@ -480,14 +492,16 @@ function App() {
             .at(-1)
             ?.scrollIntoView({ block: "start" }),
         );
-    } catch {
+    } catch (error) {
       if (controller.current === c)
         next({
           q,
           error:
-            c.signal.aborted && c.signal.reason !== "timeout"
-              ? "Request stopped."
-              : "Connection failed. Please retry. For emergencies in India call 112.",
+            live && error instanceof Error && error.message === "RATE_LIMIT"
+              ? "Request limit reached. Please wait a minute before retrying."
+              : c.signal.aborted && c.signal.reason !== "timeout"
+                ? "Request stopped."
+                : "Connection failed. Please retry. For emergencies call 112 in India or your local emergency number.",
         });
     } finally {
       clearTimeout(timer);
@@ -579,7 +593,11 @@ function App() {
         ref={field}
         maxLength={600}
         aria-label="Ask BharatHealth AI"
-        placeholder="Ask a health question…"
+        placeholder={
+          live
+            ? "Ask a general question · No personal details"
+            : "Ask a health question…"
+        }
         value={text}
         onChange={(e) => {
           write(e.target.value);
@@ -750,7 +768,8 @@ function App() {
               aria-label="Health assistant"
               onClick={() => navigate(0)}
             >
-              {demo ? "Demo" : "Ask AI"} <ArrowUp size={16} />
+              {live ? "Assistant" : demo ? "Demo" : "Ask AI"}{" "}
+              <ArrowUp size={16} />
             </button>
           )}
         </header>
@@ -864,8 +883,9 @@ function App() {
                         like to <em>know?</em>
                       </h1>
                       <p>
-                        Ask in English, Hindi, Hinglish or Tamil. Follow a
-                        numbered citation to the original passage.
+                        {live
+                          ? "Ask a general question in English, Hindi, Hinglish or Tamil. This research prototype searches source summaries. No personal symptoms, names or records. Adults only."
+                          : "Ask in English, Hindi, Hinglish or Tamil. Follow a numbered citation to the original passage."}
                       </p>
                     </div>
                     {composer}
@@ -1007,6 +1027,12 @@ function App() {
               )}
               <div className="notice">
                 <Shield size={16} />
+                {live && (
+                  <>
+                    Educational terms and topic references go to the server.{" "}
+                    <a href="#privacy">Privacy</a> ·{" "}
+                  </>
+                )}
                 Educational use only · No clinical validation ·{" "}
                 <a href="tel:112">Emergency in India? Call 112</a>
               </div>
@@ -1057,7 +1083,7 @@ function App() {
               ) : page === 5 ? (
                 <>
                   <Trust />
-                  {!demo && provider && (
+                  {!publicEdition && provider && (
                     <section className="panel">
                       <h2>Private developer research</h2>
                       <p>
